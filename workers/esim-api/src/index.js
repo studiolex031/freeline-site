@@ -73,9 +73,19 @@ export default {
       if (path === '/api/catalog' && request.method === 'GET') {
         if (!env.SIMTASY_API_KEY) return json({ mode: 'demo', data: DEMO_PRODUCTS }, 200, headers);
         await verifyTestAccount(env);
-        const result = await simtasyFetch('/products?limit=100', env);
-        const products = (result.data || []).map(p => ({ ...p, livemode: false }));
-        return json({ mode: 'simtasy-test', data: products, has_more: Boolean(result.has_more) }, 200, headers);
+        const products = [];
+        let cursor = null;
+        let hasMore = false;
+        for (let page = 0; page < 20; page += 1) {
+          const query = new URLSearchParams({ limit: '100' });
+          if (cursor) query.set('cursor', cursor);
+          const result = await simtasyFetch('/products?' + query.toString(), env);
+          products.push(...(result.data || []).map(p => ({ ...p, livemode: false })));
+          hasMore = Boolean(result.has_more);
+          cursor = result.next_cursor || null;
+          if (!hasMore || !cursor) break;
+        }
+        return json({ mode: 'simtasy-test', data: products, has_more: hasMore }, 200, headers);
       }
 
       if (path === '/api/orders' && request.method === 'POST') {
