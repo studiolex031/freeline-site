@@ -25,7 +25,19 @@ npm test
 npm run dev
 ```
 
-Open `http://localhost:8787/api/health` and the storefront at `http://localhost:8787/esim/` when serving the site directory through a local static server, or configure the Worker route separately.
+Run the Worker and static storefront in two terminals:
+
+```powershell
+# Terminal 1
+cd workers/esim-api
+npm install
+npm run dev
+
+# Terminal 2 (from repository root)
+python -m http.server 8000 --directory site
+```
+
+Open `http://localhost:8787/api/health` to confirm the API is in demo mode. Open `http://localhost:8000/esim/` for the storefront. To connect the local page to the local Worker, temporarily set the `esim-api-base` meta tag in `site/esim/index.html` to `http://localhost:8787`. Leave it blank for the standalone local demo. The local static server and Worker origins are allowed in the default CORS list.
 
 ## Test-mode provider setup (optional, no payment)
 
