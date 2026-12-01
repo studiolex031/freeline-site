@@ -1,0 +1,12 @@
+name = "freeline-esim-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SIMTASY_API_KEY = ""
+ALLOWED_ORIGINS = "https://freeline.se,http://localhost:8787"
+
+# Safe default: no provider credentials means demo-only mode.
+# To connect the provider's sandbox, set SIMTASY_API_KEY as an encrypted secret:
+#   npx wrangler secret put SIMTASY_API_KEY
+# The Worker rejects keys that are not sk_test_ and verifies /me before catalog/order calls.
