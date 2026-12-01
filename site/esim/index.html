@@ -64,8 +64,9 @@
     <form method="dialog" class="dialog-close"><button aria-label="Stäng">×</button></form>
     <div class="dialog-content">
       <p class="eyebrow">TEKNISK FÖRHANDSVISNING</p><h2 id="dialog-title">Datapaket</h2><p id="dialog-description"></p>
-      <div class="demo-warning">Beställning är avstängd. Ingen betalning eller eSIM-aktivering sker i den här versionen.</div>
-      <button class="primary-button" id="demo-order" type="button" disabled>Beställning ej tillgänglig</button>
+      <div class="demo-warning">Endast teknisk simulering. Ingen betalning, riktig eSIM-beställning eller aktivering sker.</div>
+      <button class="primary-button" id="demo-order" type="button">Simulera testflöde</button>
+      <p class="order-result" id="order-result" role="status" aria-live="polite"></p>
     </div>
   </dialog>
   <script src="./esim.js" defer></script>
