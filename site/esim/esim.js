@@ -12,6 +12,7 @@
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let products = [];
   let mode = 'demo';
+  let selectedProduct = null;
 
   $('#year').textContent = new Date().getFullYear();
 
@@ -69,9 +70,42 @@
     if (!button) return;
     const p = products.find(x => x.id === button.dataset.id);
     if (!p) return;
+    selectedProduct = p;
     $('#dialog-title').textContent = p.name;
     $('#dialog-description').textContent = formatData(p) + ' · ' + (p.validity_days ?? '—') + ' dagars giltighet. ' + (p.country_name || 'Regional täckning') + '.';
+    $('#order-result').textContent = '';
+    $('#demo-order').disabled = false;
+    $('#demo-order').textContent = mode === 'provider' ? 'Skapa testorder (utan kostnad)' : 'Simulera testflöde';
     $('#plan-dialog').showModal();
+  });
+  $('#demo-order').addEventListener('click', async () => {
+    if (!selectedProduct) return;
+    const button = $('#demo-order');
+    const result = $('#order-result');
+    button.disabled = true;
+    button.textContent = 'Testar …';
+    result.textContent = '';
+    try {
+      if (API_BASE) {
+        const response = await fetch(API_BASE + '/api/orders', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json','Idempotency-Key':'freeline-demo-' + crypto.randomUUID()},
+          body: JSON.stringify({product_id:selectedProduct.id})
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || 'Testanropet misslyckades');
+        result.textContent = payload.mode === 'simtasy-test'
+          ? 'Godkänt: leverantörens sandbox returnerade en simulerad order. Ingen wallet-debitering eller nätverksaktivering skedde.'
+          : 'Demo klar: en syntetisk testrespons skapades. Ingen order skickades till en leverantör.';
+      } else {
+        result.textContent = 'Lokal förhandsvisning klar. Ingen serverkontakt, beställning, betalning eller eSIM-aktivering utfördes.';
+      }
+    } catch (error) {
+      result.textContent = 'Testet kunde inte slutföras: ' + error.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = mode === 'provider' ? 'Skapa testorder (utan kostnad)' : 'Simulera testflöde';
+    }
   });
   load();
 })();
