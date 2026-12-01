@@ -1,5 +1,5 @@
 (() => {
-  const API_BASE = (window.FREELINE_ESIM_API_BASE || '').replace(/\/$/, '');
+  const API_BASE = (document.querySelector('meta[name="esim-api-base"]')?.content || window.FREELINE_ESIM_API_BASE || '').replace(/\/$/, '');
   const fallback = [
     {id:'demo-jp-1gb',name:'Japan · 1 GB',country_name:'Japan',country_code:'JP',data_mb:1024,validity_days:7,retail_price:null,currency:'USD',demo:true},
     {id:'demo-jp-3gb',name:'Japan · 3 GB',country_name:'Japan',country_code:'JP',data_mb:3072,validity_days:15,retail_price:null,currency:'USD',demo:true},
