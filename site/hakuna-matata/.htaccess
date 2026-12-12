@@ -1,7 +1,5 @@
-# Solle-APK: servera som riktig Android-installationsfil så telefonen
-# känner igen den och öppnar Paketinstalleraren direkt.
+# Solle-APK: korrekt MIME-typ om filen finns, och omskrivning av
+# solle-husdjur.apk till PHP-endpointen som avkodar base64 till riktig APK.
 AddType application/vnd.android.package-archive .apk
-<Files "solle-husdjur.apk">
-  Header set Content-Disposition "attachment; filename=solle-husdjur.apk"
-  Header set Cache-Control "no-cache"
-</Files>
+RewriteEngine On
+RewriteRule ^solle-husdjur\.apk$ solle-husdjur.php [L]
