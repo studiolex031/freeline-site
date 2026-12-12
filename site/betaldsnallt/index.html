@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BetaldSnällt — vänliga påminnelser om sena fakturor</title>
+<meta name="description" content="Fakturan förföll för 12 dagar sedan och du har inte sagt något. BetaldSnällt håller koll på förfallodatum och skriver vänliga svenska påminnelser i rätt tonläge — du skickar själv med ett tryck. 49 kr/mån inkl. moms, 14 dagar gratis utan kort.">
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#16283f">
+<meta property="og:title" content="BetaldSnällt — få betalt i tid, utan att kännas jobbig">
+<meta property="og:description" content="Vänliga svenska betalningspåminnelser i eskalerande tonläge. Du skickar själv med ett tryck. 14 dagar gratis utan kort.">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --paper:#faf6ee; --paper2:#fffdf7; --ink:#16283f; --ink2:#43536b;
+  --mint:#2fbf8f; --mint-dark:#14714f; --mint-soft:#d9f2e6;
+  --amber:#e8a33d; --amber-soft:#fbeed3; --red:#d95f4b; --line:#e7ddc9;
+  --shadow:0 18px 48px rgba(22,40,63,.14);
+  --shadow-lg:0 32px 80px rgba(22,40,63,.20);
+  --radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(900px 520px at 88% -6%,rgba(47,191,143,.20),transparent 62%),
+    radial-gradient(820px 520px at -12% 22%,rgba(232,163,61,.18),transparent 60%),
+    radial-gradient(760px 560px at 108% 62%,rgba(217,95,75,.10),transparent 60%),
+    radial-gradient(700px 500px at -8% 92%,rgba(47,191,143,.14),transparent 60%),
+    var(--paper);
+  color:var(--ink);line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(22,40,63,.07) 1px,transparent 1.4px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,transparent 420px);
+          mask-image:linear-gradient(180deg,#000 0,transparent 420px)}
+::selection{background:var(--mint-soft);color:var(--mint-dark)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--mint),var(--amber),var(--red))}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:12px;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px 10px 16px;margin-top:12px;border-radius:18px;
+  background:rgba(255,253,247,.82);border:1px solid rgba(231,221,201,.9);
+  box-shadow:0 12px 34px rgba(22,40,63,.10);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:-.02em}
+.brand img{width:40px;height:40px;border-radius:11px;box-shadow:0 8px 20px rgba(22,40,63,.22)}
+.brand small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mint-dark)}
+.btn{display:inline-block;text-decoration:none;font-weight:800;border-radius:15px;
+  padding:14px 24px;background:var(--ink);color:#fff;border:1px solid var(--ink);
+  box-shadow:0 12px 26px rgba(22,40,63,.22);position:relative;overflow:hidden;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(22,40,63,.26)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-mint{background:linear-gradient(135deg,#35cf9c,#1ea377);border-color:#1ea377;
+  box-shadow:0 14px 30px rgba(31,163,119,.38)}
+.btn-mint::after{content:"";position:absolute;top:0;bottom:0;width:46%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-18deg);transition:left .55s ease}
+.btn-mint:hover::after{left:120%}
+.btn-ghost{background:rgba(255,253,247,.7);color:var(--ink);border-color:var(--line);
+  box-shadow:0 8px 20px rgba(22,40,63,.08)}
+.btn-small{padding:10px 18px;font-size:15px;border-radius:12px}
+.btn-big{padding:17px 32px;font-size:18px;border-radius:17px}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1fr;gap:44px;padding:52px 0 64px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1.12fr .88fr;padding:72px 0 84px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--amber-soft);color:#8a5a12;
+  font-weight:800;padding:6px 14px;border-radius:999px;font-size:14px;margin-bottom:20px;
+  border:1px solid rgba(232,163,61,.45);box-shadow:0 6px 16px rgba(232,163,61,.18)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);
+  animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,163,61,.55)}50%{box-shadow:0 0 0 7px rgba(232,163,61,0)}}
+h1{font-size:clamp(38px,6.4vw,62px);line-height:1.04;letter-spacing:-.03em;margin:0 0 20px;font-weight:900}
+h1 .hl{color:var(--mint-dark);position:relative;white-space:nowrap}
+h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.32em;z-index:-1;
+  border-radius:4px;background:linear-gradient(90deg,rgba(47,191,143,.35),rgba(232,163,61,.35));
+  transform-origin:left;animation:sweep 1s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--ink2);margin:0 0 28px;max-width:34em}
+.lead b{color:var(--ink)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.cta-note{color:var(--ink2);font-size:14px;margin-top:14px;font-weight:600}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.trust span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,253,247,.85);
+  border:1px dashed var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.trust b{color:var(--mint-dark)}
+.hero-in>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hero-in>*:nth-child(2){animation-delay:.08s}.hero-in>*:nth-child(3){animation-delay:.16s}
+.hero-in>*:nth-child(4){animation-delay:.24s}.hero-in>*:nth-child(5){animation-delay:.32s}
+.hero-in>*:nth-child(6){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* kvitto-scen */
+.scene{position:relative;padding:38px 6px 34px}
+.scene::before,.scene::after{content:"";position:absolute;inset:8px 2px 30px;border-radius:8px;
+  background:var(--paper2);border:1px solid var(--line);box-shadow:var(--shadow)}
+.scene::before{transform:rotate(-3.4deg) translateY(8px);opacity:.75}
+.scene::after{transform:rotate(2.6deg) translateY(4px);opacity:.9}
+.receipt{background:linear-gradient(180deg,var(--paper2),#fffaf0);border:1px solid var(--line);
+  border-radius:8px 8px 0 0;box-shadow:var(--shadow-lg);padding:28px 28px 34px;position:relative;z-index:2;
+  transform:rotate(1.1deg);animation:receiptIn .9s .25s cubic-bezier(.2,.8,.2,1) both}
+@keyframes receiptIn{from{opacity:0;transform:rotate(4deg) translateY(34px)}
+  to{opacity:1;transform:rotate(1.1deg) translateY(0)}}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:13px;
+  background:linear-gradient(-45deg,transparent 8px,#fffaf0 0) 0 0/16px 16px repeat-x,
+             linear-gradient(45deg,transparent 8px,#fffaf0 0) 8px 0/16px 16px repeat-x}
+.receipt .r-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.receipt h3{margin:0;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.receipt .r-no{font-weight:900;color:var(--amber);letter-spacing:.06em}
+.receipt .row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;
+  border-bottom:1px dashed var(--line);animation:rowIn .55s cubic-bezier(.2,.8,.2,1) both}
+.receipt .row:nth-of-type(2){animation-delay:.55s}.receipt .row:nth-of-type(3){animation-delay:.72s}
+.receipt .row:nth-of-type(4){animation-delay:.89s}.receipt .row:nth-of-type(5){animation-delay:1.06s}
+.receipt .row:nth-of-type(6){animation-delay:1.23s}
+@keyframes rowIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.receipt .row span{color:var(--ink2)}
+.receipt .row b{font-variant-numeric:tabular-nums;text-align:right}
+.receipt .row .zero{color:var(--red)}
+.receipt .total{font-size:27px;font-weight:900;border-bottom:none;padding-top:14px}
+.receipt .total span{color:var(--ink)}
+.stamp{position:absolute;right:20px;bottom:78px;z-index:3;transform:rotate(-12deg);
+  border:4px solid var(--mint);color:var(--mint);font-weight:900;letter-spacing:.14em;
+  padding:4px 16px;border-radius:10px;font-size:24px;background:rgba(217,242,230,.45);
+  text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.stamp.late{border-color:var(--amber);color:#c47f1d;background:rgba(251,238,211,.32);
+  bottom:auto;top:70px;font-size:19px;animation:slam .5s 1.55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes slam{0%{opacity:0;transform:rotate(-26deg) scale(2.6)}
+  60%{opacity:1;transform:rotate(-10deg) scale(.93)}
+  100%{opacity:1;transform:rotate(-12deg) scale(1)}}
+.float-badge{position:absolute;z-index:4;display:flex;align-items:center;gap:8px;
+  background:rgba(255,253,247,.94);border:1px solid var(--line);border-radius:14px;
+  padding:9px 14px;font-weight:800;font-size:14px;box-shadow:0 16px 36px rgba(22,40,63,.18);
+  animation:floaty 5s ease-in-out infinite}
+.float-badge small{display:block;font-weight:600;color:var(--ink2);font-size:12px}
+.badge-late{left:-8px;top:0;color:#93392a}
+.badge-late .ic{background:#fbe3dd}
+.badge-ready{right:-4px;bottom:2px;color:var(--mint-dark);animation-delay:1.4s}
+.badge-ready .ic{background:var(--mint-soft)}
+.float-badge .ic{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:17px;flex:none}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ticker */
+.ticker{overflow:hidden;border-block:1px dashed var(--line);padding:13px 0;margin:6px 0 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
+.ticker span{white-space:nowrap;font-weight:800;letter-spacing:.04em;color:var(--ink2);padding-right:14px}
+.ticker b{color:var(--mint-dark)} .ticker i{color:var(--amber);font-style:normal}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sektioner ---------- */
+section{padding:64px 0}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-weight:900;font-size:13px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--mint-dark);margin-bottom:12px}
+.kicker::before{content:"";width:30px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--mint),var(--amber))}
+h2{font-size:clamp(29px,4.4vw,44px);letter-spacing:-.025em;line-height:1.1;margin:0 0 14px;font-weight:900}
+.sub{color:var(--ink2);font-size:18px;max-width:38em;margin:0 0 34px}
+.js .reveal{opacity:0;transform:translateY(28px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.d1.in{transition-delay:.1s}.js .reveal.d2.in{transition-delay:.2s}
+.js .reveal.d3.in{transition-delay:.3s}
+
+.steps{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:linear-gradient(180deg,var(--paper2),#fffaf0);border:1px solid var(--line);
+  border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease}
+.step:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.step::before{content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,var(--mint),#7fc96b)}
+.step:nth-child(2)::before{background:linear-gradient(90deg,#7fc96b,var(--amber))}
+.step:nth-child(3)::before{background:linear-gradient(90deg,var(--amber),var(--red))}
+.step .ghost{position:absolute;right:10px;top:-16px;font-size:104px;font-weight:900;
+  color:rgba(22,40,63,.055);line-height:1;pointer-events:none}
+.step .ic{width:54px;height:54px;border-radius:16px;background:var(--mint-soft);
+  display:flex;align-items:center;justify-content:center;font-size:27px;margin-bottom:16px;
+  box-shadow:inset 0 0 0 1px rgba(47,191,143,.3)}
+.step:nth-child(2) .ic{background:var(--amber-soft);box-shadow:inset 0 0 0 1px rgba(232,163,61,.35)}
+.step:nth-child(3) .ic{background:#fbe3dd;box-shadow:inset 0 0 0 1px rgba(217,95,75,.3)}
+.step h3{margin:0 0 8px;font-size:20px;letter-spacing:-.01em}
+.step p{margin:0;color:var(--ink2)}
+
+/* tonlägestrappa som tidslinje */
+.ladder-wrap{margin-top:44px;background:rgba(255,253,247,.66);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 26px 26px;box-shadow:var(--shadow)}
+.ladder-wrap h3{margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
+.ladder-wrap>p{margin:0 0 26px;color:var(--ink2)}
+.ladder{display:grid;grid-template-columns:1fr;gap:14px;position:relative}
+.ladder::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:5px;border-radius:5px;
+  background:linear-gradient(180deg,var(--mint),#7fc96b 38%,var(--amber) 68%,var(--red))}
+@media(min-width:860px){
+  .ladder{grid-template-columns:repeat(4,1fr)}
+  .ladder::before{left:4%;right:4%;top:15px;bottom:auto;width:auto;height:5px;
+    background:linear-gradient(90deg,var(--mint),#7fc96b 38%,var(--amber) 68%,var(--red))}}
+.rung{position:relative;padding:4px 0 4px 52px}
+@media(min-width:860px){.rung{padding:48px 10px 0 0}}
+.rung .dot{position:absolute;left:6px;top:8px;width:23px;height:23px;border-radius:50%;
+  background:var(--paper2);border:6px solid var(--mint);box-shadow:0 6px 16px rgba(22,40,63,.18);z-index:1}
+@media(min-width:860px){.rung .dot{left:2px;top:4px}}
+.rung:nth-child(2) .dot{border-color:#7fc96b}.rung:nth-child(3) .dot{border-color:var(--amber)}
+.rung:nth-child(4) .dot{border-color:var(--red)}
+.rung .when{display:inline-block;font-weight:900;font-size:14px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--mint-dark);background:var(--mint-soft);
+  padding:3px 11px;border-radius:999px;margin-bottom:8px}
+.rung:nth-child(2) .when{color:#4c7a2e;background:#e6f3da}
+.rung:nth-child(3) .when{color:#8a5a12;background:var(--amber-soft)}
+.rung:nth-child(4) .when{color:#93392a;background:#fbe3dd}
+.rung b{display:block;font-size:17px;margin-bottom:4px}
+.rung span{color:var(--ink2);font-size:15px;font-style:italic}
+
+/* ---------- demo ---------- */
+.demo-panel{background:linear-gradient(160deg,rgba(255,253,247,.95),rgba(251,238,211,.55));
+  border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow-lg);
+  padding:clamp(20px,4vw,40px);position:relative;overflow:hidden}
+.demo-panel::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+  right:-160px;top:-200px;background:radial-gradient(circle,rgba(47,191,143,.28),transparent 65%)}
+.demo-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:start;position:relative}
+@media(min-width:920px){.demo-grid{grid-template-columns:1.08fr .92fr}}
+.ctl-label{display:flex;align-items:center;gap:9px;font-weight:900;font-size:14px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:22px 0 10px}
+.ctl-label:first-child{margin-top:0}
+.ctl-label .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.tone-row,.step-row{display:flex;gap:8px;flex-wrap:wrap}
+.tone-btn,.step-btn{font:inherit;cursor:pointer;font-weight:800;border-radius:999px;
+  padding:11px 20px;border:1.5px solid var(--line);background:var(--paper2);color:var(--ink);
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease,color .16s ease}
+.tone-btn:hover,.step-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(22,40,63,.14)}
+.tone-btn:active,.step-btn:active{transform:scale(.97)}
+.tone-btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--ink),#274a73);color:#fff;
+  border-color:var(--ink);box-shadow:0 12px 26px rgba(22,40,63,.3)}
+.step-btn{border-style:dashed;border-color:var(--amber);background:var(--amber-soft);color:#8a5a12}
+.step-btn[aria-pressed="true"]{background:linear-gradient(135deg,#f2b556,var(--amber));color:#fff;
+  border-style:solid;box-shadow:0 12px 26px rgba(232,163,61,.42)}
+.msg-card{margin-top:24px;background:var(--paper2);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);overflow:hidden}
+.msg-head{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px dashed var(--line);
+  background:linear-gradient(180deg,#fffaf0,var(--paper2));font-size:13.5px;color:var(--ink2);font-weight:700}
+.msg-head .d{width:11px;height:11px;border-radius:50%}
+.msg-head .ex{margin-left:auto;background:var(--amber);color:#fff;font-weight:900;font-size:11px;
+  letter-spacing:.1em;padding:3px 10px;border-radius:999px;transform:rotate(3deg)}
+.msg{padding:22px 24px;white-space:pre-wrap;min-height:308px;font-size:16.5px;line-height:1.6}
+.msg .subj{font-weight:900;display:block;margin-bottom:12px;font-size:18px;letter-spacing:-.01em}
+.caret{display:inline-block;width:9px;height:1.1em;background:var(--mint);vertical-align:text-bottom;
+  border-radius:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.demo-note{margin:16px 2px 0;color:var(--ink2);font-size:14.5px}
+.phone{width:min(348px,100%);margin:0 auto;background:linear-gradient(165deg,#274a73,var(--ink) 55%);
+  border-radius:46px;padding:13px;box-shadow:var(--shadow-lg),0 0 0 1px rgba(22,40,63,.4);
+  animation:floaty 7s ease-in-out infinite}
+.screen{background:linear-gradient(180deg,var(--paper),#f7efdd);border-radius:35px;
+  padding:24px 17px 20px;min-height:540px;position:relative;overflow:hidden}
+.screen::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);
+  width:104px;height:22px;border-radius:999px;background:var(--ink)}
+.screen h4{margin:20px 0 2px;font-size:21px;letter-spacing:-.02em}
+.screen .tag{color:var(--ink2);font-size:13px;margin:0 0 15px}
+.exempel{position:absolute;top:44px;right:14px;background:var(--amber);color:#fff;font-weight:900;
+  font-size:11px;letter-spacing:.1em;padding:4px 10px;border-radius:999px;transform:rotate(4deg);
+  box-shadow:0 8px 18px rgba(232,163,61,.45)}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.mini-stat{background:var(--paper2);border:1px dashed var(--line);border-radius:14px;padding:11px 12px}
+.mini-stat b{display:block;font-size:18px;letter-spacing:-.01em}
+.mini-stat span{font-size:12px;color:var(--ink2);font-weight:600}
+.mini-inv{background:var(--paper2);border:1px solid var(--line);border-radius:16px;
+  padding:13px 14px;margin:9px 0;position:relative;box-shadow:0 8px 20px rgba(22,40,63,.07)}
+.mini-inv b{font-size:15px}
+.mini-inv .meta{color:var(--ink2);font-size:13px;margin-top:3px}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:800}
+.pill.late{background:#fbe3dd;color:#93392a}
+.pill.soon{background:var(--amber-soft);color:#8a5a12}
+.pill.paid{background:var(--mint-soft);color:var(--mint-dark)}
+.mini-stamp{position:absolute;right:10px;top:28px;transform:rotate(-12deg);border:3px solid var(--mint);
+  color:var(--mint);font-weight:900;letter-spacing:.1em;padding:1px 9px;border-radius:7px;font-size:14px;
+  background:rgba(217,242,230,.4)}
+.mini-cta{margin-top:14px;background:linear-gradient(135deg,#35cf9c,#1ea377);color:#fff;text-align:center;
+  font-weight:900;border-radius:14px;padding:13px;box-shadow:0 12px 24px rgba(31,163,119,.35)}
+
+/* ---------- kalkyl ---------- */
+.calc{background:linear-gradient(150deg,#1d3554,var(--ink) 55%,#10203a);color:#fff;border-radius:30px;
+  padding:clamp(28px,5vw,48px);position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.calc::before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;
+  right:-170px;top:-230px;background:radial-gradient(circle,rgba(47,191,143,.4),transparent 65%)}
+.calc::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;
+  left:-150px;bottom:-210px;background:radial-gradient(circle,rgba(232,163,61,.32),transparent 65%)}
+.calc>*{position:relative;z-index:1}
+.calc h2{color:#fff}
+.calc .sub{color:#b9c6da;margin-bottom:8px}
+.calc label{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  font-weight:800;margin:26px 0 10px;font-size:16px}
+.calc label output{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;padding:4px 15px;font-variant-numeric:tabular-nums;color:#9fe8c9;white-space:nowrap}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;
+  background:linear-gradient(90deg,var(--mint) var(--fill,50%),rgba(255,255,255,.16) var(--fill,50%));
+  outline-offset:6px;cursor:pointer}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;
+  background:#fff;border:7px solid var(--mint);box-shadow:0 8px 20px rgba(0,0,0,.35);
+  transition:transform .15s ease}
+.calc input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.14)}
+.calc input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
+  background:#fff;border:7px solid var(--mint);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.calc-out{display:grid;grid-template-columns:1fr;gap:14px;margin-top:32px}
+@media(min-width:820px){.calc-out{grid-template-columns:repeat(3,1fr)}}
+.calc-out div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  border-radius:19px;padding:22px;backdrop-filter:blur(6px);
+  transition:transform .22s ease,background .22s ease}
+.calc-out div:hover{transform:translateY(-4px);background:rgba(255,255,255,.11)}
+.calc-out b{display:block;font-size:clamp(30px,4vw,40px);letter-spacing:-.025em;color:#9fe8c9;
+  font-variant-numeric:tabular-nums;line-height:1.1;margin-bottom:6px}
+.calc-out div:nth-child(2) b{color:#ffd9a0}
+.calc-out div:nth-child(3) b{color:#fff}
+.calc-out span{color:#b9c6da;font-size:14.5px}
+
+/* ---------- pris ---------- */
+.price-card{background:linear-gradient(180deg,var(--paper2),#fffaf0);border-radius:30px;
+  box-shadow:var(--shadow-lg);padding:clamp(32px,5vw,52px);text-align:center;max-width:600px;
+  margin:0 auto;position:relative;
+  border:2px solid transparent;
+  background-clip:padding-box}
+.price-card::before{content:"";position:absolute;inset:-2px;border-radius:32px;z-index:-1;
+  background:linear-gradient(140deg,var(--mint),var(--amber),var(--red))}
+.price-stamp{position:absolute;right:22px;top:24px;transform:rotate(10deg);
+  border:3.5px solid var(--mint);color:var(--mint-dark);font-weight:900;letter-spacing:.1em;
+  padding:4px 13px;border-radius:10px;font-size:15px;background:rgba(217,242,230,.55)}
+.price{font-size:clamp(58px,9vw,78px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.price small{font-size:18px;color:var(--ink2);font-weight:700;letter-spacing:0}
+.checks{list-style:none;padding:0;margin:26px auto 30px;text-align:left;max-width:400px}
+.checks li{padding:8px 0 8px 36px;position:relative;font-size:16.5px;border-bottom:1px dashed var(--line)}
+.checks li:last-child{border-bottom:none}
+.checks li::before{content:"✓";position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:50%;
+  background:var(--mint-soft);color:var(--mint-dark);font-weight:900;font-size:14px;
+  display:flex;align-items:center;justify-content:center}
+
+/* ---------- faq / ärlighet / slut ---------- */
+.faq details{background:rgba(255,253,247,.9);border:1px solid var(--line);border-radius:18px;
+  padding:6px 22px;margin:11px 0;box-shadow:0 8px 22px rgba(22,40,63,.06);
+  transition:border-color .2s ease,box-shadow .2s ease}
+.faq details:hover{border-color:var(--amber)}
+.faq details[open]{border-color:var(--mint);box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:800;font-size:17.5px;padding:14px 34px 14px 0;position:relative;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;border-radius:50%;background:var(--amber-soft);color:#8a5a12;
+  display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;
+  transition:transform .25s ease,background .25s ease}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg);background:var(--mint-soft);color:var(--mint-dark)}
+.faq p{color:var(--ink2);margin:0 0 16px;max-width:44em}
+.honest{background:linear-gradient(135deg,var(--amber-soft),#fdf6e3);border:1.5px dashed var(--amber);
+  border-radius:20px;padding:24px 28px;font-size:16.5px;box-shadow:0 12px 30px rgba(232,163,61,.16)}
+.final{background:linear-gradient(150deg,#1d3554,var(--ink) 60%,#10203a);color:#fff;border-radius:30px;
+  padding:clamp(40px,6vw,68px) clamp(24px,5vw,56px);text-align:center;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-lg)}
+.final::before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;
+  left:50%;top:-280px;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(47,191,143,.42),transparent 65%)}
+.final>*{position:relative;z-index:1}
+.final h2{color:#fff;font-size:clamp(30px,5vw,48px)}
+.final .sub{color:#b9c6da;margin:0 auto 30px}
+.final .stamp{position:static;display:inline-block;margin-bottom:24px;transform:rotate(-8deg)}
+.thanks{display:none;background:linear-gradient(135deg,var(--mint-soft),#eafaf2);
+  border:1.5px solid var(--mint);color:var(--mint-dark);border-radius:18px;
+  padding:18px 22px;font-weight:800;margin:22px 0;box-shadow:0 14px 34px rgba(47,191,143,.25)}
+.thanks.show{display:block;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+footer{border-top:1px dashed var(--line);padding:32px 0 48px;color:var(--ink2);font-size:15px}
+footer a{color:var(--ink);font-weight:700}
+
+/* sticky mobil-CTA */
+.sticky-cta{display:none}
+@media(max-width:759px){
+  body{padding-bottom:86px}
+  .sticky-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:55;
+    background:rgba(22,40,63,.94);color:#fff;border-radius:19px;padding:12px 12px 12px 18px;
+    box-shadow:0 22px 48px rgba(22,40,63,.4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    animation:rise .7s .9s cubic-bezier(.2,.8,.2,1) both}
+  .sticky-cta b{display:block;font-size:16px;line-height:1.2}
+  .sticky-cta small{color:#b9c6da;font-size:12.5px;font-weight:600}
+  .sticky-cta .btn{padding:12px 18px;white-space:nowrap}
+  .badge-late{left:0}.badge-ready{right:0}
+  .price-stamp{right:14px;top:16px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+  .ticker-track{animation:none!important}
+}
+</style>
+<!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
+    if (a) gtag('event', 'stripe_click', {product: 'BetaldSnällt', link_url: a.href});
+  });
+</script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="wrap">
+  <nav>
+    <div class="brand"><img src="app/icon.svg" alt="">
+      <span>BetaldSnällt<small>Vänliga påminnelser</small></span></div>
+    <a class="btn btn-small" href="https://buy.stripe.com/9B600i1VCdb53YN8msg7e0Q">Testa gratis</a>
+  </nav>
+
+  <div class="thanks" id="thanks">🎉 Tack! Din provperiod är igång. Öppna appen och lägg till din första faktura — det tar tio sekunder. <a href="app/">Öppna appen →</a></div>
+
+  <header class="hero">
+    <div class="hero-in">
+      <span class="eyebrow"><span class="dot"></span>För enmansfirmor &amp; småföretag</span>
+      <h1>Fakturan förföll för <span class="hl">12 dagar sedan.</span> Du har inte sagt något.</h1>
+      <p class="lead">Inte för att du glömt — för att kunden är viktig och det känns
+        jobbigt att påminna. BetaldSnällt håller koll på förfallodatum och skriver
+        <b>vänliga svenska påminnelser i rätt tonläge</b>. Du skickar själv med ett tryck,
+        från din egen mejl. Relationen förblir din.</p>
+      <div class="cta-row">
+        <a class="btn btn-mint btn-big" href="https://buy.stripe.com/9B600i1VCdb53YN8msg7e0Q">Starta 14 dagar gratis</a>
+        <a class="btn btn-ghost btn-big" href="app/">Öppna appen</a>
+      </div>
+      <p class="cta-note">49 kr/mån inkl. moms · Inget kort krävs · Ingen bindningstid</p>
+      <div class="trust">
+        <span>✓ <b>14 dagar</b>&nbsp;gratis</span>
+        <span>✓ Inget kort</span>
+        <span>✓ Ingen bindningstid</span>
+        <span>✓ Du skickar själv</span>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="float-badge badge-late"><span class="ic">⏰</span>
+        <span>12 dagar försenad<small>och fortfarande tyst…</small></span></div>
+      <div class="receipt">
+        <div class="r-head"><h3>Faktura</h3><span class="r-no">№ 1042</span></div>
+        <div class="row"><span>Kund</span><b>Café Solen</b></div>
+        <div class="row"><span>Catering, personalfest</span><b>12 500 kr</b></div>
+        <div class="row"><span>Förfallodatum</span><b>för 12 dagar sedan</b></div>
+        <div class="row"><span>Påminnelser skickade</span><b class="zero">0</b></div>
+        <div class="row total"><span>Att betala</span><b id="receiptTotal">12 500 kr</b></div>
+        <div class="stamp late">PÅMINNELSE?</div>
+      </div>
+      <div class="float-badge badge-ready"><span class="ic">📬</span>
+        <span>Påminnelsen är klar<small>vänlig ton · ett tryck bort</small></span></div>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack">
+    <span><b>Mjuk</b> före förfallo <i>·</i></span><span><b>Vänlig</b> på dagen <i>·</i></span>
+    <span><b>Bestämd</b> efter en vecka <i>·</i></span><span><b>Sista</b> före inkasso <i>·</i></span>
+    <span>Du skickar själv <i>·</i></span><span>Relationen förblir din <i>·</i></span>
+  </div></div>
+
+  <section>
+    <span class="kicker reveal">01 · Så funkar det</span>
+    <h2 class="reveal">Tre steg mellan dig och betalt i tid</h2>
+    <p class="sub reveal">Utan ett enda stelt samtal — och utan att du behöver
+      formulera dig när det känns som jobbigast.</p>
+    <div class="steps">
+      <div class="step reveal"><span class="ghost">1</span><div class="ic">🧾</div>
+        <h3>Registrera fakturan</h3>
+        <p>Kund, belopp och förfallodatum. Tio sekunder när du skickar fakturan,
+          sedan håller appen koll åt dig.</p></div>
+      <div class="step reveal d1"><span class="ghost">2</span><div class="ic">✍️</div>
+        <h3>Få färdig påminnelse i rätt ton</h3>
+        <p>Appen föreslår text efter trappan: mjuk före förfallo, vänlig på dagen,
+          bestämd efter en vecka, sista före inkasso. Välj tonläge själv.</p></div>
+      <div class="step reveal d2"><span class="ghost">3</span><div class="ic">📬</div>
+        <h3>Skicka med ett tryck</h3>
+        <p>Mejlet eller SMS:et öppnas förifyllt i din egen app. Du trycker skicka —
+          kunden ser dig, inte ett system.</p></div>
+    </div>
+    <div class="ladder-wrap reveal">
+      <h3>Tonlägestrappan</h3>
+      <p>Trycket ökar steg för steg — tonen förblir din. Fyra lägen, från förvarning
+        till sista påminnelsen.</p>
+      <div class="ladder">
+        <div class="rung"><span class="dot"></span><span class="when">3 dagar före</span>
+          <b>Mjuk förvarning</b><span>”En liten förvarning bara…”</span></div>
+        <div class="rung"><span class="dot"></span><span class="when">Förfallodagen</span>
+          <b>Vänlig knuff</b><span>”En vänlig knuff ifall den glidit undan.”</span></div>
+        <div class="rung"><span class="dot"></span><span class="when">+7 dagar</span>
+          <b>Bestämd påminnelse</b><span>”Kan du betala den nu, eller höra av dig?”</span></div>
+        <div class="rung"><span class="dot"></span><span class="when">+14 dagar</span>
+          <b>Sista före inkasso</b><span>”Sista påminnelsen — det vill jag helst undvika.”</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker reveal">02 · Prova själv</span>
+    <h2 class="reveal">Prova tonläget själv</h2>
+    <p class="sub reveal">Välj steg i trappan och tonläge — se påminnelsen skrivas.
+      Exempelkund, riktiga mallar från appen.</p>
+    <div class="demo-panel reveal">
+      <div class="demo-grid">
+        <div>
+          <div class="ctl-label"><span class="n">1</span>Steg i trappan</div>
+          <div class="step-row" id="stepRow" role="group" aria-label="Steg i trappan"></div>
+          <div class="ctl-label"><span class="n">2</span>Tonläge</div>
+          <div class="tone-row" id="toneRow" role="group" aria-label="Tonläge"></div>
+          <div class="msg-card">
+            <div class="msg-head">
+              <span class="d" style="background:var(--red)"></span>
+              <span class="d" style="background:var(--amber)"></span>
+              <span class="d" style="background:var(--mint)"></span>
+              <span>Till: Anna Lindqvist, Café Solen</span>
+              <span class="ex">EXEMPEL</span>
+            </div>
+            <div class="msg" id="demoMsg" aria-live="polite"></div>
+          </div>
+          <p class="demo-note">Så här ser det ut i appen: texten öppnas förifylld i din
+            egen mejl eller SMS-app. Du läser, du trycker skicka — inget går iväg av sig självt.</p>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <span class="exempel">EXEMPEL</span>
+            <h4>BetaldSnällt</h4>
+            <p class="tag">Vänliga påminnelser. Betalt i tid.</p>
+            <div class="mini-stats">
+              <div class="mini-stat"><b>82 300 kr</b><span>Utestående</span></div>
+              <div class="mini-stat"><b style="color:var(--amber)">60 500 kr</b><span>Försenat</span></div>
+            </div>
+            <div class="mini-inv">
+              <b>Café Solen · 12 500 kr</b>
+              <div class="meta"><span class="pill late">Försenad</span> 12 dagar · Faktura 1042</div>
+              <div class="meta" style="margin-top:7px">📬 Bestämd påminnelse bör skickas i dag</div>
+            </div>
+            <div class="mini-inv">
+              <b>Mikael Strand · 6 800 kr</b>
+              <div class="meta"><span class="pill soon">Förfaller snart</span> i morgon · Faktura 1044</div>
+            </div>
+            <div class="mini-inv">
+              <b>Elin Fors · 9 200 kr</b>
+              <div class="meta"><span class="pill paid">Betald</span> för 6 dagar sedan</div>
+              <div class="mini-stamp">BETALD</div>
+            </div>
+            <div class="mini-cta">Skicka påminnelse ✉️</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="calc reveal">
+      <span class="kicker" style="color:#9fe8c9">03 · Räkna själv</span>
+      <h2>Vad är två veckor värda?</h2>
+      <p class="sub">Sena betalningar är gratis lån till dina kunder. Räkna på din
+        typiska faktura:</p>
+      <label for="calcAmount">Fakturabelopp <output id="calcAmountOut" for="calcAmount">25 000 kr</output></label>
+      <input type="range" id="calcAmount" min="2000" max="200000" step="1000" value="25000">
+      <label for="calcDays">Betald så här många dagar tidigare <output id="calcDaysOut" for="calcDays">14 dagar</output></label>
+      <input type="range" id="calcDays" min="3" max="30" step="1" value="14">
+      <div class="calc-out">
+        <div><b id="calcFreed">25 000 kr</b><span>frigjort två veckor tidigare, varje månad</span></div>
+        <div><b id="calcYear">≈ 1 150 kr/år</b><span>i sluppna räntekostnader vid 12 % kreditränta (exempel)</span></div>
+        <div><b>49 kr/mån</b><span>kostar BetaldSnällt. En faktura i tid räcker.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker reveal" style="display:flex;justify-content:center">04 · Pris</span>
+    <div class="price-card reveal">
+      <span class="price-stamp">14 DAGAR GRATIS</span>
+      <h2>Enkelt pris</h2>
+      <div class="price">49 kr<small>/mån inkl. moms</small></div>
+      <ul class="checks">
+        <li>14 dagar gratis — inget kort krävs</li>
+        <li>Obegränsat antal fakturor och påminnelser</li>
+        <li>Tonlägestrappa med färdiga svenska mallar</li>
+        <li>Skicka från din egen mejl eller SMS</li>
+        <li>Ingen bindningstid — avsluta när du vill</li>
+      </ul>
+      <a class="btn btn-mint btn-big" href="https://buy.stripe.com/9B600i1VCdb53YN8msg7e0Q">Starta 14 dagar gratis</a>
+      <p class="cta-note">Efter provperioden: 49 kr/mån inkl. moms. Saknas betalmetod pausas abonnemanget — du debiteras aldrig överraskande.</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <span class="kicker reveal">05 · Vanliga frågor</span>
+    <h2 class="reveal">Innan du frågar</h2>
+    <div class="reveal">
+    <details><summary>Skickar appen påminnelser åt mig?</summary>
+      <p>Nej — och det är poängen. Appen skriver texten och öppnar den förifylld i
+        din egen mejl eller SMS-app. Du trycker skicka, kunden ser dig som avsändare,
+        och relationen förblir din. Inget skickas någonsin automatiskt.</p></details>
+    <details><summary>Är det här en inkassotjänst?</summary>
+      <p>Nej. BetaldSnällt är ingen inkassotjänst och tar inga avgifter av din kund.
+        Appen hjälper dig påminna vänligt och i tid, så att ärendet förhoppningsvis
+        aldrig behöver gå vidare. Sista steget i trappan är formulerat för att
+        undvika just det.</p></details>
+    <details><summary>Varför inte bara påminna själv?</summary>
+      <p>Det kan du — men de flesta drar sig för det, och då går veckorna. Appen
+        håller koll på datumen, säger till vilken dag det är dags och ger dig en
+        färdig text i rätt ton. Tröskeln blir ett tryck i stället för en formulering
+        du skjuter på.</p></details>
+    <details><summary>Var sparas mina fakturor?</summary>
+      <p>Lokalt i din webbläsare på den här enheten (localStorage) i den här
+        versionen. Ingen server och ingen molnsynk ännu — ärligt sagt. Byt enhet
+        så börjar du om, så använd appen där du jobbar.</p></details>
+    <details><summary>Vad händer efter provperioden?</summary>
+      <p>Du väljer själv om du vill fortsätta för 49 kr/mån inkl. moms. Eftersom
+        inget kort krävs för provperioden kan du aldrig debiteras överraskande —
+        saknas betalmetod pausas abonnemanget bara.</p></details>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="honest reveal">
+      <b>🧾 Ärligt om versionen:</b> BetaldSnällt är en ny, enkel app. Data sparas lokalt
+      i webbläsaren, appen skickar inget själv och den är ingen inkassotjänst — den
+      garanterar inte att kunden betalar, den gör det bara lätt att påminna vänligt
+      och i tid. Saknar du något? Mejla <a href="mailto:hej@freeline.se">hej@freeline.se</a>.
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="final reveal">
+      <span class="stamp">BETALD ✓</span>
+      <h2>Det är inte du som är jobbig.<br>Det är fakturan som är sen.</h2>
+      <p class="sub">Låt appen hålla koll på datumen och formuleringarna,
+        så håller du relationen.</p>
+      <a class="btn btn-mint btn-big" href="https://buy.stripe.com/9B600i1VCdb53YN8msg7e0Q">Starta 14 dagar gratis — inget kort</a>
+      <p class="cta-note" style="color:#b9c6da">49 kr/mån inkl. moms efter provperioden · Ingen bindningstid</p>
+    </div>
+  </section>
+
+  <footer>
+    BetaldSnällt är en del av <a href="https://freeline.se">FreeLine</a> ·
+    <a href="app/">Öppna appen</a> · <a href="mailto:hej@freeline.se">hej@freeline.se</a><br>
+    Priser inkl. moms. Exempelkunder på sidan är påhittade.
+  </footer>
+</div>
+
+<div class="sticky-cta">
+  <span><b>14 dagar gratis</b><small>49 kr/mån inkl. moms · inget kort</small></span>
+  <a class="btn btn-mint" href="https://buy.stripe.com/9B600i1VCdb53YN8msg7e0Q">Starta gratis</a>
+</div>
+
+<script src="app/core.js"></script>
+<script>
+(function(){
+'use strict';
+var C = window.BetaldCore;
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(new URLSearchParams(location.search).get('tack') === '1'){
+  document.getElementById('thanks').classList.add('show');
+}
+
+/* ticker: duplicera för sömlös loop */
+var track = document.getElementById('tickerTrack');
+if(track && !reduced){ track.innerHTML += track.innerHTML; }
+
+/* scroll-progress + reveal */
+var progress = document.getElementById('progress');
+function onScroll(){
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+}
+window.addEventListener('scroll', onScroll, { passive:true });
+onScroll();
+
+var reveals = document.querySelectorAll('.reveal');
+if(reduced || !('IntersectionObserver' in window)){
+  reveals.forEach(function(el){ el.classList.add('in'); });
+} else {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold:0.12, rootMargin:'0px 0px -6% 0px' });
+  reveals.forEach(function(el){ io.observe(el); });
+}
+
+/* kvittots total räknas upp */
+var totalEl = document.getElementById('receiptTotal');
+if(totalEl && !reduced){
+  var t0 = null;
+  var tickTotal = function(ts){
+    if(!t0) t0 = ts;
+    var p = Math.min(1, (ts - t0) / 1100);
+    var eased = 1 - Math.pow(1 - p, 3);
+    totalEl.textContent = C.formatKr(Math.round(12500 * eased / 10) * 10);
+    if(p < 1) requestAnimationFrame(tickTotal);
+    else totalEl.textContent = C.formatKr(12500);
+  };
+  setTimeout(function(){ requestAnimationFrame(tickTotal); }, 1150);
+}
+
+/* tonlägesdemo */
+var today = C.todayISO();
+var demoInv = { customer:'Anna Lindqvist, Café Solen', amount:12500, paidAmount:0,
+  number:'1042', due:C.addDays(today,-12), issued:C.addDays(today,-42) };
+var stepDues = { fore:3, forfallo:0, bestamd:-7, sista:-14 };
+var stepLabels = { fore:'3 dagar före', forfallo:'Förfallodagen',
+  bestamd:'+7 dagar', sista:'+14 dagar' };
+var toneLabels = { mjuk:'Mjuk', neutral:'Neutral', bestamd:'Bestämd' };
+var curStep = 'bestamd', curTone = 'mjuk', timer = null;
+
+function buildRow(el, keys, labels, cur, cb){
+  el.innerHTML = keys.map(function(k){
+    return '<button type="button" class="' + (el.id === 'stepRow' ? 'step-btn' : 'tone-btn') +
+      '" data-k="' + k + '" aria-pressed="' + (k === cur) + '">' + labels[k] + '</button>';
+  }).join('');
+  el.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){ cb(b.getAttribute('data-k')); });
+  });
+}
+function renderDemo(){
+  buildRow(document.getElementById('stepRow'),
+    ['fore','forfallo','bestamd','sista'], stepLabels, curStep,
+    function(k){ curStep = k; renderDemo(); });
+  buildRow(document.getElementById('toneRow'),
+    ['mjuk','neutral','bestamd'], toneLabels, curTone,
+    function(k){ curTone = k; renderDemo(); });
+  var inv = Object.assign({}, demoInv, { due: C.addDays(today, stepDues[curStep]) });
+  var t = C.template(curStep, curTone, inv, today);
+  var box = document.getElementById('demoMsg');
+  var full = t.subject + '\n\n' + t.body;
+  clearInterval(timer);
+  function show(text){
+    var parts = text.split('\n\n');
+    box.innerHTML = '<span class="subj"></span><span class="body"></span>';
+    box.querySelector('.subj').textContent = parts[0];
+    box.querySelector('.body').textContent = parts.slice(1).join('\n\n');
+  }
+  if(reduced){ show(full); return; }
+  var i = 0;
+  show('');
+  timer = setInterval(function(){
+    i += 3;
+    show(full.slice(0, i));
+    var c = document.createElement('span'); c.className = 'caret';
+    box.appendChild(c);
+    if(i >= full.length){ clearInterval(timer); c.remove(); }
+  }, 12);
+}
+renderDemo();
+
+/* kalkyl med animerade siffror + fylld slider */
+var shown = { freed:25000, year:1150 };
+var anims = {};
+function animateNum(key, to, render){
+  if(reduced){ shown[key] = to; render(to); return; }
+  cancelAnimationFrame(anims[key]);
+  var from = shown[key], start = null;
+  var step = function(ts){
+    if(!start) start = ts;
+    var p = Math.min(1, (ts - start) / 450);
+    var eased = 1 - Math.pow(1 - p, 3);
+    var val = Math.round((from + (to - from) * eased) / 10) * 10;
+    shown[key] = val; render(val);
+    if(p < 1) anims[key] = requestAnimationFrame(step);
+    else { shown[key] = to; render(to); }
+  };
+  anims[key] = requestAnimationFrame(step);
+}
+function fillSlider(el){
+  var pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+  el.style.setProperty('--fill', pct + '%');
+}
+function calc(){
+  var amountEl = document.getElementById('calcAmount');
+  var daysEl = document.getElementById('calcDays');
+  var amount = +amountEl.value, days = +daysEl.value;
+  fillSlider(amountEl); fillSlider(daysEl);
+  document.getElementById('calcAmountOut').textContent = C.formatKr(amount);
+  document.getElementById('calcDaysOut').textContent = days + ' dagar';
+  var year = Math.round(amount * 0.12 * days / 365 * 12 / 10) * 10;
+  animateNum('freed', amount, function(v){
+    document.getElementById('calcFreed').textContent = C.formatKr(v);
+  });
+  animateNum('year', year, function(v){
+    document.getElementById('calcYear').textContent = '≈ ' + C.formatKr(v) + '/år';
+  });
+}
+document.getElementById('calcAmount').addEventListener('input', calc);
+document.getElementById('calcDays').addEventListener('input', calc);
+calc();
+})();
+</script>
+</body>
+</html>
