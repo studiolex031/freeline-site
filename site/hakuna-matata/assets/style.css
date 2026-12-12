@@ -176,3 +176,15 @@ textarea{min-height:84px;resize:vertical}
   padding:8px 13px;font:inherit;font-weight:850;cursor:pointer;color:#2b1745}
 .ask-chip:active{transform:scale(.95)}
 .ask-size{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-weight:850}
+.ask-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ask-big{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #fde68a;
+  background:linear-gradient(180deg,#fffbeb,#fef3c7);border-radius:18px;padding:12px 4px;
+  font:inherit;font-weight:950;font-size:15px;color:#2b1745;cursor:pointer}
+.ask-big:active{transform:scale(.95);background:#fde68a}
+.ask-big-icon{font-size:28px;line-height:1.15}
+.ask-sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ask-sub[hidden]{display:none}
+
+.solle-sprite-still{width:min(220px,58vw);aspect-ratio:320/272;margin:4px auto;
+  background:url('solle-atlas.php') 0 75%/800% 500% no-repeat;
+  filter:drop-shadow(0 16px 24px rgba(80,20,120,.35))}
