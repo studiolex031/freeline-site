@@ -447,6 +447,29 @@ window.FREELINE_PROJECTS = [
     "live": "https://freeline.se/parkeringsvakt/",
     "livePayments": true,
     "noShot": true
+  },
+  {
+    "id": "forradsradar",
+    "name": "Förrådsradar",
+    "tagline": "Fota lådans innehåll, märk den med nummer och QR, sök saken i stället för att rota.",
+    "category": "society",
+    "status": "live",
+    "year": 2026,
+    "accent": "#4ade80",
+    "description": "Fota lådans innehåll, märk den med nummer och QR, sök saken i stället för att rota. 14 dagar gratis utan kort, ingen bindningstid.",
+    "features": [
+      "14 dagar gratis utan kort",
+      "39 kr/mån inkl. moms",
+      "Installerbar app (PWA)"
+    ],
+    "stack": [
+      "HTML",
+      "JavaScript",
+      "Stripe"
+    ],
+    "live": "https://freeline.se/forradsradar/",
+    "livePayments": true,
+    "noShot": true
   }
 ];
 
