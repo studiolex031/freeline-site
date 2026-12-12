@@ -47,9 +47,28 @@
     }
   }
 
-  /* Solle i hero */
+  /* Solle i hero: riktigt animerat lejon som springer i hero-ytan */
+  var Lion = window.SolleLion;
+  var lionInstances = []; /* {lion, canvas, ground(), width(), visible} */
+  function makeLionCanvas(el, size, seed, startBehavior) {
+    var canvas = document.createElement('canvas');
+    canvas.className = 'solle-canvas';
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'Solle, det lilla animerade lejonet med regnbågsman');
+    el.appendChild(canvas);
+    var lion = Lion.createLion({ x: 160, size: size, seed: seed, reduced: reduced });
+    if (startBehavior) Lion.setBehavior(lion, startBehavior, 4);
+    var inst = { lion: lion, canvas: canvas, visible: true };
+    lionInstances.push(inst);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { inst.visible = es[0].isIntersecting; })
+        .observe(canvas);
+    }
+    return inst;
+  }
   $$('[data-solle]').forEach(function (el) {
-    el.innerHTML = window.SolleSVG(el.dataset.solle || 'glad', 1);
+    el.innerHTML = '';
+    makeLionCanvas(el, 205, 777, reduced ? 'sit' : 'run');
   });
 
   function toast(msg) {
@@ -114,6 +133,13 @@
     '<p>Ta hand om Solle så tar Solle hand om ditt humör. Allt sparas på den här enheten — och har du varit borta ett tag är det helt okej. Allt blir bra.</p>' +
     '<div class="speech" id="solle-say">Hej! Jag är Solle. ☀️</div>' +
     '<div class="solle-stage" id="solle-stage"><div class="hearts" id="hearts"></div><div id="solle-fig"></div></div>' +
+    '<div class="playgrid">' +
+      '<button class="care play" id="play-ball">Kasta bollen 🎾</button>' +
+      '<button class="care play" id="play-butterfly">Fjäril 🦋</button>' +
+      '<button class="care play" id="play-roar">Litet ryt 🦁</button>' +
+      '<button class="care play" id="play-jump">Hoppa ✨</button>' +
+    '</div>' +
+    '<p class="small" style="text-align:center">Solle springer också fritt längst ner på skärmen — tryck på honom för att klappa, dra och släpp för att se honom landa. 🎾</p>' +
     '<p style="text-align:center"><b id="solle-stage-label"></b> · <span id="solle-xp"></span> omsorgspoäng · ❤️ <span id="solle-days"></span> omsorgsdagar</p>' +
     '<div class="meters">' +
       meter('mattnad', '🍉 Mättnad') + meter('gladje', '💛 Glädje') +
@@ -187,10 +213,19 @@
   /* ---------- Solle Tamagotchi ---------- */
   var solle = Core.solleDecay(store.get('hm-solle', null) || Core.solleNew(), Date.now());
   var solleMoodOverride = null, overrideTimer = null;
+  var stageInst = makeLionCanvas($('#solle-fig'), 195, 4242, 'idle');
+  function syncLions() {
+    var stage = Core.solleStage(solle.xp || 0);
+    lionInstances.forEach(function (inst) {
+      inst.lion.meters = { mattnad: solle.mattnad, gladje: solle.gladje,
+        energi: solle.energi, renlighet: solle.renlighet };
+      inst.lion.maneScale = stage.mane;
+      inst.lion.mood = solleMoodOverride || Core.solleMood(solle);
+    });
+  }
   function renderSolle(say) {
     var stage = Core.solleStage(solle.xp || 0);
-    var mood = solleMoodOverride || Core.solleMood(solle);
-    $('#solle-fig').innerHTML = window.SolleSVG(mood, stage.mane);
+    syncLions();
     $('#solle-stage-label').textContent = stage.label;
     $('#solle-xp').textContent = solle.xp || 0;
     $('#solle-days').textContent = solle.careDays || 0;
@@ -225,6 +260,8 @@
       var mood = b.dataset.action === 'sov' ? 'somnig'
         : b.dataset.action === 'lek' ? 'dansande' : 'karleksfull';
       solleReact(mood, res.say);
+      Lion.interact(stageInst.lion, b.dataset.action);
+      if (window.__roamLion) Lion.interact(window.__roamLion, b.dataset.action);
       hearts(); addScore(2);
       if (b.dataset.action === 'lek') confetti();
     };
@@ -241,10 +278,14 @@
       $('#mood-reply').textContent = m.reply;
       store.set('hm-mood-' + todayStr(0), m.id);
       addScore(1);
-      if (m.id === 'tungt' || m.id === 'orolig')
+      if (m.id === 'tungt' || m.id === 'orolig') {
         solleReact('karleksfull', 'Jag är här hos dig. Ska vi andas med solen en stund? 🌤️', 6000);
-      else if (m.id === 'toppen') solleReact('dansande', 'Ja! Den energin smittar! 🎶', 5000);
-      else solleReact('glad', 'Tack för att du berättade. Allt blir bra. ☀️', 5000);
+        if (window.__roamLion) { Lion.setBehavior(window.__roamLion, 'sit', 6);
+          window.__roamLion.say = 'Jag sitter här hos dig 💛'; window.__roamLion.sayTimer = 4; }
+      } else if (m.id === 'toppen') {
+        solleReact('dansande', 'Ja! Den energin smittar! 🎶', 5000);
+        if (window.__roamLion) Lion.setBehavior(window.__roamLion, 'run', 4);
+      } else solleReact('glad', 'Tack för att du berättade. Allt blir bra. ☀️', 5000);
     };
   });
 
@@ -256,6 +297,7 @@
     $('#pepp').textContent = Core.PEPP[peppIdx];
     confetti(); addScore(2);
     solleReact('dansande', 'Solsken! ☀️', 2600);
+    if (window.__roamLion) Lion.startJump(window.__roamLion, 1.1);
   };
   function wallItems() { return store.get('hm-wall', []); }
   function renderWall() {
@@ -453,6 +495,7 @@
           (mins ? ' · timer ' + mins + ' min' : '');
         addScore(2);
         solleReact('dansande', 'Åh, ' + sc.name.toLowerCase() + '… 🎵', 4200);
+        if (window.__roamLion) Lion.setBehavior(window.__roamLion, 'dance', 5);
       }).catch(function (e) { toast(e.message); });
     };
   });
@@ -469,6 +512,7 @@
     }
     breathing = true; btn.textContent = 'Stoppa';
     solleReact('somnig', 'Andas med mig… in… och ut… 🌤️', 30000);
+    if (window.__roamLion) Lion.setBehavior(window.__roamLion, 'lie', 30);
     (function cycle(round) {
       if (!breathing) return;
       if (round >= 3) {
@@ -501,6 +545,123 @@
   }
   $('#grat-btn').onclick = saveGrat;
   $('#grat').addEventListener('keydown', function (e) { if (e.key === 'Enter') saveGrat(); });
+
+  /* ---------- Solle springer fritt på skärmen ---------- */
+  var roamCanvas = document.createElement('canvas');
+  roamCanvas.className = 'roam-canvas';
+  roamCanvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(roamCanvas);
+  var roamSpeech = document.createElement('div');
+  roamSpeech.className = 'roam-speech'; roamSpeech.style.display = 'none';
+  document.body.appendChild(roamSpeech);
+  var roamSize = Math.max(118, Math.min(168, window.innerWidth * 0.34));
+  var roam = Lion.createLion({ x: window.innerWidth * 0.3, size: roamSize, seed: 31337, reduced: reduced });
+  window.__roamLion = roam;
+  Lion.setBehavior(roam, reduced ? 'sit' : 'run', 4);
+  syncLions();
+  var pointer = { x: -999, y: 0, active: false };
+  var dragState = null;
+  function roamGroundY() { return roamCanvas.clientHeight - 12; }
+  function lionHit(cx, cy) {
+    var gy = window.innerHeight - 12;
+    return Math.abs(cx - roam.x) < roam.size * 0.62 && cy > gy - roam.size * 1.05 && cy < gy + 16;
+  }
+  window.addEventListener('pointermove', function (e) {
+    pointer.x = e.clientX; pointer.y = (window.innerHeight - 12) - e.clientY; pointer.active = true;
+    if (dragState) {
+      var now = performance.now();
+      dragState.vx = (e.clientX - dragState.lastX) / Math.max(1, now - dragState.lastT) * 1000;
+      dragState.vy = -(e.clientY - dragState.lastY) / Math.max(1, now - dragState.lastT) * 1000;
+      dragState.lastX = e.clientX; dragState.lastY = e.clientY; dragState.lastT = now;
+      if (Math.abs(e.clientX - dragState.startX) + Math.abs(e.clientY - dragState.startY) > 9)
+        dragState.moved = true;
+      if (dragState.moved) {
+        roam.dragging = true;
+        Lion.setBehavior(roam, 'drag', 30);
+        roam.x = e.clientX;
+        roam.y = Math.max(0, (window.innerHeight - 12) - e.clientY - roam.size * 0.35);
+        roam.vx = dragState.vx;
+        if (Math.abs(dragState.vx) > 30) roam.dir = dragState.vx > 0 ? 1 : -1;
+      }
+    }
+  }, { passive: true });
+  window.addEventListener('pointerdown', function (e) {
+    if (lionHit(e.clientX, e.clientY))
+      dragState = { startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastY: e.clientY,
+        lastT: performance.now(), vx: 0, vy: 0, moved: false, at: performance.now() };
+  }, { passive: true });
+  window.addEventListener('pointerup', function () {
+    if (!dragState) return;
+    var wasDrag = dragState.moved && roam.dragging;
+    if (wasDrag) {
+      roam.dragging = false;
+      roam.vx = Math.max(-520, Math.min(520, dragState.vx));
+      roam.vy = Math.max(-80, Math.min(560, dragState.vy));
+      if (roam.y > 4) Lion.setBehavior(roam, 'fall', 3);
+      else Lion.setBehavior(roam, 'trot', 3);
+    } else if (performance.now() - dragState.at < 450) {
+      Lion.interact(roam, 'klappa');
+      roam.say = ['Purrr… 💛', 'Allt blir bra ☀️', 'Hehe, det kittlas! 🦁'][Math.floor(Math.random() * 3)];
+      roam.sayTimer = 2.6;
+      addScore(1);
+    }
+    dragState = null;
+  }, { passive: true });
+
+  $('#play-ball').onclick = function () {
+    Lion.throwBall(roam, window.innerWidth, roam.x + roam.dir * 70);
+    Lion.throwBall(stageInst.lion, stageInst.canvas.clientWidth || 320);
+    toast('Solle apporterar! 🎾'); addScore(2);
+  };
+  $('#play-butterfly').onclick = function () {
+    Lion.summonButterfly(roam, window.innerWidth);
+    toast('En fjäril! Solle jagar 🦋'); addScore(2);
+  };
+  $('#play-roar').onclick = function () {
+    Lion.interact(roam, 'ryt'); Lion.interact(stageInst.lion, 'ryt');
+    roam.say = 'Raaawr! (gulligt) 🦁'; roam.sayTimer = 2.6; addScore(1);
+  };
+  $('#play-jump').onclick = function () {
+    Lion.startJump(roam, 1.2); Lion.startJump(stageInst.lion, 1);
+  };
+
+  function fitCanvas(canvas) {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return null;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    }
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx: ctx, w: w, h: h };
+  }
+  var lastFrame = performance.now();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var dt = Math.min(0.05, (now - lastFrame) / 1000); lastFrame = now;
+    if (document.hidden) return;
+    lionInstances.forEach(function (inst) {
+      if (!inst.visible) return;
+      var fit = fitCanvas(inst.canvas); if (!fit) return;
+      inst.lion.size = Math.min(215, fit.w * 0.52);
+      Lion.update(inst.lion, dt, { width: fit.w, margin: inst.lion.size * 0.6 });
+      Lion.draw(fit.ctx, inst.lion, fit.h - 12);
+    });
+    var rfit = fitCanvas(roamCanvas);
+    if (rfit) {
+      Lion.update(roam, dt, { width: rfit.w, margin: roam.size * 0.62, pointer: pointer });
+      Lion.draw(rfit.ctx, roam, roamGroundY());
+      if (roam.say) {
+        roamSpeech.style.display = 'block';
+        roamSpeech.textContent = roam.say;
+        roamSpeech.style.left = Math.max(8, Math.min(window.innerWidth - 190, roam.x - 70)) + 'px';
+        roamSpeech.style.bottom = (roam.size * 0.92 + roam.y + 16) + 'px';
+      } else roamSpeech.style.display = 'none';
+    }
+  }
+  requestAnimationFrame(frame);
 
   renderScore();
   if (new URLSearchParams(location.search).get('tack') === '1') {
