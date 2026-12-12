@@ -49,6 +49,21 @@
 
   /* Solle i hero: riktigt animerat lejon som springer i hero-ytan */
   var Lion = window.SolleLion;
+  var Lion3D = window.SolleLion3D;
+  /* 3D-Solle (WebGL) om det går — annars 2D-lejonet som fallback.
+     Reduced-motion ger alltid det lugna 2D-läget. */
+  var webglOK = null;
+  function makeRenderer(canvas) {
+    if (reduced || !Lion3D) return null;
+    if (webglOK === null) {
+      try {
+        var probe = document.createElement('canvas');
+        webglOK = !!(probe.getContext('webgl') || probe.getContext('experimental-webgl'));
+      } catch (e) { webglOK = false; }
+    }
+    if (!webglOK) return null;
+    try { return Lion3D.createRenderer(canvas); } catch (e) { return null; }
+  }
   var lionInstances = []; /* {lion, canvas, ground(), width(), visible} */
   function makeLionCanvas(el, size, seed, startBehavior) {
     var canvas = document.createElement('canvas');
@@ -58,7 +73,7 @@
     el.appendChild(canvas);
     var lion = Lion.createLion({ x: 160, size: size, seed: seed, reduced: reduced });
     if (startBehavior) Lion.setBehavior(lion, startBehavior, 4);
-    var inst = { lion: lion, canvas: canvas, visible: true };
+    var inst = { lion: lion, canvas: canvas, visible: true, renderer: undefined };
     lionInstances.push(inst);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { inst.visible = es[0].isIntersecting; })
@@ -138,6 +153,8 @@
       '<button class="care play" id="play-butterfly">Fjäril 🦋</button>' +
       '<button class="care play" id="play-roar">Litet ryt 🦁</button>' +
       '<button class="care play" id="play-jump">Hoppa ✨</button>' +
+      '<button class="care play" id="play-spin">Snurra 🌀</button>' +
+      '<button class="care play" id="play-roll">Rulla 🤸</button>' +
     '</div>' +
     '<p class="small" style="text-align:center">Solle springer också fritt längst ner på skärmen — tryck på honom för att klappa, dra och släpp för att se honom landa. 🎾</p>' +
     '<p style="text-align:center"><b id="solle-stage-label"></b> · <span id="solle-xp"></span> omsorgspoäng · ❤️ <span id="solle-days"></span> omsorgsdagar</p>' +
@@ -554,6 +571,7 @@
   var roamSpeech = document.createElement('div');
   roamSpeech.className = 'roam-speech'; roamSpeech.style.display = 'none';
   document.body.appendChild(roamSpeech);
+  var roamRenderer = undefined;
   var roamSize = Math.max(118, Math.min(168, window.innerWidth * 0.34));
   var roam = Lion.createLion({ x: window.innerWidth * 0.3, size: roamSize, seed: 31337, reduced: reduced });
   window.__roamLion = roam;
@@ -624,6 +642,14 @@
   $('#play-jump').onclick = function () {
     Lion.startJump(roam, 1.2); Lion.startJump(stageInst.lion, 1);
   };
+  $('#play-spin').onclick = function () {
+    Lion.interact(roam, 'snurra'); Lion.interact(stageInst.lion, 'snurra');
+    roam.say = 'Wiii, jag blir yr! 🌀'; roam.sayTimer = 2.6; addScore(1);
+  };
+  $('#play-roll').onclick = function () {
+    Lion.interact(roam, 'rulla'); Lion.interact(stageInst.lion, 'rulla');
+    roam.say = 'Rulla rulla! 🤸'; roam.sayTimer = 2.6; addScore(1);
+  };
 
   function fitCanvas(canvas) {
     var dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -644,15 +670,20 @@
     if (document.hidden) return;
     lionInstances.forEach(function (inst) {
       if (!inst.visible) return;
-      var fit = fitCanvas(inst.canvas); if (!fit) return;
-      inst.lion.size = Math.min(215, fit.w * 0.52);
-      Lion.update(inst.lion, dt, { width: fit.w, margin: inst.lion.size * 0.6 });
-      Lion.draw(fit.ctx, inst.lion, fit.h - 12);
+      var w = inst.canvas.clientWidth, h = inst.canvas.clientHeight;
+      if (!w || !h) return;
+      inst.lion.size = Math.min(215, w * 0.52);
+      Lion.update(inst.lion, dt, { width: w, margin: inst.lion.size * 0.6 });
+      if (inst.renderer === undefined) inst.renderer = makeRenderer(inst.canvas);
+      if (inst.renderer) inst.renderer.draw(inst.lion, h - 12, w, h);
+      else { var fit = fitCanvas(inst.canvas); if (fit) Lion.draw(fit.ctx, inst.lion, fit.h - 12); }
     });
-    var rfit = fitCanvas(roamCanvas);
-    if (rfit) {
-      Lion.update(roam, dt, { width: rfit.w, margin: roam.size * 0.62, pointer: pointer });
-      Lion.draw(rfit.ctx, roam, roamGroundY());
+    var rw = roamCanvas.clientWidth, rh = roamCanvas.clientHeight;
+    if (rw && rh) {
+      Lion.update(roam, dt, { width: rw, margin: roam.size * 0.62, pointer: pointer });
+      if (roamRenderer === undefined) roamRenderer = makeRenderer(roamCanvas);
+      if (roamRenderer) roamRenderer.draw(roam, roamGroundY(), rw, rh);
+      else { var rfit = fitCanvas(roamCanvas); if (rfit) Lion.draw(rfit.ctx, roam, roamGroundY()); }
       if (roam.say) {
         roamSpeech.style.display = 'block';
         roamSpeech.textContent = roam.say;

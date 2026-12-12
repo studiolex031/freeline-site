@@ -10,19 +10,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="stylesheet" href="../assets/style.css">
-<!-- Google Analytics (FreeLine) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VQTP8RP0QZ');
-  gtag('event', 'app_open', {product: 'Hakuna Matata'});
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
-    if (a) gtag('event', 'stripe_click', {product: 'Hakuna Matata', link_url: a.href});
-  });
-</script>
 </head>
 <body data-theme="sunset">
 <main class="sky">
@@ -58,6 +45,7 @@
 <script src="../assets/core.js"></script>
 <script src="../assets/solle.js"></script>
 <script src="../assets/lion.js"></script>
+<script src="../assets/lion3d.js"></script>
 <script src="../assets/audio.js"></script>
 <script src="../assets/app.js"></script>
 <script>

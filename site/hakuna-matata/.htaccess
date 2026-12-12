@@ -1,0 +1,5 @@
+# Solle-APK: korrekt MIME-typ om filen finns, och omskrivning av
+# solle-husdjur.apk till PHP-endpointen som avkodar base64 till riktig APK.
+AddType application/vnd.android.package-archive .apk
+RewriteEngine On
+RewriteRule ^solle-husdjur\.apk$ solle-husdjur.php [L]
