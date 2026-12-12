@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Förrådsradar — appen</title>
+<meta name="description" content="Fota lådans innehåll, märk den med nummer/QR och sök saken. Förrådsradar säger exakt vilken låda och var den står.">
+<meta name="theme-color" content="#0e3b2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --kraft:#e8dcc8; --paper:#fffdf6; --ink:#14201a; --forest:#0e3b2e; --forest2:#0a2c22;
+  --radar:#00c853; --radar-d:#009624; --tape:rgba(255,244,190,.9); --line:rgba(20,32,26,.22);
+  --danger:#b3261e; --radius:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(800px 420px at 90% -5%,rgba(0,200,83,.18),transparent 60%),
+  repeating-linear-gradient(0deg,transparent 0 34px,rgba(20,32,26,.025) 34px 35px),var(--kraft);
+  line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 90px}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+a{color:var(--forest)}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 8px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.35rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.logo .mark{width:42px;height:42px;border-radius:12px;background:var(--forest);display:grid;place-items:center}
+.demo-toggle{display:flex;align-items:center;gap:.55rem;background:var(--paper);border:1.5px dashed var(--line);
+  padding:.5rem .9rem;border-radius:999px;font-weight:700;font-size:.92rem}
+.demo-toggle input{width:20px;height:20px;accent-color:var(--radar-d)}
+#demoBanner{display:none;background:#ffb300;color:#3a2700;font-weight:800;border-radius:14px;
+  padding:.7rem 1rem;margin:10px 0;transform:rotate(-.4deg)}
+#demoBanner.show{display:block}
+#demoBanner button{background:#3a2700;color:#ffe9b0;border:0;border-radius:999px;padding:.3rem .8rem;font-weight:800;margin-left:.6rem}
+
+.searchbar{display:flex;gap:10px;margin:16px 0 10px}
+.searchbar input{flex:1;min-width:0;padding:1rem 1.2rem;border-radius:999px;border:2px solid var(--forest);
+  background:var(--paper);font-size:1.1rem;box-shadow:0 8px 20px rgba(60,45,20,.15)}
+.searchbar input:focus{outline:3px solid rgba(0,200,83,.5)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.filter{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-weight:700}
+.filter.active{background:var(--forest);color:#8dffb0;border-color:var(--forest)}
+.stats-strip{display:flex;gap:18px;flex-wrap:wrap;font-weight:700;margin:12px 2px 4px}
+.stats-strip b{font-size:1.25rem}
+.stats-strip span{opacity:.85}
+
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.tab{background:transparent;border:2px solid var(--forest);color:var(--forest);border-radius:999px;
+  padding:.65rem 1.25rem;font-weight:900}
+.tab.active{background:var(--forest);color:#fff}
+.view{display:none}.view.active{display:block}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--radius);padding:18px;
+  box-shadow:0 10px 24px rgba(60,45,20,.12);position:relative;text-align:left;width:100%}
+.card::before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:96px;height:24px;background:var(--tape);border-left:2px dashed rgba(20,32,26,.18);border-right:2px dashed rgba(20,32,26,.18)}
+.card .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:2.3rem;font-weight:900;line-height:1;letter-spacing:-.02em}
+.card .name{font-size:1.2rem;font-weight:800;margin-top:2px}
+.card .place{color:var(--radar-d);font-weight:800}
+.card img.photo{width:100%;height:170px;object-fit:cover;border-radius:14px;margin:12px 0 4px;border:1.5px solid var(--line)}
+.card .nophoto{height:84px;border-radius:14px;margin:12px 0 4px;display:grid;place-items:center;font-size:2rem;
+  background:linear-gradient(150deg,#f3e7cf,#e2d0ab);border:1.5px dashed var(--line)}
+.card ul{margin:10px 0 4px;padding-left:1.15rem}
+.card li.out{opacity:.55;text-decoration:line-through}
+.card mark,.detail mark{background:rgba(0,200,83,.42);padding:0 .15em;border-radius:3px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{background:rgba(14,59,46,.09);border-radius:999px;padding:.15rem .65rem;font-size:.82rem;font-weight:700}
+.empty{background:var(--paper);border:2px dashed var(--line);border-radius:var(--radius);padding:36px;text-align:center}
+.empty .big{font-size:2.6rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--forest);color:#fff;font-weight:800;
+  padding:.9rem 1.5rem;border-radius:999px;border:2px solid var(--forest);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--forest)}
+.btn.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn.small{padding:.55rem 1.05rem;font-size:.95rem}
+
+/* formulär */
+form.boxform{background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--radius);padding:24px;max-width:640px}
+form.boxform label{display:block;font-weight:800;margin:16px 0 6px}
+form.boxform label:first-child{margin-top:0}
+form.boxform input[type=text],form.boxform select,form.boxform textarea{
+  width:100%;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+form.boxform textarea{min-height:110px}
+.hint{font-size:.88rem;opacity:.75;margin-top:4px}
+.nextnum{font-family:ui-monospace,monospace;font-size:2rem;font-weight:900}
+.photo-preview{max-width:100%;max-height:240px;border-radius:14px;margin-top:10px;display:none;border:1.5px solid var(--line)}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* detalj */
+.detail-backdrop{display:none;position:fixed;inset:0;background:rgba(10,28,20,.55);z-index:40;padding:16px;overflow:auto}
+.detail-backdrop.show{display:block}
+.detail{background:var(--paper);max-width:640px;margin:24px auto;border-radius:24px;padding:26px;position:relative;
+  box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.detail .num{font-family:ui-monospace,monospace;font-size:3rem;font-weight:900;line-height:1}
+.detail img.photo{width:100%;max-height:320px;object-fit:cover;border-radius:16px;margin:14px 0;border:1.5px solid var(--line)}
+.detail .close{position:absolute;top:14px;right:14px;background:var(--forest);color:#fff;border:0;
+  width:40px;height:40px;border-radius:50%;font-size:1.1rem;font-weight:900}
+.item-row{display:flex;align-items:center;gap:10px;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.item-row .grow{flex:1;font-size:1.05rem}
+.item-row.out .grow{opacity:.55;text-decoration:line-through}
+.item-row button{border:1.5px solid var(--forest);background:transparent;color:var(--forest);
+  border-radius:999px;padding:.35rem .85rem;font-weight:800;font-size:.88rem}
+.item-row.out button{background:var(--radar);border-color:var(--radar);color:#04240f}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.move-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.move-row select,.move-row input{padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.qr-box{display:flex;gap:16px;align-items:center;margin-top:18px;background:#fff;border:1.5px dashed var(--line);
+  border-radius:16px;padding:14px}
+.qr-box svg{flex:none}
+
+/* etiketter */
+.labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.label-card{background:#fff;border:2px dashed rgba(20,32,26,.45);border-radius:14px;padding:18px;text-align:center}
+.label-card .num{font-family:ui-monospace,monospace;font-size:2.6rem;font-weight:900;line-height:1}
+.label-card .name{font-weight:800;font-size:1.1rem}
+.label-card .place{color:var(--radar-d);font-weight:800}
+.label-card svg{margin:10px auto 4px;display:block}
+.label-card .url{font-size:.72rem;opacity:.6;word-break:break-all}
+
+/* översikt */
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:22px}
+.stat-card{background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--radius);padding:20px}
+.stat-card .big{font-size:2.4rem;font-weight:900;line-height:1}
+.panel{background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px}
+.panel h3{margin-top:0}
+.panel ul{padding-left:1.15rem}
+
+.plus{background:linear-gradient(160deg,var(--forest),var(--forest2));color:#eafff1;border-radius:24px;
+  padding:26px;margin-top:30px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.plus h3{margin:0 0 6px;font-size:1.4rem}
+.plus p{margin:0;opacity:.92;max-width:34rem}
+.plus .btn{background:var(--radar);border-color:var(--radar);color:#04240f}
+footer{margin-top:26px;font-size:.92rem;opacity:.85}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);z-index:60;
+  background:var(--ink);color:#fff;padding:.85rem 1.3rem;border-radius:999px;font-weight:700;
+  box-shadow:0 16px 36px rgba(0,0,0,.35);transition:transform .3s;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast button{background:var(--radar);color:#04240f;border:0;border-radius:999px;padding:.3rem .9rem;font-weight:900;margin-left:.7rem}
+
+@media print{
+  body{background:#fff}
+  header,.searchbar,.filters,.stats-strip,.tabs,.plus,footer,#toast,#demoBanner,.no-print{display:none!important}
+  .view{display:none!important}
+  #view-labels{display:block!important}
+  .labels{grid-template-columns:repeat(2,1fr)}
+  .label-card{break-inside:avoid}
+  .wrap{padding:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+<!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+  gtag('event', 'app_open', {product: 'Förrådsradar'});
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
+    if (a) gtag('event', 'stripe_click', {product: 'Förrådsradar', link_url: a.href});
+  });
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="../">
+      <span class="mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.4" fill="#00c853"/><circle cx="12" cy="12" r="6" stroke="#8dffb0" stroke-width="1.8" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="10" stroke="#eafff1" stroke-width="1.8" opacity=".7"/><path d="M12 12 L19 5" stroke="#00c853" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      Förrådsradar
+    </a>
+    <label class="demo-toggle">
+      <input type="checkbox" id="demoToggle">
+      Demodata
+    </label>
+  </header>
+
+  <div id="demoBanner" role="status">
+    🧪 DEMODATA — 8 exempel-lådor. Dina egna lådor sparas undan och påverkas inte.
+    <button type="button" id="demoReset">Återställ demo</button>
+  </div>
+
+  <div class="searchbar">
+    <input id="search" type="search" placeholder="🔎 Sök sak, låda, plats eller tagg… t.ex. julgransfot" aria-label="Sök bland lådor">
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filtrera per plats"></div>
+  <div class="stats-strip" id="statsStrip"></div>
+
+  <nav class="tabs" aria-label="Vyer">
+    <button class="tab active" data-view="boxes" type="button">📦 Lådor</button>
+    <button class="tab" data-view="add" type="button">➕ Lägg till låda</button>
+    <button class="tab" data-view="labels" type="button">🏷️ Etiketter</button>
+    <button class="tab" data-view="overview" type="button">📡 Översikt</button>
+  </nav>
+
+  <main>
+    <section class="view active" id="view-boxes">
+      <div class="grid" id="boxGrid"></div>
+      <div class="empty" id="emptyState" style="display:none">
+        <div class="big">📦</div>
+        <h2 id="emptyTitle">Inga lådor här ännu</h2>
+        <p id="emptyText">Lägg till din första låda: fota innehållet, skriv vad som finns i den och märk den med numret appen ger dig.</p>
+        <button class="btn" id="emptyAdd" type="button">➕ Lägg till första lådan</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-add">
+      <form class="boxform" id="boxForm">
+        <div class="hint">Lådnummer (skriv på lådan eller använd QR-etiketten)</div>
+        <div class="nextnum" id="formNumber">L-001</div>
+
+        <label for="fName">Namn på lådan</label>
+        <input type="text" id="fName" placeholder="t.ex. Julpynt" required>
+
+        <label for="fPlace">Plats</label>
+        <select id="fPlace">
+          <option>Förrådet</option>
+          <option>Vinden</option>
+          <option>Källaren</option>
+          <option>Garaget</option>
+          <option value="__egen">Egen plats…</option>
+        </select>
+        <input type="text" id="fPlaceOwn" placeholder="Egen plats, t.ex. Sommarstugan" style="display:none;margin-top:8px">
+
+        <label for="fPhoto">Foto på innehållet</label>
+        <input type="file" id="fPhoto" accept="image/*" capture="environment">
+        <div class="hint">Fotot skalas ner och sparas lokalt på den här enheten.</div>
+        <img class="photo-preview" id="photoPreview" alt="Förhandsvisning av lådfoto">
+
+        <label for="fItems">Innehåll — en sak per rad, eller med kommatecken</label>
+        <textarea id="fItems" placeholder="Julgransfot&#10;Julgranskulor&#10;Ljusslinga"></textarea>
+
+        <label for="fTags">Kategori / taggar (kommatecken)</label>
+        <input type="text" id="fTags" placeholder="jul, säsong">
+
+        <label for="fNote">Anteckning</label>
+        <input type="text" id="fNote" placeholder="t.ex. Julgransfoten ligger i botten">
+
+        <div class="form-actions">
+          <button class="btn" type="submit" id="formSubmit">Spara låda</button>
+          <button class="btn ghost" type="button" id="formCancel" style="display:none">Avbryt redigering</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="view" id="view-labels">
+      <p class="no-print" style="max-width:44rem">Skriv ut etiketter och tejpa fast på lådorna. QR-koden öppnar rätt låda i appen när du skannar den. Vill du hellre slippa skrivaren räcker det att skriva numret med tuschpenna.</p>
+      <p class="no-print"><button class="btn" type="button" id="printLabels">🖨️ Skriv ut alla etiketter</button></p>
+      <div class="labels" id="labelGrid"></div>
+    </section>
+
+    <section class="view" id="view-overview">
+      <div class="stat-cards" id="statCards"></div>
+      <div class="panel">
+        <h3>🕸️ Glömda lådor</h3>
+        <p style="margin-top:0;opacity:.85">Inte öppnade på över ett halvår. Kanske dags att rensa, sälja eller skänka?</p>
+        <ul id="forgottenList"></ul>
+      </div>
+      <div class="panel">
+        <h3>🆕 Senast tillagda</h3>
+        <ul id="recentList"></ul>
+      </div>
+      <div class="panel">
+        <h3>📍 Per plats</h3>
+        <ul id="placeList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="plus">
+    <div>
+      <h3>Förrådsradar Plus — 39 kr/mån inkl. moms</h3>
+      <p>14 dagar gratis utan kort, ingen bindningstid. Pausas automatiskt om du inte lägger till en betalmetod efter provperioden.</p>
+    </div>
+    <a class="btn" href="https://buy.stripe.com/8x2cN46bS3Av52RauAg7e0P">Starta 14 dagar gratis</a>
+  </div>
+
+  <footer>
+    <p><strong>Ärligt om MVP:n:</strong> lådor och foton sparas lokalt i den här webbläsaren (localStorage) — ingen molnsynk ännu, så datan följer inte med till andra enheter. Appen fungerar offline efter första laddningen.
+    <button class="btn ghost small" id="installBtn" type="button" style="display:none">📲 Installera appen</button></p>
+    <p>Frågor? <a href="mailto:hej@freeline.se">hej@freeline.se</a> · <a href="../">Om Förrådsradar</a></p>
+  </footer>
+</div>
+
+<div class="detail-backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailNum">
+  <div class="detail" id="detail"></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.ForradsradarCore;
+  var esc = C.escapeHtml;
+
+  var LS_OWN = 'forradsradar.own.v1';
+  var LS_DEMO = 'forradsradar.demo.v1';
+  var LS_MODE = 'forradsradar.mode.v1';
+
+  function load(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function save(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      toast('⚠️ Det gick inte att spara — lagringen på enheten kan vara full (foton tar plats).');
+      return false;
+    }
+  }
+
+  var own = load(LS_OWN) || [];
+  var demo = load(LS_DEMO);
+  if (!demo) { demo = C.demoData(); save(LS_DEMO, demo); }
+  var mode = load(LS_MODE);
+  if (mode !== 'demo' && mode !== 'own') mode = own.length ? 'own' : 'demo';
+
+  var query = '';
+  var placeFilter = 'Alla';
+  var editingId = null;
+  var pendingPhoto = null;
+  var undoSnapshot = null;
+  var toastTimer = null;
+
+  function boxes() { return mode === 'demo' ? demo : own; }
+  function persist() {
+    save(mode === 'demo' ? LS_DEMO : LS_OWN, boxes());
+    save(LS_MODE, mode);
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function toast(message, undo) {
+    var el = $('toast');
+    el.innerHTML = esc(message) + (undo ? '<button type="button" id="toastUndo">Ångra</button>' : '');
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, undo ? 8000 : 3600);
+    if (undo) {
+      $('toastUndo').addEventListener('click', function () {
+        if (undoSnapshot) {
+          if (undoSnapshot.mode === 'demo') demo = undoSnapshot.boxes; else own = undoSnapshot.boxes;
+          mode = undoSnapshot.mode;
+          undoSnapshot = null;
+          persist(); render();
+          toast('Ångrat. Lådan är tillbaka.');
+        }
+        el.classList.remove('show');
+      });
+    }
+  }
+
+  /* ---------- rendering ---------- */
+  function renderFilters() {
+    var places = ['Alla'];
+    boxes().forEach(function (b) { if (places.indexOf(b.place) < 0) places.push(b.place); });
+    if (places.indexOf(placeFilter) < 0) placeFilter = 'Alla';
+    $('filters').innerHTML = places.map(function (p) {
+      return '<button type="button" class="filter' + (p === placeFilter ? ' active' : '') +
+        '" data-place="' + esc(p) + '">' + esc(p) + '</button>';
+    }).join('');
+  }
+
+  function renderStatsStrip() {
+    var s = C.stats(boxes());
+    $('statsStrip').innerHTML =
+      '<span><b>' + s.boxCount + '</b> lådor</span>' +
+      '<span><b>' + s.itemCount + '</b> saker</span>' +
+      '<span><b>' + s.outCount + '</b> uthämtade</span>' +
+      (mode === 'demo' ? '<span>🧪 demodata</span>' : '');
+  }
+
+  function cardHtml(result) {
+    var b = result.box;
+    var items = (b.items || []).slice(0, 6).map(function (item) {
+      return '<li class="' + (item.out ? 'out' : '') + '">' + C.highlight(item.name, query) +
+        (item.out ? ' <em>(uthämtad)</em>' : '') + '</li>';
+    }).join('');
+    var more = (b.items || []).length > 6
+      ? '<li>…och ' + ((b.items || []).length - 6) + ' saker till</li>' : '';
+    return '<button type="button" class="card" data-open="' + esc(b.id) + '">' +
+      '<div class="num">' + C.highlight(b.number, query) + '</div>' +
+      '<div class="name">' + C.highlight(b.name, query) + '</div>' +
+      '<div class="place">📍 ' + C.highlight(b.place, query) + '</div>' +
+      (b.photo
+        ? '<img class="photo" src="' + b.photo + '" alt="Foto på innehållet i ' + esc(b.number) + '">'
+        : '<div class="nophoto" aria-hidden="true">📦</div>') +
+      '<ul>' + items + more + '</ul>' +
+      ((b.tags || []).length
+        ? '<div class="tags">' + b.tags.map(function (t) {
+            return '<span class="tag">' + C.highlight(t, query) + '</span>';
+          }).join('') + '</div>'
+        : '') +
+      '</button>';
+  }
+
+  function renderBoxes() {
+    var results = C.searchBoxes(boxes(), query, placeFilter);
+    $('boxGrid').innerHTML = results.map(cardHtml).join('');
+    var empty = results.length === 0;
+    $('emptyState').style.display = empty ? 'block' : 'none';
+    $('boxGrid').style.display = empty ? 'none' : 'grid';
+    if (empty && (query || placeFilter !== 'Alla')) {
+      $('emptyTitle').textContent = 'Ingen träff 📡';
+      $('emptyText').textContent = 'Radarn hittade ingen låda som matchar. Prova ett annat ord — sökningen bryr sig inte om å, ä och ö.';
+      $('emptyAdd').style.display = 'none';
+    } else {
+      $('emptyTitle').textContent = 'Inga lådor här ännu';
+      $('emptyText').textContent = 'Lägg till din första låda: fota innehållet, skriv vad som finns i den och märk den med numret appen ger dig.';
+      $('emptyAdd').style.display = '';
+    }
+  }
+
+  function renderLabels() {
+    $('labelGrid').innerHTML = boxes().slice()
+      .sort(function (a, b) { return C.boxNumberValue(a.number) - C.boxNumberValue(b.number); })
+      .map(function (b) {
+        return '<div class="label-card">' +
+          '<div class="num">' + esc(b.number) + '</div>' +
+          '<div class="name">' + esc(b.name) + '</div>' +
+          '<div class="place">📍 ' + esc(b.place) + '</div>' +
+          C.qrSvg(C.boxUrl(b.number), 4) +
+          '<div class="url">' + esc(C.boxUrl(b.number)) + '</div>' +
+          '</div>';
+      }).join('') || '<p>Inga lådor att göra etiketter för ännu.</p>';
+  }
+
+  function renderOverview() {
+    var s = C.stats(boxes());
+    $('statCards').innerHTML =
+      '<div class="stat-card"><div class="big">' + s.boxCount + '</div>lådor</div>' +
+      '<div class="stat-card"><div class="big">' + s.itemCount + '</div>saker totalt</div>' +
+      '<div class="stat-card"><div class="big">' + s.outCount + '</div>uthämtade just nu</div>' +
+      '<div class="stat-card"><div class="big">' + s.forgotten.length + '</div>glömda lådor</div>';
+    $('forgottenList').innerHTML = s.forgotten.length
+      ? s.forgotten.map(function (b) {
+          var days = C.daysSince(b.lastOpenedAt || b.createdAt);
+          return '<li><strong>' + esc(b.number) + ' · ' + esc(b.name) + '</strong> (' + esc(b.place) +
+            ') — inte öppnad på ' + days + ' dagar</li>';
+        }).join('')
+      : '<li>Inga glömda lådor. Alla har öppnats det senaste halvåret. 🎉</li>';
+    $('recentList').innerHTML = s.recent.length
+      ? s.recent.map(function (b) {
+          return '<li><strong>' + esc(b.number) + ' · ' + esc(b.name) + '</strong> (' + esc(b.place) + ')</li>';
+        }).join('')
+      : '<li>Inga lådor ännu.</li>';
+    var places = Object.keys(s.perPlace).sort();
+    $('placeList').innerHTML = places.length
+      ? places.map(function (p) {
+          return '<li><strong>' + esc(p) + '</strong>: ' + s.perPlace[p] + ' lådor</li>';
+        }).join('')
+      : '<li>—</li>';
+  }
+
+  function render() {
+    $('demoToggle').checked = mode === 'demo';
+    $('demoBanner').classList.toggle('show', mode === 'demo');
+    renderFilters();
+    renderStatsStrip();
+    renderBoxes();
+    renderLabels();
+    renderOverview();
+    if (!editingId) $('formNumber').textContent = C.nextBoxNumber(boxes());
+  }
+
+  /* ---------- vyer ---------- */
+  function showView(name) {
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.classList.toggle('active', t.dataset.view === name);
+    });
+    document.querySelectorAll('.view').forEach(function (v) {
+      v.classList.toggle('active', v.id === 'view-' + name);
+    });
+  }
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () { showView(t.dataset.view); });
+  });
+  $('emptyAdd').addEventListener('click', function () { showView('add'); });
+
+  /* ---------- sök & filter ---------- */
+  $('search').addEventListener('input', function (e) {
+    query = e.target.value;
+    renderBoxes();
+  });
+  $('filters').addEventListener('click', function (e) {
+    var btn = e.target.closest('.filter');
+    if (!btn) return;
+    placeFilter = btn.dataset.place;
+    renderFilters();
+    renderBoxes();
+  });
+
+  /* ---------- demodata ---------- */
+  $('demoToggle').addEventListener('change', function (e) {
+    mode = e.target.checked ? 'demo' : 'own';
+    editingId = null;
+    persist(); render();
+    toast(mode === 'demo'
+      ? '🧪 Demodata på — dina egna lådor är undansparade.'
+      : 'Dina egna lådor visas nu.');
+  });
+  $('demoReset').addEventListener('click', function () {
+    demo = C.demoData();
+    persist(); render();
+    toast('Demodatan är återställd till 8 exempel-lådor.');
+  });
+
+  /* ---------- formulär ---------- */
+  $('fPlace').addEventListener('change', function (e) {
+    $('fPlaceOwn').style.display = e.target.value === '__egen' ? 'block' : 'none';
+  });
+
+  $('fPhoto').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function () {
+      var max = 900;
+      var scale = Math.min(1, max / Math.max(img.width, img.height));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      pendingPhoto = canvas.toDataURL('image/jpeg', 0.72);
+      var preview = $('photoPreview');
+      preview.src = pendingPhoto;
+      preview.style.display = 'block';
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = function () { toast('⚠️ Fotot kunde inte läsas.'); URL.revokeObjectURL(url); };
+    img.src = url;
+  });
+
+  function resetForm() {
+    editingId = null;
+    pendingPhoto = null;
+    $('boxForm').reset();
+    $('photoPreview').style.display = 'none';
+    $('fPlaceOwn').style.display = 'none';
+    $('formSubmit').textContent = 'Spara låda';
+    $('formCancel').style.display = 'none';
+    $('formNumber').textContent = C.nextBoxNumber(boxes());
+  }
+  $('formCancel').addEventListener('click', function () { resetForm(); showView('boxes'); });
+
+  $('boxForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('fName').value.trim();
+    if (!name) return;
+    var place = $('fPlace').value === '__egen'
+      ? ($('fPlaceOwn').value.trim() || 'Förrådet')
+      : $('fPlace').value;
+    var items = C.makeItems($('fItems').value);
+    var tags = C.parseList($('fTags').value);
+    var note = $('fNote').value.trim();
+
+    if (editingId) {
+      var list = boxes();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === editingId) {
+          var oldOut = {};
+          (list[i].items || []).forEach(function (it) { oldOut[C.normalize(it.name)] = it.out; });
+          items.forEach(function (it) { it.out = !!oldOut[C.normalize(it.name)]; });
+          list[i].name = name;
+          list[i].place = place;
+          list[i].items = items;
+          list[i].tags = tags;
+          list[i].note = note;
+          if (pendingPhoto) list[i].photo = pendingPhoto;
+          list[i].lastOpenedAt = Date.now();
+          toast('✓ ' + list[i].number + ' uppdaterad.');
+          break;
+        }
+      }
+    } else {
+      var number = C.nextBoxNumber(boxes());
+      boxes().push({
+        id: 'box-' + Date.now() + '-' + Math.floor(Math.random() * 1e6),
+        number: number,
+        name: name,
+        place: place,
+        items: items,
+        tags: tags,
+        note: note,
+        photo: pendingPhoto,
+        createdAt: Date.now(),
+        lastOpenedAt: Date.now()
+      });
+      toast('✓ ' + number + ' sparad. Skriv numret på lådan!');
+    }
+    persist();
+    resetForm();
+    render();
+    showView('boxes');
+  });
+
+  /* ---------- detalj ---------- */
+  function findBox(id) {
+    var list = boxes();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function openDetail(id) {
+    var b = findBox(id);
+    if (!b) return;
+    b.lastOpenedAt = Date.now();
+    persist();
+    var items = (b.items || []).map(function (item) {
+      return '<div class="item-row' + (item.out ? ' out' : '') + '">' +
+        '<span class="grow">' + C.highlight(item.name, query) + (item.out ? ' <em>(uthämtad)</em>' : '') + '</span>' +
+        '<button type="button" data-toggle-item="' + esc(item.name) + '">' +
+        (item.out ? '↩ Lägg tillbaka' : 'Hämta ut') + '</button></div>';
+    }).join('') || '<p>Inget innehåll listat ännu. Redigera lådan och lägg till saker.</p>';
+
+    $('detail').innerHTML =
+      '<button type="button" class="close" id="detailClose" aria-label="Stäng">✕</button>' +
+      '<div class="num" id="detailNum">' + esc(b.number) + '</div>' +
+      '<h2 style="margin:4px 0">' + esc(b.name) + '</h2>' +
+      '<div style="color:var(--radar-d);font-weight:800;font-size:1.1rem">📍 ' + esc(b.place) + '</div>' +
+      (b.photo ? '<img class="photo" src="' + b.photo + '" alt="Foto på innehållet i ' + esc(b.number) + '">' : '') +
+      (b.note ? '<p>📝 ' + esc(b.note) + '</p>' : '') +
+      '<h3>Innehåll</h3>' + items +
+      '<div class="move-row"><label for="movePlace"><strong>Flytta till:</strong></label>' +
+      '<select id="movePlace">' +
+      C.PLACES.map(function (p) {
+        return '<option' + (p === b.place ? ' selected' : '') + '>' + esc(p) + '</option>';
+      }).join('') +
+      '<option value="__egen">Egen plats…</option></select>' +
+      '<input type="text" id="moveOwn" placeholder="Egen plats" style="display:none">' +
+      '<button type="button" class="btn ghost small" id="moveBtn">Flytta</button></div>' +
+      '<div class="qr-box">' + C.qrSvg(C.boxUrl(b.number), 3) +
+      '<div><strong>QR-etikett för ' + esc(b.number) + '</strong><br>' +
+      '<span style="opacity:.8">Skanna koden för att öppna den här lådan. Skriv ut alla etiketter under fliken Etiketter.</span></div></div>' +
+      '<div class="detail-actions">' +
+      '<button type="button" class="btn" id="editBtn">✏️ Redigera innehåll</button>' +
+      '<button type="button" class="btn danger" id="deleteBtn">🗑️ Ta bort låda</button>' +
+      '</div>';
+
+    $('detailBackdrop').classList.add('show');
+
+    $('detailClose').addEventListener('click', closeDetail);
+    $('detail').querySelectorAll('[data-toggle-item]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var list = boxes();
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === id) {
+            list[i] = C.toggleItemOut(list[i], btn.dataset.toggleItem);
+            break;
+          }
+        }
+        persist(); render(); openDetail(id);
+      });
+    });
+    $('movePlace').addEventListener('change', function (e) {
+      $('moveOwn').style.display = e.target.value === '__egen' ? 'block' : 'none';
+    });
+    $('moveBtn').addEventListener('click', function () {
+      var place = $('movePlace').value === '__egen'
+        ? $('moveOwn').value.trim()
+        : $('movePlace').value;
+      if (!place) { toast('Skriv en plats först.'); return; }
+      var list = boxes();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === id) { list[i] = C.moveBox(list[i], place); break; }
+      }
+      persist(); render(); openDetail(id);
+      toast('📍 ' + b.number + ' flyttad till ' + place + '.');
+    });
+    $('editBtn').addEventListener('click', function () {
+      editingId = b.id;
+      pendingPhoto = null;
+      $('formNumber').textContent = b.number;
+      $('fName').value = b.name;
+      if (C.PLACES.indexOf(b.place) >= 0) {
+        $('fPlace').value = b.place;
+        $('fPlaceOwn').style.display = 'none';
+      } else {
+        $('fPlace').value = '__egen';
+        $('fPlaceOwn').value = b.place;
+        $('fPlaceOwn').style.display = 'block';
+      }
+      $('fItems').value = C.itemsToText(b.items);
+      $('fTags').value = (b.tags || []).join(', ');
+      $('fNote').value = b.note || '';
+      if (b.photo) {
+        $('photoPreview').src = b.photo;
+        $('photoPreview').style.display = 'block';
+      } else {
+        $('photoPreview').style.display = 'none';
+      }
+      $('formSubmit').textContent = 'Spara ändringar';
+      $('formCancel').style.display = '';
+      closeDetail();
+      showView('add');
+    });
+    $('deleteBtn').addEventListener('click', function () {
+      undoSnapshot = { mode: mode, boxes: JSON.parse(JSON.stringify(boxes())) };
+      var list = boxes();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === id) { list.splice(i, 1); break; }
+      }
+      persist(); render(); closeDetail();
+      toast('🗑️ ' + b.number + ' borttagen.', true);
+    });
+  }
+
+  function closeDetail() {
+    $('detailBackdrop').classList.remove('show');
+    renderOverview();
+  }
+  $('detailBackdrop').addEventListener('click', function (e) {
+    if (e.target === $('detailBackdrop')) closeDetail();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeDetail();
+  });
+  $('boxGrid').addEventListener('click', function (e) {
+    var card = e.target.closest('[data-open]');
+    if (card) openDetail(card.dataset.open);
+  });
+
+  $('printLabels').addEventListener('click', function () { window.print(); });
+
+  /* ---------- installera / offline ---------- */
+  var deferredInstall = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredInstall = e;
+    $('installBtn').style.display = '';
+  });
+  $('installBtn').addEventListener('click', function () {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    deferredInstall = null;
+    $('installBtn').style.display = 'none';
+  });
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () { /* offline är bonus, appen funkar ändå */ });
+  }
+
+  /* ---------- start + djup länk ?lada=L-007 ---------- */
+  render();
+  var wanted = new URLSearchParams(location.search).get('lada');
+  if (wanted) {
+    var target = null;
+    boxes().forEach(function (b) {
+      if (C.normalize(b.number) === C.normalize(wanted)) target = b;
+    });
+    if (target) {
+      openDetail(target.id);
+      toast('📡 Hittad: ' + target.number + ' · ' + target.place);
+    } else {
+      query = wanted;
+      $('search').value = wanted;
+      renderBoxes();
+      toast('Hittade inte ' + wanted + ' i ' + (mode === 'demo' ? 'demodatan' : 'dina lådor') +
+        '. Kontrollera demodata-läget.');
+    }
+  }
+})();
+</script>
+</body>
+</html>
