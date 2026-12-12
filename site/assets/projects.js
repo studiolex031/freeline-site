@@ -442,6 +442,28 @@ window.FREELINE_PROJECTS = [
     ],
     "live": "https://freeline.se/parkeringsvakt/",
     "livePayments": true
+  },
+  {
+    "id": "betaldsnallt",
+    "name": "BetaldSnällt",
+    "tagline": "Vänliga påminnelser om sena fakturor för enmansfirmor, i rätt tonläge.",
+    "category": "society",
+    "status": "live",
+    "year": 2026,
+    "accent": "#10b981",
+    "description": "Vänliga påminnelser om sena fakturor för enmansfirmor, i rätt tonläge. 14 dagar gratis utan kort, ingen bindningstid.",
+    "features": [
+      "14 dagar gratis utan kort",
+      "49 kr/mån inkl. moms",
+      "Installerbar app (PWA)"
+    ],
+    "stack": [
+      "HTML",
+      "JavaScript",
+      "Stripe"
+    ],
+    "live": "https://freeline.se/betaldsnallt/",
+    "livePayments": true
   }
 ];
 
