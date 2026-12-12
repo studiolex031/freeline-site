@@ -1,0 +1,510 @@
+/* Hakuna Matata — app-UI. Allt sparas lokalt på enheten; delning sker via
+   länkar där meddelandet ligger i URL:en. Ingen server, inga fejkade användare. */
+(function () {
+  'use strict';
+  var Core = window.HakunaCore;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function todayStr(offset) { var d = new Date(); d.setDate(d.getDate() + (offset || 0));
+    return d.toISOString().slice(0, 10); }
+
+  /* Plus aktiveras på enheten efter köp (redirect ?tack=1). */
+  if (new URLSearchParams(location.search).get('tack') === '1') store.set('hm-plus', true);
+  var isPlus = !!store.get('hm-plus', false);
+
+  /* Himmel efter tid + val */
+  function setTheme(t) {
+    document.body.dataset.theme = t;
+    $$('.themes button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.theme === t); });
+    store.set('hm-theme', t);
+  }
+  $$('.themes button').forEach(function (b) { b.onclick = function () { setTheme(b.dataset.theme); }; });
+  setTheme(store.get('hm-theme', null) || Core.themeForHour(new Date().getHours()));
+
+  /* Stjärnor + bubblor */
+  var sky = $('.sky');
+  if (sky && !reduced) {
+    for (var i = 0; i < 70; i++) {
+      var st = document.createElement('div'); st.className = 'star';
+      var sz = 2 + Math.random() * 3;
+      st.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;left:' + Math.random() * 100 +
+        '%;top:' + Math.random() * 55 + '%;animation-delay:' + (Math.random() * 3) + 's';
+      sky.appendChild(st);
+    }
+    for (var j = 0; j < 9; j++) {
+      var bb = document.createElement('div'); bb.className = 'bubble';
+      var bs = 22 + Math.random() * 62;
+      bb.style.cssText = 'width:' + bs + 'px;height:' + bs + 'px;left:' + Math.random() * 94 +
+        '%;top:' + (8 + Math.random() * 70) + '%;animation-delay:' + (-Math.random() * 9) + 's';
+      sky.appendChild(bb);
+    }
+  }
+
+  /* Solle i hero */
+  $$('[data-solle]').forEach(function (el) {
+    el.innerHTML = window.SolleSVG(el.dataset.solle || 'glad', 1);
+  });
+
+  function toast(msg) {
+    var t = $('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 3400);
+  }
+  function confetti() {
+    if (reduced) return;
+    var colors = ['#f97316', '#ec4899', '#8b5cf6', '#22c55e', '#eab308', '#38bdf8'];
+    for (var i = 0; i < 80; i++) {
+      var c = document.createElement('div'); c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw'; c.style.top = '-20px';
+      c.style.background = colors[i % colors.length];
+      c.style.setProperty('--x', (Math.random() * 260 - 130) + 'px');
+      c.style.animationDelay = (Math.random() * 0.35) + 's';
+      document.body.appendChild(c);
+      (function (el) { setTimeout(function () { el.remove(); }, 2300); })(c);
+    }
+  }
+
+  /* Solpoäng + streak */
+  var score = store.get('hm-score', 0);
+  var streak = Core.streakUpdate(store.get('hm-streak', null), todayStr(0), todayStr(-1));
+  store.set('hm-streak', streak);
+  function addScore(n) { score += n; store.set('hm-score', score); renderScore(); }
+  function renderScore() {
+    var el = $('#score'); if (el) el.textContent = score;
+    var st = $('#streak'); if (st) st.textContent = streak.count;
+  }
+
+  /* ---------- Bygg app-UI ---------- */
+  var app = $('#app');
+  if (!app) return;
+  var moodBtns = Core.MOODS.map(function (m) {
+    return '<button class="mood" data-id="' + m.id + '" aria-label="' + m.label + '">' +
+      m.emoji + '<small>' + m.label + '</small></button>';
+  }).join('');
+  var soundBtns = Object.keys(Core.SOUNDSCAPES).map(function (id) {
+    var sc = Core.SOUNDSCAPES[id];
+    var badge = sc.free ? 'Gratis' : (isPlus ? 'Plus ✓' : 'Plus');
+    return '<button class="sound" data-id="' + id + '" aria-pressed="false">' +
+      '<span class="badge">' + badge + '</span><b>' + sc.emoji + ' ' + sc.name + '</b>' +
+      '<span>' + sc.desc + '</span></button>';
+  }).join('');
+  var careBtns = Object.keys(Core.SOLLE_ACTIONS).map(function (id) {
+    return '<button class="care" data-action="' + id + '">' + Core.SOLLE_ACTIONS[id].label + '</button>';
+  }).join('');
+  var presetBtns = Core.PEPP.slice(0, 4).map(function (p) {
+    return '<button class="preset" data-msg="' + esc(p) + '">' + esc(p.slice(0, 34)) + '…</button>';
+  }).join('');
+  var dayChecks = Core.CHALLENGE_DAYS.map(function (d, i) {
+    return '<label><input type="checkbox" class="chday" data-i="' + i + '"> Dag ' + (i + 1) + ': ' + d + '</label>';
+  }).join('');
+
+  app.innerHTML =
+  '<section class="card receiver" id="receiver" hidden></section>' +
+
+  '<section class="card" id="solle-card">' +
+    '<h2>Solle 🦁 ditt lilla solskenslejon</h2>' +
+    '<p>Ta hand om Solle så tar Solle hand om ditt humör. Allt sparas på den här enheten — och har du varit borta ett tag är det helt okej. Allt blir bra.</p>' +
+    '<div class="speech" id="solle-say">Hej! Jag är Solle. ☀️</div>' +
+    '<div class="solle-stage" id="solle-stage"><div class="hearts" id="hearts"></div><div id="solle-fig"></div></div>' +
+    '<p style="text-align:center"><b id="solle-stage-label"></b> · <span id="solle-xp"></span> omsorgspoäng · ❤️ <span id="solle-days"></span> omsorgsdagar</p>' +
+    '<div class="meters">' +
+      meter('mattnad', '🍉 Mättnad') + meter('gladje', '💛 Glädje') +
+      meter('energi', '⚡ Energi') + meter('renlighet', '🫧 Renlighet') +
+    '</div>' +
+    '<div class="caregrid">' + careBtns + '</div>' +
+  '</section>' +
+
+  '<section class="card"><h2>Hur känns det just nu?</h2><p>Tryck på det som stämmer. Inget svar är fel — Solle lyssnar.</p>' +
+    '<div class="moods">' + moodBtns + '</div>' +
+    '<div class="reply" id="mood-reply" aria-live="polite">Välj en känsla så möter vi dig där du är.</div></section>' +
+
+  '<section class="card"><h2>Tryck för pepp 🌈</h2>' +
+    '<div class="pepp" id="pepp" aria-live="polite">' + esc(Core.PEPP[0]) + '</div>' +
+    '<button class="big" id="pepp-btn">Ge mig lite solsken ☀️</button>' +
+    '<div class="sharegrid"><button class="btn btn-ghost" id="card-btn">🖼️ Gör peppkort av texten</button>' +
+    '<button class="btn btn-ghost" id="wall-save-btn">📌 Spara på solväggen</button></div></section>' +
+
+  '<section class="card" id="skicka"><h2>Skicka solsken till en vän ☀️💌</h2>' +
+    '<p>Skriv en pepp och skapa en personlig länk. Meddelandet ligger i själva länken — inget lagras på någon server. Vännen kan skicka vidare och solkedjan växer.</p>' +
+    '<label class="f">Ditt namn<input type="text" id="from-name" maxlength="40" placeholder="T.ex. Alexander"></label>' +
+    '<label class="f">Din pepp<textarea id="send-msg" maxlength="240" placeholder="Skriv något varmt…"></textarea></label>' +
+    '<div class="presets">' + presetBtns + '</div>' +
+    '<button class="big" id="make-link">Skapa solskenslänk ✨</button>' +
+    '<div class="linkbox" id="linkbox"></div>' +
+    '<div class="sharegrid" id="sharegrid" hidden>' +
+      '<button class="btn btn-sun" id="share-native">Dela… 📲</button>' +
+      '<button class="btn btn-ghost" id="share-copy">Kopiera länk 🔗</button>' +
+      '<a class="btn btn-ghost" id="share-wa" target="_blank" rel="noopener">WhatsApp 💬</a>' +
+      '<button class="btn btn-ghost" id="share-card">Peppkort som bild 🖼️</button>' +
+    '</div></section>' +
+
+  '<section class="card"><h2>Solväggen 🌻</h2>' +
+    '<p>Dina sparade pepp och mottagna solsken — <b>endast på den här enheten</b>, ingen annan ser dem. Längst ner finns kuraterade pepp från oss.</p>' +
+    '<div class="wall" id="wall"></div></section>' +
+
+  '<section class="card" id="musik"><h2>Ambientmusik 🎵</h2>' +
+    '<p>Högkvalitativ ambiance som skapas live i din webbläsare — varma ackord, mjuka klockor, naturljud och reverb. Helt egen musik, inga inspelade låtar. Tryck på ett ljudlandskap för att spela, tryck igen för att pausa.</p>' +
+    '<div class="sounds">' + soundBtns + '</div>' +
+    '<div class="musicctl"><label>Volym <input type="range" id="vol" min="0" max="100" value="80" aria-label="Volym"></label>' +
+    '<label>Timer <select id="timer" aria-label="Sömntimer"><option value="0">Av</option>' +
+    '<option value="5">5 min</option><option value="10">10 min</option><option value="20">20 min</option></select></label>' +
+    '<span id="music-status" aria-live="polite"></span></div>' +
+    (isPlus ? '<p class="small">💛 Plus är aktivt på den här enheten — alla ljudlandskap är upplåsta.</p>'
+            : '<p class="small">Soluppgång är gratis. Regnskog, Havsbris och Stjärnhimmel ingår i <a href="#plus">Hakuna Matata Plus</a> (29 kr/mån, 14 dagar gratis utan kort).</p>') +
+  '</section>' +
+
+  '<section class="card"><h2>Andas med solen 🌤️</h2><p>4 sekunder in · håll 4 · 6 sekunder ut. Tre varv räcker för att landa. Solle andas med dig.</p>' +
+    '<div class="breath"><div class="orb" id="orb">Redo?</div></div>' +
+    '<button class="big alt" id="breath-btn">Starta andningen</button></section>' +
+
+  '<section class="card" id="utmaning"><h2>7 dagar solsken 🌈</h2>' +
+    '<p id="challenge-intro">En liten grupputmaning: bjud in vänner med en länk och bocka av en solig sak om dagen. Avbockningarna sparas lokalt hos var och en.</p>' +
+    '<div class="days">' + dayChecks + '</div>' +
+    '<div class="sharegrid"><button class="btn btn-sun" id="challenge-share">Bjud in vänner 📲</button>' +
+    '<button class="btn btn-ghost" id="challenge-copy">Kopiera inbjudningslänk 🔗</button></div></section>' +
+
+  '<section class="card steps"><h2>Dagens lilla steg &amp; tacksamhet</h2><p>Små steg räknas. Alla steg räknas.</p>' +
+    '<label><input type="checkbox" class="step"> Gå ut och känn luften i 2 minuter 🌤️</label>' +
+    '<label><input type="checkbox" class="step"> Skicka solsken till någon 💌</label>' +
+    '<label><input type="checkbox" class="step"> Drick ett glas vatten och sträck på dig 💧</label>' +
+    '<div class="row"><input type="text" id="grat" maxlength="90" placeholder="Idag är jag tacksam för…">' +
+    '<button id="grat-btn">Spara 💚</button></div>' +
+    '<div class="score"><span>☀️ Solpoäng <b id="score">0</b></span><span>🔥 Dagstreak <b id="streak">1</b></span></div></section>';
+
+  function meter(id, label) {
+    return '<div class="meter"><label>' + label + ' <span id="m-' + id + '-v"></span></label>' +
+      '<div class="bar"><i id="m-' + id + '"></i></div></div>';
+  }
+
+  /* ---------- Solle Tamagotchi ---------- */
+  var solle = Core.solleDecay(store.get('hm-solle', null) || Core.solleNew(), Date.now());
+  var solleMoodOverride = null, overrideTimer = null;
+  function renderSolle(say) {
+    var stage = Core.solleStage(solle.xp || 0);
+    var mood = solleMoodOverride || Core.solleMood(solle);
+    $('#solle-fig').innerHTML = window.SolleSVG(mood, stage.mane);
+    $('#solle-stage-label').textContent = stage.label;
+    $('#solle-xp').textContent = solle.xp || 0;
+    $('#solle-days').textContent = solle.careDays || 0;
+    ['mattnad', 'gladje', 'energi', 'renlighet'].forEach(function (k) {
+      $('#m-' + k).style.width = solle[k] + '%';
+      $('#m-' + k + '-v').textContent = solle[k] + ' %';
+    });
+    if (say) $('#solle-say').textContent = say;
+    store.set('hm-solle', solle);
+  }
+  function hearts() {
+    if (reduced) return;
+    var box = $('#hearts');
+    for (var i = 0; i < 7; i++) {
+      var h = document.createElement('span'); h.className = 'heart';
+      h.textContent = ['💛', '🧡', '💖', '☀️'][i % 4];
+      h.style.left = (28 + Math.random() * 44) + '%'; h.style.top = '46%';
+      h.style.animationDelay = (i * 0.09) + 's';
+      box.appendChild(h);
+      (function (el) { setTimeout(function () { el.remove(); }, 1900); })(h);
+    }
+  }
+  function solleReact(mood, say, ms) {
+    solleMoodOverride = mood; renderSolle(say);
+    clearTimeout(overrideTimer);
+    overrideTimer = setTimeout(function () { solleMoodOverride = null; renderSolle(); }, ms || 4200);
+  }
+  $$('.care').forEach(function (b) {
+    b.onclick = function () {
+      var res = Core.solleAct(solle, b.dataset.action, todayStr(0));
+      solle = res.state;
+      var mood = b.dataset.action === 'sov' ? 'somnig'
+        : b.dataset.action === 'lek' ? 'dansande' : 'karleksfull';
+      solleReact(mood, res.say);
+      hearts(); addScore(2);
+      if (b.dataset.action === 'lek') confetti();
+    };
+  });
+  renderSolle(Core.solleNeed(solle));
+  setInterval(function () { solle = Core.solleDecay(solle, Date.now()); renderSolle(); }, 60000);
+
+  /* ---------- Humörkoll ---------- */
+  $$('.mood').forEach(function (b) {
+    b.onclick = function () {
+      $$('.mood').forEach(function (x) { x.classList.remove('sel'); });
+      b.classList.add('sel');
+      var m = Core.MOODS.filter(function (x) { return x.id === b.dataset.id; })[0];
+      $('#mood-reply').textContent = m.reply;
+      store.set('hm-mood-' + todayStr(0), m.id);
+      addScore(1);
+      if (m.id === 'tungt' || m.id === 'orolig')
+        solleReact('karleksfull', 'Jag är här hos dig. Ska vi andas med solen en stund? 🌤️', 6000);
+      else if (m.id === 'toppen') solleReact('dansande', 'Ja! Den energin smittar! 🎶', 5000);
+      else solleReact('glad', 'Tack för att du berättade. Allt blir bra. ☀️', 5000);
+    };
+  });
+
+  /* ---------- Pepp + solvägg ---------- */
+  var peppIdx = Math.floor(Math.random() * Core.PEPP.length);
+  $('#pepp').textContent = Core.PEPP[peppIdx];
+  $('#pepp-btn').onclick = function () {
+    peppIdx = (peppIdx + 1 + Math.floor(Math.random() * 3)) % Core.PEPP.length;
+    $('#pepp').textContent = Core.PEPP[peppIdx];
+    confetti(); addScore(2);
+    solleReact('dansande', 'Solsken! ☀️', 2600);
+  };
+  function wallItems() { return store.get('hm-wall', []); }
+  function renderWall() {
+    var mine = wallItems().slice(-8).reverse().map(function (w) {
+      return '<div class="wallnote">' + esc(w.text) + '<small>' + esc(w.from) + ' · sparat på din enhet</small></div>';
+    }).join('');
+    var curated = Core.CURATED.map(function (w) {
+      return '<div class="wallnote">' + esc(w.text) + '<small>' + esc(w.from) + '</small></div>';
+    }).join('');
+    $('#wall').innerHTML = (mine || '<p class="small">Inget sparat ännu — mottagna solsken och pepp du sparar hamnar här.</p>') + curated;
+  }
+  function saveToWall(text, from) {
+    var items = wallItems(); items.push({ text: Core.cleanText(text, 240), from: Core.cleanText(from, 60) });
+    store.set('hm-wall', items.slice(-40)); renderWall();
+  }
+  renderWall();
+  $('#wall-save-btn').onclick = function () {
+    saveToWall($('#pepp').textContent, 'Du'); toast('Sparat på solväggen 🌻'); addScore(1);
+  };
+
+  /* ---------- Skicka solsken / solkedja ---------- */
+  var currentLink = '', currentPayload = null, chainBase = 1;
+  $$('.preset').forEach(function (b) { b.onclick = function () { $('#send-msg').value = b.dataset.msg; }; });
+  function baseUrl() { return location.origin + '/hakuna-matata/'; }
+  $('#make-link').onclick = function () {
+    currentPayload = Core.makeSunshine($('#from-name').value, $('#send-msg').value, chainBase);
+    currentLink = Core.sunshineUrl(currentPayload, baseUrl());
+    var box = $('#linkbox'); box.style.display = 'block'; box.textContent = currentLink;
+    $('#sharegrid').hidden = false;
+    $('#share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(
+      '☀️ Jag skickar lite solsken till dig: ' + currentPayload.msg + ' ' + currentLink);
+    toast('Solskenslänken är klar! ✨'); addScore(3); hearts();
+    solleReact('karleksfull', 'Åh, någon kommer att le idag. 💛', 5000);
+  };
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); },
+        function () { toast('Kopiera länken manuellt här ovanför 🔗'); });
+    else toast('Kopiera länken manuellt här ovanför 🔗');
+  }
+  $('#share-copy').onclick = function () { copyText(currentLink, 'Länken kopierad! 🔗'); };
+  $('#share-native').onclick = function () {
+    if (navigator.share)
+      navigator.share({ title: 'Solsken till dig ☀️', text: currentPayload.msg, url: currentLink })
+        .catch(function () {});
+    else copyText(currentLink, 'Länken kopierad — klistra in var du vill! 🔗');
+  };
+
+  /* Peppkort som bild (canvas 1080×1350, Solle med) */
+  function makeCard(text, from) {
+    var c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, 1350);
+    g.addColorStop(0, '#38bdf8'); g.addColorStop(0.45, '#a78bfa');
+    g.addColorStop(0.75, '#ec4899'); g.addColorStop(1, '#fb923c');
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+    var sun = x.createRadialGradient(860, 240, 40, 860, 240, 330);
+    sun.addColorStop(0, 'rgba(255,251,230,1)'); sun.addColorStop(0.5, 'rgba(253,224,71,.85)');
+    sun.addColorStop(1, 'rgba(253,224,71,0)');
+    x.fillStyle = sun; x.beginPath(); x.arc(860, 240, 330, 0, 7); x.fill();
+    x.fillStyle = '#14532d';
+    x.beginPath(); x.ellipse(240, 1420, 640, 300, 0, Math.PI, 0); x.fill();
+    x.fillStyle = '#166534';
+    x.beginPath(); x.ellipse(880, 1440, 620, 320, 0, Math.PI, 0); x.fill();
+    var svg = window.SolleSVG('karleksfull', 1, 'card');
+    var img = new Image();
+    img.onload = function () {
+      x.drawImage(img, 290, 90, 500, 500);
+      x.fillStyle = 'rgba(255,255,255,.94)';
+      roundRect(x, 90, 620, 900, 470, 48); x.fill();
+      x.fillStyle = '#2b1745'; x.textAlign = 'center';
+      x.font = '900 58px system-ui, sans-serif';
+      wrapText(x, text, 540, 730, 800, 74, 5);
+      x.font = '800 40px system-ui, sans-serif'; x.fillStyle = '#b45309';
+      x.fillText(from ? '— ' + from : '', 540, 1030);
+      x.fillStyle = '#fff'; x.font = '950 46px system-ui, sans-serif';
+      x.fillText('HAKUNA MATATA · Allt blir bra ☀️', 540, 1210);
+      x.font = '700 34px system-ui, sans-serif';
+      x.fillText('freeline.se/hakuna-matata', 540, 1268);
+      c.toBlob(function (blob) {
+        var file = new File([blob], 'hakuna-matata-peppkort.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] }))
+          navigator.share({ files: [file], title: 'Peppkort ☀️' }).catch(function () { download(blob); });
+        else download(blob);
+      }, 'image/png');
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    function download(blob) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'hakuna-matata-peppkort.png';
+      a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      toast('Peppkortet laddades ner 🖼️');
+    }
+    function roundRect(x2, a, b, w, h, r) {
+      x2.beginPath(); x2.moveTo(a + r, b);
+      x2.arcTo(a + w, b, a + w, b + h, r); x2.arcTo(a + w, b + h, a, b + h, r);
+      x2.arcTo(a, b + h, a, b, r); x2.arcTo(a, b, a + w, b, r); x2.closePath();
+    }
+    function wrapText(x2, text2, cx, y, maxW, lh, maxLines) {
+      var words = String(text2).split(' '), lines = [], line = '';
+      words.forEach(function (w) {
+        if (x2.measureText(line + ' ' + w).width > maxW && line) { lines.push(line); line = w; }
+        else line = line ? line + ' ' + w : w;
+      });
+      if (line) lines.push(line);
+      lines.slice(0, maxLines).forEach(function (l, i) { x2.fillText(l, cx, y + i * lh); });
+    }
+  }
+  $('#card-btn').onclick = function () { makeCard($('#pepp').textContent, ''); addScore(2); };
+  $('#share-card').onclick = function () {
+    if (currentPayload) makeCard(currentPayload.msg, currentPayload.from);
+  };
+
+  /* ---------- Mottaget solsken / utmaning via länk ---------- */
+  var incoming = Core.parseHash(location.hash);
+  if (incoming && incoming.kind === 'sol') {
+    var p = incoming.payload;
+    chainBase = p.chain + 1;
+    var r = $('#receiver'); r.hidden = false;
+    r.innerHTML = '<div class="from">☀️ SOLSKEN FRÅN ' + esc(p.from.toUpperCase()) + '</div>' +
+      '<div class="solle-stage" style="width:min(190px,52vw)">' + window.SolleSVG('karleksfull', 1) + '</div>' +
+      '<div class="msg">”' + esc(p.msg) + '”</div>' +
+      '<span class="chain">🦁 Du är nummer ' + p.chain + ' i solkedjan</span>' +
+      '<p style="margin-top:14px">Solle hälsar: allt blir bra. Skicka solskenet vidare så växer kedjan!</p>' +
+      '<button class="big" id="forward-btn">Skicka vidare 💌</button>';
+    confetti(); addScore(3);
+    saveToWall(p.msg, 'Solsken från ' + p.from + ' · kedja nr ' + p.chain);
+    $('#send-msg').value = p.msg;
+    $('#forward-btn').onclick = function () {
+      document.getElementById('skicka').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      $('#from-name').focus();
+      toast('Du blir nummer ' + chainBase + ' i kedjan när du skickar vidare 🦁');
+    };
+    setTimeout(function () { r.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }, 350);
+  }
+  if (incoming && incoming.kind === 'utmaning') {
+    $('#challenge-intro').innerHTML = '🦁 <b>' + esc(incoming.payload.from) +
+      '</b> har bjudit in dig till <b>7 dagar solsken</b>! Bocka av en solig sak om dagen — ' +
+      'avbockningarna sparas lokalt på din enhet.';
+    setTimeout(function () {
+      document.getElementById('utmaning').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    }, 350);
+    confetti();
+  }
+
+  /* ---------- Utmaning ---------- */
+  var chState = store.get('hm-challenge', {});
+  $$('.chday').forEach(function (c) {
+    c.checked = !!chState[c.dataset.i];
+    c.onchange = function () {
+      chState[c.dataset.i] = c.checked; store.set('hm-challenge', chState);
+      if (c.checked) { addScore(3); hearts(); toast('Dag ' + (+c.dataset.i + 1) + ' klar! 🌈'); }
+    };
+  });
+  function challengeLink() {
+    return Core.challengeUrl(Core.makeChallenge($('#from-name').value), baseUrl());
+  }
+  $('#challenge-copy').onclick = function () { copyText(challengeLink(), 'Inbjudningslänken kopierad! 🌈'); };
+  $('#challenge-share').onclick = function () {
+    var link = challengeLink();
+    if (navigator.share)
+      navigator.share({ title: '7 dagar solsken 🌈', text: 'Häng med på 7 dagar solsken med Solle!', url: link }).catch(function () {});
+    else copyText(link, 'Inbjudningslänken kopierad! 🌈');
+  };
+
+  /* ---------- Musik ---------- */
+  var amb = new window.HakunaAmbience();
+  amb.volume = 0.8;
+  amb.onEnded = function () { markPlaying(null); $('#music-status').textContent = 'Timern är klar. Sov så gott 🌙'; };
+  function markPlaying(id) {
+    $$('.sound').forEach(function (b) {
+      var on = b.dataset.id === id;
+      b.classList.toggle('playing', on); b.setAttribute('aria-pressed', on);
+    });
+  }
+  $$('.sound').forEach(function (b) {
+    b.onclick = function () {
+      var id = b.dataset.id, sc = Core.SOUNDSCAPES[id];
+      if (!sc.free && !isPlus) {
+        toast(sc.emoji + ' ' + sc.name + ' ingår i Plus — 14 dagar gratis utan kort 💛');
+        var plus = document.getElementById('plus');
+        if (plus) plus.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+        else location.href = '../#plus';
+        return;
+      }
+      if (amb.playing && amb.current === id) {
+        amb.fadeOut(1.6); markPlaying(null);
+        $('#music-status').textContent = 'Pausad 🌿';
+        return;
+      }
+      var mins = parseInt($('#timer').value, 10) || 0;
+      amb.play(id, mins).then(function () {
+        markPlaying(id);
+        $('#music-status').textContent = 'Spelar: ' + sc.emoji + ' ' + sc.name +
+          (mins ? ' · timer ' + mins + ' min' : '');
+        addScore(2);
+        solleReact('dansande', 'Åh, ' + sc.name.toLowerCase() + '… 🎵', 4200);
+      }).catch(function (e) { toast(e.message); });
+    };
+  });
+  $('#vol').oninput = function () { amb.setVolume(this.value / 100); };
+
+  /* ---------- Andning ---------- */
+  var breathing = false, bTimers = [];
+  $('#breath-btn').onclick = function () {
+    var orb = $('#orb'), btn = $('#breath-btn');
+    if (breathing) {
+      bTimers.forEach(clearTimeout); bTimers = []; breathing = false;
+      orb.className = 'orb'; orb.textContent = 'Redo?'; btn.textContent = 'Starta andningen';
+      return;
+    }
+    breathing = true; btn.textContent = 'Stoppa';
+    solleReact('somnig', 'Andas med mig… in… och ut… 🌤️', 30000);
+    (function cycle(round) {
+      if (!breathing) return;
+      if (round >= 3) {
+        breathing = false; orb.className = 'orb'; orb.textContent = 'Bra jobbat 💛';
+        btn.textContent = 'Andas igen'; confetti(); addScore(5);
+        solleReact('karleksfull', 'Så där ja. Allt blir bra. 💛', 5000);
+        return;
+      }
+      orb.className = 'orb in'; orb.textContent = 'Andas in…';
+      bTimers.push(setTimeout(function () {
+        if (!breathing) return; orb.textContent = 'Håll…';
+        bTimers.push(setTimeout(function () {
+          if (!breathing) return;
+          orb.className = 'orb out'; orb.textContent = 'Andas ut…';
+          bTimers.push(setTimeout(function () { cycle(round + 1); }, 6000));
+        }, 4000));
+      }, 4000));
+    })(0);
+  };
+
+  /* ---------- Steg + tacksamhet ---------- */
+  $$('.step').forEach(function (c) {
+    c.onchange = function () { if (c.checked) { addScore(3); confetti(); } };
+  });
+  function saveGrat() {
+    var v = $('#grat').value.trim(); if (!v) return;
+    saveToWall('Tacksam för: ' + v, 'Du');
+    $('#grat').value = ''; addScore(3); hearts();
+    toast('Sparat på solväggen 💚');
+  }
+  $('#grat-btn').onclick = saveGrat;
+  $('#grat').addEventListener('keydown', function (e) { if (e.key === 'Enter') saveGrat(); });
+
+  renderScore();
+  if (new URLSearchParams(location.search).get('tack') === '1') {
+    var tack = $('#tack'); if (tack) tack.style.display = 'block';
+    confetti();
+  }
+})();

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hakuna Matata — Allt blir bra 🦁</title>
+<meta name="description" content="Wellbeing-app med Solle: pepp, solkedjor, andning och ambientmusik.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-theme="sunset">
+<main class="sky">
+<div class="sun" aria-hidden="true"></div>
+<div class="hills" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">☀️ HAKUNA MATATA</div>
+    <nav class="themes" aria-label="Välj himmel">
+      <button data-theme="dawn" aria-pressed="false">🌅</button>
+      <button data-theme="day" aria-pressed="false">☀️</button>
+      <button data-theme="sunset" aria-pressed="false">🌇</button>
+      <button data-theme="night" aria-pressed="false">🌙</button>
+    </nav>
+  </div>
+  <h1 style="font-size:clamp(42px,11vw,72px)">Allt blir bra.<span>Hej Solle! 🦁</span></h1>
+  <div class="solle-hero" data-solle="glad" style="width:min(220px,58vw)"></div>
+  <div class="tack" id="tack">💛 Tack! Plus är aktivt på den här enheten.</div>
+  <div id="app"></div>
+  <section class="card" id="plus">
+    <h2>Hakuna Matata Plus ✨</h2>
+    <p>Alla fyra ljudlandskap med sömntimer: <b>29 kr/mån inkl. moms, 14 dagar gratis utan kort</b>, ingen bindningstid. Saknas betalmetod efter provperioden pausas prenumerationen.</p>
+    <p style="margin-top:14px"><a class="btn btn-sun" style="width:100%" href="https://buy.stripe.com/14AdR88k01sn8f30U0g7e0N?utm_source=hakuna-matata&amp;utm_medium=app&amp;utm_campaign=plus">Starta 14 dagar gratis 💛</a></p>
+    <p class="small" style="margin-top:10px">Vill du ha Solle flytande ovanpå andra appar? <a href="../#solle-android">Android-husdjuret finns här</a>. På iPhone: lägg till den här sidan på hemskärmen via Dela-knappen.</p>
+  </section>
+  <section class="card crisis">
+    <h2>Om det känns riktigt tungt 💜</h2>
+    <p>Appen ersätter inte vård. Ring <a href="tel:1177">1177</a>, <b>Mind Självmordslinjen <a href="tel:90101">90101</a></b> dygnet runt — vid akut fara <a href="tel:112">112</a>. Du är viktig. 💛</p>
+  </section>
+  <p class="foot"><a href="../">Om Hakuna Matata</a> · <a href="mailto:hej@freeline.se">hej@freeline.se</a></p>
+</div>
+</main>
+<script src="../assets/core.js"></script>
+<script src="../assets/solle.js"></script>
+<script src="../assets/audio.js"></script>
+<script src="../assets/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
