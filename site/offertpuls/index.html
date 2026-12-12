@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OffertPuls – Följ upp offerten innan den glöms bort | FreeLine</title>
+<meta name="description" content="OffertPuls påminner dig dag 3, 7 och 14 efter att offerten skickats, med färdiga svenska SMS- och mejlmallar. Ett tryck för att skicka. 14 dagar gratis utan kort, sedan 49 kr/mån inkl. moms.">
+<link rel="canonical" href="https://freeline.se/offertpuls/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreeLine">
+<meta property="og:title" content="OffertPuls – Du skickade offerten för 85 000 kr. Sen glömde du den.">
+<meta property="og:description" content="Uppföljning dag 3, 7 och 14 med färdiga svenska mallar. Ett tryck för att skicka. 14 dagar gratis utan kort.">
+<meta property="og:url" content="https://freeline.se/offertpuls/">
+<meta name="theme-color" content="#05070d">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070d;--bg2:#0a0f1c;--panel:rgba(13,20,36,.66);--line:rgba(148,178,230,.12);--line2:rgba(148,178,230,.22);
+--text:#eaf1fb;--muted:#8e9cb6;--cyan:#4fe3ff;--violet:#9b7bff;--lime:#b6f35a;--pink:#ff6f8f;--amber:#ffc35a;
+--accent:#3b82f6;--radius:22px;--ease:cubic-bezier(.2,.8,.2,1);
+--font:'Inter Tight',Inter,system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:var(--cyan)}::selection{background:var(--violet);color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.orbs{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(900px 600px at 85% -10%,rgba(155,123,255,.20),transparent 60%),radial-gradient(800px 560px at -10% 30%,rgba(79,227,255,.13),transparent 60%),radial-gradient(700px 500px at 70% 110%,rgba(255,111,143,.10),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg))}
+.grain{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grad{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 32px));
+display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 16px;border-radius:18px;
+background:rgba(8,12,22,.55);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.12em;font-size:14px;color:var(--text)}
+.logo svg{width:32px;height:32px}.logo b{color:var(--cyan)}
+.nav nav{display:flex;gap:4px;align-items:center}.nav nav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:8px 12px;border-radius:10px}
+.nav nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav .nav-cta{background:linear-gradient(110deg,#c6ff6a,var(--lime));color:#0b1405!important;font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px}
+.hero{padding:170px 0 30px}
+.eyebrow{font:500 12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.pulse{width:8px;height:8px;flex:none;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(182,243,90,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(182,243,90,0)}100%{box-shadow:0 0 0 0 rgba(182,243,90,0)}}
+h1{font-size:clamp(42px,7.6vw,92px);line-height:1.0;letter-spacing:-.045em;font-weight:800;margin:0 0 28px;max-width:1000px}
+h1 .hl{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:700px;font-size:clamp(17px,1.6vw,20px);color:#b7c3d9;margin:0 0 34px}
+h2{font-size:clamp(36px,5.2vw,64px);letter-spacing:-.04em;line-height:1.04;margin:110px 0 14px;font-weight:800}
+h3{font-size:21px;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:720px;font-size:17px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:16px 0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.grid{display:grid;gap:16px}
+@media(min-width:720px){.grid.cols2{grid-template-columns:1fr 1fr}.grid.cols3{grid-template-columns:repeat(3,1fr)}.grid.cols4{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(7,11,20,.85);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.stat .label{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+.stat .value{font-size:clamp(26px,3.2vw,40px);font-weight:800;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.stat .note{color:var(--muted);font-size:14px;margin:0}
+.value.good{color:var(--lime)}.value.bad{color:var(--pink)}.value.now{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(110deg,#c6ff6a,var(--lime));color:#0b1405;font:600 15px var(--font);font-weight:700;text-decoration:none;padding:13px 20px;border-radius:14px;border:1px solid transparent;cursor:pointer;min-height:50px;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px -8px rgba(182,243,90,.55)}
+.btn.ghost{background:rgba(255,255,255,.03);border-color:var(--line2);color:var(--text)}
+.btn.ghost:hover{box-shadow:none;border-color:rgba(255,255,255,.3)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn-note{color:var(--muted);font-size:14px;margin:12px 0 0}
+ul.check{list-style:none;padding:0;margin:14px 0}
+ul.check li{padding:6px 0 6px 26px;position:relative;color:var(--muted)}
+ul.check li::before{content:'';position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+ul.check li strong{color:var(--text)}
+.step-card .day{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.step-card .when{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:4px 0 8px}
+.step-card p{color:var(--muted);margin:0}
+.step-card.d0 .when{color:var(--cyan)}.step-card.d3 .when{color:var(--lime)}
+.step-card.d7 .when{color:var(--violet)}.step-card.d14 .when{color:var(--pink)}
+.sms{background:rgba(7,11,20,.85);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:16px 18px;color:#c9d6ec;font-size:15px;margin-top:16px}
+.sms .from{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#05070d;background:linear-gradient(120deg,var(--cyan),var(--violet));margin-bottom:16px}
+.price-big{font-size:56px;font-weight:800;letter-spacing:-.03em;margin:8px 0}
+.price-big small{font-size:15px;color:var(--muted);font-weight:600}
+.card.featured{border-color:rgba(182,243,90,.45);background:radial-gradient(circle at 85% 0%,rgba(155,123,255,.22),transparent 50%),radial-gradient(circle at 0% 100%,rgba(79,227,255,.14),transparent 50%),var(--panel)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:#071006;font:800 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 10px;vertical-align:8px;margin-left:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 26px;margin:12px 0;backdrop-filter:blur(12px)}
+summary{cursor:pointer;font-weight:700;font-size:18px}
+details p{color:var(--muted)}
+.notice{background:rgba(7,11,20,.85);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:14px;padding:16px 20px;color:var(--muted);margin:18px 0}
+.notice strong{color:var(--text)}
+.tack{display:none;background:rgba(182,243,90,.10);border:1px solid rgba(182,243,90,.45);border-radius:var(--radius);padding:22px 26px;margin:120px 0 -60px}
+.tack.show{display:block}
+.tack h2{margin:0 0 8px;font-size:30px}
+.tack p{color:var(--muted);margin:0}
+.phone{max-width:380px;margin:0 auto;background:#070b14;border:1px solid var(--line2);border-radius:38px;padding:18px 16px 22px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 6px rgba(255,255,255,.02)}
+.phone .p-head{display:flex;justify-content:space-between;align-items:center;margin:4px 4px 16px}
+.phone .p-logo{font-weight:800;letter-spacing:.1em;font-size:13px}.phone .p-logo b{color:var(--cyan)}
+.phone .p-demo{font:700 10px var(--mono);letter-spacing:.1em;color:var(--amber);border:1px solid rgba(255,195,90,.5);border-radius:999px;padding:3px 8px}
+.p-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.p-stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.p-stat .l{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+.p-stat .v{font-size:22px;font-weight:800;margin:3px 0 0}
+.p-row{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.p-row .t{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.p-row .m{color:var(--muted);font-size:13px;margin-top:2px}
+.p-chip{display:inline-block;font:700 10px var(--mono);letter-spacing:.08em;border-radius:999px;padding:3px 8px;margin-top:8px}
+.p-chip.due{background:rgba(182,243,90,.15);color:var(--lime);border:1px solid rgba(182,243,90,.4)}
+.p-chip.over{background:rgba(255,111,143,.13);color:var(--pink);border:1px solid rgba(255,111,143,.4)}
+.p-btn{display:block;text-align:center;background:linear-gradient(110deg,#c6ff6a,var(--lime));color:#0b1405;font-weight:700;border-radius:12px;padding:11px;margin-top:10px;text-decoration:none;font-size:14px}
+.split{display:grid;gap:36px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1.15fr .85fr}}
+footer{border-top:1px solid var(--line);margin-top:110px;padding:30px 0 10px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--cyan)}
+.small{font-size:14px;color:var(--muted)}
+@media(max-width:680px){.wrap{padding:0 16px 60px}.hero{padding-top:130px}h2{margin-top:80px}.nav nav a:not(:last-child){display:none}.card{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="orbs" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <a class="logo" href="https://freeline.se/" aria-label="FreeLine — till startsidan">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe3ff"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1120"/><path d="M18 46V18h28M18 32h20" stroke="url(#lg)" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+    <span>FREE<b>LINE</b></span>
+  </a>
+  <nav aria-label="Sidnavigering">
+    <a href="#tidslinje">Tidslinjen</a>
+    <a href="#sa-funkar-det">Så funkar det</a>
+    <a href="app/">Appen</a>
+    <a href="#pris">Pris</a>
+    <a class="nav-cta" href="https://buy.stripe.com/14A00igQw3Av1QF9qwg7e0K">14 dagar gratis</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="tack" id="tack" role="status">
+    <h2>Tack! Din provperiod är igång. 🎉</h2>
+    <p>Öppna appen, lägg in din första offert och låt OffertPuls hålla koll på uppföljningen.
+    Inget kort drogs nu — provperioden är 14 dagar, och saknas betalmetod efteråt pausas
+    prenumerationen i stället för att debitera dig.</p>
+    <div class="btn-row"><a class="btn" href="app/">Öppna OffertPuls-appen</a></div>
+  </div>
+
+  <section class="hero">
+    <p class="eyebrow"><span class="pulse"></span> OffertPuls · för hantverkare, konsulter och enmansfirmor</p>
+    <h1>Du skickade offerten för 85&nbsp;000&nbsp;kr. <span class="hl">Sen glömde du den.</span></h1>
+    <p class="lead">Inte för att du är slarvig — för att du var på bygget, hos kunden, på väg till
+    nästa jobb. OffertPuls håller koll på varje skickad offert och pingar dig dag 3, 7 och 14
+    med en färdig svensk text. Ett tryck, så är uppföljningen skickad.</p>
+    <div class="btn-row">
+      <a class="btn" href="https://buy.stripe.com/14A00igQw3Av1QF9qwg7e0K">Starta 14 dagar gratis</a>
+      <a class="btn ghost" href="app/">Testa appen med demodata</a>
+    </div>
+    <p class="btn-note">Inget kort krävs under provperioden · Sedan 49 kr/mån inkl. moms · Ingen bindningstid</p>
+
+    <div class="grid cols4" style="margin-top:44px">
+      <div class="stat"><p class="label">Uppföljning</p><p class="value now">Dag 3·7·14</p><p class="note">Automatisk tidslinje per offert</p></div>
+      <div class="stat"><p class="label">Registrera offert</p><p class="value">&lt; 20 sek</p><p class="note">Kund, jobb, belopp — klart</p></div>
+      <div class="stat"><p class="label">Skicka</p><p class="value good">1 tryck</p><p class="note">Färdig SMS- eller mejltext</p></div>
+      <div class="stat"><p class="label">Pris</p><p class="value">49 kr</p><p class="note">Per månad inkl. moms</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="problem-h">
+    <h2 id="problem-h">Tystnad betyder oftast <span class="grad">inte nej.</span></h2>
+    <p class="sub">Kunden är upptagen. Mejlet hamnade under femtio andra. Beslutet skjuts upp till
+    helgen — och helgen blir nästa vecka. Under tiden har du redan gjort kalkylen, mätt upp och
+    räknat på jobbet. Det enda som saknas är en vänlig koll vid rätt tillfälle.</p>
+    <div class="grid cols3">
+      <div class="card"><h3>Jobbet är redan kalkylerat</h3>
+        <p class="small">Du har lagt tiden på att räkna. En uppföljning som tar tio sekunder är
+        skillnaden mellan ett jobb och en bortglömd PDF i någons inkorg.</p></div>
+      <div class="card"><h3>CRM är för tungt</h3>
+        <p class="small">HubSpot och Fortnox är byggda för säljteam och bokföring. Du behöver en
+        sak: veta vem du ska höra av dig till i dag, och vad du ska skriva.</p></div>
+      <div class="card"><h3>Minnet räcker inte</h3>
+        <p class="small">Flaggade mejl, lappar i bilen och ”jag ringer på måndag” fungerar tills
+        det är fullt i kalendern. Då rinner offerterna ut i sanden, en efter en.</p></div>
+    </div>
+  </section>
+
+  <section id="tidslinje" aria-labelledby="tidslinje-h">
+    <h2 id="tidslinje-h">Tidslinjen som <span class="grad">aldrig glömmer.</span></h2>
+    <p class="sub">Varje offert får samma lugna rytm. Ingen press, inget tjat — tre vänliga
+    kollar som gör det lätt för kunden att svara ja, fråga eller nej.</p>
+    <div class="grid cols4">
+      <div class="card step-card d0"><span class="day">Steg 1</span><p class="when">Dag 0</p>
+        <p>Du skickar offerten som vanligt och lägger in den i OffertPuls på under 20 sekunder.</p></div>
+      <div class="card step-card d3"><span class="day">Steg 2</span><p class="when">Dag 3</p>
+        <p>Vänlig koll: kom offerten fram ordentligt? De flesta svar kommer här.</p></div>
+      <div class="card step-card d7"><span class="day">Steg 3</span><p class="when">Dag 7</p>
+        <p>Hur går tankarna? Erbjud att gå igenom den tillsammans eller anpassa upplägget.</p></div>
+      <div class="card step-card d14"><span class="day">Steg 4</span><p class="when">Dag 14</p>
+        <p>Sista kollen före giltighetsdatum. Vill kunden gå vidare, justera — eller stänga?</p></div>
+    </div>
+    <div class="grid cols2">
+      <div class="card">
+        <h3>Så låter dag 3</h3>
+        <div class="sms"><span class="from">SMS · färdig text, ett tryck</span>
+        Hej Anna! Ville bara kolla att offerten på badrumsrenovering (85 000 kr) kom fram
+        ordentligt. Hör gärna av dig om du har frågor eller vill justera något.</div>
+      </div>
+      <div class="card">
+        <h3>Så låter dag 14</h3>
+        <div class="sms"><span class="from">SMS · färdig text, ett tryck</span>
+        Hej Anna! Sista kollen från mig om offerten på badrumsrenovering (85 000 kr). Den är
+        giltig till 8 jan 2027. Vill du gå vidare, justera något, eller ska jag stänga ärendet
+        för nu? Ett kort svar räcker.</div>
+      </div>
+    </div>
+    <p class="small">Appen skickar aldrig något själv. Texten fylls i i din egen SMS- eller
+    mejlapp — du granskar och trycker skicka. Alltid.</p>
+  </section>
+
+  <section id="sa-funkar-det" aria-labelledby="funkar-h">
+    <div class="split">
+      <div>
+        <h2 id="funkar-h" style="margin-top:0">Tre steg. <span class="grad">Sedan sköter den sig.</span></h2>
+        <div class="card"><div class="num">1</div><h3>Lägg in offerten</h3>
+          <p class="small">Kund, jobb, belopp och telefon eller e-post. Under 20 sekunder,
+          direkt när du skickat offerten.</p></div>
+        <div class="card"><div class="num">2</div><h3>Få dagens lista</h3>
+          <p class="small">”Att göra idag” visar exakt vilka uppföljningar som ska iväg —
+          förfallna först, störst belopp överst.</p></div>
+        <div class="card"><div class="num">3</div><h3>Tryck och skicka</h3>
+          <p class="small">Färdig svensk mall med kundens namn, jobb och belopp ifyllt.
+          Markera vunnen eller förlorad och se pipelinen växa.</p></div>
+      </div>
+      <div>
+        <div class="phone" aria-label="Förhandsvisning av OffertPuls-appen med demodata">
+          <div class="p-head"><span class="p-logo">OFFERT<b>PULS</b></span><span class="p-demo">DEMODATA</span></div>
+          <div class="p-stats">
+            <div class="p-stat"><p class="l">Väntar svar</p><p class="v" style="color:var(--cyan)">409 000 kr</p></div>
+            <div class="p-stat"><p class="l">Vunnet</p><p class="v" style="color:var(--lime)">47 000 kr</p></div>
+          </div>
+          <div class="p-row">
+            <div class="t"><span>Byggfirman Norr AB</span><span>142 000 kr</span></div>
+            <p class="m">Takbyte villa · skickad för 9 dagar sedan</p>
+            <span class="p-chip over">DAG 7 · 2 DAGAR SEN</span>
+            <a class="p-btn" href="app/">Skicka SMS — färdig text</a>
+          </div>
+          <div class="p-row">
+            <div class="t"><span>Anna Lindqvist</span><span>85 000 kr</span></div>
+            <p class="m">Badrumsrenovering · skickad för 3 dagar sedan</p>
+            <span class="p-chip due">DAG 3 · IDAG</span>
+            <a class="p-btn" href="app/">Skicka SMS — färdig text</a>
+          </div>
+          <p class="small" style="text-align:center;margin:6px 0 0">Exempel med demodata</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ingaar-h">
+    <h2 id="ingaar-h">Det här <span class="grad">ingår.</span></h2>
+    <div class="grid cols2">
+      <div class="card">
+        <ul class="check">
+          <li><strong>Uppföljningstidslinje dag 0/3/7/14</strong> för varje offert</li>
+          <li><strong>Färdiga svenska SMS- och mejlmallar</strong> per steg, personliga med namn, jobb och belopp</li>
+          <li><strong>”Att göra idag”-lista</strong> med förfallna och dagens uppföljningar</li>
+          <li><strong>Pipeline</strong> Skickad / Väntar / Vunnen / Förlorad</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul class="check">
+          <li><strong>Statistik:</strong> vunnet belopp, belopp som väntar svar, svarsfrekvens</li>
+          <li><strong>Installerbar app</strong> på hemskärmen, fungerar offline</li>
+          <li><strong>Din data stannar på din enhet</strong> i den här versionen — inget konto, ingen server</li>
+          <li><strong>Ingen bindningstid</strong>, avsluta när du vill</li>
+        </ul>
+      </div>
+    </div>
+    <div class="notice"><strong>Ärligt:</strong> OffertPuls garanterar inga vunna jobb. Den ser
+    bara till att uppföljningen faktiskt blir av, med en text som är lätt att svara på. Vad
+    kunden svarar avgör du och ditt erbjudande.</div>
+  </section>
+
+  <section id="pris" aria-labelledby="pris-h">
+    <h2 id="pris-h">Ett pris. <span class="grad">Inga krusiduller.</span></h2>
+    <p class="sub">Ett enda räddat jobb betalar för år av OffertPuls. Men börja gratis och se
+    själv om rytmen passar dig.</p>
+    <div class="card featured" style="max-width:560px">
+      <h3>OffertPuls <span class="badge">14 dagar gratis · utan kort</span></h3>
+      <p class="price-big">49 kr<small> /mån inkl. moms</small></p>
+      <ul class="check">
+        <li><strong>14 dagar gratis</strong> — inget kort krävs för att starta</li>
+        <li>Saknas betalmetod efter provperioden <strong>pausas</strong> prenumerationen, du debiteras inte</li>
+        <li><strong>Ingen bindningstid</strong> och inga startavgifter</li>
+        <li>Alla funktioner ingår, obegränsat antal offerter</li>
+      </ul>
+      <div class="btn-row"><a class="btn" href="https://buy.stripe.com/14A00igQw3Av1QF9qwg7e0K">Starta 14 dagar gratis</a>
+      <a class="btn ghost" href="app/">Öppna appen först</a></div>
+      <p class="btn-note">Betalning via Stripe. Priset är inklusive moms.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Vanliga frågor</h2>
+    <details><summary>Skickar appen SMS åt mig automatiskt?</summary>
+      <p>Nej, aldrig. OffertPuls förbereder texten och öppnar din egen SMS- eller mejlapp med
+      allt ifyllt. Du granskar och trycker skicka själv — så inget går iväg av misstag och
+      kunden ser ditt vanliga nummer.</p></details>
+    <details><summary>Behöver jag byta system för offerter eller fakturor?</summary>
+      <p>Nej. Du fortsätter skicka offerter precis som i dag — via mejl, PDF eller ditt
+      befintliga system. OffertPuls sköter bara uppföljningen efteråt.</p></details>
+    <details><summary>Var sparas mina kunduppgifter?</summary>
+      <p>I den här versionen sparas allt lokalt på din egen enhet, i webbläsarens lagring.
+      Inget skickas till någon server. Det betyder också att du bör använda samma enhet och
+      webbläsare, och att data försvinner om du rensar webbläsardata.</p></details>
+    <details><summary>Vad händer efter 14 dagar gratis?</summary>
+      <p>Har du lagt in en betalmetod fortsätter prenumerationen för 49 kr/mån inkl. moms.
+      Har du inte det pausas den automatiskt — du debiteras ingenting och behöver inte
+      säga upp något.</p></details>
+    <details><summary>Passar det om jag bara skickar några offerter i månaden?</summary>
+      <p>Ja, det är nästan då det gör mest nytta. Varje offert är värd mer, och en enda
+      bortglömd uppföljning kostar mer än ett år med OffertPuls.</p></details>
+    <details><summary>Hur avslutar jag?</summary>
+      <p>Ingen bindningstid. Avsluta via Stripe-kvittot eller mejla
+      <a href="mailto:hej@freeline.se">hej@freeline.se</a> så hjälper vi dig direkt.</p></details>
+  </section>
+
+  <section aria-labelledby="cta-h">
+    <h2 id="cta-h">Nästa offert ska <span class="grad">inte glömmas.</span></h2>
+    <p class="sub">Starta provperioden, lägg in offerterna du redan skickat den här veckan och
+    låt dag 3 komma till dig i stället för tvärtom.</p>
+    <div class="btn-row">
+      <a class="btn" href="https://buy.stripe.com/14A00igQw3Av1QF9qwg7e0K">Starta 14 dagar gratis utan kort</a>
+      <a class="btn ghost" href="app/">Testa appen med demodata</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>OffertPuls är en del av <a href="https://freeline.se/">FreeLine</a>.</span>
+    <span>Kontakt: <a href="mailto:hej@freeline.se">hej@freeline.se</a></span>
+    <span>Pris inkl. moms · Betalning via Stripe</span>
+  </footer>
+</main>
+<script>
+if (new URLSearchParams(location.search).get("tack") === "1") {
+  document.getElementById("tack").classList.add("show");
+}
+</script>
+</body>
+</html>

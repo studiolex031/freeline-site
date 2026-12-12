@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OffertPuls – appen | FreeLine</title>
+<meta name="description" content="OffertPuls-appen: uppföljning dag 3, 7 och 14 med färdiga svenska SMS- och mejlmallar. Data sparas lokalt på din enhet.">
+<meta name="theme-color" content="#05070d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070d;--bg2:#0a0f1c;--panel:rgba(13,20,36,.72);--line:rgba(148,178,230,.12);--line2:rgba(148,178,230,.24);
+--text:#eaf1fb;--muted:#8e9cb6;--cyan:#4fe3ff;--violet:#9b7bff;--lime:#b6f35a;--pink:#ff6f8f;--amber:#ffc35a;
+--radius:20px;--font:'Inter Tight',Inter,system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html{overflow-x:clip}
+body{margin:0;background:radial-gradient(800px 520px at 90% -10%,rgba(155,123,255,.20),transparent 60%),radial-gradient(700px 500px at -10% 25%,rgba(79,227,255,.12),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));background-attachment:fixed;color:var(--text);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:var(--cyan)}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-radius:18px;background:rgba(8,12,22,.6);border:1px solid var(--line);backdrop-filter:blur(18px);position:sticky;top:12px;z-index:20}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.1em;font-size:14px;color:var(--text)}
+.logo svg{width:30px;height:30px}.logo b{color:var(--cyan)}
+.top .actions{display:flex;gap:8px;align-items:center}
+h1{font-size:clamp(30px,7vw,44px);letter-spacing:-.035em;line-height:1.05;margin:28px 0 8px;font-weight:800}
+h1 .hl{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#b7c3d9;margin:0 0 20px}
+h2{font-size:24px;letter-spacing:-.025em;margin:36px 0 6px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:12px 0;backdrop-filter:blur(12px)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(7,11,20,.85);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.stat .label{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+.stat .value{font-size:clamp(20px,5vw,28px);font-weight:800;letter-spacing:-.03em;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.stat .note{color:var(--muted);font-size:12px;margin:2px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(110deg,#c6ff6a,var(--lime));color:#0b1405;font:700 15px var(--font);text-decoration:none;padding:12px 18px;border-radius:14px;border:1px solid transparent;cursor:pointer;min-height:48px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.03);border-color:var(--line2);color:var(--text)}
+.btn.small{min-height:42px;padding:9px 14px;font-size:14px;border-radius:12px}
+.btn.danger{background:rgba(255,111,143,.12);border-color:rgba(255,111,143,.4);color:var(--pink)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{display:inline-block;font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 9px}
+.chip.due{background:rgba(182,243,90,.14);color:var(--lime);border:1px solid rgba(182,243,90,.45)}
+.chip.over{background:rgba(255,111,143,.13);color:var(--pink);border:1px solid rgba(255,111,143,.45)}
+.chip.wait{background:rgba(79,227,255,.10);color:var(--cyan);border:1px solid rgba(79,227,255,.35)}
+.chip.won{background:rgba(182,243,90,.16);color:var(--lime);border:1px solid rgba(182,243,90,.5)}
+.chip.lost{background:rgba(142,156,182,.12);color:var(--muted);border:1px solid var(--line2)}
+.chip.demo{background:rgba(255,195,90,.12);color:var(--amber);border:1px solid rgba(255,195,90,.5)}
+.offert-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.offert-head .who{font-weight:800;font-size:18px;letter-spacing:-.01em}
+.offert-head .amt{font-weight:800;font-size:18px;white-space:nowrap}
+.meta{color:var(--muted);font-size:14px;margin:2px 0 0}
+.timeline{display:flex;gap:6px;margin:16px 0 4px}
+.tl{flex:1;text-align:center}
+.tl .dot{height:8px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.tl.done .dot{background:var(--lime);border-color:var(--lime)}
+.tl.due .dot{background:var(--amber);border-color:var(--amber)}
+.tl.overdue .dot{background:var(--pink);border-color:var(--pink)}
+.tl .cap{font:500 10px var(--mono);letter-spacing:.08em;color:var(--muted);margin-top:6px;text-transform:uppercase}
+.tl.done .cap{color:var(--lime)}.tl.due .cap{color:var(--amber)}.tl.overdue .cap{color:var(--pink)}
+.sms{background:rgba(7,11,20,.85);border:1px solid var(--line);border-radius:16px 16px 16px 6px;padding:14px 16px;color:#c9d6ec;font-size:15px;margin-top:14px;white-space:pre-wrap}
+.sms .from{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.tabs button{font:600 13px var(--font);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);cursor:pointer;min-height:40px}
+.tabs button[aria-pressed="true"]{background:var(--text);color:#05070d;border-color:var(--text)}
+label.field{display:block;color:var(--muted);font-size:14px;font-weight:600;margin-bottom:14px}
+label.field input{display:block;width:100%;margin-top:6px;background:rgba(7,11,20,.85);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:16px var(--font);min-height:48px}
+.form-grid{display:grid;gap:0 14px}
+@media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .wide{grid-column:1/-1}}
+.error{background:rgba(255,111,143,.12);border:1px solid rgba(255,111,143,.45);color:#ffd3dd;border-radius:14px;padding:12px 16px;margin:12px 0;display:none}
+.error.show{display:block}
+.notice{background:rgba(7,11,20,.85);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:14px;padding:14px 18px;color:var(--muted);margin:16px 0;font-size:14px}
+.notice strong{color:var(--text)}
+.empty{color:var(--muted);text-align:center;padding:28px 16px}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:var(--lime)}
+footer{border-top:1px solid var(--line);margin-top:50px;padding-top:20px;color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#0d1424;border:1px solid rgba(182,243,90,.5);color:var(--text);border-radius:14px;padding:12px 18px;font-weight:600;transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="../" aria-label="OffertPuls — till produktsidan">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe3ff"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1120"/><path d="M18 46V18h28M18 32h20" stroke="url(#lg)" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+      <span>OFFERT<b>PULS</b></span>
+    </a>
+    <div class="actions">
+      <label class="switch"><input type="checkbox" id="demo-toggle"> Demodata</label>
+      <button class="btn ghost small" id="install-btn" type="button" hidden>Installera</button>
+    </div>
+  </header>
+
+  <h1>Vilka offerter ska <span class="hl">följas upp idag?</span></h1>
+  <p class="lead">OffertPuls pingar dig dag 3, 7 och 14 efter varje skickad offert, med färdig
+  svensk text. Du trycker skicka — appen skickar aldrig själv.</p>
+
+  <div class="notice" id="demo-banner" hidden><strong>Demodata visas.</strong> Siffrorna och
+  kunderna nedan är exempel så du ser hur appen känns. Stäng av ”Demodata” uppe till höger
+  för att arbeta med dina egna offerter.</div>
+
+  <section class="stats" aria-label="Statistik">
+    <div class="stat"><p class="label">Väntar svar</p><p class="value" id="st-waiting" style="color:var(--cyan)">–</p><p class="note" id="st-active"></p></div>
+    <div class="stat"><p class="label">Vunnet</p><p class="value" id="st-won" style="color:var(--lime)">–</p><p class="note" id="st-won-count"></p></div>
+    <div class="stat"><p class="label">Svarsfrekvens</p><p class="value" id="st-response">–</p><p class="note">Andel avgjorda offerter</p></div>
+    <div class="stat"><p class="label">Svarstid</p><p class="value" id="st-days">–</p><p class="note">Snitt till ja/nej</p></div>
+  </section>
+
+  <section aria-labelledby="today-h">
+    <h2 id="today-h">Att göra idag</h2>
+    <p class="sub">Förfallna först. Texten är färdig — granska, tryck, markera skickat.</p>
+    <div id="today-list"></div>
+  </section>
+
+  <section aria-labelledby="add-h">
+    <h2 id="add-h">Lägg in en offert</h2>
+    <p class="sub">Under 20 sekunder. Tidslinjen dag 3/7/14 skapas automatiskt.</p>
+    <form class="card" id="add-form" novalidate>
+      <div class="form-grid">
+        <label class="field">Kund *
+          <input name="customer" autocomplete="off" placeholder="Anna Lindqvist" required></label>
+        <label class="field">Jobb *
+          <input name="job" autocomplete="off" placeholder="badrumsrenovering" required></label>
+        <label class="field">Belopp (kr) *
+          <input name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="85000" required></label>
+        <label class="field">Skickad *
+          <input name="sentDate" type="date" required></label>
+        <label class="field">Giltig till
+          <input name="validUntil" type="date"></label>
+        <label class="field">Telefon (för SMS)
+          <input name="phone" type="tel" autocomplete="off" placeholder="070-123 45 67"></label>
+        <label class="field wide">E-post (för mejl)
+          <input name="email" type="email" autocomplete="off" placeholder="anna@exempel.se"></label>
+      </div>
+      <div class="error" id="form-error" role="alert"></div>
+      <div class="btn-row">
+        <button class="btn" type="submit" id="submit-btn">Lägg in offert</button>
+        <button class="btn ghost" type="button" id="cancel-edit" hidden>Avbryt ändring</button>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="pipeline-h">
+    <h2 id="pipeline-h">Pipeline</h2>
+    <div class="tabs" id="tabs" role="group" aria-label="Filtrera pipeline">
+      <button type="button" data-filter="alla" aria-pressed="true">Alla</button>
+      <button type="button" data-filter="skickad" aria-pressed="false">Skickad</button>
+      <button type="button" data-filter="vantar" aria-pressed="false">Väntar</button>
+      <button type="button" data-filter="vunnen" aria-pressed="false">Vunnen</button>
+      <button type="button" data-filter="forlorad" aria-pressed="false">Förlorad</button>
+    </div>
+    <div id="pipeline-list"></div>
+  </section>
+
+  <section aria-labelledby="settings-h">
+    <h2 id="settings-h">Din signatur</h2>
+    <div class="card">
+      <label class="field" style="margin-bottom:0">Namn i mallarna (t.ex. ”Alexander, FreeLine”)
+        <input id="sender" autocomplete="off" placeholder="Ditt namn, Firman"></label>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong style="color:var(--text)">Local-first:</strong> dina offerter sparas bara på den
+    här enheten, i webbläsarens lagring. Inget skickas till någon server. Använd samma enhet
+    och webbläsare, och tänk på att data försvinner om du rensar webbläsardata.</p>
+    <p>OffertPuls är en del av <a href="https://freeline.se/">FreeLine</a> ·
+    <a href="../">Produktsidan</a> · Kontakt <a href="mailto:hej@freeline.se">hej@freeline.se</a></p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.OffertPulsCore;
+  var LS_OFFERS = "offertpuls.offers.v1", LS_DEMO = "offertpuls.demo.v1", LS_SENDER = "offertpuls.sender.v1";
+  var today = C.todayStr();
+  var filter = "alla", editingId = null;
+
+  function load(key, fallback) {
+    try { var v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
+    catch (e) { return fallback; }
+  }
+  function save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+
+  var offers = load(LS_OFFERS, []);
+  var demoOn = load(LS_DEMO, offers.length === 0);
+  var sender = load(LS_SENDER, "");
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function currentOffers() { return demoOn ? C.demoOffers(today) : offers; }
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    setTimeout(function () { t.classList.remove("show"); }, 3200);
+  }
+  function statusChip(o) {
+    if (o.status === "vunnen") return '<span class="chip won">Vunnen</span>';
+    if (o.status === "forlorad") return '<span class="chip lost">Förlorad</span>';
+    if (o.status === "vantar") return '<span class="chip wait">Väntar svar</span>';
+    return '<span class="chip wait">Skickad</span>';
+  }
+  function timelineHtml(o) {
+    var tl = C.timeline(o, today);
+    return '<div class="timeline">' + tl.map(function (s) {
+      var cap = "Dag " + s.step + (s.state === "done" ? " ✓" : "");
+      return '<div class="tl ' + s.state + '"><div class="dot"></div><div class="cap">' + cap + "</div></div>";
+    }).join("") + "</div>";
+  }
+  function actionButtons(o, step) {
+    var t = C.templates(step, o, sender);
+    var html = "";
+    if (o.phone) html += '<a class="btn small" href="' + esc(C.smsLink(o, t.sms)) + '">Skicka SMS</a>';
+    if (o.email) html += '<a class="btn small ghost" href="' + esc(C.mailLink(o, t.emailSubject, t.emailBody)) + '">Skicka mejl</a>';
+    html += '<button class="btn small ghost" type="button" data-act="sent" data-id="' + esc(o.id) + '" data-step="' + step + '">Markera skickat</button>';
+    return html;
+  }
+  function offertCard(o, opts) {
+    opts = opts || {};
+    var n = C.nextStep(o, today);
+    var step = opts.step || (n && n.step);
+    var html = '<article class="card">';
+    html += '<div class="offert-head"><div><div class="who">' + esc(o.customer) +
+      (o.demo ? ' <span class="chip demo">Demo</span>' : "") + '</div>' +
+      '<p class="meta">' + esc(o.job) + " · skickad " + esc(C.formatDateSv(o.sentDate)) +
+      (o.validUntil ? " · giltig till " + esc(C.formatDateSv(o.validUntil)) : "") + "</p></div>" +
+      '<div class="amt">' + esc(C.formatSEK(o.amount)) + "</div></div>";
+    html += '<p style="margin:10px 0 0">' + statusChip(o);
+    if (opts.chip) html += " " + opts.chip;
+    else if (n && C.isActive(o)) {
+      if (n.state === "overdue") html += ' <span class="chip over">Dag ' + n.step + " · " + C.diffDays(n.date, today) + " dagar sen</span>";
+      else if (n.state === "due") html += ' <span class="chip due">Dag ' + n.step + " · idag</span>";
+      else html += ' <span class="chip wait">Nästa: dag ' + n.step + " · " + esc(C.formatDateSv(n.date)) + "</span>";
+    }
+    html += "</p>";
+    html += timelineHtml(o);
+    if (opts.showTemplate && step) {
+      var t = C.templates(step, o, sender);
+      html += '<div class="sms"><span class="from">Färdig text · dag ' + step + "</span>" + esc(t.sms) + "</div>";
+    }
+    html += '<div class="btn-row">';
+    if (C.isActive(o) && step) html += actionButtons(o, step);
+    if (C.isActive(o)) {
+      html += '<button class="btn small ghost" type="button" data-act="won" data-id="' + esc(o.id) + '">Vunnen 🎉</button>';
+      html += '<button class="btn small ghost" type="button" data-act="lost" data-id="' + esc(o.id) + '">Förlorad</button>';
+    }
+    if (!demoOn) {
+      html += '<button class="btn small ghost" type="button" data-act="edit" data-id="' + esc(o.id) + '">Ändra</button>';
+      html += '<button class="btn small danger" type="button" data-act="delete" data-id="' + esc(o.id) + '">Ta bort</button>';
+    }
+    html += "</div></article>";
+    return html;
+  }
+
+  function render() {
+    var list = currentOffers();
+    var st = C.stats(list);
+    $("st-waiting").textContent = C.formatSEK(st.waitingAmount);
+    $("st-active").textContent = st.activeCount + " aktiva offerter";
+    $("st-won").textContent = C.formatSEK(st.wonAmount);
+    $("st-won-count").textContent = st.wonCount + " vunna" + (st.winRate !== null ? " · " + st.winRate + " % av avgjorda" : "");
+    $("st-response").textContent = st.responseRate === null ? "–" : st.responseRate + " %";
+    $("st-days").textContent = st.avgResponseDays === null ? "–" : String(st.avgResponseDays).replace(".", ",") + " dgr";
+    $("demo-banner").hidden = !demoOn;
+    $("demo-toggle").checked = demoOn;
+
+    var due = C.dueFollowups(list, today);
+    var expired = C.expiredActive(list, today);
+    var todayHtml = "";
+    if (!due.length) {
+      todayHtml = '<div class="card empty">Inget att följa upp idag. 🎉<br>Lägg in nästa offert direkt när du skickat den, så pingar OffertPuls dig dag 3.</div>';
+    } else {
+      todayHtml = due.map(function (d) {
+        var chip = d.overdueDays > 0
+          ? '<span class="chip over">Dag ' + d.step + " · " + d.overdueDays + (d.overdueDays === 1 ? " dag" : " dagar") + " sen</span>"
+          : '<span class="chip due">Dag ' + d.step + " · idag</span>";
+        return offertCard(d.offert, { step: d.step, chip: chip, showTemplate: true });
+      }).join("");
+    }
+    if (expired.length) {
+      todayHtml += '<div class="notice"><strong>' + expired.length + " offert" + (expired.length > 1 ? "er" : "") +
+        " har passerat giltighetsdatum</strong> utan svar. Dag 14-texten ger kunden en lätt väg att säga ja, justera eller nej.</div>";
+    }
+    $("today-list").innerHTML = todayHtml;
+
+    var shown = list.filter(function (o) { return filter === "alla" || o.status === filter; });
+    shown.sort(function (a, b) { return a.sentDate < b.sentDate ? 1 : -1; });
+    $("pipeline-list").innerHTML = shown.length
+      ? shown.map(function (o) { return offertCard(o, {}); }).join("")
+      : '<div class="card empty">Inga offerter här än.' + (demoOn ? "" : " Lägg in din första ovan — det tar under 20 sekunder.") + "</div>";
+  }
+
+  function updateOffer(id, fn, msg) {
+    if (demoOn) { toast("Demodata — stäng av demot för att arbeta med egna offerter."); return; }
+    offers = offers.map(function (o) { return o.id === id ? fn(o) : o; });
+    save(LS_OFFERS, offers); render(); if (msg) toast(msg);
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    var id = btn.getAttribute("data-id"), act = btn.getAttribute("data-act");
+    if (act === "sent") updateOffer(id, function (o) { return C.markStepSent(o, +btn.getAttribute("data-step"), today); }, "Uppföljning markerad som skickad ✓");
+    else if (act === "won") updateOffer(id, function (o) { return C.markDecided(o, "vunnen", today); }, "Vunnen! Grattis 🎉");
+    else if (act === "lost") updateOffer(id, function (o) { return C.markDecided(o, "forlorad", today); }, "Markerad som förlorad. Nästa offert, nästa chans.");
+    else if (act === "delete") {
+      if (demoOn) { toast("Demodata kan inte tas bort — stäng av demot."); return; }
+      if (confirm("Ta bort offerten helt?")) {
+        offers = offers.filter(function (o) { return o.id !== id; });
+        save(LS_OFFERS, offers); render(); toast("Offerten borttagen.");
+      }
+    } else if (act === "edit") {
+      var o = offers.find(function (x) { return x.id === id; });
+      if (!o) return;
+      editingId = id;
+      var f = $("add-form");
+      ["customer", "job", "amount", "sentDate", "validUntil", "phone", "email"].forEach(function (k) {
+        f.elements[k].value = o[k] == null ? "" : o[k];
+      });
+      $("submit-btn").textContent = "Spara ändringar";
+      $("cancel-edit").hidden = false;
+      f.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  $("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-filter]"); if (!b) return;
+    filter = b.getAttribute("data-filter");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    render();
+  });
+
+  $("demo-toggle").addEventListener("change", function () {
+    demoOn = this.checked; save(LS_DEMO, demoOn); render();
+    toast(demoOn ? "Demodata på — exempelkunder visas." : "Demodata av — dina egna offerter visas.");
+  });
+
+  $("sender").value = sender;
+  $("sender").addEventListener("input", function () { sender = this.value; save(LS_SENDER, sender); render(); });
+
+  var form = $("add-form");
+  form.elements.sentDate.value = today;
+  form.elements.validUntil.value = C.addDays(today, 30);
+  $("cancel-edit").addEventListener("click", function () {
+    editingId = null; form.reset();
+    form.elements.sentDate.value = today; form.elements.validUntil.value = C.addDays(today, 30);
+    $("submit-btn").textContent = "Lägg in offert"; this.hidden = true;
+    $("form-error").classList.remove("show");
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = {
+      customer: form.elements.customer.value.trim(),
+      job: form.elements.job.value.trim(),
+      amount: Number(form.elements.amount.value),
+      sentDate: form.elements.sentDate.value,
+      validUntil: form.elements.validUntil.value || null,
+      phone: form.elements.phone.value.trim(),
+      email: form.elements.email.value.trim()
+    };
+    var errors = C.validate(input);
+    var errBox = $("form-error");
+    if (errors.length) {
+      errBox.textContent = errors.join(" "); errBox.classList.add("show"); return;
+    }
+    errBox.classList.remove("show");
+    if (demoOn) { demoOn = false; save(LS_DEMO, false); }
+    if (editingId) {
+      offers = offers.map(function (o) { return o.id === editingId ? Object.assign({}, o, input) : o; });
+      toast("Offerten uppdaterad ✓");
+    } else {
+      offers.unshift(Object.assign({
+        id: "o" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+        status: "skickad", stepsSent: {}, createdAt: today, decidedAt: null
+      }, input));
+      toast("Offert inlagd — första uppföljningen dag 3, " + C.formatDateSv(C.addDays(input.sentDate, 3)) + " ✓");
+    }
+    editingId = null;
+    save(LS_OFFERS, offers);
+    form.reset();
+    form.elements.sentDate.value = today; form.elements.validUntil.value = C.addDays(today, 30);
+    $("submit-btn").textContent = "Lägg in offert"; $("cancel-edit").hidden = true;
+    render();
+  });
+
+  var deferredInstall = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); deferredInstall = e; $("install-btn").hidden = false;
+  });
+  $("install-btn").addEventListener("click", function () {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function () { deferredInstall = null; $("install-btn").hidden = true; });
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

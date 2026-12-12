@@ -1,0 +1,26 @@
+{
+  "background_color": "#05070d",
+  "description": "Offertuppföljning för hantverkare och enmansfirmor: tidslinje dag 0/3/7/14, färdiga svenska SMS- och mejlmallar, pipeline. Data sparas lokalt på enheten.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "sv",
+  "name": "OffertPuls — följ upp offerten dag 3, 7 och 14",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "OffertPuls",
+  "start_url": ".",
+  "theme_color": "#05070d"
+}
