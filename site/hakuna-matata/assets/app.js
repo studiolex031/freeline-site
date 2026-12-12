@@ -49,6 +49,7 @@
 
   /* Solle i hero: riktigt animerat lejon som springer i hero-ytan */
   var Lion = window.SolleLion;
+  var Commands = window.SolleCommands;
   var Lion3D = window.SolleLion3D;
   /* 3D-Solle (WebGL) om det går — annars 2D-lejonet som fallback.
      Reduced-motion ger alltid det lugna 2D-läget. */
@@ -145,7 +146,7 @@
 
   '<section class="card" id="solle-card">' +
     '<h2>Solle 🦁 ditt lilla solskenslejon</h2>' +
-    '<p>Ta hand om Solle så tar Solle hand om ditt humör. Allt sparas på den här enheten — och har du varit borta ett tag är det helt okej. Allt blir bra.</p>' +
+    '<p>Solle är pytteliten (1,5 cm), hypersöt och lever sitt eget liv längst ner på skärmen. Tryck på honom och be honom om saker — ”dansa”, ”peppa mig”, ”sätt timer på 5 minuter” — så utför han det. Allt sparas på den här enheten.</p>' +
     '<div class="speech" id="solle-say">Hej! Jag är Solle. ☀️</div>' +
     '<div class="solle-stage" id="solle-stage"><div class="hearts" id="hearts"></div><div id="solle-fig"></div></div>' +
     '<div class="playgrid">' +
@@ -156,7 +157,8 @@
       '<button class="care play" id="play-spin">Snurra 🌀</button>' +
       '<button class="care play" id="play-roll">Rulla 🤸</button>' +
     '</div>' +
-    '<p class="small" style="text-align:center">Solle springer också fritt längst ner på skärmen — tryck på honom för att klappa, dra och släpp för att se honom landa. 🎾</p>' +
+    '<p class="small" style="text-align:center">Pyttelilla Solle springer fritt längst ner på skärmen — tryck på honom för att be om något, dra och släpp för att se honom landa. 🎾</p>' +
+    '<button class="big" id="ask-open">💬 Be Solle om något</button>' +
     '<p style="text-align:center"><b id="solle-stage-label"></b> · <span id="solle-xp"></span> omsorgspoäng · ❤️ <span id="solle-days"></span> omsorgsdagar</p>' +
     '<div class="meters">' +
       meter('mattnad', '🍉 Mättnad') + meter('gladje', '💛 Glädje') +
@@ -563,6 +565,267 @@
   $('#grat-btn').onclick = saveGrat;
   $('#grat').addEventListener('keydown', function (e) { if (e.key === 'Enter') saveGrat(); });
 
+
+  /* ---------- Be Solle om saker (kommandon på svenska) ---------- */
+  var askPanel = document.createElement('div');
+  askPanel.className = 'ask-panel';
+  askPanel.hidden = true;
+  askPanel.innerHTML =
+    '<div class="ask-head"><b>Be Solle om något 🦁</b>' +
+    '<button class="ask-close" aria-label="Stäng">✕</button></div>' +
+    '<div class="ask-row"><input type="text" id="ask-input" maxlength="120" ' +
+    'placeholder="Skriv t.ex. dansa, peppa mig, öppna Spotify…" aria-label="Kommando till Solle">' +
+    '<button id="ask-mic" aria-label="Prata med Solle">🎤</button>' +
+    '<button id="ask-send">Be ➜</button></div>' +
+    '<div class="ask-chips"></div>' +
+    '<div class="ask-size"><span>Storlek:</span></div>' +
+    '<p class="small">Rösten lyssnar bara när du trycker på mikrofonen. ' +
+    'Kommandon bearbetas lokalt på din enhet.</p>';
+  document.body.appendChild(askPanel);
+  var askFab = document.createElement('button');
+  askFab.className = 'ask-fab';
+  askFab.textContent = '💬 Be Solle';
+  askFab.setAttribute('aria-label', 'Be Solle om något');
+  document.body.appendChild(askFab);
+
+  function openAskPanel() {
+    askPanel.hidden = false;
+    var input = askPanel.querySelector('#ask-input');
+    if (input) setTimeout(function () { input.focus(); }, 60);
+  }
+  function closeAskPanel() { askPanel.hidden = true; }
+  askFab.onclick = openAskPanel;
+  askPanel.querySelector('.ask-close').onclick = closeAskPanel;
+  var askOpenBtn = $('#ask-open');
+  if (askOpenBtn) askOpenBtn.onclick = openAskPanel;
+
+  var chipTexts = ['Dansa 💃', 'Hämta bollen 🎾', 'Peppa mig 💛', 'Göm dig 🙈',
+    'Sätt timer på 5 minuter ⏲️', 'Öppna Spotify 🎵', 'Sov 🌙', 'Vad är klockan ⏰'];
+  var chipsEl = askPanel.querySelector('.ask-chips');
+  chipTexts.forEach(function (label) {
+    var b = document.createElement('button');
+    b.className = 'ask-chip'; b.textContent = label;
+    b.onclick = function () {
+      closeAskPanel();
+      executeSolleCommand(label.replace(/[^\p{L}\p{N} ]/gu, '').trim());
+    };
+    chipsEl.appendChild(b);
+  });
+  var sizeEl = askPanel.querySelector('.ask-size');
+  (Commands ? Commands.SIZE_PRESETS : [1, 1.5, 2, 3]).forEach(function (cm) {
+    var b = document.createElement('button');
+    b.className = 'ask-chip';
+    b.textContent = String(cm).replace('.', ',') + ' cm';
+    b.onclick = function () { setSolleCm(cm); };
+    sizeEl.appendChild(b);
+  });
+  function setSolleCm(cm) {
+    solleCm = Math.max(0.8, Math.min(6, cm));
+    store.set('hm-solle-cm', solleCm);
+    if (window.__roamLion) {
+      window.__roamLion.size = roamSizeFor(solleCm);
+      Lion.spawnHearts(window.__roamLion, 6);
+      window.__roamLion.say = 'Nu är jag ' + String(solleCm).replace('.', ',') + ' cm! 🦁';
+      window.__roamLion.sayTimer = 3.5;
+    }
+    closeAskPanel();
+  }
+  askPanel.querySelector('#ask-send').onclick = function () {
+    var input = askPanel.querySelector('#ask-input');
+    var text = input.value.trim();
+    input.value = '';
+    closeAskPanel();
+    if (text) executeSolleCommand(text);
+  };
+  askPanel.querySelector('#ask-input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') askPanel.querySelector('#ask-send').click();
+  });
+  askPanel.querySelector('#ask-mic').onclick = function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { toast('Röst funkar inte i den här webbläsaren — skriv i stället 💛'); return; }
+    var rec = new SR();
+    rec.lang = 'sv-SE';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    toast('Solle lyssnar… 🎤');
+    rec.onresult = function (e) {
+      var text = e.results[0][0].transcript;
+      closeAskPanel();
+      executeSolleCommand(text);
+    };
+    rec.onerror = function () { toast('Solle hörde inte riktigt 🥺 Prova igen!'); };
+    rec.start();
+  };
+
+  function solleSay(text, secs) {
+    if (window.__roamLion) {
+      window.__roamLion.say = text;
+      window.__roamLion.sayTimer = secs || 5;
+    }
+    toast(text);
+  }
+  var pendingCallWeb = null;
+  function executeSolleCommand(raw) {
+    if (!Commands) return;
+    var r = Commands.parseCommand(raw);
+    var roam = window.__roamLion;
+    var stage = stageInst.lion;
+    store.set('hm-solle-last', Date.now());
+    switch (r.type) {
+      case 'behavior':
+        Lion.setBehavior(roam, r.behavior, r.dur);
+        Lion.setBehavior(stage, r.behavior, r.dur);
+        solleSay(r.say, 4);
+        break;
+      case 'jump':
+        Lion.startJump(roam, 1.15); Lion.startJump(stage, 1);
+        solleSay(r.say, 3);
+        break;
+      case 'ball':
+        Lion.throwBall(roam, window.innerWidth, roam.x + roam.dir * roam.size);
+        solleSay(r.say, 3.5);
+        break;
+      case 'butterfly':
+        Lion.summonButterfly(roam, window.innerWidth);
+        solleSay(r.say, 3.5);
+        break;
+      case 'hidePeek':
+        roam.peekSide = roam.x < window.innerWidth / 2 ? -1 : 1;
+        Lion.setBehavior(roam, 'peek', 6);
+        solleSay(r.say, 4);
+        break;
+      case 'climb':
+        roam.peekSide = roam.x < window.innerWidth / 2 ? -1 : 1;
+        Lion.setBehavior(roam, 'peek', 6);
+        solleSay('På webben kikar jag fram vid kanten — i Android-appen klättrar jag på riktigt! 🧗', 5);
+        break;
+      case 'come':
+        roam.targetX = window.innerWidth / 2;
+        Lion.setBehavior(roam, 'run', 6);
+        solleSay(r.say, 3.5);
+        break;
+      case 'sleep':
+        Lion.setBehavior(roam, 'sleep', 30);
+        Lion.setBehavior(stage, 'sleep', 30);
+        solleSay(r.say, 5);
+        break;
+      case 'wake':
+        Lion.setBehavior(roam, 'stretch', 3);
+        solleSay(r.say, 4);
+        break;
+      case 'care': {
+        var res = Core.solleAct(solle, r.action, todayStr(0));
+        solle = res.state;
+        renderSolle(r.say || res.say);
+        Lion.interact(roam, r.action);
+        Lion.interact(stage, r.action);
+        solleSay(r.say || res.say, 4.5);
+        break;
+      }
+      case 'pepp':
+        Lion.setBehavior(roam, r.behavior, 8);
+        Lion.spawnHearts(roam, 8);
+        solleSay(r.say, 7);
+        break;
+      case 'breathe':
+        Lion.setBehavior(roam, 'lie', 30);
+        solleSay(r.say, 9);
+        var bb = $('#breath-btn');
+        if (bb) bb.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        break;
+      case 'time': solleSay(Commands.timeSay(), 5); Lion.setBehavior(roam, 'sit', 4); break;
+      case 'date': solleSay(Commands.dateSay(), 5); Lion.setBehavior(roam, 'sit', 4); break;
+      case 'size': setSolleCm(r.cm); break;
+      case 'sizeDelta': setSolleCm(solleCm + r.cm); break;
+      case 'timer':
+        solleSay(r.say, 5);
+        Lion.setBehavior(roam, 'sit', 4);
+        setTimeout(function () {
+          Lion.startJump(roam, 1.2);
+          solleSay('Ding ding! Timern är klar! ⏲️🦁', 10);
+          if ('Notification' in window && Notification.permission === 'granted')
+            new Notification('Solle-timer 🦁', { body: 'Timern är klar!' });
+        }, r.seconds * 1000);
+        break;
+      case 'alarm': {
+        var now = new Date();
+        var target = new Date(now);
+        target.setHours(r.hour, r.minute, 0, 0);
+        if (target <= now) target.setDate(target.getDate() + 1);
+        solleSay(r.say + ' (i appen — håll den öppen)', 6);
+        setTimeout(function () {
+          Lion.setBehavior(roam, 'dance', 6);
+          solleSay('Vakna vakna! ☀️🦁', 12);
+        }, target - now);
+        break;
+      }
+      case 'reminder':
+      case 'reminderAt': {
+        var delay = r.type === 'reminder' ? r.seconds : (function () {
+          var n = new Date(), t = new Date(n);
+          t.setHours(r.hour, r.minute, 0, 0);
+          if (t <= n) t.setDate(t.getDate() + 1);
+          return Math.round((t - n) / 1000);
+        })();
+        solleSay(r.say, 5);
+        setTimeout(function () {
+          Lion.startJump(roam, 1.2);
+          solleSay('Påminnelse: ' + r.text + '! ⏰🦁', 12);
+          if ('Notification' in window && Notification.permission === 'granted')
+            new Notification('Solle påminner dig 🦁⏰', { body: r.text });
+        }, delay * 1000);
+        break;
+      }
+      case 'search':
+        solleSay(r.say, 4);
+        Lion.setBehavior(roam, 'run', 4);
+        setTimeout(function () {
+          window.open('https://www.google.com/search?q=' + encodeURIComponent(r.query), '_blank');
+        }, 700);
+        break;
+      case 'call':
+        pendingCallWeb = r.target;
+        Lion.setBehavior(roam, 'confused', 6);
+        solleSay(r.say + ' Tryck på Be Solle och skriv ”ja” för att bekräfta.', 8);
+        break;
+      case 'openApp':
+        solleSay(r.say, 4);
+        Lion.setBehavior(roam, 'run', 4);
+        setTimeout(function () {
+          if (r.url) window.open(r.url, '_blank');
+          else solleSay('I Android-appen öppnar jag ' + r.app + ' direkt — på webben kan jag inte det 🥺', 6);
+          Lion.setBehavior(roam, 'dance', 3);
+        }, 800);
+        break;
+      case 'openAppByName':
+        Lion.setBehavior(roam, 'confused', 3);
+        solleSay('I Android-appen letar jag upp ' + r.app + ' åt dig — på webben kan jag bara öppna länkar 🥺', 6);
+        break;
+      default:
+        if (/^(ja|ja tack|okej|ok)$/i.test(String(raw).trim()) && pendingCallWeb) {
+          var num = pendingCallWeb.replace(/[^0-9+]/g, '');
+          pendingCallWeb = null;
+          solleSay('Jag öppnar telefonen åt dig 📞', 4);
+          if (num.length >= 5) location.href = 'tel:' + num;
+          break;
+        }
+        Lion.setBehavior(roam, 'confused', 3);
+        solleSay(r.say + ' ' + (r.suggestions || []).join(' · '), 9);
+        break;
+    }
+    addScore(1);
+  }
+  window.__executeSolleCommand = executeSolleCommand;
+
+  /* Återkomst-hälsning efter frånvaro */
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && window.__roamLion) {
+      var last = store.get('hm-solle-last', null);
+      if (last) Lion.greetReturn(window.__roamLion, (Date.now() - last) / 60000);
+      store.set('hm-solle-last', Date.now());
+    }
+  });
+
   /* ---------- Solle springer fritt på skärmen ---------- */
   var roamCanvas = document.createElement('canvas');
   roamCanvas.className = 'roam-canvas';
@@ -572,7 +835,10 @@
   roamSpeech.className = 'roam-speech'; roamSpeech.style.display = 'none';
   document.body.appendChild(roamSpeech);
   var roamRenderer = undefined;
-  var roamSize = Math.max(118, Math.min(168, window.innerWidth * 0.34));
+  var solleCm = store.get('hm-solle-cm', Commands ? Commands.DEFAULT_CM : 1.5);
+  /* CSS-referens: 96 px/tum → 1,5 cm ≈ 57 px. På Android räknas exakt via xdpi. */
+  function roamSizeFor(cm) { return Commands ? Commands.cmToPx(cm, 96) : 57; }
+  var roamSize = roamSizeFor(solleCm);
   var roam = Lion.createLion({ x: window.innerWidth * 0.3, size: roamSize, seed: 31337, reduced: reduced });
   window.__roamLion = roam;
   Lion.setBehavior(roam, reduced ? 'sit' : 'run', 4);
@@ -582,7 +848,7 @@
   function roamGroundY() { return roamCanvas.clientHeight - 12; }
   function lionHit(cx, cy) {
     var gy = window.innerHeight - 12;
-    return Math.abs(cx - roam.x) < roam.size * 0.62 && cy > gy - roam.size * 1.05 && cy < gy + 16;
+    return Math.abs(cx - roam.x) < Math.max(30, roam.size * 0.62) && cy > gy - Math.max(56, roam.size * 1.05) && cy < gy + 16;
   }
   window.addEventListener('pointermove', function (e) {
     pointer.x = e.clientX; pointer.y = (window.innerHeight - 12) - e.clientY; pointer.active = true;
@@ -622,6 +888,7 @@
       roam.say = ['Purrr… 💛', 'Allt blir bra ☀️', 'Hehe, det kittlas! 🦁'][Math.floor(Math.random() * 3)];
       roam.sayTimer = 2.6;
       addScore(1);
+      openAskPanel();
     }
     dragState = null;
   }, { passive: true });
