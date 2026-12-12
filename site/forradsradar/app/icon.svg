@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0e3b2e"/>
+  <rect x="86" y="150" width="340" height="252" rx="26" fill="#e8dcc8"/>
+  <rect x="86" y="150" width="340" height="58" rx="26" fill="#dfcfae"/>
+  <rect x="228" y="150" width="56" height="252" fill="#fff4be" opacity="0.85"/>
+  <g transform="rotate(-4 256 300)">
+    <rect x="138" y="238" width="236" height="118" rx="14" fill="#fffdf6" stroke="#14201a" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="12 9"/>
+    <text x="256" y="302" font-family="monospace" font-size="72" font-weight="bold" fill="#14201a" text-anchor="middle">L-007</text>
+    <rect x="176" y="318" width="160" height="22" fill="#14201a" opacity="0.85"/>
+  </g>
+  <circle cx="396" cy="112" r="17" fill="#00c853"/>
+  <circle cx="396" cy="112" r="42" fill="none" stroke="#00c853" stroke-width="9" stroke-dasharray="14 12"/>
+  <circle cx="396" cy="112" r="70" fill="none" stroke="#8dffb0" stroke-width="7" opacity="0.65"/>
+  <path d="M396 112 L452 56" stroke="#00c853" stroke-width="13" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,1 @@
+{"background_color":"#e8dcc8","description":"Fota lådans innehåll, märk den med nummer/QR och sök saken — appen säger exakt vilken låda och var den står.","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"sv","name":"Förrådsradar","scope":"./","short_name":"Förrådsradar","start_url":"./","theme_color":"#0e3b2e"}
