@@ -353,7 +353,8 @@ window.FREELINE_PROJECTS = [
       "Stripe"
     ],
     "live": "https://freeline.se/offertpuls/",
-    "livePayments": true
+    "livePayments": true,
+    "noShot": true
   },
   {
     "id": "valpklocka",
@@ -375,7 +376,8 @@ window.FREELINE_PROJECTS = [
       "Stripe"
     ],
     "live": "https://freeline.se/valpklocka/",
-    "livePayments": true
+    "livePayments": true,
+    "noShot": true
   },
   {
     "id": "provperiodsraddaren",
@@ -397,7 +399,8 @@ window.FREELINE_PROJECTS = [
       "Stripe"
     ],
     "live": "https://freeline.se/provperiodsraddaren/",
-    "livePayments": true
+    "livePayments": true,
+    "noShot": true
   },
   {
     "id": "hakuna-matata",
@@ -419,7 +422,8 @@ window.FREELINE_PROJECTS = [
       "Stripe"
     ],
     "live": "https://freeline.se/hakuna-matata/",
-    "livePayments": true
+    "livePayments": true,
+    "noShot": true
   },
   {
     "id": "parkeringsvakt",
@@ -441,7 +445,8 @@ window.FREELINE_PROJECTS = [
       "Stripe"
     ],
     "live": "https://freeline.se/parkeringsvakt/",
-    "livePayments": true
+    "livePayments": true,
+    "noShot": true
   },
   {
     "id": "forradsradar",
@@ -463,7 +468,8 @@ window.FREELINE_PROJECTS = [
       "Stripe"
     ],
     "live": "https://freeline.se/forradsradar/",
-    "livePayments": true
+    "livePayments": true,
+    "noShot": true
   }
 ];
 
