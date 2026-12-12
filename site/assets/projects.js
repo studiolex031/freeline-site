@@ -444,3 +444,19 @@ window.FREELINE_PROJECTS = [
     "livePayments": true
   }
 ];
+
+window.FREELINE_CATEGORIES = {
+  all: 'Alla',
+  ai: 'AI & automation',
+  society: 'Samhälle & arbete',
+  safety: 'Säkerhet & beredskap',
+  data: 'Data & finans',
+  infra: 'Infrastruktur'
+};
+
+window.FREELINE_STATUS = {
+  live: 'I drift',
+  demo: 'Demo',
+  prototype: 'Prototyp',
+  pilot: 'Pilot'
+};
