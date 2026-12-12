@@ -8,6 +8,11 @@ require(path.join(site, 'assets', 'projects.js'));
 const { FREELINE_PROJECTS: projects, FREELINE_CATEGORIES: cats, FREELINE_STATUS: status } = window;
 const errors = [];
 const ids = new Set();
+// Screenshots verified on the live server but not yet committed (see server-shots.txt).
+const serverShots = new Set(
+  fs.readFileSync(path.join(__dirname, 'server-shots.txt'), 'utf8')
+    .split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'))
+);
 for (const p of projects) {
   if (ids.has(p.id)) errors.push(`duplicate id: ${p.id}`);
   ids.add(p.id);
@@ -16,7 +21,10 @@ for (const p of projects) {
   if (!status[p.status]) errors.push(`${p.id}: unknown status ${p.status}`);
   if (p.livePayments && !/^https:\/\//.test(p.live || '')) errors.push(`${p.id}: livePayments requires an https live URL`);
   if (!p.noShot) for (const s of ['d', 'm']) {
-    if (!fs.existsSync(path.join(site, 'assets', 'shots', `${p.id}-${s}.webp`))) errors.push(`${p.id}: missing shots/${p.id}-${s}.webp`);
+    const shot = `${p.id}-${s}.webp`;
+    if (!fs.existsSync(path.join(site, 'assets', 'shots', shot)) && !serverShots.has(shot)) {
+      errors.push(`${p.id}: missing shots/${shot}`);
+    }
   }
 }
 for (const f of ['index.html', 'assets/app.js', 'assets/style.css']) if (!fs.existsSync(path.join(site, f))) errors.push(`missing ${f}`);

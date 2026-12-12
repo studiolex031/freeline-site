@@ -1,0 +1,15 @@
+# Screenshots that exist on the live server (freeline.se/assets/shots/) but are not
+# yet committed to this repo. check.js accepts these so deploys of text files are
+# not blocked; the FTP deploy never deletes server files, so they stay live.
+# Verified against the live portfolio 2026-12-12. Commit the .webp files and
+# remove lines here when they are added to site/assets/shots/.
+verifieringsfliken-d.webp
+verifieringsfliken-m.webp
+leadradar-d.webp
+leadradar-m.webp
+bostadsradar-d.webp
+bostadsradar-m.webp
+esim-roest-d.webp
+esim-roest-m.webp
+wsl-bridge-d.webp
+wsl-bridge-m.webp
