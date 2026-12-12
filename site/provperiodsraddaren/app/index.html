@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Provperiodsräddaren — varning före debitering</title>
+<meta name="description" content="Lägg till gratisperioder och prenumerationer på sekunder. Provperiodsräddaren varnar 3 dagar före, 1 dag före och samma morgon — utan bankkoppling.">
+<meta name="theme-color" content="#071426">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --ink:#071426;--ink2:#0c2138;--ink3:#12304f;--paper:#fff7ea;--paper2:#ffefd6;
+  --red:#ff4a2d;--orange:#ff7a1a;--yellow:#ffc21c;--mint:#2ee6a8;--mint-d:#0a7a55;
+  --muted:#9db4cc;--line:rgba(255,247,234,.14);--radius:20px;
+  --font:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:
+  radial-gradient(900px 500px at 85% -10%,rgba(255,74,45,.28),transparent 60%),
+  radial-gradient(800px 520px at -10% 30%,rgba(46,230,168,.14),transparent 60%),
+  linear-gradient(180deg,#071426,#0a1d33 55%,#071426);
+  color:var(--paper);min-height:100vh}
+a{color:var(--mint)}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 90px}
+header.top{display:flex;align-items:center;gap:12px;padding:8px 0 18px}
+.logo{width:46px;height:46px;flex:0 0 auto}
+.brand{font-weight:900;letter-spacing:-.02em;font-size:1.15rem;line-height:1.05}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:.78rem;letter-spacing:.02em}
+.top .spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+  border-radius:999px;padding:7px 12px;font-size:.82rem;font-weight:700;color:var(--paper);
+  background:rgba(255,247,234,.06);cursor:pointer;font-family:inherit}
+.pill[aria-pressed="true"]{background:var(--yellow);color:#231600;border-color:var(--yellow)}
+.demo-banner{display:none;background:var(--yellow);color:#231600;border-radius:14px;
+  padding:12px 16px;font-weight:800;margin:0 0 16px}
+.demo-banner.on{display:block}
+.demo-banner span{font-weight:600}
+.alert{display:none;border-radius:16px;padding:16px 18px;margin:0 0 16px;font-weight:700;
+  background:linear-gradient(90deg,#ff4a2d,#ff7a1a);color:#fff;box-shadow:0 14px 34px rgba(255,74,45,.35)}
+.alert.on{display:block}
+.alert small{display:block;font-weight:600;opacity:.92;margin-top:3px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:16px}
+.next-card{background:linear-gradient(150deg,var(--ink3),var(--ink2));border:1px solid var(--line);
+  border-radius:26px;padding:24px;position:relative;overflow:hidden}
+.next-card::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;
+  border-radius:50%;border:34px solid rgba(255,74,45,.22)}
+.next-card .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;
+  font-weight:900;color:var(--orange)}
+.next-name{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;letter-spacing:-.03em;margin:6px 0 2px}
+.big-num{font-size:clamp(4.6rem,14vw,8.5rem);font-weight:900;line-height:.92;letter-spacing:-.05em;
+  font-variant-numeric:tabular-nums;margin:8px 0 0}
+.big-num small{font-size:1.05rem;letter-spacing:0;font-weight:800;color:var(--muted);margin-left:10px}
+.next-meta{color:var(--muted);font-weight:650;margin-top:10px}
+.next-meta b{color:var(--paper)}
+.status-dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:7px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:rgba(255,247,234,.06);border:1px solid var(--line);border-radius:20px;padding:18px}
+.stat .v{font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-weight:700;font-size:.85rem;margin-top:2px}
+.stat.saved{background:linear-gradient(150deg,rgba(46,230,168,.22),rgba(46,230,168,.06));border-color:rgba(46,230,168,.45)}
+.stat.saved .v{color:var(--mint)}
+h2.sec{font-size:1.35rem;font-weight:900;letter-spacing:-.02em;margin:30px 0 4px}
+.sec-sub{color:var(--muted);margin:0 0 14px;font-weight:600}
+.list{display:grid;gap:12px}
+.card{background:var(--paper);color:#14263d;border-radius:22px;padding:18px;
+  display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;
+  border-left:10px solid var(--mint);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.card.yellow{border-left-color:var(--yellow)}
+.card.red{border-left-color:var(--red)}
+.card .days{text-align:center;min-width:74px}
+.card .days .n{font-size:2.9rem;font-weight:900;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.card .days .u{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#5b6f86}
+.card.red .days .n{color:var(--red)} .card.yellow .days .n{color:#b97e00} .card.green .days .n{color:var(--mint-d)}
+.card h3{margin:0;font-size:1.12rem;letter-spacing:-.01em}
+.card .meta{color:#43597a;font-weight:650;font-size:.92rem;margin-top:3px}
+.card .note{color:#43597a;font-size:.9rem;margin-top:5px}
+.tag{display:inline-block;font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.07em;
+  padding:3px 8px;border-radius:999px;background:#ffe1d6;color:#a52a12;vertical-align:2px;margin-left:7px}
+.tag.sub{background:#dff7ec;color:var(--mint-d)}
+.card .amount{font-size:1.35rem;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.card .amount small{display:block;font-size:.78rem;color:#5b6f86;font-weight:700}
+.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #eadfc9;padding-top:13px}
+button{font-family:inherit;cursor:pointer}
+.btn{border:0;border-radius:999px;padding:11px 17px;font-weight:900;font-size:.92rem;
+  background:var(--ink);color:var(--paper);text-decoration:none;display:inline-block}
+.btn.mint{background:var(--mint);color:#04301f}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:#14263d;border:2px solid #d8c9a8}
+.btn.small{padding:8px 13px;font-size:.85rem}
+.btn:active{transform:translateY(1px)}
+.empty{border:2px dashed rgba(255,247,234,.3);border-radius:22px;padding:30px;text-align:center;color:var(--muted);font-weight:650}
+.panel{background:rgba(255,247,234,.06);border:1px solid var(--line);border-radius:26px;padding:22px;margin-top:16px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.quick button{border:1px solid var(--line);background:rgba(255,247,234,.07);color:var(--paper);
+  border-radius:999px;padding:9px 14px;font-weight:800;font-size:.88rem}
+.quick button:hover{border-color:var(--mint);color:var(--mint)}
+form.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{font-weight:800;font-size:.88rem;display:block}
+label span{display:block;margin-bottom:6px;color:var(--paper)}
+label small{color:var(--muted);font-weight:600}
+input,select,textarea{width:100%;border:2px solid rgba(255,247,234,.2);background:var(--ink2);
+  color:var(--paper);border-radius:13px;padding:12px 13px;font:inherit;font-weight:650}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(46,230,168,.5);border-color:var(--mint)}
+.full{grid-column:1/-1}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;border:2px solid rgba(255,247,234,.2);background:var(--ink2);color:var(--paper);
+  border-radius:13px;padding:12px;font-weight:900;min-width:130px}
+.seg button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.form-error{display:none;background:rgba(255,74,45,.18);border:1px solid var(--red);
+  border-radius:13px;padding:12px 14px;font-weight:750}
+.form-error.on{display:block}
+.settings-row{display:flex;flex-wrap:wrap;gap:16px;align-items:end}
+.check{display:flex;align-items:center;gap:9px;font-weight:800;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--mint)}
+.honest{color:var(--muted);font-weight:600;line-height:1.55}
+.honest b{color:var(--paper)}
+.saved-list{display:grid;gap:9px}
+.saved-row{display:flex;justify-content:space-between;gap:12px;background:rgba(46,230,168,.1);
+  border:1px solid rgba(46,230,168,.35);border-radius:15px;padding:13px 16px;font-weight:750}
+.saved-row b{color:var(--mint)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);transition:transform .25s;
+  background:var(--paper);color:#14263d;border-radius:999px;padding:12px 14px 12px 20px;
+  display:flex;gap:14px;align-items:center;font-weight:850;box-shadow:0 18px 44px rgba(0,0,0,.45);z-index:50;max-width:92vw}
+.toast.on{transform:translate(-50%,0)}
+.toast button{background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:8px 15px;font-weight:900}
+footer{margin-top:38px;color:var(--muted);font-weight:600;line-height:1.6;font-size:.92rem}
+.cta-band{margin-top:26px;background:linear-gradient(120deg,#ff4a2d,#ff7a1a);border-radius:26px;
+  padding:26px;color:#fff;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta-band h2{margin:0;font-size:1.5rem;letter-spacing:-.02em;max-width:560px}
+.cta-band p{margin:6px 0 0;font-weight:650;opacity:.95}
+.cta-band .btn{background:#fff;color:#a52a12;font-size:1.02rem;padding:15px 24px}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}
+  form.grid{grid-template-columns:1fr}
+  .card{grid-template-columns:auto 1fr}
+  .card .amount{grid-column:2;text-align:left}
+  .card .amount small{display:inline;margin-left:6px}
+  .brand{font-size:1.02rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img class="logo" src="icon.svg" alt="">
+    <div class="brand">Provperiodsräddaren<small>Varning före debitering — utan bankkoppling</small></div>
+    <div class="spacer"></div>
+    <button class="pill" id="demoToggle" aria-pressed="false" type="button">Demodata</button>
+    <a class="pill" href="../" style="text-decoration:none">Om appen</a>
+  </header>
+
+  <div class="demo-banner" id="demoBanner">EXEMPELDATA <span>— det här är låtsasposter så du ser hur appen känns. Stäng av Demodata för att lägga in dina egna; dina egna poster sparas undan och rörs inte.</span></div>
+  <div class="alert" id="alertBox" role="alert"></div>
+
+  <section class="hero" aria-label="Översikt">
+    <div class="next-card">
+      <div class="kicker">Nästa debitering</div>
+      <div class="next-name" id="nextName">Inget på gång</div>
+      <div class="big-num"><span id="nextNum">–</span><small id="nextUnit"></small></div>
+      <p class="next-meta" id="nextMeta">Lägg till din första provperiod nedan — det tar tio sekunder.</p>
+    </div>
+    <div class="stats">
+      <div class="stat saved"><div class="v" id="statSaved">0 kr</div><div class="l">Räddat per år genom avbrutna poster</div></div>
+      <div class="stat"><div class="v" id="statMonthly">0 kr</div><div class="l">Aktiv månadskostnad</div></div>
+      <div class="stat"><div class="v" id="statTrials">0</div><div class="l">Löpande provperioder</div></div>
+      <div class="stat"><div class="v" id="statRisk">0 kr</div><div class="l">Debiteras inom 30 dagar</div></div>
+    </div>
+  </section>
+
+  <h2 class="sec">På väg att debiteras</h2>
+  <p class="sec-sub">Sorterat på närmast debitering. Grön = lugnt, gul = snart, röd = avbryt i dag om du inte vill betala.</p>
+  <div class="list" id="list"></div>
+
+  <section class="panel" id="addPanel" aria-label="Lägg till">
+    <h2 class="sec" style="margin-top:0" id="formTitle">Lägg till på tio sekunder</h2>
+    <p class="sec-sub">Snabbval fyller i namn och ungefärligt belopp — justera fritt. Inget bankkonto, inga inloggningar.</p>
+    <div class="quick" id="quick"></div>
+    <form class="grid" id="addForm" novalidate>
+      <label><span>Namn</span><input id="fName" autocomplete="off" placeholder="T.ex. Netflix"></label>
+      <label><span>Belopp (kr)</span><input id="fAmount" inputmode="decimal" placeholder="149"></label>
+      <div class="full"><span style="font-weight:800;font-size:.88rem;display:block;margin-bottom:6px">Typ</span>
+        <div class="seg" id="typeSeg">
+          <button type="button" data-type="trial" aria-pressed="true">Gratisperiod som blir betald</button>
+          <button type="button" data-type="sub" aria-pressed="false">Prenumeration jag redan betalar</button>
+        </div>
+      </div>
+      <label><span>Debiteringsdatum</span><input id="fDate" type="date">
+        <small>Datumet pengarna dras om du inte avbryter.</small></label>
+      <div>
+        <span style="font-weight:800;font-size:.88rem;display:block;margin-bottom:6px">…eller räkna från i dag</span>
+        <div class="seg" id="lenSeg">
+          <button type="button" data-len="7">7 dagar</button>
+          <button type="button" data-len="14">14 dagar</button>
+          <button type="button" data-len="30">30 dagar</button>
+        </div>
+        <small style="color:var(--muted);font-weight:600">Startade gratisperioden i dag? Tryck på längden så sätter vi datumet.</small>
+      </div>
+      <label><span>Startdatum <small>(valfritt, för längd nedan)</small></span><input id="fStart" type="date"></label>
+      <label><span>Längd från startdatum</span>
+        <select id="fLength">
+          <option value="">— använd debiteringsdatumet ovan —</option>
+          <option value="7">7 dagar</option>
+          <option value="14">14 dagar</option>
+          <option value="30">30 dagar</option>
+          <option value="monthly">Månadsvis</option>
+          <option value="yearly">Årsvis</option>
+        </select></label>
+      <label><span>Period efteråt</span>
+        <select id="fPeriod"><option value="monthly">Månadsvis</option><option value="yearly">Årsvis</option></select></label>
+      <label><span>Kategori</span><select id="fCategory"></select></label>
+      <label class="full"><span>Länk till avbryt-sidan <small>(valfri — då får du en ”Avbryt här”-knapp)</small></span>
+        <input id="fCancelUrl" inputmode="url" placeholder="https://…"></label>
+      <label class="full"><span>Anteckning <small>(valfri)</small></span>
+        <input id="fNote" placeholder="T.ex. Testar för en serie, avbryt efteråt"></label>
+      <div class="form-error full" id="formError" role="alert"></div>
+      <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn mint" type="submit" id="submitBtn" style="font-size:1rem;padding:14px 26px">Bevaka den här</button>
+        <button class="btn ghost" type="button" id="cancelEdit" style="display:none;color:var(--paper);border-color:var(--line)">Avbryt redigering</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" aria-label="Varningar">
+    <h2 class="sec" style="margin-top:0">Varningar</h2>
+    <p class="sec-sub">Tre chanser att hinna avbryta. Välj vilka du vill ha och vilken tid på morgonen.</p>
+    <div class="settings-row">
+      <label class="check"><input type="checkbox" id="setWarn3"> 3 dagar före</label>
+      <label class="check"><input type="checkbox" id="setWarn1"> 1 dag före</label>
+      <label class="check"><input type="checkbox" id="setWarn0"> Samma morgon</label>
+      <label style="min-width:150px"><span>Klockan</span>
+        <select id="setHour"></select></label>
+      <button class="btn" type="button" id="notifBtn">Tillåt notiser</button>
+    </div>
+    <p class="honest" id="notifStatus"></p>
+    <p class="honest"><b>Ärligt om notiser:</b> det här är en webbapp (PWA). Notiser fungerar bara om du tillåter dem och webbläsaren stöder dem, och på iPhone krävs att appen är tillagd på hemskärmen. En stängd app kan inte alltid väcka sig själv i tid. Därför finns <b>”Lägg i kalendern”</b> på varje post — en .ics-fil med larm som fungerar även när appen är stängd. Det är den pålitligaste väckarklockan vi kan ge dig utan bankkoppling.</p>
+  </section>
+
+  <section aria-label="Räddat">
+    <h2 class="sec">Räddat hittills</h2>
+    <p class="sec-sub">Poster du avbröt i tid, räknat som vad de hade kostat per år.</p>
+    <div class="saved-list" id="savedList"></div>
+  </section>
+
+  <div class="cta-band">
+    <div>
+      <h2>Ja, det är en prenumeration som vaktar dina andra prenumerationer.</h2>
+      <p>Den kostar 29 kr/mån inkl. moms och ska rädda dig från den där på 149 kr du glömt. 14 dagar gratis utan kort, ingen bindningstid.</p>
+    </div>
+    <a class="btn" href="https://buy.stripe.com/9B64gy7fWb2X1QFfOUg7e0M">Starta 14 dagar gratis</a>
+  </div>
+
+  <footer>
+    <p><b style="color:var(--paper)">Ärlighetsnotis:</b> i den här versionen sparas allt lokalt i din webbläsare (localStorage) på den här enheten — ingen server, ingen synk, ingen bankkoppling. Appen avbryter inget åt dig; den varnar i tid så att du hinner själv. Rensar du webbläsardata försvinner posterna, så lägg gärna varningarna i kalendern också.</p>
+    <p>Provperiodsräddaren · 29 kr/mån inkl. moms · 14 dagar gratis utan kort · ingen bindningstid · Frågor: <a href="mailto:hej@freeline.se">hej@freeline.se</a></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast"><span id="toastText"></span><button type="button" id="undoBtn">Ångra</button></div>
+
+<script src="core.js"></script>
+<script>
+"use strict";
+var C = window.ProvCore;
+var KEY = "provperiodsraddaren_v1";
+var state = load();
+var editingId = null;
+var formType = "trial";
+var undoSnapshot = null;
+
+function freshState() {
+  var demo = C.demoData(new Date());
+  return { items: demo.items, saved: demo.saved, settings: C.defaultSettings(),
+    demo: true, own: null, notified: {} };
+}
+function load() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) return freshState();
+    var s = JSON.parse(raw);
+    if (!s || !Array.isArray(s.items)) return freshState();
+    s.settings = C.settingsWith(s.settings);
+    s.saved = Array.isArray(s.saved) ? s.saved : [];
+    s.notified = s.notified || {};
+    return s;
+  } catch (e) { return freshState(); }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+  });
+}
+function $(id) { return document.getElementById(id); }
+
+function snapshotForUndo(msg) {
+  undoSnapshot = JSON.stringify(state);
+  $("toastText").textContent = msg;
+  $("toast").classList.add("on");
+  clearTimeout(snapshotForUndo.t);
+  snapshotForUndo.t = setTimeout(function () { $("toast").classList.remove("on"); }, 9000);
+}
+$("undoBtn").addEventListener("click", function () {
+  if (!undoSnapshot) return;
+  state = JSON.parse(undoSnapshot);
+  undoSnapshot = null;
+  $("toast").classList.remove("on");
+  save(); render();
+});
+
+/* ---------- demo på/av (egen data sparas undan) ---------- */
+$("demoToggle").addEventListener("click", function () {
+  if (state.demo) {
+    var own = state.own || { items: [], saved: [] };
+    state.items = own.items; state.saved = own.saved; state.demo = false;
+  } else {
+    state.own = { items: state.items, saved: state.saved };
+    var demo = C.demoData(new Date());
+    state.items = demo.items; state.saved = demo.saved; state.demo = true;
+  }
+  editingId = null; save(); render();
+});
+
+/* ---------- formulär ---------- */
+C.QUICK_SERVICES.forEach(function (q) {
+  var b = document.createElement("button");
+  b.type = "button"; b.textContent = q.name + " · " + q.amount + " kr";
+  b.addEventListener("click", function () {
+    $("fName").value = q.name; $("fAmount").value = q.amount;
+    $("fCategory").value = q.category; $("fDate").focus();
+  });
+  $("quick").appendChild(b);
+});
+C.CATEGORIES.forEach(function (cat) {
+  var o = document.createElement("option"); o.value = cat; o.textContent = cat;
+  $("fCategory").appendChild(o);
+});
+for (var h = 5; h <= 12; h++) {
+  var oh = document.createElement("option"); oh.value = h;
+  oh.textContent = "kl. " + C.pad(h) + ":00"; $("setHour").appendChild(oh);
+}
+$("typeSeg").addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-type]"); if (!b) return;
+  formType = b.dataset.type; syncTypeSeg();
+});
+function syncTypeSeg() {
+  Array.prototype.forEach.call($("typeSeg").children, function (b) {
+    b.setAttribute("aria-pressed", b.dataset.type === formType ? "true" : "false");
+  });
+}
+$("lenSeg").addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-len]"); if (!b) return;
+  $("fDate").value = C.computeChargeDate(C.toISODate(new Date()), b.dataset.len);
+  $("fStart").value = ""; $("fLength").value = "";
+});
+$("fLength").addEventListener("change", function () {
+  if ($("fStart").value && $("fLength").value) {
+    $("fDate").value = C.computeChargeDate($("fStart").value, $("fLength").value) || "";
+  }
+});
+$("fStart").addEventListener("change", function () {
+  if ($("fStart").value && $("fLength").value) {
+    $("fDate").value = C.computeChargeDate($("fStart").value, $("fLength").value) || "";
+  }
+});
+$("cancelEdit").addEventListener("click", function () { resetForm(); });
+function resetForm() {
+  editingId = null; formType = "trial"; syncTypeSeg();
+  $("addForm").reset(); $("formTitle").textContent = "Lägg till på tio sekunder";
+  $("submitBtn").textContent = "Bevaka den här";
+  $("cancelEdit").style.display = "none"; $("formError").classList.remove("on");
+}
+$("addForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var raw = { name: $("fName").value.trim(), amount: $("fAmount").value,
+    chargeDate: $("fDate").value, cancelUrl: $("fCancelUrl").value.trim() };
+  var v = C.validateItem(raw);
+  if (!v.ok) {
+    $("formError").textContent = v.errors.join(" ");
+    $("formError").classList.add("on"); return;
+  }
+  if (state.demo) { /* egen post -> lämna demoläget, behåll egen data undan */
+    var own = state.own || { items: [], saved: [] };
+    state.items = own.items; state.saved = own.saved; state.demo = false;
+  }
+  var item = { id: editingId || "p" + Date.now().toString(36),
+    name: raw.name, amount: Math.round(v.amount), type: formType,
+    chargeDate: raw.chargeDate, period: $("fPeriod").value,
+    category: $("fCategory").value, cancelUrl: raw.cancelUrl,
+    note: $("fNote").value.trim(),
+    anchorDay: C.parseDate(raw.chargeDate).getDate(), snoozedUntil: null };
+  if (editingId) {
+    state.items = state.items.map(function (i) { return i.id === editingId ? item : i; });
+    snapshotForUndo(item.name + " uppdaterad.");
+  } else {
+    state.items.push(item);
+    snapshotForUndo(item.name + " bevakas — varning före " + C.formatDate(item.chargeDate) + ".");
+  }
+  resetForm(); save(); render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ---------- inställningar & notiser ---------- */
+function syncSettings() {
+  $("setWarn3").checked = !!state.settings.warn3;
+  $("setWarn1").checked = !!state.settings.warn1;
+  $("setWarn0").checked = !!state.settings.warn0;
+  $("setHour").value = state.settings.hour;
+}
+["setWarn3", "setWarn1", "setWarn0", "setHour"].forEach(function (id) {
+  $(id).addEventListener("change", function () {
+    state.settings = C.settingsWith({ warn3: $("setWarn3").checked,
+      warn1: $("setWarn1").checked, warn0: $("setWarn0").checked,
+      hour: parseInt($("setHour").value, 10) });
+    save(); render();
+  });
+});
+function notifText() {
+  if (!("Notification" in window)) return "Den här webbläsaren stöder inte notiser — använd kalender-varningarna (.ics) på varje post.";
+  if (Notification.permission === "granted") return "Notiser är tillåtna. Du får dem när appen är öppen eller nyligen använd — kalender-varningen är ändå din säkerhetslina.";
+  if (Notification.permission === "denied") return "Notiser är blockerade i webbläsaren. Du kan tillåta dem i webbläsarens inställningar, eller använda kalender-varningarna (.ics).";
+  return "Notiser är inte tillåtna än. Tryck på ”Tillåt notiser” om du vill ha dem — de skickas bara med ditt tillstånd.";
+}
+$("notifBtn").addEventListener("click", function () {
+  if (!("Notification" in window)) { $("notifStatus").textContent = notifText(); return; }
+  Notification.requestPermission().then(function () {
+    $("notifStatus").textContent = notifText(); checkWarnings(true);
+  });
+});
+function checkWarnings(force) {
+  var now = new Date();
+  var due = C.dueWarnings(state.items, now, state.settings, state.notified);
+  var box = $("alertBox");
+  if (!due.length) { box.classList.remove("on"); box.innerHTML = ""; return; }
+  var first = due[0];
+  box.innerHTML = "⚠ " + esc(first.item.name) + " debiteras " +
+    esc(C.countdownLabel(first.item, now).toLowerCase()) + " — " +
+    esc(C.formatKr(first.item.amount)) + "." +
+    "<small>" + esc(first.warning.label) + ". Avbryt i tid om du inte vill behålla den." +
+    (due.length > 1 ? " (" + due.length + " varningar just nu.)" : "") + "</small>";
+  box.classList.add("on");
+  if ("Notification" in window && Notification.permission === "granted") {
+    due.forEach(function (d) {
+      if (!state.notified[d.warning.key]) {
+        try {
+          new Notification("Provperiodsräddaren: " + d.item.name, {
+            body: d.item.name + " debiteras " + C.formatDate(d.item.chargeDate) +
+              " (" + C.formatKr(d.item.amount) + "). Avbryt i tid om du inte vill betala.",
+            icon: "icon.svg", tag: d.warning.key });
+        } catch (e) {}
+      }
+    });
+  }
+  due.forEach(function (d) { state.notified[d.warning.key] = now.toISOString(); });
+  save();
+}
+
+/* ---------- åtgärder på poster ---------- */
+function act(action, id) {
+  var item = state.items.filter(function (i) { return i.id === id; })[0];
+  if (!item) return;
+  if (action === "cancelled") {
+    snapshotForUndo("Räddat! " + item.name + " hade kostat " +
+      C.formatKr(C.yearlyValue(item.amount, item.period)) + "/år.");
+    state.saved.unshift(C.cancelEntry(item, new Date()));
+    state.items = state.items.filter(function (i) { return i.id !== id; });
+  } else if (action === "keep") {
+    var renewed = C.renewItem(item);
+    snapshotForUndo(item.name + " behålls — nästa debitering " + C.formatDate(renewed.chargeDate) + ".");
+    state.items = state.items.map(function (i) { return i.id === id ? renewed : i; });
+  } else if (action === "snooze") {
+    var until = new Date(); until.setDate(until.getDate() + 1); until.setHours(9, 0, 0, 0);
+    snapshotForUndo("Varningen för " + item.name + " snoozad till i morgon kl. 09:00.");
+    state.items = state.items.map(function (i) {
+      return i.id === id ? Object.assign({}, i, { snoozedUntil: until.toISOString() }) : i;
+    });
+  } else if (action === "delete") {
+    snapshotForUndo(item.name + " borttagen.");
+    state.items = state.items.filter(function (i) { return i.id !== id; });
+  } else if (action === "edit") {
+    editingId = id; formType = item.type; syncTypeSeg();
+    $("fName").value = item.name; $("fAmount").value = item.amount;
+    $("fDate").value = item.chargeDate; $("fPeriod").value = item.period;
+    $("fCategory").value = item.category || "Övrigt";
+    $("fCancelUrl").value = item.cancelUrl || ""; $("fNote").value = item.note || "";
+    $("formTitle").textContent = "Redigera " + item.name;
+    $("submitBtn").textContent = "Spara ändringar";
+    $("cancelEdit").style.display = "";
+    $("addPanel").scrollIntoView({ behavior: "smooth" });
+    return;
+  } else if (action === "ics") {
+    var now = new Date();
+    var ws = C.warningTimes(item, state.settings);
+    var upcoming = ws.filter(function (w) { return w.at > now; });
+    var chosen = upcoming.length ? upcoming : ws;
+    chosen.forEach(function (w, idx) {
+      setTimeout(function () {
+        var blob = new Blob([C.buildICS(item, w.at, now)], { type: "text/calendar" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "varning-" + item.name.toLowerCase().replace(/[^a-z0-9åäö]+/gi, "-") + "-" + w.kind + ".ics";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      }, idx * 350);
+    });
+    snapshotForUndo("Kalenderfiler för " + item.name + " nedladdade (" + chosen.length + " varningar).");
+    return;
+  }
+  save(); render();
+}
+$("list").addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-act]"); if (!b) return;
+  act(b.dataset.act, b.dataset.id);
+});
+
+/* ---------- rendering ---------- */
+function render() {
+  var now = new Date();
+  var st = C.stats(state.items, state.saved, now);
+  $("demoToggle").setAttribute("aria-pressed", state.demo ? "true" : "false");
+  $("demoBanner").classList.toggle("on", !!state.demo);
+  if (st.next) {
+    var big = C.bigCountdown(st.next, now);
+    var status = C.statusFor(C.calendarDaysLeft(st.next.chargeDate, now));
+    var color = status === "red" ? "var(--red)" : status === "yellow" ? "var(--yellow)" : "var(--mint)";
+    $("nextName").innerHTML = '<span class="status-dot" style="background:' + color + '"></span>' + esc(st.next.name);
+    $("nextNum").textContent = big.value;
+    $("nextUnit").textContent = big.unit;
+    $("nextMeta").innerHTML = "<b>" + esc(C.formatKr(st.next.amount)) + "</b> dras <b>" +
+      esc(C.formatDate(st.next.chargeDate)) + "</b> om du inte avbryter. " +
+      esc(C.countdownLabel(st.next, now)) + ".";
+  } else {
+    $("nextName").textContent = "Inget på gång";
+    $("nextNum").textContent = "✓"; $("nextUnit").textContent = "lugnt";
+    $("nextMeta").textContent = "Inga bevakade debiteringar. Lägg till nästa gratisperiod innan den glöms.";
+  }
+  $("statSaved").textContent = C.formatKr(st.savedYearly) + "/år";
+  $("statMonthly").textContent = C.formatKr(st.monthlyCost) + "/mån";
+  $("statTrials").textContent = st.trials;
+  $("statRisk").textContent = C.formatKr(st.atRisk30);
+
+  var sorted = C.sortByCharge(state.items);
+  if (!sorted.length) {
+    $("list").innerHTML = '<div class="empty">Inga poster än.<br>Lägg till den gratisperiod du just startade — framtida du tackar dig.</div>';
+  } else {
+    $("list").innerHTML = sorted.map(function (item) {
+      var d = C.calendarDaysLeft(item.chargeDate, now);
+      var status = C.statusFor(d);
+      var big = C.bigCountdown(item, now);
+      var nw = C.nextWarning(item, now, state.settings);
+      var snoozed = item.snoozedUntil && new Date(item.snoozedUntil) > now;
+      return '<article class="card ' + status + '">' +
+        '<div class="days"><div class="n">' + esc(big.value) + '</div><div class="u">' + esc(big.unit) + '</div></div>' +
+        '<div><h3>' + esc(item.name) +
+          '<span class="tag' + (item.type === "sub" ? " sub" : "") + '">' +
+          (item.type === "trial" ? "Gratisperiod" : "Prenumeration") + '</span></h3>' +
+          '<div class="meta">' + esc(C.countdownLabel(item, now)) + ' · ' + esc(C.formatDate(item.chargeDate)) +
+          ' · ' + esc(item.category || "Övrigt") + '</div>' +
+          (nw ? '<div class="meta">Nästa varning: ' + esc(nw.label.toLowerCase()) + ' kl. ' + C.pad(state.settings.hour) + ':00</div>' : '') +
+          (snoozed ? '<div class="meta">Varning snoozad till i morgon kl. 09:00</div>' : '') +
+          (item.note ? '<div class="note">' + esc(item.note) + '</div>' : '') +
+        '</div>' +
+        '<div class="amount">' + esc(C.formatKr(item.amount)) +
+          '<small>' + (item.period === "yearly" ? "per år" : "per månad") + '</small></div>' +
+        '<div class="actions">' +
+          (item.cancelUrl ? '<a class="btn red small" href="' + esc(item.cancelUrl) + '" target="_blank" rel="noopener">Avbryt här</a>' : '') +
+          '<button class="btn mint small" data-act="cancelled" data-id="' + esc(item.id) + '">Jag avbröt den</button>' +
+          '<button class="btn small" data-act="keep" data-id="' + esc(item.id) + '">Behåller den</button>' +
+          '<button class="btn ghost small" data-act="ics" data-id="' + esc(item.id) + '">Lägg i kalendern (.ics)</button>' +
+          '<button class="btn ghost small" data-act="snooze" data-id="' + esc(item.id) + '">Snooze</button>' +
+          '<button class="btn ghost small" data-act="edit" data-id="' + esc(item.id) + '">Redigera</button>' +
+          '<button class="btn ghost small" data-act="delete" data-id="' + esc(item.id) + '">Ta bort</button>' +
+        '</div></article>';
+    }).join("");
+  }
+  $("savedList").innerHTML = state.saved.length ? state.saved.map(function (s) {
+    return '<div class="saved-row"><span>✓ ' + esc(s.name) + ' <small style="color:var(--muted)">avbruten ' +
+      esc(C.formatDate(s.date)) + '</small></span><b>' + esc(C.formatKr(s.yearly)) + '/år räddat</b></div>';
+  }).join("") : '<div class="empty">Inget räddat än — första avbrutna gratisperioden dyker upp här.</div>';
+  syncSettings();
+  $("notifStatus").textContent = notifText();
+  checkWarnings();
+}
+
+save(); render();
+setInterval(render, 60000);
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function () {});
+}
+</script>
+</body>
+</html>
