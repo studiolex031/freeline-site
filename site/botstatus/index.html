@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likvidationsbot — status</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#070812; --card:rgba(255,255,255,.055); --border:rgba(255,255,255,.13);
+    --text:#f2f4ff; --muted:#a7add6; --cyan:#22d3ee; --violet:#a78bfa;
+    --lime:#a3e635; --pink:#f472b6; --red:#fb7185; --amber:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
+    background:
+      radial-gradient(700px 420px at 8% -5%, rgba(34,211,238,.22), transparent 60%),
+      radial-gradient(700px 460px at 95% 0%, rgba(167,139,250,.24), transparent 60%),
+      radial-gradient(600px 420px at 50% 110%, rgba(244,114,182,.14), transparent 60%),
+      var(--bg);
+    min-height:100vh;padding:18px 14px 40px}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-size:1.55rem;margin:.2rem 0 .1rem;letter-spacing:.2px}
+  h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:16px 18px;margin:12px 0;backdrop-filter:blur(10px);
+    box-shadow:0 10px 34px rgba(0,0,0,.35)}
+  .card h2{margin:0 0 10px;font-size:1.02rem;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+  .statusline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.15rem;font-weight:650}
+  .dot{width:13px;height:13px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+  .dot.off{background:var(--red);box-shadow:0 0 12px var(--red)}
+  .dot.stale{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+  .age{color:var(--muted);font-size:.9rem;font-weight:400}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .proto h3{margin:0 0 8px;font-size:1.05rem}
+  .proto .row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:.94rem}
+  .proto .row span:first-child{color:var(--muted)}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:.96rem;flex-wrap:wrap}
+  .kv span:first-child{color:var(--muted)}
+  a{color:var(--cyan);text-decoration:none;word-break:break-all}
+  a:hover{text-decoration:underline}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+  .term{background:rgba(2,4,14,.82);border:1px solid var(--border);border-radius:14px;
+    padding:12px 14px;height:340px;overflow-y:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.78rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .term .t{color:#7c86b8}
+  .tag{font-weight:700}
+  .tag.POLL{color:var(--cyan)} .tag.SWEEP{color:var(--violet)}
+  .tag.SKIP{color:#8b93bd} .tag.KANDIDAT{color:var(--lime)}
+  .tag.FEL{color:var(--red)} .tag.INFO{color:var(--pink)}
+  .jobbig{font-size:1.08rem;line-height:1.5}
+  .jobbig b{color:var(--lime)}
+  .err{color:var(--amber)}
+  footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:20px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Likvidationsbot <span class="grad">status</span></h1>
+  <div class="sub">Småpositionsjakt på Base — Morpho · Aave · Moonwell · Compound III. Uppdateras automatiskt var 5:e minut.</div>
+
+  <div class="card">
+    <div class="statusline"><span class="dot" id="dot"></span><span id="botstatus">Laddar…</span>
+      <span class="age" id="age"></span></div>
+    <div class="kv"><span>Senaste poll</span><span id="lastpoll">–</span></div>
+    <div class="kv"><span>Läge</span><span id="mode">–</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Jobbet just nu</h2>
+    <div class="jobbig" id="job">Laddar…</div>
+  </div>
+
+  <div class="grid" id="protos"></div>
+
+  <div class="card">
+    <h2>Pengar</h2>
+    <div class="kv"><span>Burner-saldo (gas)</span><span id="burner">–</span></div>
+    <div class="kv"><span>Total egen kostnad hittills</span><span id="cost">–</span></div>
+    <div class="kv"><span>Vinst hittills</span><span id="profit">–</span></div>
+    <div class="kv"><span>Likvidationer / försök</span><span id="attempts">–</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Terminal — bot.log</h2>
+    <div class="term" id="term">Laddar…</div>
+  </div>
+
+  <div class="card">
+    <h2>Adresser (Basescan)</h2>
+    <div id="addrs"></div>
+  </div>
+
+  <footer id="foot">Read-only statussida. Inga nycklar, ingen styrning — bara insyn.</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n, d=0) => n == null || isNaN(n) ? '–' : Number(n).toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const time = iso => iso ? new Date(iso).toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '–';
+
+function ageText(iso){
+  if(!iso) return '';
+  const s = Math.max(0, Math.round((Date.now() - new Date(iso)) / 1000));
+  if(s < 90) return `data för ${s} s sedan`;
+  const m = Math.round(s/60);
+  if(m < 90) return `data för ${m} min sedan`;
+  return `data för ${Math.round(m/60)} tim sedan`;
+}
+
+function protoCard(name, rows){
+  return `<div class="card proto"><h3>${esc(name)}</h3>` +
+    rows.map(r => `<div class="row"><span>${esc(r[0])}</span><span>${r[1]}</span></div>`).join('') + `</div>`;
+}
+
+async function load(){
+  let d;
+  try{
+    const r = await fetch('status.json?t=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    d = await r.json();
+  }catch(e){
+    $('botstatus').innerHTML = '<span class="err">Ingen data ännu — första uppdateringen har inte landat.</span>';
+    $('dot').className = 'dot stale';
+    return;
+  }
+  const ageS = (Date.now() - new Date(d.generatedAt)) / 1000;
+  const running = d.bot && d.bot.running;
+  $('dot').className = 'dot' + (!running ? ' off' : ageS > 900 ? ' stale' : '');
+  $('botstatus').textContent = running ? 'Boten kör' : 'Boten står stilla';
+  $('age').textContent = '· ' + ageText(d.generatedAt) + ' (uppdaterad ' + time(d.generatedAt) + ')';
+  $('lastpoll').textContent = d.bot.lastPollAt ? time(d.bot.lastPollAt) + ' (' + ageText(d.bot.lastPollAt) + ')' : '–';
+  $('mode').textContent = d.bot.mode || '–';
+
+  const j = d.job || {};
+  $('job').innerHTML = esc(j.summary || '–') +
+    (j.nearest ? `<br>Närmaste: <b>${esc(j.nearest)}</b>` : '') +
+    (j.latestEvent ? `<br>Senaste händelse: ${esc(j.latestEvent)}` : '') +
+    (j.nextTrigger ? `<br>Nästa trigger: ${esc(j.nextTrigger)}` : '');
+
+  const p = d.protocols || {};
+  let html = '';
+  if(p.morpho) html += protoCard('Morpho', [
+    ['Relevanta positioner', fmt(p.morpho.relevant)],
+    ['Närmaste HF', p.morpho.nearestHf != null ? fmt(p.morpho.nearestHf,4) + (p.morpho.nearestCollateral ? ' ('+esc(p.morpho.nearestCollateral)+')' : '') : '–'],
+    ['Kandidater', fmt(p.morpho.candidates)],
+  ]);
+  if(p.aave) html += protoCard('Aave', [
+    ['Spårade låntagare', fmt(p.aave.tracked)],
+    ['Nära likvidation', fmt(p.aave.near)],
+    ['Närmaste HF', p.aave.nearestHf != null ? fmt(p.aave.nearestHf,4) : '–'],
+    ['Kandidater', fmt(p.aave.candidates)],
+  ]);
+  if(p.moonwell) html += protoCard('Moonwell', [
+    ['Spårade låntagare', fmt(p.moonwell.tracked)],
+    ['Nära likvidation', fmt(p.moonwell.near)],
+    ['Kandidater (mest illikvid skuld)', fmt(p.moonwell.candidates)],
+  ]);
+  if(p.compound) html += protoCard('Compound III', [
+    ['Spårade låntagare', fmt(p.compound.tracked)],
+    ['Med skuld', fmt(p.compound.withDebt)],
+    ['Nära likvidation', fmt(p.compound.near)],
+    ['Närmaste ratio', p.compound.nearestRatio != null ? fmt(p.compound.nearestRatio,4) : '–'],
+    ['Likviderbara', fmt(p.compound.liquidatable)],
+  ]);
+  $('protos').innerHTML = html;
+
+  const m = d.money || {};
+  $('burner').textContent = m.burnerEth != null
+    ? fmt(m.burnerEth,6) + ' ETH' + (m.burnerUsd != null ? ' (≈ ' + fmt(m.burnerUsd,2) + ' USD)' : '') : '–';
+  $('cost').textContent = m.costUsd != null ? fmt(m.costUsd,2) + ' USD' : '–';
+  $('profit').textContent = m.profitUsd != null ? fmt(m.profitUsd,2) + ' USD' : '–';
+  $('attempts').textContent = fmt(m.liquidations) + ' / ' + fmt(m.attempts);
+
+  const term = $('term');
+  term.innerHTML = (d.terminal || []).map(l =>
+    `<span class="t">${esc(l.time)}</span> <span class="tag ${esc(l.tag)}">${esc(l.tag)}</span> ${esc(l.text)}`
+  ).join('\n') || 'Inga loggrader ännu.';
+  term.scrollTop = term.scrollHeight;
+
+  $('addrs').innerHTML = (d.addresses || []).map(a =>
+    `<div class="kv"><span>${esc(a.label)}</span><a class="mono" href="https://basescan.org/address/${esc(a.address)}" target="_blank" rel="noopener">${esc(a.address)}</a></div>`
+  ).join('');
+}
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
