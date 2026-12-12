@@ -1,0 +1,14 @@
+{
+  "name": "Hakuna Matata — Allt blir bra",
+  "short_name": "Hakuna Matata",
+  "description": "Wellbeing-app med Solle: pepp, solkedjor, andning och ambientmusik.",
+  "lang": "sv",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#7c3aed",
+  "theme_color": "#7c3aed",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
