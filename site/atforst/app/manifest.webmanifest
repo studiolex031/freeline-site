@@ -1,0 +1,14 @@
+{
+  "name": "ÄtFörst – ät maten innan den går ut",
+  "short_name": "ÄtFörst",
+  "description": "Sorterar kylen efter vad som måste ätas först och varnar i tid.",
+  "lang": "sv",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#fff8ec",
+  "theme_color": "#0b3d2e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
