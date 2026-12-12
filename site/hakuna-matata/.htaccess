@@ -1,0 +1,7 @@
+# Solle-APK: servera som riktig Android-installationsfil så telefonen
+# känner igen den och öppnar Paketinstalleraren direkt.
+AddType application/vnd.android.package-archive .apk
+<Files "solle-husdjur.apk">
+  Header set Content-Disposition "attachment; filename=solle-husdjur.apk"
+  Header set Cache-Control "no-cache"
+</Files>

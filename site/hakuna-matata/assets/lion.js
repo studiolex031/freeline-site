@@ -46,7 +46,8 @@
   }
 
   var BEHAVIORS = ['idle', 'sit', 'lie', 'stretch', 'wash', 'walk', 'trot', 'run',
-    'jump', 'dance', 'sleep', 'yawn', 'roar', 'sniff', 'chaseBall', 'chaseButterfly', 'turn'];
+    'jump', 'dance', 'sleep', 'yawn', 'roar', 'sniff', 'chaseBall', 'chaseButterfly', 'turn',
+    'spin', 'roll', 'sneeze', 'beg'];
   var POSES = {
     stand:  { bodyY: 58, pitch: 0,     headX: 60, headY: -80, headPitch: 0,    legMode: 'stand',  eye: 1,   mouth: 0,   puff: 1,    tailUp: 0.4 },
     sit:    { bodyY: 46, pitch: -0.34, headX: 44, headY: -88, headPitch: 0.06, legMode: 'sit',    eye: 1,   mouth: 0,   puff: 1,    tailUp: 0.1 },
@@ -59,7 +60,11 @@
     yawn:   { bodyY: 52, pitch: -0.12, headX: 54, headY: -78, headPitch: -0.25, legMode: 'sit',   eye: 0.1, mouth: 0.9, puff: 1.05, tailUp: 0.2 },
     sniff:  { bodyY: 54, pitch: 0.14,  headX: 66, headY: -52, headPitch: 0.5,  legMode: 'gait',   eye: 0.9, mouth: 0.1, puff: 0.98, tailUp: 0.5 },
     eat:    { bodyY: 52, pitch: 0.10,  headX: 64, headY: -48, headPitch: 0.55, legMode: 'stand',  eye: 0.6, mouth: 0.4, puff: 1,    tailUp: 0.45 },
-    drag:   { bodyY: 56, pitch: 0.05,  headX: 56, headY: -80, headPitch: -0.05, legMode: 'dangle', eye: 1.15, mouth: 0.35, puff: 1.12, tailUp: -0.4 }
+    drag:   { bodyY: 56, pitch: 0.05,  headX: 56, headY: -80, headPitch: -0.05, legMode: 'dangle', eye: 1.15, mouth: 0.35, puff: 1.12, tailUp: -0.4 },
+    spin:   { bodyY: 58, pitch: 0,     headX: 58, headY: -82, headPitch: 0,    legMode: 'stand',  eye: 0.7,  mouth: 0.55, puff: 1.14, tailUp: 0.9 },
+    roll:   { bodyY: 30, pitch: 0,     headX: 52, headY: -52, headPitch: 0.25, legMode: 'lie',    eye: 0.35, mouth: 0.6,  puff: 1.05, tailUp: 0.6 },
+    sneeze: { bodyY: 54, pitch: 0.06,  headX: 60, headY: -76, headPitch: 0.3,  legMode: 'stand',  eye: 0.05, mouth: 0.85, puff: 1.18, tailUp: 0.7 },
+    beg:    { bodyY: 48, pitch: -0.42, headX: 42, headY: -94, headPitch: -0.18, legMode: 'sit',   eye: 1.3,  mouth: 0.12, puff: 1.02, tailUp: 0.3 }
   };
   function poseFor(behavior) {
     switch (behavior) {
@@ -74,6 +79,10 @@
       case 'sniff': return POSES.sniff;
       case 'eat': return POSES.eat;
       case 'drag': case 'fall': return POSES.drag;
+      case 'spin': return POSES.spin;
+      case 'roll': return POSES.roll;
+      case 'sneeze': return POSES.sneeze;
+      case 'beg': return POSES.beg;
       default: return POSES.stand;
     }
   }
@@ -136,10 +145,12 @@
     if (m.renlighet < 28 && r < 0.35) return 'wash';
     var happy = m.gladje >= 65 && m.energi >= 45;
     var table = happy
-      ? [['run', 0.20], ['trot', 0.16], ['jump', 0.12], ['dance', 0.10], ['chaseButterfly', 0.10],
-         ['walk', 0.10], ['idle', 0.07], ['sit', 0.05], ['stretch', 0.04], ['roar', 0.03], ['wash', 0.03]]
-      : [['walk', 0.20], ['idle', 0.16], ['sit', 0.14], ['trot', 0.12], ['lie', 0.10],
-         ['wash', 0.08], ['stretch', 0.07], ['yawn', 0.05], ['sniff', 0.04], ['jump', 0.04]];
+      ? [['run', 0.17], ['trot', 0.14], ['jump', 0.10], ['dance', 0.09], ['chaseButterfly', 0.09],
+         ['spin', 0.08], ['roll', 0.07], ['walk', 0.08], ['idle', 0.05], ['beg', 0.05],
+         ['sit', 0.03], ['stretch', 0.02], ['roar', 0.02], ['sneeze', 0.01]]
+      : [['walk', 0.18], ['idle', 0.14], ['sit', 0.12], ['trot', 0.11], ['lie', 0.09],
+         ['wash', 0.07], ['stretch', 0.06], ['yawn', 0.05], ['beg', 0.06], ['sniff', 0.04],
+         ['jump', 0.03], ['roll', 0.03], ['sneeze', 0.02]];
     var acc = 0;
     for (var i = 0; i < table.length; i++) { acc += table[i][1]; if (r <= acc) return table[i][0]; }
     return 'idle';
@@ -150,6 +161,10 @@
       case 'lie': return 5 + rnd() * 5;
       case 'sit': case 'wash': return 3.5 + rnd() * 3;
       case 'stretch': case 'yawn': case 'roar': return 1.8 + rnd() * 0.8;
+      case 'spin': return 2.2 + rnd() * 0.8;
+      case 'roll': return 3 + rnd() * 1.4;
+      case 'sneeze': return 1.1;
+      case 'beg': return 3.4 + rnd() * 1.6;
       case 'dance': return 3.2 + rnd() * 1.6;
       case 'jump': return 0.85;
       case 'chaseButterfly': return 7 + rnd() * 4;
@@ -218,6 +233,15 @@
       case 'sov': setBehavior(lion, 'sleep', 10); break;
       case 'ryt': setBehavior(lion, 'roar', 2); break;
       case 'hoppa': startJump(lion, 1); break;
+      case 'snurra': setBehavior(lion, 'spin', 2.6); spawnHearts(lion, 4); break;
+      case 'rulla': setBehavior(lion, 'roll', 3.6); spawnHearts(lion, 5); break;
+      case 'nysa': setBehavior(lion, 'sneeze', 1.1);
+        for (var j = 0; j < 12; j++)
+          lion.dust.push({ x: 66 + lion.rnd() * 16, y: -72 + (lion.rnd() - 0.5) * 22,
+            vx: lion.dir * (50 + lion.rnd() * 80), vy: -14 - lion.rnd() * 30,
+            t: 0, life: 0.8, s: 4 + lion.rnd() * 5, c: '#bae6fd' });
+        break;
+      case 'tigga': setBehavior(lion, 'beg', 4); break;
     }
   }
   function startJump(lion, power) {
@@ -439,6 +463,19 @@
       lion.zzz.push({ x: 58, y: -58, vx: 9, vy: -17, t: 0, life: 2.4, s: 13 + lion.rnd() * 9 });
     stepParticles(lion.zzz, dt);
     if (lion.roarRing > 0) { lion.roarRing += dt * 1.5; if (lion.roarRing > 1) lion.roarRing = 0; }
+    if (lion.behavior === 'sneeze' && lion.tState > 0.42 && !lion._sneezed) {
+      lion._sneezed = true; lion.squashVel -= 2.6;
+      for (var si = 0; si < 14; si++)
+        lion.dust.push({ x: 68 + lion.rnd() * 14, y: -74 + (lion.rnd() - 0.5) * 24,
+          vx: lion.dir * (60 + lion.rnd() * 90), vy: -10 - lion.rnd() * 34,
+          t: 0, life: 0.85, s: 4 + lion.rnd() * 5, c: '#bae6fd' });
+      lion.say = 'Atjoo! 🤧'; lion.sayTimer = 2;
+    }
+    if (lion.behavior !== 'sneeze') lion._sneezed = false;
+    if (lion.behavior === 'beg' && lion.tState < dt * 1.5) {
+      lion.say = ['Snälla? 🥺', 'Bara en liten klapp? 💛', 'Titta på mig! 🦁'][Math.floor(lion.rnd() * 3)];
+      lion.sayTimer = 3;
+    }
     if (lion.sayTimer > 0) { lion.sayTimer -= dt; if (lion.sayTimer <= 0) lion.say = null; }
     return lion;
   }
