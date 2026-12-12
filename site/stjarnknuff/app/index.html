@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StjärnKnuff — appen</title>
+<meta name="description" content="Be alla kunder om ärliga Google-omdömen: QR-kort till disken, färdiga SMS/mejl-mallar, påminnelser och statistik. 49 kr/mån inkl. moms, 14 dagar gratis utan kort.">
+<meta name="theme-color" content="#070b24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+  gtag('event', 'app_open', {product: 'StjärnKnuff'});
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
+    if (a) gtag('event', 'stripe_click', {product: 'StjärnKnuff', link_url: a.href});
+  });
+</script>
+<style>
+  :root{--bg:#070b24;--bg2:#0d1338;--ink:#f4f1e6;--muted:#b9bce0;--gold:#ffc94d;--gold2:#ff9d2e;
+    --card:rgba(255,255,255,.06);--line:rgba(255,201,77,.3);--radius:18px;--ok:#5eead4;--bad:#fda4af}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.5;
+    background:radial-gradient(900px 500px at 85% -10%,#2a2f6e 0%,transparent 60%),
+               linear-gradient(180deg,var(--bg),var(--bg2) 70%,#090e2c);min-height:100vh}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 90px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px 0 6px;gap:10px;flex-wrap:wrap}
+  .logo{font-weight:900;font-size:1.3rem;color:var(--ink);text-decoration:none}
+  .logo .st{color:var(--gold);text-shadow:0 0 14px rgba(255,201,77,.9)}
+  a{color:var(--gold)}
+  .small{font-size:.87rem;color:var(--muted)}
+  .btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00;font-weight:800;
+    text-decoration:none;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;font-size:.98rem;
+    box-shadow:0 8px 26px rgba(255,157,46,.3);transition:transform .15s}
+  .btn:hover{transform:translateY(-1px)} .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  .btn.mini{padding:8px 14px;font-size:.88rem}
+  .btn.danger{background:transparent;color:var(--bad);border:1px solid rgba(253,164,175,.4);box-shadow:none}
+  .demo-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:rgba(255,201,77,.1);border:1px dashed var(--line);border-radius:var(--radius);padding:12px 16px;margin:12px 0}
+  .demo-bar.on{background:rgba(255,201,77,.2)}
+  nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+  nav.tabs button{flex:0 0 auto;background:var(--card);color:var(--muted);border:1px solid rgba(255,255,255,.14);
+    border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:.94rem}
+  nav.tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00;border-color:transparent}
+  nav.tabs button .pill{background:#241a00;color:var(--gold);border-radius:999px;padding:0 8px;margin-left:6px;font-size:.8rem}
+  section.panel{display:none;padding:16px 0}
+  section.panel.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .glass{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+  h2{margin:4px 0 8px;font-size:1.45rem} h3{margin:0 0 6px}
+  label{display:block;font-weight:700;margin:14px 0 6px}
+  input[type=text],input[type=url],input[type=tel],input[type=email],textarea,select{
+    width:100%;padding:13px 14px;border-radius:13px;border:1px solid rgba(255,255,255,.2);
+    background:rgba(0,0,0,.32);color:var(--ink);font-size:1rem;font-family:inherit}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+  textarea{min-height:120px;resize:vertical}
+  .err{color:var(--bad);font-weight:700;margin-top:8px;display:none}
+  .okmsg{color:var(--ok);font-weight:700;margin-top:8px;display:none}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 10px;text-align:center}
+  .stat .v{font-size:2rem;font-weight:900;color:var(--gold);line-height:1.1}
+  .stat .k{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .req{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;
+    background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+  .req .meta{color:var(--muted);font-size:.88rem}
+  .req .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:800;letter-spacing:.04em}
+  .tag.wait{background:rgba(255,201,77,.18);color:var(--gold)}
+  .tag.done{background:rgba(94,234,212,.16);color:var(--ok)}
+  .tag.due{background:rgba(253,164,175,.16);color:var(--bad)}
+  .empty{color:var(--muted);text-align:center;padding:26px 10px}
+  .empty .big{font-size:2.2rem;color:var(--gold);display:block;text-shadow:0 0 18px rgba(255,201,77,.7)}
+  /* QR-kort / affisch */
+  .print-area{display:grid;gap:18px;justify-items:center}
+  .desk-card{background:linear-gradient(160deg,#121a4d,#0a0f33);border:2px solid var(--gold);border-radius:22px;
+    padding:26px 22px;text-align:center;width:min(380px,100%);color:var(--ink);
+    box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .poster{background:linear-gradient(160deg,#121a4d,#0a0f33);border:3px solid var(--gold);border-radius:26px;
+    padding:40px 30px;text-align:center;width:min(520px,100%);color:var(--ink)}
+  .desk-card .dc-stars,.poster .dc-stars{color:var(--gold);letter-spacing:.22em;text-shadow:0 0 16px rgba(255,201,77,.85)}
+  .desk-card .dc-stars{font-size:1.5rem}.poster .dc-stars{font-size:2.3rem}
+  .desk-card h3{font-size:1.5rem;margin:8px 0 2px;word-break:break-word}
+  .poster h3{font-size:2.2rem;margin:10px 0 4px;word-break:break-word}
+  .desk-card p,.poster p{color:var(--muted)}
+  .qr-box{background:#fff;border-radius:14px;padding:12px;display:inline-block;line-height:0}
+  .qr-box svg{max-width:100%;height:auto}
+  .scan{font-weight:800;margin-top:14px}
+  .calc label output{float:right;color:var(--gold);font-size:1.2rem;font-weight:900}
+  input[type=range]{width:100%;accent-color:var(--gold);height:34px;cursor:pointer}
+  .calc-big{font-size:3.4rem;font-weight:900;color:var(--gold);text-align:center;line-height:1.05;
+    text-shadow:0 0 28px rgba(255,201,77,.45)}
+  #undoBar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:18px;z-index:30;
+    background:#141b3d;border:1px solid var(--line);border-radius:999px;padding:10px 10px 10px 20px;
+    display:flex;gap:14px;align-items:center;transition:transform .3s;box-shadow:0 18px 44px rgba(0,0,0,.55);max-width:94vw}
+  #undoBar.show{transform:translate(-50%,0)}
+  footer{color:var(--muted);font-size:.88rem;padding:24px 0 0;border-top:1px solid rgba(255,255,255,.1)}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  /* utskrift: bara valt kort/affisch */
+  @media print{
+    body{background:#fff}
+    header,nav.tabs,.demo-bar,footer,#undoBar,.no-print{display:none!important}
+    section.panel{display:none!important}
+    section.panel.printing{display:block!important;padding:0}
+    .glass{border:0;background:#fff;padding:0}
+    .desk-card,.poster{box-shadow:none;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .wrap{padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="../"><span class="st">★</span> StjärnKnuff</a>
+    <a class="btn mini" href="https://buy.stripe.com/5kQ7sK57O4Ezanb1Y4g7e0S">14 dagar gratis</a>
+  </header>
+  <p class="small" style="margin:2px 0 0">Be <strong>alla</strong> kunder om ärliga omdömen — utan belöning,
+    utan filtrering. 49 kr/mån inkl. moms efter provperioden, ingen bindningstid.</p>
+
+  <div class="demo-bar" id="demoBar">
+    <span id="demoText"><strong>Demodata är av.</strong> Slå på för att se hur appen känns med ett exempelföretag.</span>
+    <button class="btn ghost mini" id="demoToggle" type="button">Visa demodata</button>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Appens delar">
+    <button role="tab" data-tab="oversikt" aria-selected="true" type="button">★ Översikt</button>
+    <button role="tab" data-tab="skicka" aria-selected="false" type="button">Skicka förfrågan</button>
+    <button role="tab" data-tab="paminn" aria-selected="false" type="button">Att påminna<span class="pill" id="duePill" hidden>0</span></button>
+    <button role="tab" data-tab="qr" aria-selected="false" type="button">QR-kort</button>
+    <button role="tab" data-tab="kalkylator" aria-selected="false" type="button">Kalkylator</button>
+    <button role="tab" data-tab="profil" aria-selected="false" type="button">Profil</button>
+  </nav>
+
+  <!-- ÖVERSIKT -->
+  <section class="panel active" id="panel-oversikt">
+    <h2 id="helloTitle">Översikt</h2>
+    <div class="stats">
+      <div class="stat"><div class="v" id="stSent">0</div><div class="k">Förfrågningar</div></div>
+      <div class="stat"><div class="v" id="stReminders">0</div><div class="k">Påminnelser</div></div>
+      <div class="stat"><div class="v" id="stResponded">0</div><div class="k">Svar</div></div>
+      <div class="stat"><div class="v" id="stRate">–</div><div class="k">Svarsfrekvens</div></div>
+    </div>
+    <div class="glass" style="margin-top:16px">
+      <h3>Så funkar det</h3>
+      <p class="small" style="margin:6px 0 0">1. Fyll i företagsprofilen med din Google-omdömeslänk.
+        2. Skriv ut QR-kortet till disken. 3. Skicka mallen direkt efter varje jobb — till alla kunder.
+        Efter 3 dagar påminner appen dig om dem som inte svarat. Appen skickar aldrig själv;
+        ett tryck öppnar SMS/mejl förifyllt och du trycker på skicka.</p>
+    </div>
+    <h3 style="margin-top:20px">Senaste förfrågningar</h3>
+    <div id="recentList"></div>
+  </section>
+
+  <!-- SKICKA -->
+  <section class="panel" id="panel-skicka">
+    <h2>Skicka förfrågan</h2>
+    <p class="small">Be alla kunder, direkt efter jobbet. Mallen är ärlig: ingen belöning,
+      ingen uppmaning om ett visst betyg.</p>
+    <div class="glass">
+      <label for="custName">Kundens namn</label>
+      <input type="text" id="custName" placeholder="T.ex. Anna Andersson" autocomplete="name">
+      <label for="custContact">Telefon eller mejl</label>
+      <input type="text" id="custContact" placeholder="070-123 45 67 eller anna@exempel.se" autocomplete="tel">
+      <label for="channel">Kanal</label>
+      <select id="channel">
+        <option value="sms">SMS (kort mall)</option>
+        <option value="mejl">Mejl (längre mall)</option>
+      </select>
+      <label for="msgPreview">Meddelande (redigera gärna)</label>
+      <textarea id="msgPreview"></textarea>
+      <p class="err" id="sendErr"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <a class="btn" id="sendBtn" href="#">Öppna SMS förifyllt ★</a>
+        <button class="btn ghost" id="logOnlyBtn" type="button">Logga som skickat utan att öppna</button>
+      </div>
+      <p class="small">När du trycker loggas förfrågan med dagens datum, så att appen kan
+        påminna dig om 3 dagar om kunden inte svarat.</p>
+    </div>
+    <h3>Alla förfrågningar</h3>
+    <div id="allList"></div>
+  </section>
+
+  <!-- PÅMINN -->
+  <section class="panel" id="panel-paminn">
+    <h2>Att påminna</h2>
+    <p class="small">Förfrågningar som är äldre än 3 dagar utan markerat svar.
+      En vänlig påminnelse räcker — tjata inte, och påminn alla på samma sätt.</p>
+    <div id="dueList"></div>
+  </section>
+
+  <!-- QR -->
+  <section class="panel" id="panel-qr">
+    <h2 class="no-print">QR-kort &amp; affisch</h2>
+    <p class="small no-print">QR-koden genereras lokalt i appen och pekar på din Google-omdömeslänk
+      från profilen. Skriv ut diskkortet eller A4-affischen och ställ där kunderna ser den.</p>
+    <p class="err" id="qrErr"></p>
+    <div class="print-area">
+      <div class="desk-card" id="deskCard">
+        <div class="dc-stars" aria-hidden="true">★ ★ ★ ★ ★</div>
+        <h3 class="cardCompany">Ditt företag</h3>
+        <p>Berätta hur vi gjorde ifrån oss</p>
+        <div class="qr-box cardQr"></div>
+        <div class="scan">Skanna med mobilkameran ★</div>
+        <p class="small">Ditt ärliga omdöme hjälper oss att bli bättre.</p>
+      </div>
+      <button class="btn no-print" id="printCardBtn" type="button">Skriv ut diskkortet</button>
+      <div class="poster" id="poster">
+        <div class="dc-stars" aria-hidden="true">★ ★ ★ ★ ★</div>
+        <h3 class="cardCompany">Ditt företag</h3>
+        <p style="font-size:1.25rem">Berätta hur vi gjorde ifrån oss</p>
+        <div class="qr-box cardQr"></div>
+        <div class="scan" style="font-size:1.2rem">Skanna med mobilkameran ★</div>
+        <p>Ditt ärliga omdöme hjälper oss att bli bättre<br>och hjälper andra att välja rätt.</p>
+      </div>
+      <button class="btn ghost no-print" id="printPosterBtn" type="button">Skriv ut A4-affischen</button>
+    </div>
+  </section>
+
+  <!-- KALKYLATOR -->
+  <section class="panel" id="panel-kalkylator">
+    <h2>Betygskalkylator</h2>
+    <p class="small">Hur många nya 5-stjärniga omdömen krävs för att nå målet? Riktig matte,
+      ärliga svar — även när målet är omöjligt.</p>
+    <div class="glass calc">
+      <label for="curAvg">Ditt betyg idag <output id="curAvgOut">4,1</output></label>
+      <input type="range" id="curAvg" min="1" max="5" step="0.1" value="4.1">
+      <label for="curCount">Antal omdömen idag <output id="curCountOut">23</output></label>
+      <input type="range" id="curCount" min="0" max="300" step="1" value="23">
+      <label for="target">Målbetyg <output id="targetOut">4,8</output></label>
+      <input type="range" id="target" min="3" max="5" step="0.1" value="4.8">
+      <div class="calc-big" id="calcBig">81</div>
+      <p id="calcText" style="text-align:center;font-weight:700;margin:6px 0 2px"></p>
+      <p class="small" id="calcNote" style="text-align:center"></p>
+    </div>
+  </section>
+
+  <!-- PROFIL -->
+  <section class="panel" id="panel-profil">
+    <h2>Företagsprofil</h2>
+    <div class="glass">
+      <label for="company">Företagsnamn</label>
+      <input type="text" id="company" placeholder="T.ex. Lindqvist Rör &amp; Värme" autocomplete="organization">
+      <label for="reviewUrl">Google-omdömeslänk</label>
+      <input type="url" id="reviewUrl" placeholder="https://g.page/r/…/review" autocomplete="url">
+      <p class="small">Hittas i Google Företagsprofil under ”Be om omdömen”. Den korta g.page-länken
+        funkar bäst i QR-koden. Appen kontrollerar att länken ser giltig ut, men kan inte verifiera
+        att den går till just ditt företag — testa den själv innan du skriver ut.</p>
+      <p class="err" id="profileErr"></p>
+      <p class="okmsg" id="profileOk">Sparat ★ Nu kan du göra QR-kort och skicka mallar.</p>
+      <button class="btn" id="saveProfile" type="button" style="margin-top:14px">Spara profil</button>
+    </div>
+    <div class="glass">
+      <h3>Ärligt &amp; lagligt</h3>
+      <p class="small" style="margin:6px 0 0">StjärnKnuff ber <strong>alla</strong> kunder om ärliga omdömen.
+        Den filtrerar aldrig bort missnöjda (review gating strider mot Googles policy) och erbjuder
+        aldrig belöning för omdömen. Data sparas lokalt på den här enheten (localStorage) — ingen
+        molnsynk ännu, så rensar du webbläsaren försvinner den. Appen fungerar offline efter första
+        laddningen och garanterar inga omdömen eller betyg.</p>
+      <p style="margin:16px 0 0"><a class="btn" href="https://buy.stripe.com/5kQ7sK57O4Ezanb1Y4g7e0S">Starta 14 dagar gratis — 49 kr/mån inkl. moms</a></p>
+      <p class="small">14 dagar gratis utan kort · paus om betalmetod saknas · ingen bindningstid ·
+        Kontakt: <a href="mailto:hej@freeline.se">hej@freeline.se</a></p>
+    </div>
+  </section>
+
+  <footer>
+    ★ StjärnKnuff — en FreeLine-app. Data sparas lokalt på enheten, ingen molnsynk ännu.
+    Appen skickar aldrig SMS/mejl själv och garanterar inga omdömen eller betyg.
+  </footer>
+</div>
+
+<div id="undoBar" role="status">
+  <span id="undoText">Borttaget.</span>
+  <button class="btn mini" id="undoBtn" type="button">Ångra</button>
+</div>
+
+<script src="core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.StjarnknuffCore;
+  var LS_OWN = 'stjarnknuff-v1-own';
+  var LS_DEMO = 'stjarnknuff-v1-demo-on';
+
+  var state = { profile: { company: '', reviewUrl: '' }, requests: [] };
+  var demoOn = false;
+  var undoSnapshot = null, undoTimer = null;
+
+  function loadOwn() {
+    try {
+      var raw = localStorage.getItem(LS_OWN);
+      if (raw) { var p = JSON.parse(raw); if (p && p.profile && p.requests) return p; }
+    } catch (e) { /* trasig lagring -> börja om */ }
+    return { profile: { company: '', reviewUrl: '' }, requests: [] };
+  }
+  function saveOwn() {
+    if (demoOn) return; /* demodata skriver aldrig över egen data */
+    try { localStorage.setItem(LS_OWN, JSON.stringify(state)); } catch (e) { /* fullt/blockerat */ }
+  }
+
+  /* ---------- flikar ---------- */
+  var tabs = document.querySelectorAll('nav.tabs button');
+  function showTab(name) {
+    tabs.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'); });
+    document.querySelectorAll('section.panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + name);
+    });
+    if (name === 'qr') renderQr();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabs.forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab); }); });
+
+  /* ---------- rendering ---------- */
+  function fmtDate(ts) {
+    return new Date(ts).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' });
+  }
+  function statusTag(r, now) {
+    if (r.respondedAt) return '<span class="tag done">Svar mottaget ★</span>';
+    if (C.isDueForReminder(r, now)) return '<span class="tag due">Dags att påminna</span>';
+    return '<span class="tag wait">Väntar</span>';
+  }
+  function reqHtml(r, now, withRemind) {
+    var days = C.daysAgo(r.sentAt, now);
+    var meta = (r.channel === 'mejl' ? 'Mejl' : 'SMS') + ' · skickad ' + fmtDate(r.sentAt) +
+      (days != null ? ' (' + (days === 0 ? 'idag' : days + ' dgr sedan') + ')' : '') +
+      (r.remindedAt ? ' · påmind ' + fmtDate(r.remindedAt) : '') +
+      (r.respondedAt ? ' · svar ' + fmtDate(r.respondedAt) : '');
+    var actions = '';
+    if (withRemind && !r.respondedAt) {
+      actions += '<a class="btn mini" data-remind="' + r.id + '" href="' + remindHref(r) + '">Öppna påminnelse</a>';
+    }
+    if (!r.respondedAt) actions += '<button class="btn ghost mini" data-respond="' + r.id + '" type="button">Markera svar</button>';
+    else actions += '<button class="btn ghost mini" data-unrespond="' + r.id + '" type="button">Ångra svar</button>';
+    actions += '<button class="btn danger mini" data-delete="' + r.id + '" type="button">Ta bort</button>';
+    return '<div class="req"><div><strong>' + C.escapeHtml(r.name || 'Kund') + '</strong> ' + statusTag(r, now) +
+      '<div class="meta">' + C.escapeHtml(r.contact || '') + '<br>' + meta + '</div></div>' +
+      '<div class="actions">' + actions + '</div></div>';
+  }
+  function remindHref(r) {
+    var body = C.reminderTemplate(r.name, state.profile.company, state.profile.reviewUrl);
+    if (r.channel === 'mejl' || C.looksLikeEmail(r.contact)) {
+      var mail = C.emailTemplate(r.name, state.profile.company, state.profile.reviewUrl);
+      return C.mailtoHref(r.contact, 'En liten påminnelse', body);
+      void mail;
+    }
+    return C.smsHref(r.contact, body);
+  }
+
+  function render() {
+    var now = Date.now();
+    var st = C.stats(state.requests);
+    document.getElementById('stSent').textContent = st.sent;
+    document.getElementById('stReminders').textContent = st.reminders;
+    document.getElementById('stResponded').textContent = st.responded;
+    document.getElementById('stRate').textContent =
+      st.responseRate == null ? '–' : Math.round(st.responseRate * 100) + ' %';
+    document.getElementById('helloTitle').textContent =
+      state.profile.company ? 'Översikt — ' + state.profile.company : 'Översikt';
+
+    var sorted = state.requests.slice().sort(function (a, b) { return b.sentAt - a.sentAt; });
+    var recent = sorted.slice(0, 5);
+    document.getElementById('recentList').innerHTML = recent.length
+      ? recent.map(function (r) { return reqHtml(r, now, false); }).join('')
+      : '<div class="empty"><span class="big">★</span>Inga förfrågningar ännu.<br>Skicka din första direkt efter nästa jobb.</div>';
+    document.getElementById('allList').innerHTML = sorted.length
+      ? sorted.map(function (r) { return reqHtml(r, now, false); }).join('')
+      : '<div class="empty"><span class="big">★</span>Inget loggat ännu.</div>';
+
+    var due = C.dueForReminder(state.requests, now);
+    document.getElementById('dueList').innerHTML = due.length
+      ? due.map(function (r) { return reqHtml(r, now, true); }).join('')
+      : '<div class="empty"><span class="big">★</span>Ingen att påminna just nu.<br>Förfrågningar äldre än 3 dagar utan svar dyker upp här.</div>';
+    var pill = document.getElementById('duePill');
+    pill.hidden = due.length === 0;
+    pill.textContent = due.length;
+
+    document.getElementById('company').value = state.profile.company || '';
+    document.getElementById('reviewUrl').value = state.profile.reviewUrl || '';
+    updatePreview();
+    renderQr();
+  }
+
+  /* ---------- QR ---------- */
+  function renderQr() {
+    var company = state.profile.company || 'Ditt företag';
+    document.querySelectorAll('.cardCompany').forEach(function (el) { el.textContent = company; });
+    var err = document.getElementById('qrErr');
+    var url = (state.profile.reviewUrl || '').trim();
+    var boxes = document.querySelectorAll('.cardQr');
+    if (!url) {
+      err.textContent = 'Lägg in din Google-omdömeslänk under Profil först — då genereras QR-koden här.';
+      err.style.display = 'block';
+      boxes.forEach(function (b) { b.innerHTML = '<div style="color:#141b3d;padding:34px 18px;font-weight:700">QR-kod<br>kommer här ★</div>'; });
+      return;
+    }
+    try {
+      var svg = C.qrSvg(url, 5);
+      err.style.display = 'none';
+      boxes.forEach(function (b) { b.innerHTML = svg; });
+    } catch (e) {
+      err.textContent = 'Länken är för lång för den inbyggda QR-generatorn. Använd den korta g.page-länken från Google Företagsprofil i stället.';
+      err.style.display = 'block';
+      boxes.forEach(function (b) { b.innerHTML = '<div style="color:#141b3d;padding:34px 18px;font-weight:700">För lång länk</div>'; });
+    }
+  }
+  function printOnly(cardId) {
+    var panel = document.getElementById('panel-qr');
+    var card = document.getElementById('deskCard'), poster = document.getElementById('poster');
+    panel.classList.add('printing');
+    card.style.display = cardId === 'deskCard' ? '' : 'none';
+    poster.style.display = cardId === 'poster' ? '' : 'none';
+    window.print();
+    setTimeout(function () {
+      panel.classList.remove('printing');
+      card.style.display = ''; poster.style.display = '';
+    }, 300);
+  }
+  document.getElementById('printCardBtn').addEventListener('click', function () { printOnly('deskCard'); });
+  document.getElementById('printPosterBtn').addEventListener('click', function () { printOnly('poster'); });
+
+  /* ---------- profil ---------- */
+  document.getElementById('saveProfile').addEventListener('click', function () {
+    var company = document.getElementById('company').value.trim();
+    var url = document.getElementById('reviewUrl').value.trim();
+    var err = document.getElementById('profileErr'), ok = document.getElementById('profileOk');
+    err.style.display = 'none'; ok.style.display = 'none';
+    if (!company) { err.textContent = 'Skriv ditt företagsnamn.'; err.style.display = 'block'; return; }
+    var v = C.validateReviewUrl(url);
+    if (!v.ok) { err.textContent = v.error; err.style.display = 'block'; return; }
+    state.profile = { company: company, reviewUrl: v.url };
+    saveOwn(); render();
+    ok.style.display = 'block';
+  });
+
+  /* ---------- skicka ---------- */
+  var custName = document.getElementById('custName'),
+      custContact = document.getElementById('custContact'),
+      channel = document.getElementById('channel'),
+      preview = document.getElementById('msgPreview'),
+      sendBtn = document.getElementById('sendBtn'),
+      sendErr = document.getElementById('sendErr');
+  var previewEdited = false;
+  preview.addEventListener('input', function () { previewEdited = true; refreshSendHref(); });
+  custContact.addEventListener('input', function () {
+    if (C.looksLikeEmail(custContact.value)) channel.value = 'mejl';
+    else if (C.looksLikePhone(custContact.value)) channel.value = 'sms';
+    updatePreview();
+  });
+  [custName, channel].forEach(function (el) {
+    el.addEventListener('input', function () { previewEdited = false; updatePreview(); });
+    el.addEventListener('change', function () { previewEdited = false; updatePreview(); });
+  });
+  function currentMessage() {
+    if (channel.value === 'mejl') {
+      var m = C.emailTemplate(custName.value, state.profile.company, state.profile.reviewUrl);
+      return { subject: m.subject, body: previewEdited ? preview.value : m.body };
+    }
+    return { subject: '', body: previewEdited ? preview.value :
+      C.smsTemplate(custName.value, state.profile.company, state.profile.reviewUrl) };
+  }
+  function updatePreview() {
+    if (!previewEdited) {
+      preview.value = channel.value === 'mejl'
+        ? C.emailTemplate(custName.value, state.profile.company, state.profile.reviewUrl).body
+        : C.smsTemplate(custName.value, state.profile.company, state.profile.reviewUrl);
+    }
+    refreshSendHref();
+  }
+  function refreshSendHref() {
+    var msg = currentMessage();
+    sendBtn.textContent = channel.value === 'mejl' ? 'Öppna mejl förifyllt ★' : 'Öppna SMS förifyllt ★';
+    sendBtn.href = channel.value === 'mejl'
+      ? C.mailtoHref(custContact.value, msg.subject, msg.body)
+      : C.smsHref(custContact.value, msg.body);
+  }
+  function validateSend() {
+    sendErr.style.display = 'none';
+    if (!state.profile.company || !state.profile.reviewUrl) {
+      sendErr.textContent = 'Fyll i företagsprofilen först (fliken Profil) — mallen behöver ditt företagsnamn och din omdömeslänk.';
+      sendErr.style.display = 'block'; return false;
+    }
+    if (!custContact.value.trim()) {
+      sendErr.textContent = 'Skriv kundens telefonnummer eller mejladress.';
+      sendErr.style.display = 'block'; return false;
+    }
+    if (channel.value === 'mejl' && !C.looksLikeEmail(custContact.value)) {
+      sendErr.textContent = 'Det ser inte ut som en mejladress. Kontrollera eller byt kanal till SMS.';
+      sendErr.style.display = 'block'; return false;
+    }
+    if (channel.value === 'sms' && !C.looksLikePhone(custContact.value)) {
+      sendErr.textContent = 'Det ser inte ut som ett telefonnummer. Kontrollera eller byt kanal till mejl.';
+      sendErr.style.display = 'block'; return false;
+    }
+    return true;
+  }
+  function logRequest() {
+    state.requests.push({
+      id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      name: custName.value.trim() || 'Kund',
+      contact: custContact.value.trim(),
+      channel: channel.value,
+      sentAt: Date.now(), remindedAt: null, respondedAt: null
+    });
+    saveOwn();
+    custName.value = ''; custContact.value = ''; previewEdited = false;
+    render();
+  }
+  sendBtn.addEventListener('click', function (e) {
+    if (!validateSend()) { e.preventDefault(); return; }
+    refreshSendHref();
+    logRequest();
+  });
+  document.getElementById('logOnlyBtn').addEventListener('click', function () {
+    if (validateSend()) logRequest();
+  });
+
+  /* ---------- åtgärder i listor (svar / påminnelse / ta bort + ångra) ---------- */
+  function showUndo(text) {
+    var bar = document.getElementById('undoBar');
+    document.getElementById('undoText').textContent = text;
+    bar.classList.add('show');
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(function () { bar.classList.remove('show'); undoSnapshot = null; }, 8000);
+  }
+  document.getElementById('undoBtn').addEventListener('click', function () {
+    if (undoSnapshot) { state.requests = undoSnapshot; undoSnapshot = null; saveOwn(); render(); }
+    document.getElementById('undoBar').classList.remove('show');
+  });
+  document.addEventListener('click', function (e) {
+    var respond = e.target.closest('[data-respond]');
+    var unrespond = e.target.closest('[data-unrespond]');
+    var del = e.target.closest('[data-delete]');
+    var remind = e.target.closest('[data-remind]');
+    function find(id) { return state.requests.filter(function (r) { return r.id === id; })[0]; }
+    if (respond) { var r1 = find(respond.dataset.respond); if (r1) { r1.respondedAt = Date.now(); saveOwn(); render(); } }
+    if (unrespond) { var r2 = find(unrespond.dataset.unrespond); if (r2) { r2.respondedAt = null; saveOwn(); render(); } }
+    if (remind) { var r3 = find(remind.dataset.remind); if (r3) { r3.remindedAt = Date.now(); saveOwn(); setTimeout(render, 50); } }
+    if (del) {
+      undoSnapshot = state.requests.slice();
+      state.requests = state.requests.filter(function (r) { return r.id !== del.dataset.delete; });
+      saveOwn(); render();
+      showUndo('Förfrågan borttagen.');
+    }
+  });
+
+  /* ---------- kalkylator ---------- */
+  var curAvg = document.getElementById('curAvg'), curCount = document.getElementById('curCount'),
+      target = document.getElementById('target');
+  function calc() {
+    var A = parseFloat(curAvg.value), N = parseInt(curCount.value, 10), T = parseFloat(target.value);
+    document.getElementById('curAvgOut').textContent = C.fmt(A);
+    document.getElementById('curCountOut').textContent = N;
+    document.getElementById('targetOut').textContent = C.fmt(T);
+    var r = C.neededReviews(A, N, T);
+    document.getElementById('calcBig').textContent = r.possible ? r.needed : '∞';
+    document.getElementById('calcText').textContent = !r.possible
+      ? 'omöjligt mål — men 4,9 är inom räckhåll'
+      : r.needed === 0 ? 'du är redan framme ★'
+      : (r.needed === 1 ? 'nytt 5-stjärnigt omdöme' : 'nya 5-stjärniga omdömen') + ' för att nå ' + C.fmt(T);
+    document.getElementById('calcNote').textContent = r.note;
+  }
+  [curAvg, curCount, target].forEach(function (el) { el.addEventListener('input', calc); });
+  calc();
+
+  /* ---------- demodata ---------- */
+  var demoBar = document.getElementById('demoBar'), demoText = document.getElementById('demoText'),
+      demoToggle = document.getElementById('demoToggle');
+  function setDemo(on) {
+    demoOn = on;
+    try { localStorage.setItem(LS_DEMO, on ? '1' : '0'); } catch (e) { /* ignorera */ }
+    if (on) {
+      state = C.demoData(Date.now());
+      demoBar.classList.add('on');
+      demoText.innerHTML = '<strong>Demodata är PÅ</strong> — exempelföretag och exempelkunder. Din egen data ligger sparad undan och rörs inte.';
+      demoToggle.textContent = 'Stäng av demodata';
+    } else {
+      state = loadOwn();
+      demoBar.classList.remove('on');
+      demoText.innerHTML = '<strong>Demodata är av.</strong> Slå på för att se hur appen känns med ett exempelföretag.';
+      demoToggle.textContent = 'Visa demodata';
+    }
+    previewEdited = false;
+    render();
+  }
+  demoToggle.addEventListener('click', function () { setDemo(!demoOn); });
+
+  /* start: demodata på om användaren valde det sist, annars egen data.
+     Första besöket utan egen data: visa demo så appen känns levande. */
+  var own = loadOwn();
+  var savedDemo = null;
+  try { savedDemo = localStorage.getItem(LS_DEMO); } catch (e) { /* ignorera */ }
+  if (savedDemo === '1' || (savedDemo === null && !own.profile.company && own.requests.length === 0)) {
+    setDemo(true);
+  } else {
+    state = own; render();
+  }
+
+  /* offline efter första laddningen */
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () { /* offline-stöd är bonus */ });
+  }
+})();
+</script>
+</body>
+</html>
