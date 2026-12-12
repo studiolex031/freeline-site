@@ -491,7 +491,8 @@ window.FREELINE_PROJECTS = [
       "Stripe"
     ],
     "live": "https://freeline.se/betaldsnallt/",
-    "livePayments": true
+    "livePayments": true,
+    "noShot": true
   }
 ];
 
