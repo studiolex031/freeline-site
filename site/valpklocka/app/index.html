@@ -217,6 +217,19 @@ footer{color:var(--muted);font-weight:900;display:flex;justify-content:space-bet
 *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
+<!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+  gtag('event', 'app_open', {product: 'Valpklocka'});
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
+    if (a) gtag('event', 'stripe_click', {product: 'Valpklocka', link_url: a.href});
+  });
+</script>
 </head>
 <body>
 <div class="dots" aria-hidden="true"></div>
