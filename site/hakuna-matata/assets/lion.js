@@ -47,7 +47,7 @@
 
   var BEHAVIORS = ['idle', 'sit', 'lie', 'stretch', 'wash', 'walk', 'trot', 'run',
     'jump', 'dance', 'sleep', 'yawn', 'roar', 'sniff', 'chaseBall', 'chaseButterfly', 'turn',
-    'spin', 'roll', 'sneeze', 'beg'];
+    'spin', 'roll', 'sneeze', 'beg', 'peek', 'dangle', 'confused'];
   var POSES = {
     stand:  { bodyY: 58, pitch: 0,     headX: 60, headY: -80, headPitch: 0,    legMode: 'stand',  eye: 1,   mouth: 0,   puff: 1,    tailUp: 0.4 },
     sit:    { bodyY: 46, pitch: -0.34, headX: 44, headY: -88, headPitch: 0.06, legMode: 'sit',    eye: 1,   mouth: 0,   puff: 1,    tailUp: 0.1 },
@@ -64,7 +64,10 @@
     spin:   { bodyY: 58, pitch: 0,     headX: 58, headY: -82, headPitch: 0,    legMode: 'stand',  eye: 0.7,  mouth: 0.55, puff: 1.14, tailUp: 0.9 },
     roll:   { bodyY: 30, pitch: 0,     headX: 52, headY: -52, headPitch: 0.25, legMode: 'lie',    eye: 0.35, mouth: 0.6,  puff: 1.05, tailUp: 0.6 },
     sneeze: { bodyY: 54, pitch: 0.06,  headX: 60, headY: -76, headPitch: 0.3,  legMode: 'stand',  eye: 0.05, mouth: 0.85, puff: 1.18, tailUp: 0.7 },
-    beg:    { bodyY: 48, pitch: -0.42, headX: 42, headY: -94, headPitch: -0.18, legMode: 'sit',   eye: 1.3,  mouth: 0.12, puff: 1.02, tailUp: 0.3 }
+    beg:    { bodyY: 48, pitch: -0.42, headX: 42, headY: -94, headPitch: -0.18, legMode: 'sit',   eye: 1.3,  mouth: 0.12, puff: 1.02, tailUp: 0.3 },
+    peek:   { bodyY: 50, pitch: -0.18, headX: 56, headY: -84, headPitch: 0.12,  legMode: 'stand', eye: 1.25, mouth: 0.18, puff: 1.04, tailUp: 0.7 },
+    dangle: { bodyY: 46, pitch: -0.30, headX: 46, headY: -86, headPitch: 0.05,  legMode: 'sit',   eye: 1,    mouth: 0.25, puff: 1,    tailUp: 0.25 },
+    confused:{ bodyY: 52, pitch: -0.10, headX: 54, headY: -86, headPitch: 0.28, legMode: 'sit',   eye: 1.2,  mouth: 0.1,  puff: 1.02, tailUp: 0.35 }
   };
   function poseFor(behavior) {
     switch (behavior) {
@@ -83,6 +86,9 @@
       case 'roll': return POSES.roll;
       case 'sneeze': return POSES.sneeze;
       case 'beg': return POSES.beg;
+      case 'peek': return POSES.peek;
+      case 'perch': case 'dangle': return POSES.dangle;
+      case 'confused': return POSES.confused;
       default: return POSES.stand;
     }
   }
@@ -115,7 +121,8 @@
       ball: { active: false, x: 0, y: 0, vx: 0, vy: 0, phase: 'chase', spin: 0 },
       butterfly: { active: false, x: 0, y: 90, t: 0, dir: 1 },
       pointer: null, dragging: false, reduced: !!opts.reduced,
-      rnd: rnd, lastFoot: 0, say: null, sayTimer: 0, roarRing: 0
+      rnd: rnd, lastFoot: 0, say: null, sayTimer: 0, roarRing: 0,
+      hour: null, peekPhase: 0, peekSide: 1
     };
     lion.tail = [];
     for (var i = 0; i < 6; i++) lion.tail.push({ x: -58 - i * 9, y: -58 - i * 4, vx: 0, vy: 0 });
@@ -129,31 +136,70 @@
     if (name === 'trot' || name === 'chaseBall' || name === 'chaseButterfly') lion.gait = 'trot';
     if (name === 'run') lion.gait = 'gallop';
     if (name === 'sniff') lion.gait = 'walk';
+    if (name === 'peek') lion.gait = 'trot';
     if (name === 'roar') lion.roarRing = 0.001;
+    if (name === 'peek') lion.peekPhase = 0;
   }
 
   /* Välj nästa beteende utifrån Tamagotchi-mätare: hungrig nosar, trött
      lägger sig, glad springer/hoppar/dansar. Aldrig skuldbeläggande. */
+  /* Livshjärnan: väljer nästa beteende utifrån mätare, dygnsrytm och
+     slump med långa svansar — han lever sitt eget liv, ingen loop.
+     hour kan sättas av värden (lion.hour) för tester; annars riktig tid. */
+  function lionHour(lion) {
+    return lion.hour != null ? lion.hour : new Date().getHours();
+  }
   function chooseBehavior(lion) {
-    var m = lion.meters, r = lion.rnd();
+    var m = lion.meters, r = lion.rnd(), hour = lionHour(lion);
     if (lion.reduced) {
-      var calm = ['idle', 'sit', 'lie', 'wash', 'stretch', 'yawn'];
+      var calm = ['idle', 'sit', 'lie', 'wash', 'stretch', 'yawn', 'peek'];
       return calm[Math.floor(lion.rnd() * calm.length)];
     }
+    var night = hour >= 22 || hour < 6;
+    var evening = hour >= 19 && hour < 22;
+    var morning = hour >= 6 && hour < 10;
+    if (night && r < 0.72) return r < 0.5 ? 'sleep' : 'lie';
     if (m.energi < 22) return r < 0.65 ? 'sleep' : (r < 0.85 ? 'lie' : 'yawn');
-    if (m.mattnad < 25) return r < 0.5 ? 'sniff' : (r < 0.75 ? 'walk' : 'sit');
+    if (m.mattnad < 25) return r < 0.5 ? 'sniff' : (r < 0.75 ? 'walk' : 'beg');
     if (m.renlighet < 28 && r < 0.35) return 'wash';
     var happy = m.gladje >= 65 && m.energi >= 45;
-    var table = happy
-      ? [['run', 0.17], ['trot', 0.14], ['jump', 0.10], ['dance', 0.09], ['chaseButterfly', 0.09],
-         ['spin', 0.08], ['roll', 0.07], ['walk', 0.08], ['idle', 0.05], ['beg', 0.05],
-         ['sit', 0.03], ['stretch', 0.02], ['roar', 0.02], ['sneeze', 0.01]]
-      : [['walk', 0.18], ['idle', 0.14], ['sit', 0.12], ['trot', 0.11], ['lie', 0.09],
-         ['wash', 0.07], ['stretch', 0.06], ['yawn', 0.05], ['beg', 0.06], ['sniff', 0.04],
-         ['jump', 0.03], ['roll', 0.03], ['sneeze', 0.02]];
+    var table;
+    if (morning) {
+      table = [['stretch', 0.16], ['run', 0.16], ['jump', 0.12], ['trot', 0.12],
+        ['dance', 0.09], ['chaseButterfly', 0.09], ['peek', 0.07], ['walk', 0.07],
+        ['spin', 0.05], ['beg', 0.04], ['roar', 0.03]];
+    } else if (evening) {
+      table = [['walk', 0.14], ['sit', 0.14], ['lie', 0.12], ['wash', 0.10],
+        ['idle', 0.10], ['yawn', 0.09], ['peek', 0.08], ['trot', 0.07],
+        ['beg', 0.06], ['stretch', 0.05], ['sleep', 0.05]];
+    } else if (happy) {
+      table = [['run', 0.15], ['trot', 0.12], ['jump', 0.09], ['dance', 0.09],
+        ['chaseButterfly', 0.09], ['peek', 0.08], ['spin', 0.07], ['roll', 0.07],
+        ['walk', 0.07], ['idle', 0.05], ['beg', 0.05], ['sit', 0.03],
+        ['stretch', 0.02], ['roar', 0.02]];
+    } else {
+      table = [['walk', 0.16], ['idle', 0.12], ['sit', 0.11], ['trot', 0.10],
+        ['lie', 0.09], ['wash', 0.07], ['peek', 0.07], ['stretch', 0.06],
+        ['yawn', 0.05], ['beg', 0.06], ['sniff', 0.04], ['jump', 0.03],
+        ['roll', 0.03], ['sneeze', 0.01]];
+    }
     var acc = 0;
     for (var i = 0; i < table.length; i++) { acc += table[i][1]; if (r <= acc) return table[i][0]; }
     return 'idle';
+  }
+  /* Återkomst efter frånvaro: glädjeskutt + hälsning. */
+  function greetReturn(lion, awayMinutes) {
+    if (awayMinutes < 15) return null;
+    spawnHearts(lion, 10);
+    if (awayMinutes >= 240) {
+      setBehavior(lion, 'dance', 5);
+      lion.say = 'Du är tillbaka!! Jag har saknat dig så! 🦁💛';
+    } else {
+      startJump(lion, 1.15);
+      lion.say = 'Hej igen! Kul att du är här ☀️';
+    }
+    lion.sayTimer = 4.5;
+    return lion.say;
   }
   function durationFor(name, rnd) {
     switch (name) {
@@ -166,6 +212,9 @@
       case 'sneeze': return 1.1;
       case 'beg': return 3.4 + rnd() * 1.6;
       case 'dance': return 3.2 + rnd() * 1.6;
+      case 'peek': return 3.6 + rnd() * 2.4;
+      case 'dangle': case 'perch': return 4.5 + rnd() * 3.5;
+      case 'confused': return 2.6;
       case 'jump': return 0.85;
       case 'chaseButterfly': return 7 + rnd() * 4;
       case 'run': return 2.6 + rnd() * 2.2;
@@ -181,6 +230,7 @@
       case 'run': return 265 * u;
       case 'chaseBall': return lion.ball.phase === 'carry' ? 120 * u : 240 * u;
       case 'chaseButterfly': return 165 * u;
+      case 'peek': return 210 * u;
       default: return 0;
     }
   }
@@ -290,6 +340,7 @@
         if (next === 'jump') startJump(lion, 1);
         else if (next === 'chaseButterfly') summonButterfly(lion, width);
         else {
+          if (next === 'peek') lion.peekSide = lion.x < width / 2 ? -1 : 1;
           if (isMoving(next) && lion.rnd() < 0.4) lion.targetX = margin + lion.rnd() * (width - margin * 2);
           setBehavior(lion, next, durationFor(next, lion.rnd));
         }
@@ -351,9 +402,24 @@
     }
     function setTimeoutSafe(fn, ms) { if (typeof setTimeout !== 'undefined') setTimeout(fn, ms); }
 
+    /* Kika fram: spring till närmaste kant, göm halva kroppen bakom
+       kanten, kika fram med stora ögon, spring tillbaka in. */
+    if (lion.behavior === 'peek' && !lion.dragging) {
+      var peekEdge = lion.peekSide < 0 ? margin * 0.18 : width - margin * 0.18;
+      if (lion.peekPhase === 0) {
+        lion.targetX = peekEdge;
+        if (Math.abs(lion.x - peekEdge) < 16 * u) { lion.peekPhase = 1; lion.dir = -lion.peekSide; }
+      } else if (lion.peekPhase === 1) {
+        lion.targetX = null; lion.vx = 0;
+        if (lion.tState > lion.dur * 0.55) lion.peekPhase = 2;
+      } else {
+        lion.targetX = clamp(width / 2 + lion.peekSide * width * 0.18, margin, width - margin);
+      }
+    }
+
     /* Rörelse */
     var want = 0;
-    if (isMoving(lion.behavior) && !lion.dragging) {
+    if ((isMoving(lion.behavior) || (lion.behavior === 'peek' && lion.peekPhase !== 1)) && !lion.dragging) {
       var sp = speedFor(lion);
       if (lion.targetX != null) {
         var dx = lion.targetX - lion.x;
@@ -368,7 +434,7 @@
         }
       } else want = lion.dir * sp;
       /* Kant: vänd med animation i stället för att studsa */
-      if (lion.y === 0 && lion.behavior !== 'turn') {
+      if (lion.y === 0 && lion.behavior !== 'turn' && lion.behavior !== 'peek') {
         if (lion.x <= margin + 4 && lion.dir < 0) beginTurn(lion, 1);
         else if (lion.x >= width - margin - 4 && lion.dir > 0) beginTurn(lion, -1);
       }
@@ -390,7 +456,8 @@
       lion.vx += clamp(want - lion.vx, -accel * dt, accel * dt);
     if (lion.dragging) { /* position styrs utifrån */ }
     else lion.x += lion.vx * dt;
-    lion.x = clamp(lion.x, margin * 0.55, width - margin * 0.55);
+    var xMin = lion.behavior === 'peek' ? margin * 0.12 : margin * 0.55;
+    lion.x = clamp(lion.x, xMin, width - xMin);
     lion.speed = Math.abs(lion.vx);
 
     /* Hopp/fall-fysik */
@@ -874,6 +941,7 @@
     setBehavior: setBehavior, chooseBehavior: chooseBehavior, durationFor: durationFor,
     speedFor: speedFor, isMoving: isMoving, update: update, draw: draw,
     interact: interact, throwBall: throwBall, summonButterfly: summonButterfly,
+    greetReturn: greetReturn, lionHour: lionHour,
     startJump: startJump, spawnHearts: spawnHearts, poseFor: poseFor };
   root.SolleLion = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
