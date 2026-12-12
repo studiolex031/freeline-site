@@ -493,6 +493,29 @@ window.FREELINE_PROJECTS = [
     "live": "https://freeline.se/betaldsnallt/",
     "livePayments": true,
     "noShot": true
+  },
+  {
+    "id": "stjarnknuff",
+    "name": "StjärnKnuff",
+    "tagline": "QR-kort och färdiga mallar så nöjda kunder lämnar Google-omdömen.",
+    "category": "society",
+    "status": "live",
+    "year": 2026,
+    "accent": "#fbbf24",
+    "description": "QR-kort till disken och färdiga SMS/mejl-mallar så nöjda kunder lämnar ärliga Google-omdömen. Alla kunder tillfrågas, inga belöningar. 14 dagar gratis utan kort, ingen bindningstid.",
+    "features": [
+      "14 dagar gratis utan kort",
+      "49 kr/mån inkl. moms",
+      "Installerbar app (PWA)"
+    ],
+    "stack": [
+      "HTML",
+      "JavaScript",
+      "Stripe"
+    ],
+    "live": "https://freeline.se/stjarnknuff/",
+    "livePayments": true,
+    "noShot": true
   }
 ];
 
