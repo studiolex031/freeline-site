@@ -1,7 +1,7 @@
 /* Hakuna Matata service worker — app-skal cache-first, offline efter första besöket. */
-var CACHE = 'hakuna-matata-v1';
+var CACHE = 'hakuna-matata-v2';
 var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg',
-  '../assets/style.css', '../assets/core.js', '../assets/solle.js',
+  '../assets/style.css', '../assets/core.js', '../assets/solle.js', '../assets/lion.js',
   '../assets/audio.js', '../assets/app.js'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); })

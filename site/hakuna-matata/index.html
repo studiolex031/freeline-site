@@ -29,7 +29,7 @@
 
   <h1>Inga bekymmer.<span>Allt blir bra.</span></h1>
   <div class="solle-hero" data-solle="glad"></div>
-  <p class="lead">Möt <b>Solle</b> 🦁 — det lilla lejonet med regnbågsman. Ta hand om Solle, skicka solsken till vänner, andas med solen och lyssna på lugn ambiance. En färgsprakande paus för humöret, precis när dagen känns tung.</p>
+  <p class="lead">Möt <b>Solle</b> 🦁 — det lilla lejonet med regnbågsman. Solle springer fritt på skärmen — kasta en boll så apporterar han! Ta hand om Solle, skicka solsken till vänner, andas med solen och lyssna på lugn ambiance. En färgsprakande paus för humöret, precis när dagen känns tung.</p>
   <div class="herocta">
     <a class="btn btn-sun" href="app/">Öppna appen 🦁</a>
     <a class="btn btn-ghost" href="#skicka">Skicka solsken till en vän 💌</a>
@@ -42,15 +42,15 @@
 
   <section class="card" id="solle-android">
     <h2>Solle ovanpå dina appar 📱🦁</h2>
-    <p>Vill du att Solle bor på hemskärmen och tittar fram ovanpå andra appar — som ett riktigt Tamagotchi-husdjur? På <b>Android</b> går det med vår lilla companion-app. Solle flyter ovanpå skärmen, du kan dra runt hen, klappa, mata och leka, och Solle skickar pepp i pratbubblor.</p>
-    <p style="margin-top:10px"><button class="btn btn-sun" id="apk-btn" type="button">⬇️ Ladda ner Solle för Android (APK, 33 KB)</button></p>
+    <p>Vill du att Solle bor på hemskärmen och tittar fram ovanpå andra appar — som ett riktigt Tamagotchi-husdjur? På <b>Android</b> går det med vår lilla companion-app. Nu springer Solle fritt ovanpå hemskärmen och andra appar — han galopperar längs botten, klättrar uppför kanterna, jagar fjärilar, hoppar mellan hörn och stannar för att tvätta sig, dansa eller sova. Tryck för att klappa, mata och leka; dra och släpp så landar han med fysik.</p>
+    <p style="margin-top:10px"><button class="btn btn-sun" id="apk-btn" type="button">⬇️ Ladda ner Solle för Android (APK, 48 KB)</button></p>
     <p class="small" style="margin-top:10px">Testversion utanför Play Store (vi har inget Play-konto än) — därför installeras den manuellt. Den är liten, lätt för batteriet och samlar ingen data.</p>
     <h3>Så installerar du (Android / Xiaomi)</h3>
     <p>1. Ladda ner APK-filen här ovanför och öppna den.<br>
     2. Tillåt <b>”Installera okända appar”</b> för webbläsaren om telefonen frågar.<br>
     3. Öppna <b>Solle — Hakuna Matata husdjur</b> och tryck på <b>”Tillåt att visa över andra appar”</b> — det är behörigheten som låter Solle flyta ovanpå hemskärmen.<br>
     4. På Xiaomi: gå även till Inställningar → Appar → Solle → <b>Autostart</b> på, och Batterisparande → <b>Inga begränsningar</b>, annars kan MIUI stänga Solle i bakgrunden.<br>
-    5. Tryck på Solle för att klappa/mata/leka, dra för att flytta, dubbeltryck för att gömma en stund. Stäng helt via notisen eller knappen i appen.</p>
+    5. Solle springer fritt av sig själv. Tryck på Solle för att klappa/mata/leka, dra och släpp för att kasta honom lite försiktigt, dubbeltryck för att gömma en stund. Stäng helt via notisen eller knappen i appen.</p>
     <p class="small" style="margin-top:10px">🍎 <b>iPhone:</b> iOS tillåter inte husdjur som flyter ovanpå andra appar — det är en Apple-begränsning, inte vår. Lägg i stället till webbappen på hemskärmen: öppna <a href="app/">appen</a> i Safari → Dela → ”Lägg till på hemskärmen”. Då får du Solle som ikon och fullskärmsapp.</p>
   </section>
 
@@ -85,6 +85,7 @@
 </main>
 <script src="assets/core.js"></script>
 <script src="assets/solle.js"></script>
+<script src="assets/lion.js"></script>
 <script src="assets/audio.js"></script>
 <script src="assets/app.js"></script>
 <script>
@@ -98,7 +99,7 @@ document.getElementById('apk-btn').addEventListener('click', function () {
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'solle-husdjur.apk'; a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-    btn.textContent = '⬇️ Ladda ner Solle för Android (APK, 33 KB)';
+    btn.textContent = '⬇️ Ladda ner Solle för Android (APK, 48 KB)';
   }).catch(function () { btn.textContent = 'Det gick inte — försök igen'; });
 });
 </script>
