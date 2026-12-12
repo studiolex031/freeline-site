@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ÄtFörst – ät maten innan den går ut</title>
+<meta name="description" content="ÄtFörst sorterar kylen efter vad som måste ätas först och varnar i tid. 29 kr/mån inkl. moms, 14 dagar gratis utan kort.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --deep:#0b3d2e; --deep2:#072a1f; --lime:#b8e62e; --lime2:#7ac74f; --tomato:#e6392b;
+  --amber:#f5a623; --cream:#fff8ec; --cream2:#fdf1d7; --ink:#12312a; --muted:#5a6f66;
+  --red-bg:#ffe3df; --yellow-bg:#fff0d2; --green-bg:#eef9dc;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+header{background:radial-gradient(800px 380px at 90% -30%,#14624a,var(--deep) 55%,var(--deep2));color:#fff;
+  padding:26px 20px 64px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-90px;height:130px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
+.head-in{max-width:1060px;margin:0 auto;position:relative;z-index:2}
+.logo{font-size:2rem;font-weight:900;letter-spacing:-.03em}
+.logo span{color:var(--lime)}
+.tagline{color:#c4e2d2;font-weight:600;margin-top:2px}
+.head-float{position:absolute;font-size:2.2rem;opacity:.9;animation:floaty 6s ease-in-out infinite;pointer-events:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+main{max-width:1060px;margin:-38px auto 0;padding:0 16px 70px;position:relative;z-index:3}
+.card{background:#fff;border-radius:26px;box-shadow:0 16px 40px rgba(11,61,46,.14);padding:24px;margin-bottom:20px}
+h2{font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--muted);font-size:.98rem}
+/* demo-banner */
+#demoBanner{display:none;background:linear-gradient(90deg,#f5a623,#ffcf5c);color:#4a2f00;border-radius:22px;
+  padding:18px 22px;margin-bottom:20px;box-shadow:0 12px 28px rgba(245,166,35,.4)}
+#demoBanner.show{display:flex;gap:16px;align-items:center;flex-wrap:wrap;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+#demoBanner .t{font-weight:900;font-size:1.15rem}
+#demoBanner p{font-size:.95rem;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--tomato);color:#fff;font-weight:800;
+  padding:14px 24px;border-radius:999px;text-decoration:none;border:none;font-size:1rem;
+  box-shadow:0 8px 20px rgba(230,57,43,.32);transition:transform .15s}
+.btn:hover{transform:translateY(-2px) scale(1.02)} .btn:active{transform:scale(.96)}
+.btn.lime{background:var(--lime);color:var(--deep2);box-shadow:0 8px 20px rgba(184,230,46,.45)}
+.btn.deep{background:var(--deep);box-shadow:0 8px 20px rgba(11,61,46,.3)}
+.btn.small{padding:10px 18px;font-size:.92rem}
+/* statistik */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat{background:#fff;border-radius:22px;padding:20px 16px;text-align:center;box-shadow:0 12px 28px rgba(11,61,46,.11);
+  transition:transform .2s}
+.stat:hover{transform:translateY(-4px) rotate(-.5deg)}
+.stat .em{font-size:1.7rem;display:block}
+.stat .num{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.stat .lbl{font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.stat.saved .num{color:#3d8b1e}.stat.thrown .num{color:var(--tomato)}.stat.soon .num{color:#b97a08}
+/* varning */
+#warnBanner{display:none;background:var(--red-bg);color:#8f1d12;border:2px solid #ffb3ab;border-radius:22px;
+  padding:18px 22px;margin-bottom:20px;font-weight:700}
+#warnBanner.show{display:block;animation:warnPulse 1.6s ease-in-out infinite}
+@keyframes warnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
+#warnBanner .t{font-weight:900;font-size:1.15rem}
+/* kvällslista */
+.tonight{background:linear-gradient(150deg,#123a5e,#0b2440);color:#fff;border-radius:26px;padding:24px;margin-bottom:20px;
+  box-shadow:0 16px 40px rgba(11,36,64,.35);position:relative;overflow:hidden}
+.tonight h2{color:#fff}.tonight .sub{color:#b9d2ea}
+.tonight-items{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.tonight-item{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:18px;
+  padding:14px 16px;display:flex;align-items:center;gap:12px;animation:pop .45s cubic-bezier(.2,1.5,.4,1) both}
+.tonight-item .em{font-size:2rem}.tonight-item .nm{font-weight:800}
+.tonight-item .meta{font-size:.82rem;color:#ffd9a8;font-weight:700}
+.tonight-item button{background:var(--lime);border:none;font-weight:900;border-radius:99px;padding:9px 15px;transition:transform .15s}
+.tonight-item button:hover{transform:scale(1.1) rotate(-2deg)}
+/* lägg till */
+.quick{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.chip{font-weight:800;background:var(--cream);border:2px solid #e3d9bd;border-radius:999px;padding:10px 16px;
+  font-size:.98rem;transition:transform .15s,border-color .15s,background .15s}
+.chip:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--lime2)}
+.chip:active{transform:scale(.93)}
+.chip.sel{background:var(--deep);color:#fff;border-color:var(--deep)}
+.form-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:6px}
+label.fl{font-weight:800;font-size:.88rem;display:block;margin-bottom:6px}
+input[type=text],input[type=number],input[type=date]{width:100%;padding:13px 15px;border:2px solid #e3d9bd;border-radius:14px;
+  font-size:1rem;background:#fffdf6;transition:border-color .15s}
+input:focus{outline:none;border-color:var(--lime2)}
+.seg{display:flex;background:var(--cream2);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:none;background:transparent;font-weight:800;padding:10px 6px;border-radius:11px;font-size:.92rem;transition:background .15s,transform .15s}
+.seg button.sel{background:var(--deep);color:#fff;transform:scale(1.02)}
+.date-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.date-quick button{border:2px solid #e3d9bd;background:#fff;font-weight:800;border-radius:99px;padding:7px 14px;transition:transform .15s}
+.date-quick button:hover{transform:translateY(-2px);border-color:var(--lime2)}
+.date-quick button.sel{background:var(--tomato);color:#fff;border-color:var(--tomato)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:42px;height:42px;border-radius:50%;border:2px solid #e3d9bd;background:#fff;font-size:1.3rem;font-weight:900;transition:transform .15s}
+.qty button:hover{transform:scale(1.12)}
+.qty .qv{font-size:1.4rem;font-weight:900;min-width:2ch;text-align:center}
+.add-row{display:flex;gap:14px;align-items:center;margin-top:20px;flex-wrap:wrap}
+#editNote{display:none;background:var(--yellow-bg);border-radius:12px;padding:10px 14px;font-weight:700;margin-top:14px}
+#editNote.show{display:block}
+/* sök/filter */
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools input[type=text]{flex:1;min-width:200px}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+.fchip{border:2px solid #e3d9bd;background:#fff;font-weight:800;border-radius:99px;padding:9px 16px;transition:transform .15s}
+.fchip:hover{transform:translateY(-2px)}
+.fchip.sel{background:var(--deep);color:#fff;border-color:var(--deep)}
+/* varukort */
+.item{display:flex;gap:16px;align-items:center;background:#fff;border-radius:22px;padding:18px;margin-bottom:14px;
+  box-shadow:0 10px 26px rgba(11,61,46,.1);border-left:9px solid var(--lime2);position:relative;
+  animation:pop .45s cubic-bezier(.2,1.4,.4,1) both;transition:transform .2s}
+.item:hover{transform:translateY(-3px)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.item.red{border-left-color:var(--tomato);background:linear-gradient(90deg,var(--red-bg),#fff 55%)}
+.item.yellow{border-left-color:var(--amber);background:linear-gradient(90deg,var(--yellow-bg),#fff 55%)}
+.item .em{font-size:2.7rem;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.item .info{flex:1;min-width:0}
+.item .nm{font-weight:900;font-size:1.2rem}
+.item .meta{color:var(--muted);font-size:.9rem;font-weight:600}
+.item .badge{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.badge.red{background:var(--tomato);color:#fff;animation:pulse 1.3s infinite}
+.badge.yellow{background:var(--amber);color:#4a2f00}
+.badge.green{background:var(--green-bg);color:#3d8b1e}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(230,57,43,.45)}100%{box-shadow:0 0 0 10px rgba(230,57,43,0)}}
+.item .count{text-align:center;min-width:92px}
+.item .count .big{font-size:2.5rem;font-weight:900;line-height:1;letter-spacing:-.03em}
+.item.red .count .big{color:var(--tomato)} .item.yellow .count .big{color:#b97a08} .item.green .count .big{color:#3d8b1e}
+.item .count small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.item .actions{display:flex;flex-direction:column;gap:8px}
+.act{border:none;font-weight:900;border-radius:99px;padding:10px 18px;font-size:.95rem;transition:transform .15s;white-space:nowrap}
+.act:hover{transform:scale(1.06)} .act:active{transform:scale(.94)}
+.act.eat{background:var(--lime);color:var(--deep2)}
+.act.throw{background:#f1e7d0;color:#7a5b12}
+.act.mini{background:transparent;color:var(--muted);padding:4px 10px;font-size:.85rem;font-weight:800}
+.act.mini:hover{color:var(--deep)}
+.empty{text-align:center;color:var(--muted);padding:48px 20px;font-size:1.08rem}
+.empty .big{font-size:3.6rem;display:block;margin-bottom:12px;animation:bob 3s ease-in-out infinite}
+/* inköpslista */
+.shop-add{display:flex;gap:10px;margin:14px 0}
+.shop-add input{flex:1}
+.shop-item{display:flex;align-items:center;gap:14px;padding:13px 6px;border-bottom:2px dashed #eadfc2}
+.shop-item .box{width:32px;height:32px;border-radius:10px;border:3px solid var(--lime2);background:#fff;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s;flex:none}
+.shop-item .box:hover{transform:scale(1.12) rotate(-3deg)}
+.shop-item.done .box{background:var(--lime2);color:#fff}
+.shop-item .nm{font-weight:800;font-size:1.08rem;flex:1}
+.shop-item.done .nm{text-decoration:line-through;color:var(--muted)}
+.shop-item .rm{background:none;border:none;color:var(--muted);font-size:1.1rem;font-weight:900}
+/* plus / notiser */
+.plus{background:linear-gradient(150deg,var(--deep),var(--deep2));color:#fff;border-radius:26px;padding:28px;margin-bottom:20px;
+  box-shadow:0 16px 40px rgba(11,61,46,.3);position:relative;overflow:hidden}
+.plus h2{color:#fff}.plus p{color:#c4e2d2;max-width:40em}
+.plus .amount{font-size:2.6rem;font-weight:900;color:var(--lime);line-height:1.1}
+.notice{background:var(--cream2);border:2px dashed #d9c48a;border-radius:20px;padding:20px 24px;font-size:.95rem;margin-bottom:20px}
+footer{max-width:1060px;margin:0 auto;padding:0 16px 50px;color:var(--muted);font-size:.92rem;text-align:center}
+/* toast + flygande kr */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);background:var(--deep2);color:#fff;
+  font-weight:800;padding:15px 22px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.35);z-index:100;
+  display:flex;gap:16px;align-items:center;transition:transform .45s cubic-bezier(.2,1.4,.4,1);max-width:92vw}
+#toast.show{transform:translate(-50%,0)}
+#toast button{background:var(--lime);border:none;font-weight:900;border-radius:99px;padding:8px 16px}
+.fly{position:fixed;z-index:99;font-weight:900;font-size:1.6rem;pointer-events:none;text-shadow:0 2px 0 #fff;
+  animation:flyUp 1.15s ease-out both}
+.fly.good{color:#3d8b1e}.fly.bad{color:var(--tomato)}
+@keyframes flyUp{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-100px) scale(1.4) rotate(-6deg)}}
+@media(max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .item{flex-wrap:wrap}
+  .item .actions{flex-direction:row;flex-wrap:wrap;width:100%}
+  .item .count{min-width:70px}.item .count .big{font-size:2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+</style>
+<!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+  gtag('event', 'app_open', {product: 'ÄtFörst'});
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
+    if (a) gtag('event', 'stripe_click', {product: 'ÄtFörst', link_url: a.href});
+  });
+</script>
+</head>
+<body>
+<header>
+  <span class="head-float" style="top:18px;right:6%">🍅</span>
+  <span class="head-float" style="top:64px;right:16%;animation-delay:-3s">🧀</span>
+  <div class="head-in">
+    <div class="logo">Ät<span>Först</span> 🥦</div>
+    <p class="tagline">Ät maten innan den går ut – och innan du köper den igen.</p>
+  </div>
+</header>
+
+<main>
+  <div id="demoBanner">
+    <div style="flex:1;min-width:240px">
+      <div class="t">👀 Du tittar på demodata</div>
+      <p>Varorna nedan är exempel så du ser hur ÄtFörst fungerar. Dina egna varor sparas separat, lokalt på din enhet.</p>
+    </div>
+    <button class="btn deep" id="startOwn">Börja med min egen kyl →</button>
+  </div>
+  <div id="ownBanner" style="display:none;margin-bottom:20px">
+    <button class="btn small" id="backDemo" style="background:#fff;color:var(--deep);box-shadow:0 8px 20px rgba(11,61,46,.15)">👀 Visa demodata igen</button>
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <div id="warnBanner"></div>
+  <div id="tonight"></div>
+
+  <section class="card" id="addCard">
+    <h2>➕ Lägg in en vara</h2>
+    <p class="sub">Snabbval med emoji och typiskt värde – eller skriv egen. Sekunder, inte minuter.</p>
+    <div class="quick" id="quick"></div>
+    <div class="form-grid">
+      <div><label class="fl" for="fName">Vara</label><input type="text" id="fName" placeholder="T.ex. Grädde" autocomplete="off"></div>
+      <div><label class="fl">Antal</label>
+        <div class="qty"><button type="button" id="qtyMinus" aria-label="Minska antal">−</button><span class="qv" id="qtyVal">1</span><button type="button" id="qtyPlus" aria-label="Öka antal">+</button></div>
+      </div>
+      <div><label class="fl" for="fValue">Uppskattat värde (kr)</label><input type="number" id="fValue" min="0" step="1" value="30"></div>
+      <div><label class="fl">Plats</label><div class="seg" id="placeSeg">
+        <button type="button" data-place="kyl" class="sel">🧊 Kyl</button>
+        <button type="button" data-place="frys">❄️ Frys</button>
+        <button type="button" data-place="skafferi">🫙 Skafferi</button>
+      </div></div>
+      <div><label class="fl">Datumtyp</label><div class="seg" id="typeSeg">
+        <button type="button" data-type="bast-fore" class="sel">Bäst före</button>
+        <button type="button" data-type="sista">Sista förbrukningsdag</button>
+      </div></div>
+      <div><label class="fl" for="fDate">Går ut</label><input type="date" id="fDate">
+        <div class="date-quick" id="dateQuick">
+          <button type="button" data-days="0">I dag</button>
+          <button type="button" data-days="3">+3 dagar</button>
+          <button type="button" data-days="7">+7 dagar</button>
+          <button type="button" data-days="14">+14 dagar</button>
+        </div>
+      </div>
+    </div>
+    <div id="editNote">✏️ Du redigerar en vara. <button type="button" id="cancelEdit" style="background:none;border:none;font-weight:900;text-decoration:underline">Avbryt</button></div>
+    <div class="add-row">
+      <button class="btn lime" id="addBtn" style="font-size:1.1rem;padding:16px 30px">🥦 Lägg i kylen</button>
+      <span class="sub" id="addHint">Tips: bäst före = lukta &amp; smaka. Sista förbrukningsdag = respektera datumet.</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🚦 Ät först-listan</h2>
+    <p class="sub">Sorterad efter dagar kvar. Rött först – det är hela poängen.</p>
+    <div class="tools" style="margin-top:16px">
+      <input type="text" id="search" placeholder="🔍 Sök vara…" autocomplete="off">
+      <div class="filter-chips" id="placeFilter">
+        <button class="fchip sel" data-filter="alla">Alla</button>
+        <button class="fchip" data-filter="kyl">🧊 Kyl</button>
+        <button class="fchip" data-filter="frys">❄️ Frys</button>
+        <button class="fchip" data-filter="skafferi">🫙 Skafferi</button>
+      </div>
+    </div>
+    <div id="itemList"></div>
+  </section>
+
+  <section class="card">
+    <h2>🛒 Inköpslista</h2>
+    <p class="sub">Det som tagit slut – från kylen eller huvudet. Bocka av i affären.</p>
+    <div class="shop-add">
+      <input type="text" id="shopInput" placeholder="Lägg till på listan…" autocomplete="off">
+      <button class="btn deep small" id="shopAdd">Lägg till</button>
+    </div>
+    <div id="shopList"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <button class="btn lime small" id="shopCopy">📋 Kopiera listan</button>
+      <button class="btn small" id="shopClear" style="background:#f1e7d0;color:#7a5b12;box-shadow:none">Rensa avbockade</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔔 Varningar &amp; notiser</h2>
+    <p class="sub" id="notifText">ÄtFörst varnar dig här i appen så fort något går ut inom tre dagar. Vill du även ha en notis från webbläsaren kan du slå på det nedan – det kräver ditt tillstånd.</p>
+    <p style="margin-top:16px"><button class="btn deep small" id="notifBtn">🔔 Slå på notiser</button></p>
+    <p class="sub" style="margin-top:12px">Ärligt om begränsningar: en webbapp (PWA) kan inte garantera schemalagda pushnotiser i bakgrunden på alla telefoner, särskilt inte på iPhone. Notisen visas när appen är öppen eller nyss använd. Därför är färgstatusen och kvällslistan byggda för att fånga dig när du ändå öppnar kylen.</p>
+  </section>
+
+  <section class="plus">
+    <h2>🥦 ÄtFörst Plus</h2>
+    <div class="amount">29 kr/mån <span style="font-size:1.05rem;color:#fff">inkl. moms</span></div>
+    <p style="margin:12px 0 20px">14 dagar gratis utan kort, ingen bindningstid. Matsvinn kostar en familj ca 5 624 kr/år enligt Livsmedelsverket – appen kostar 348 kr/år. Räddar du en enda ost i månaden är den betald.</p>
+    <a class="btn lime" href="https://buy.stripe.com/28E14m2ZG9YT0MBeKQg7e0R" style="font-size:1.1rem;padding:16px 30px">Starta 14 dagar gratis →</a>
+    <p style="margin-top:14px;font-size:.92rem">Betalning via Stripe. Saknas betalmetod när provperioden slutar pausas prenumerationen – aldrig en smygdebitering.</p>
+  </section>
+
+  <div class="notice">
+    <b>Ärlighetsnotis:</b> I MVP:n sparas dina varor, statistik och inköpslista lokalt i webbläsaren på din enhet (localStorage) – ingen server, ingen synk mellan enheter än, och datan försvinner om du rensar webbläsardatan. Demodata hålls separat från dina egna varor. Appen påminner om datumen du lägger in; vid <b>bäst före</b> lita på lukt och smak, vid <b>sista förbrukningsdag</b> respektera datumet. Plus aktiveras på köpenheten. Appen fungerar offline efter första laddningen och kan installeras på hemskärmen.
+  </div>
+</main>
+
+<footer>🥦 ÄtFörst – en FreeLine-produkt · <a href="mailto:hej@freeline.se">hej@freeline.se</a> · <a href="../">Om ÄtFörst</a><br>
+29 kr/mån inkl. moms · 14 dagar gratis utan kort · Ingen bindningstid</footer>
+
+<div id="toast"><span id="toastText"></span><button id="toastUndo">Ångra</button></div>
+
+<script src="core.js"></script>
+<script>
+(function(){
+  'use strict';
+  var C = window.AtForstCore;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  /* --- Lagring: demo och egen data separat, lokalt (localStorage) --- */
+  var KEYS = { mode:'atforst.mode.v1' };
+  function key(kind){ return 'atforst.' + state.mode + '.' + kind + '.v1'; }
+  function load(kind, fallback){
+    try { var raw = localStorage.getItem(key(kind)); return raw ? JSON.parse(raw) : fallback; }
+    catch(e){ return fallback; }
+  }
+  function save(kind, value){
+    try { localStorage.setItem(key(kind), JSON.stringify(value)); } catch(e){}
+  }
+
+  var state = {
+    mode: 'demo', items: [], history: [], shopping: [],
+    query: '', placeFilter: 'alla', editingId: null,
+    form: { emoji:'🍽️', qty:1, place:'kyl', dateType:'bast-fore' }
+  };
+  try { state.mode = localStorage.getItem(KEYS.mode) || 'demo'; } catch(e){}
+  if (state.mode !== 'demo' && state.mode !== 'own') state.mode = 'demo';
+
+  function loadState(){
+    if (state.mode === 'demo') {
+      state.items = load('items', null) || C.demoItems();
+      state.history = load('history', null) || C.demoHistory();
+      state.shopping = load('shopping', null) || [
+        {id:'demo-shop-1', name:'Mjölk', emoji:'🥛', done:false},
+        {id:'demo-shop-2', name:'Ägg', emoji:'🥚', done:true}
+      ];
+    } else {
+      state.items = load('items', []);
+      state.history = load('history', []);
+      state.shopping = load('shopping', []);
+    }
+    persist();
+  }
+  function persist(){
+    save('items', state.items); save('history', state.history); save('shopping', state.shopping);
+    try { localStorage.setItem(KEYS.mode, state.mode); } catch(e){}
+  }
+
+  /* --- Animationer --- */
+  function countUp(el, target, suffix){
+    suffix = suffix || '';
+    if (reduced) { el.textContent = C.formatKr(target).replace(' kr','') + suffix; return; }
+    var start = null, from = 0;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / 900);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (target - from) * eased).toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g,' ') + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function flyKr(anchorEl, text, good){
+    if (!anchorEl) return;
+    var r = anchorEl.getBoundingClientRect();
+    var el = document.createElement('div');
+    el.className = 'fly ' + (good ? 'good' : 'bad');
+    el.textContent = text;
+    el.style.left = Math.max(8, r.left - 20) + 'px';
+    el.style.top = (r.top - 8) + 'px';
+    document.body.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 1250);
+  }
+
+  /* --- Toast med ångra --- */
+  var undoFn = null, toastTimer = null;
+  function toast(msg, onUndo){
+    $('toastText').textContent = msg;
+    undoFn = onUndo || null;
+    $('toastUndo').style.display = onUndo ? '' : 'none';
+    $('toast').classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ $('toast').classList.remove('show'); undoFn = null; }, 6000);
+  }
+  $('toastUndo').addEventListener('click', function(){
+    if (undoFn) undoFn();
+    undoFn = null;
+    $('toast').classList.remove('show');
+    render();
+  });
+
+  /* --- Render: statistik, varning, kväll, lista, inköp --- */
+  function placeLabel(id){
+    var p = C.PLACES.filter(function(x){ return x.id === id; })[0];
+    return p ? p.emoji + ' ' + p.label : id;
+  }
+  function renderStats(){
+    var s = C.stats(state.items, state.history);
+    $('stats').innerHTML =
+      '<div class="stat saved"><span class="em">💰</span><div class="num" id="stSaved">0 kr</div><div class="lbl">Räddat totalt</div></div>' +
+      '<div class="stat saved"><span class="em">📅</span><div class="num" id="stSavedMonth">0 kr</div><div class="lbl">Räddat denna månad</div></div>' +
+      '<div class="stat thrown"><span class="em">🗑️</span><div class="num" id="stThrown">0 kr</div><div class="lbl">Slängt totalt</div></div>' +
+      '<div class="stat soon"><span class="em">⏰</span><div class="num">' + s.expiring3Count + '</div><div class="lbl">Går ut inom 3 dagar · ' + s.itemCount + ' varor</div></div>';
+    countUp($('stSaved'), s.savedTotal, ' kr');
+    countUp($('stSavedMonth'), s.savedMonth, ' kr');
+    countUp($('stThrown'), s.thrownTotal, ' kr');
+  }
+  function renderWarn(){
+    var soon = C.expiringWithin(state.items, 3);
+    var expired = state.items.filter(function(it){ return C.daysLeft(it) < 0; });
+    var el = $('warnBanner');
+    if (!soon.length && !expired.length) { el.className = ''; el.innerHTML = ''; return; }
+    var parts = [];
+    if (expired.length) parts.push('🚨 ' + expired.length + ' vara/varor har passerat datum: ' +
+      expired.map(function(it){ return it.emoji + ' ' + esc(it.name); }).join(', ') +
+      '. Bäst före? Lukta och smaka. Sista förbrukningsdag? Släng.');
+    if (soon.length) parts.push('⏰ ' + soon.length + ' vara/varor går ut inom 3 dagar (värde ' +
+      C.formatKr(soon.reduce(function(a,it){ return a + (Number(it.value)||0); },0)) + '): ' +
+      soon.map(function(it){ return it.emoji + ' ' + esc(it.name) + ' (' + C.countdownText(C.daysLeft(it)).toLowerCase() + ')'; }).join(', ') + '.');
+    el.className = 'show';
+    el.innerHTML = '<div class="t">⚠️ Kylen ropar på dig</div>' + parts.map(function(p){ return '<div>' + p + '</div>'; }).join('');
+  }
+  function renderTonight(){
+    var list = C.tonightList(state.items).filter(function(it){ return C.daysLeft(it) >= 0; });
+    var el = $('tonight');
+    if (!list.length) { el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="tonight"><h2>🌙 Ät detta i kväll</h2>' +
+      '<p class="sub">Går ut inom två dagar. Middagen är redan bestämd – varsågod.</p>' +
+      '<div class="tonight-items">' + list.map(function(it, i){
+        return '<div class="tonight-item" style="animation-delay:' + (i * 0.08) + 's"><span class="em">' + it.emoji + '</span>' +
+          '<div><div class="nm">' + esc(it.name) + '</div><div class="meta">' + C.countdownText(C.daysLeft(it)) +
+          ' · ' + C.formatKr(it.value) + '</div></div>' +
+          '<button data-tonight-eat="' + it.id + '">Ätit ✓</button></div>';
+      }).join('') + '</div></div>';
+    el.querySelectorAll('[data-tonight-eat]').forEach(function(btn){
+      btn.addEventListener('click', function(){ markItem(btn.getAttribute('data-tonight-eat'), 'eaten', btn); });
+    });
+  }
+  function renderItems(){
+    var items = C.filterItems(state.items, state.query, state.placeFilter);
+    var el = $('itemList');
+    if (!items.length) {
+      el.innerHTML = '<div class="empty"><span class="big">🧊</span>' +
+        (state.items.length ? 'Inga varor matchar sökningen eller filtret.' :
+          'Kylen är tom i appen.<br>Lägg in första varan ovan – det tar sekunder.') + '</div>';
+      return;
+    }
+    el.innerHTML = items.map(function(it, i){
+      var d = C.daysLeft(it), st = C.statusFor(d);
+      var big = d < 0 ? '✕' : (d === 0 ? 'I DAG' : d);
+      var small = d < 0 ? C.countdownText(d) : (d === 0 ? 'går ut' : (d === 1 ? 'dag kvar' : 'dagar kvar'));
+      var typeLabel = it.dateType === 'sista' ? 'Sista förbrukningsdag' : 'Bäst före';
+      return '<article class="item ' + st.key + '" style="animation-delay:' + Math.min(i, 8) * 0.05 + 's">' +
+        '<span class="em">' + it.emoji + '</span>' +
+        '<div class="info"><span class="nm">' + esc(it.name) + (it.qty > 1 ? ' ×' + it.qty : '') + '</span>' +
+        '<span class="badge ' + st.key + '">' + st.label + '</span>' +
+        '<div class="meta">' + placeLabel(it.place) + ' · ' + typeLabel + ' ' + esc(it.expires) +
+        ' · värde ' + C.formatKr(it.value) + (it.demo ? ' · demo' : '') + '</div></div>' +
+        '<div class="count"><div class="big">' + big + '</div><small>' + small + '</small></div>' +
+        '<div class="actions">' +
+          '<button class="act eat" data-eat="' + it.id + '">🍽️ Uppäten</button>' +
+          '<button class="act throw" data-throw="' + it.id + '">🗑️ Slängd</button>' +
+          '<span><button class="act mini" data-edit="' + it.id + '">✏️ Redigera</button>' +
+          '<button class="act mini" data-shop="' + it.id + '">🛒 Till inköpslista</button>' +
+          '<button class="act mini" data-del="' + it.id + '">Ta bort</button></span>' +
+        '</div></article>';
+    }).join('');
+    el.querySelectorAll('[data-eat]').forEach(function(b){ b.addEventListener('click', function(){ markItem(b.getAttribute('data-eat'), 'eaten', b); }); });
+    el.querySelectorAll('[data-throw]').forEach(function(b){ b.addEventListener('click', function(){ markItem(b.getAttribute('data-throw'), 'thrown', b); }); });
+    el.querySelectorAll('[data-edit]').forEach(function(b){ b.addEventListener('click', function(){ startEdit(b.getAttribute('data-edit')); }); });
+    el.querySelectorAll('[data-del]').forEach(function(b){ b.addEventListener('click', function(){ deleteItem(b.getAttribute('data-del')); }); });
+    el.querySelectorAll('[data-shop]').forEach(function(b){ b.addEventListener('click', function(){
+      var it = findItem(b.getAttribute('data-shop'));
+      if (!it) return;
+      state.shopping = C.addToShopping(state.shopping, it.name, it.emoji);
+      persist(); renderShopping();
+      toast('🛒 ' + it.name + ' lades på inköpslistan.');
+    }); });
+  }
+  function renderShopping(){
+    var el = $('shopList');
+    if (!state.shopping.length) {
+      el.innerHTML = '<div class="empty" style="padding:26px"><span class="big">🛒</span>Inköpslistan är tom. När något tar slut, lägg det här direkt.</div>';
+      return;
+    }
+    el.innerHTML = state.shopping.map(function(x){
+      return '<div class="shop-item' + (x.done ? ' done' : '') + '">' +
+        '<button class="box" data-shop-toggle="' + x.id + '" aria-label="Bocka av ' + esc(x.name) + '">' + (x.done ? '✓' : '') + '</button>' +
+        '<span class="nm">' + (x.emoji || '🛒') + ' ' + esc(x.name) + '</span>' +
+        '<button class="rm" data-shop-rm="' + x.id + '" aria-label="Ta bort ' + esc(x.name) + '">✕</button></div>';
+    }).join('');
+    el.querySelectorAll('[data-shop-toggle]').forEach(function(b){ b.addEventListener('click', function(){
+      state.shopping = C.toggleShopping(state.shopping, b.getAttribute('data-shop-toggle'));
+      persist(); renderShopping();
+    }); });
+    el.querySelectorAll('[data-shop-rm]').forEach(function(b){ b.addEventListener('click', function(){
+      state.shopping = state.shopping.filter(function(x){ return x.id !== b.getAttribute('data-shop-rm'); });
+      persist(); renderShopping();
+    }); });
+  }
+  function render(){
+    $('demoBanner').classList.toggle('show', state.mode === 'demo');
+    $('ownBanner').style.display = state.mode === 'own' ? '' : 'none';
+    renderStats(); renderWarn(); renderTonight(); renderItems(); renderShopping();
+  }
+  function findItem(id){ return state.items.filter(function(it){ return it.id === id; })[0] || null; }
+
+  /* --- Åtgärder på varor --- */
+  function markItem(id, action, anchorEl){
+    var it = findItem(id);
+    if (!it) return;
+    var entry = { id: C.uid('hist'), name: it.name, emoji: it.emoji, value: it.value,
+                  action: action, date: new Date().toISOString() };
+    state.items = state.items.filter(function(x){ return x.id !== id; });
+    state.history.push(entry);
+    persist();
+    flyKr(anchorEl, (action === 'eaten' ? '+' : '−') + it.value + ' kr ' + (action === 'eaten' ? '🎉' : '🗑️'), action === 'eaten');
+    toast(action === 'eaten'
+      ? '🍽️ ' + it.name + ' uppäten – ' + C.formatKr(it.value) + ' räddat!'
+      : '🗑️ ' + it.name + ' slängd – ' + C.formatKr(it.value) + ' i soporna.',
+      function(){
+        state.items.push(it);
+        state.history = state.history.filter(function(h){ return h.id !== entry.id; });
+        persist();
+      });
+    render();
+  }
+  function deleteItem(id){
+    var it = findItem(id);
+    if (!it) return;
+    state.items = state.items.filter(function(x){ return x.id !== id; });
+    persist();
+    toast('🗑️ ' + it.name + ' borttagen.', function(){ state.items.push(it); persist(); });
+    render();
+  }
+
+  /* --- Formulär --- */
+  function setSeg(segId, attr, value){
+    $(segId).querySelectorAll('button').forEach(function(b){
+      b.classList.toggle('sel', b.getAttribute(attr) === value);
+    });
+  }
+  function setDateQuick(days){
+    $('fDate').value = C.addDaysISO(C.todayISO(), days);
+    $('dateQuick').querySelectorAll('button').forEach(function(b){
+      b.classList.toggle('sel', Number(b.getAttribute('data-days')) === days);
+    });
+  }
+  function fillQuick(){
+    $('quick').innerHTML = C.QUICK_ITEMS.map(function(q, i){
+      return '<button type="button" class="chip" data-quick="' + i + '">' + q.emoji + ' ' + q.name + '</button>';
+    }).join('');
+    $('quick').querySelectorAll('[data-quick]').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        var q = C.QUICK_ITEMS[Number(chip.getAttribute('data-quick'))];
+        $('quick').querySelectorAll('.chip').forEach(function(c){ c.classList.remove('sel'); });
+        chip.classList.add('sel');
+        $('fName').value = q.name;
+        $('fValue').value = q.value;
+        state.form.emoji = q.emoji; state.form.place = q.place; state.form.dateType = q.dateType;
+        setSeg('placeSeg', 'data-place', q.place);
+        setSeg('typeSeg', 'data-type', q.dateType);
+        setDateQuick(q.days);
+        $('addHint').textContent = q.emoji + ' ' + q.name + ': typiskt ' + q.days + ' dagar, värde ' + q.value + ' kr. Justera datumet om din förpackning säger annat.';
+      });
+    });
+  }
+  $('placeSeg').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){ state.form.place = b.getAttribute('data-place'); setSeg('placeSeg', 'data-place', state.form.place); });
+  });
+  $('typeSeg').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){ state.form.dateType = b.getAttribute('data-type'); setSeg('typeSeg', 'data-type', state.form.dateType); });
+  });
+  $('dateQuick').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){ setDateQuick(Number(b.getAttribute('data-days'))); });
+  });
+  $('fDate').addEventListener('change', function(){
+    $('dateQuick').querySelectorAll('button').forEach(function(b){ b.classList.remove('sel'); });
+  });
+  $('qtyMinus').addEventListener('click', function(){
+    state.form.qty = Math.max(1, state.form.qty - 1); $('qtyVal').textContent = state.form.qty;
+  });
+  $('qtyPlus').addEventListener('click', function(){
+    state.form.qty = Math.min(99, state.form.qty + 1); $('qtyVal').textContent = state.form.qty;
+  });
+  function resetForm(){
+    state.editingId = null;
+    $('editNote').classList.remove('show');
+    $('addBtn').textContent = '🥦 Lägg i kylen';
+    $('fName').value = ''; $('fValue').value = 30;
+    state.form = { emoji:'🍽️', qty:1, place:'kyl', dateType:'bast-fore' };
+    $('qtyVal').textContent = '1';
+    setSeg('placeSeg', 'data-place', 'kyl');
+    setSeg('typeSeg', 'data-type', 'bast-fore');
+    $('quick').querySelectorAll('.chip').forEach(function(c){ c.classList.remove('sel'); });
+    setDateQuick(3);
+  }
+  function startEdit(id){
+    var it = findItem(id);
+    if (!it) return;
+    state.editingId = id;
+    $('fName').value = it.name; $('fValue').value = it.value; $('fDate').value = it.expires;
+    state.form = { emoji: it.emoji, qty: it.qty, place: it.place, dateType: it.dateType };
+    $('qtyVal').textContent = it.qty;
+    setSeg('placeSeg', 'data-place', it.place);
+    setSeg('typeSeg', 'data-type', it.dateType);
+    $('dateQuick').querySelectorAll('button').forEach(function(b){ b.classList.remove('sel'); });
+    $('editNote').classList.add('show');
+    $('addBtn').textContent = '💾 Spara ändringar';
+    $('addCard').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    $('fName').focus();
+  }
+  $('cancelEdit').addEventListener('click', resetForm);
+  $('addBtn').addEventListener('click', function(){
+    var name = $('fName').value.trim();
+    if (!name) { toast('✏️ Skriv vad varan heter först – eller tryck på ett snabbval.'); $('fName').focus(); return; }
+    var fields = {
+      name: name, emoji: state.form.emoji, qty: state.form.qty, place: state.form.place,
+      dateType: state.form.dateType, expires: $('fDate').value || C.addDaysISO(C.todayISO(), 3),
+      value: Number($('fValue').value) || 0
+    };
+    if (state.editingId) {
+      var id = state.editingId;
+      state.items = state.items.map(function(it){
+        return it.id === id ? C.makeItem(Object.assign({}, fields, { id: id, demo: it.demo })) : it;
+      });
+      toast('💾 ' + name + ' uppdaterad.');
+    } else {
+      var item = C.makeItem(fields);
+      state.items.push(item);
+      var d = C.daysLeft(item);
+      toast(item.emoji + ' ' + name + ' i ' + placeLabel(item.place).split(' ')[1].toLowerCase() +
+        'en – ' + C.countdownText(d).toLowerCase() + ' kvar. ÄtFörst håller koll!',
+        function(){ state.items = state.items.filter(function(x){ return x.id !== item.id; }); persist(); });
+    }
+    persist(); resetForm(); render();
+  });
+  $('fName').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('addBtn').click(); });
+
+  /* --- Sök & filter --- */
+  $('search').addEventListener('input', function(){ state.query = this.value; renderItems(); });
+  $('placeFilter').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.placeFilter = b.getAttribute('data-filter');
+      $('placeFilter').querySelectorAll('button').forEach(function(x){ x.classList.toggle('sel', x === b); });
+      renderItems();
+    });
+  });
+
+  /* --- Inköpslista --- */
+  function addShop(){
+    var name = $('shopInput').value.trim();
+    if (!name) return;
+    state.shopping = C.addToShopping(state.shopping, name, '🛒');
+    $('shopInput').value = '';
+    persist(); renderShopping();
+  }
+  $('shopAdd').addEventListener('click', addShop);
+  $('shopInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') addShop(); });
+  $('shopClear').addEventListener('click', function(){
+    state.shopping = C.clearDoneShopping(state.shopping);
+    persist(); renderShopping();
+    toast('🧹 Avbockade varor rensade.');
+  });
+  $('shopCopy').addEventListener('click', function(){
+    var text = C.shoppingText(state.shopping);
+    function done(){ toast('📋 Inköpslistan kopierad – klistra in var du vill.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ toast('Kunde inte kopiera automatiskt. Listan: ' + text); }
+      ta.remove();
+    }
+  });
+
+  /* --- Demo / egen kyl --- */
+  $('startOwn').addEventListener('click', function(){
+    state.mode = 'own'; loadState(); resetForm(); render();
+    toast('🧊 Din egen kyl är redo. Lägg in första varan!');
+    $('addCard').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  });
+  $('backDemo').addEventListener('click', function(){
+    state.mode = 'demo'; loadState(); resetForm(); render();
+    toast('👀 Demodata visas igen. Dina egna varor finns kvar separat.');
+  });
+
+  /* --- Notiser (endast med tillstånd) --- */
+  function notifStatus(){
+    if (!('Notification' in window)) {
+      $('notifText').textContent = 'Din webbläsare stöder inte notiser. ÄtFörst varnar dig i stället här i appen varje gång du öppnar den.';
+      $('notifBtn').disabled = true;
+      return;
+    }
+    if (Notification.permission === 'granted') {
+      $('notifBtn').textContent = '🔔 Notiser är på – testa en varning';
+    } else if (Notification.permission === 'denied') {
+      $('notifBtn').textContent = '🔕 Notiser är blockerade i webbläsaren';
+    }
+  }
+  function showWarningNotification(){
+    var soon = C.expiringWithin(state.items, 3);
+    var body = soon.length
+      ? 'Ät först: ' + soon.map(function(it){ return it.emoji + ' ' + it.name; }).join(', ') + ' går ut inom 3 dagar.'
+      : 'Inget går ut inom 3 dagar. Kylen mår bra! 🥦';
+    try { new Notification('ÄtFörst – kylvarning', { body: body, icon: 'icon.svg' }); } catch(e){}
+    toast('🔔 ' + body);
+  }
+  $('notifBtn').addEventListener('click', function(){
+    if (!('Notification' in window)) { toast('Notiser stöds inte i den här webbläsaren.'); return; }
+    if (Notification.permission === 'granted') { showWarningNotification(); return; }
+    if (Notification.permission === 'denied') {
+      toast('🔕 Notiser är blockerade. Ändra i webbläsarens inställningar om du vill slå på dem.');
+      return;
+    }
+    Notification.requestPermission().then(function(perm){
+      notifStatus();
+      if (perm === 'granted') showWarningNotification();
+      else toast('Inga notiser – helt okej. Varningarna syns ändå i appen.');
+    });
+  });
+
+  /* --- Start --- */
+  loadState();
+  fillQuick();
+  resetForm();
+  render();
+  notifStatus();
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
