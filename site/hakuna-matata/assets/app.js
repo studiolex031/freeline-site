@@ -50,20 +50,12 @@
   /* Solle i hero: riktigt animerat lejon som springer i hero-ytan */
   var Lion = window.SolleLion;
   var Commands = window.SolleCommands;
-  var Lion3D = window.SolleLion3D;
-  /* 3D-Solle (WebGL) om det går — annars 2D-lejonet som fallback.
-     Reduced-motion ger alltid det lugna 2D-läget. */
-  var webglOK = null;
+  var Sprite = window.SolleSprite;
+  /* Detaljrika för-renderade 3D-frames (spriteatlas) — samma Solle
+     på webb och Android. 2D-lejonet är fallback om atlasen saknas. */
   function makeRenderer(canvas) {
-    if (reduced || !Lion3D) return null;
-    if (webglOK === null) {
-      try {
-        var probe = document.createElement('canvas');
-        webglOK = !!(probe.getContext('webgl') || probe.getContext('experimental-webgl'));
-      } catch (e) { webglOK = false; }
-    }
-    if (!webglOK) return null;
-    try { return Lion3D.createRenderer(canvas); } catch (e) { return null; }
+    if (!Sprite) return null;
+    try { return Sprite.createRenderer(canvas); } catch (e) { return null; }
   }
   var lionInstances = []; /* {lion, canvas, ground(), width(), visible} */
   function makeLionCanvas(el, size, seed, startBehavior) {
@@ -381,10 +373,9 @@
     x.beginPath(); x.ellipse(240, 1420, 640, 300, 0, Math.PI, 0); x.fill();
     x.fillStyle = '#166534';
     x.beginPath(); x.ellipse(880, 1440, 620, 320, 0, Math.PI, 0); x.fill();
-    var svg = window.SolleSVG('karleksfull', 1, 'card');
     var img = new Image();
     img.onload = function () {
-      x.drawImage(img, 290, 90, 500, 500);
+      x.drawImage(img, 0, 816, 320, 272, 290, 90, 500, 425);
       x.fillStyle = 'rgba(255,255,255,.94)';
       roundRect(x, 90, 620, 900, 470, 48); x.fill();
       x.fillStyle = '#2b1745'; x.textAlign = 'center';
@@ -403,7 +394,7 @@
         else download(blob);
       }, 'image/png');
     };
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    img.src = (location.pathname.indexOf('/app/') >= 0 ? '../assets/' : 'assets/') + 'solle-atlas.php';
     function download(blob) {
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'hakuna-matata-peppkort.png';
@@ -437,7 +428,7 @@
     chainBase = p.chain + 1;
     var r = $('#receiver'); r.hidden = false;
     r.innerHTML = '<div class="from">☀️ SOLSKEN FRÅN ' + esc(p.from.toUpperCase()) + '</div>' +
-      '<div class="solle-stage" style="width:min(190px,52vw)">' + window.SolleSVG('karleksfull', 1) + '</div>' +
+      '<div class="solle-stage solle-sprite-still" role="img" aria-label="Solle"></div>' +
       '<div class="msg">”' + esc(p.msg) + '”</div>' +
       '<span class="chain">🦁 Du är nummer ' + p.chain + ' i solkedjan</span>' +
       '<p style="margin-top:14px">Solle hälsar: allt blir bra. Skicka solskenet vidare så växer kedjan!</p>' +
@@ -571,13 +562,14 @@
   askPanel.className = 'ask-panel';
   askPanel.hidden = true;
   askPanel.innerHTML =
-    '<div class="ask-head"><b>Be Solle om något 🦁</b>' +
+    '<div class="ask-head"><b>Vad ska Solle göra? 🦁</b>' +
     '<button class="ask-close" aria-label="Stäng">✕</button></div>' +
     '<div class="ask-row"><input type="text" id="ask-input" maxlength="120" ' +
     'placeholder="Skriv t.ex. dansa, peppa mig, öppna Spotify…" aria-label="Kommando till Solle">' +
     '<button id="ask-mic" aria-label="Prata med Solle">🎤</button>' +
     '<button id="ask-send">Be ➜</button></div>' +
-    '<div class="ask-chips"></div>' +
+    '<div class="ask-menu"></div>' +
+    '<div class="ask-sub" hidden></div>' +
     '<div class="ask-size"><span>Storlek:</span></div>' +
     '<p class="small">Rösten lyssnar bara när du trycker på mikrofonen. ' +
     'Kommandon bearbetas lokalt på din enhet.</p>';
@@ -599,17 +591,47 @@
   var askOpenBtn = $('#ask-open');
   if (askOpenBtn) askOpenBtn.onclick = openAskPanel;
 
-  var chipTexts = ['Dansa 💃', 'Hämta bollen 🎾', 'Peppa mig 💛', 'Göm dig 🙈',
-    'Sätt timer på 5 minuter ⏲️', 'Öppna Spotify 🎵', 'Sov 🌙', 'Vad är klockan ⏰'];
-  var chipsEl = askPanel.querySelector('.ask-chips');
-  chipTexts.forEach(function (label) {
+  /* Enkel tryckmeny: stora knappar, självklart utan instruktion */
+  var menuItems = [
+    ['🏃', 'Spring', 'spring'], ['🦘', 'Hoppa', 'hoppa'],
+    ['💃', 'Dansa', 'dansa'], ['🌀', 'Rulla', 'rulla runt'],
+    ['🌙', 'Sov', 'sov'], ['💛', 'Peppa mig', 'peppa mig'],
+    ['📱', 'Öppna app', null], ['⏲️', 'Timer', null],
+    ['🔔', 'Påminn mig', null]
+  ];
+  var menuEl = askPanel.querySelector('.ask-menu');
+  var subEl = askPanel.querySelector('.ask-sub');
+  function showSub(items) {
+    subEl.innerHTML = '';
+    subEl.hidden = false;
+    items.forEach(function (it) {
+      var b = document.createElement('button');
+      b.className = 'ask-chip'; b.textContent = it[0];
+      b.onclick = function () { closeAskPanel(); executeSolleCommand(it[1]); };
+      subEl.appendChild(b);
+    });
+  }
+  menuItems.forEach(function (it) {
     var b = document.createElement('button');
-    b.className = 'ask-chip'; b.textContent = label;
+    b.className = 'ask-big';
+    b.innerHTML = '<span class="ask-big-icon">' + it[0] + '</span>' + it[1];
     b.onclick = function () {
-      closeAskPanel();
-      executeSolleCommand(label.replace(/[^\p{L}\p{N} ]/gu, '').trim());
+      if (it[1] === 'Öppna app') {
+        showSub([['🎵 Spotify', 'öppna Spotify'], ['▶️ YouTube', 'öppna YouTube'],
+                 ['🌐 Chrome', 'öppna Chrome'], ['📷 Kameran', 'öppna kameran']]);
+      } else if (it[1] === 'Timer') {
+        showSub([['1 min', 'sätt timer på 1 minut'], ['5 min', 'sätt timer på 5 minuter'],
+                 ['10 min', 'sätt timer på 10 minuter'], ['30 min', 'sätt timer på 30 minuter']]);
+      } else if (it[1] === 'Påminn mig') {
+        var input = askPanel.querySelector('#ask-input');
+        input.value = 'Påminn mig om ';
+        input.focus();
+      } else {
+        closeAskPanel();
+        executeSolleCommand(it[2]);
+      }
     };
-    chipsEl.appendChild(b);
+    menuEl.appendChild(b);
   });
   var sizeEl = askPanel.querySelector('.ask-size');
   (Commands ? Commands.SIZE_PRESETS : [1, 1.5, 2, 3]).forEach(function (cm) {
