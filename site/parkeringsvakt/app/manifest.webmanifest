@@ -1,0 +1,14 @@
+{
+  "name": "ParkeringsVakt",
+  "short_name": "ParkeringsVakt",
+  "description": "Nedräkning, varningar 15 och 5 minuter före och bevisfoto för p-skiva och tidsbegränsad gratisparkering.",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1218",
+  "theme_color": "#0d1218",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ParkeringsVakt — appen</title>
+<meta name="description" content="Starta parkering på sekunder: stor nedräkning, varningar 15 och 5 minuter före, bevisfoto och historik. 29 kr/mån inkl. moms, 14 dagar gratis utan kort.">
+<meta name="theme-color" content="#0d1218">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--asphalt:#0d1218;--panel:#18222e;--line:#2a3746;--blue:#0057b8;--blue2:#0b76e1;
+--yellow:#ffd400;--white:#f5f8fc;--muted:#a9b8c7;--green:#2fd66f;--amber:#ffb020;--red:#ff4545}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--asphalt);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;padding-bottom:56px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.roadline{height:7px;background:repeating-linear-gradient(90deg,#fff 0 46px,transparent 46px 78px)}
+header{padding:18px 0 6px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.3rem}
+.psign{width:42px;height:42px;background:var(--blue);border:3px solid #fff;border-radius:9px;display:grid;place-items:center;font-size:1.6rem;color:#fff;flex:none}
+.tagline{color:var(--muted);margin-top:6px}
+#demoBanner{display:none;background:var(--yellow);color:#141414;font-weight:900;border-radius:14px;padding:13px 16px;margin:16px 0}
+#demoBanner button{background:#141414;color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:800;cursor:pointer;margin-left:8px}
+#warnBanner{display:none;background:var(--red);color:#fff;font-weight:900;font-size:1.15rem;border-radius:14px;padding:16px;margin:16px 0;text-align:center}
+#warnBanner.amber{background:var(--amber);color:#241600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px 20px;margin:18px 0}
+h2{font-size:1.35rem;margin-bottom:14px}
+h3{font-size:1.08rem;margin:18px 0 10px}
+label{display:block;font-weight:800;margin:14px 0 6px;font-size:.95rem}
+input[type=text],input[type=number],input[type=time]{width:100%;background:#0d141d;border:2px solid var(--line);color:#fff;border-radius:12px;padding:13px 14px;font-size:1.05rem;font-family:inherit}
+input:focus{outline:2px solid var(--yellow);border-color:var(--yellow)}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{background:#0d141d;border:2px solid var(--line);color:#fff;font-weight:900;padding:14px 18px;border-radius:999px;cursor:pointer;font-size:1.05rem;flex:1;min-width:76px}
+.chip.on{border-color:var(--yellow);color:var(--yellow)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+.btn{display:inline-block;background:var(--yellow);color:#141414;font-weight:900;text-decoration:none;padding:15px 22px;border-radius:14px;font-size:1.05rem;border:0;cursor:pointer;text-align:center}
+.btn.blue{background:var(--blue2);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:2px solid var(--line)}
+.btn.danger{background:var(--red);color:#fff}
+.btn.block{display:block;width:100%;margin-top:16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.place-line{color:var(--muted);font-weight:700}
+.place-line b{color:#fff;font-size:1.15rem;display:block}
+.count{font-size:clamp(4.4rem,17vw,7.2rem);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-align:center;margin:8px 0;color:var(--green)}
+.count.yellow{color:var(--amber)} .count.red,.count.expired{color:var(--red)}
+.count-label{text-align:center;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:.82rem}
+.status{text-align:center;font-weight:900;font-size:1.18rem;min-height:1.6em}
+.bar{height:14px;background:#22303f;border-radius:99px;overflow:hidden;margin:16px 0}
+.bar i{display:block;height:100%;background:var(--green);transition:width .5s linear}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.meta div{background:#0d141d;border:1px solid var(--line);border-radius:14px;padding:12px}
+.meta span{display:block;color:var(--muted);font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.meta b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.photos{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.photo{width:104px}
+.photo img{width:104px;height:82px;object-fit:cover;border-radius:12px;border:2px solid var(--line);display:block}
+.photo figcaption{font-size:.72rem;color:var(--muted);margin-top:4px;font-weight:700}
+.check{display:flex;gap:11px;align-items:center;background:#0d141d;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:9px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--yellow);flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats div{background:#0d141d;border:1px solid var(--line);border-radius:14px;padding:16px 8px}
+.stats b{display:block;font-size:1.9rem;color:var(--yellow);font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.hist{border-top:1px solid var(--line);padding:16px 0;display:flex;gap:14px}
+.hist:first-of-type{border-top:0}
+.hist img{width:76px;height:60px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none}
+.hist .noimg{width:76px;height:60px;border-radius:10px;background:var(--blue);border:2px solid #fff;display:grid;place-items:center;font-weight:900;font-size:1.5rem;flex:none}
+.hist b{font-size:1.02rem}
+.hist p{color:var(--muted);font-size:.92rem}
+.badge{display:inline-block;font-size:.74rem;font-weight:900;padding:3px 9px;border-radius:999px;vertical-align:middle}
+.badge.ok{background:rgba(47,214,111,.18);color:var(--green)}
+.badge.late{background:rgba(255,69,69,.18);color:#ff8a8a}
+.badge.demo{background:rgba(255,212,0,.2);color:var(--yellow)}
+.note{color:var(--muted);font-size:.93rem;margin-top:12px}
+.note strong{color:#fff}
+.price{background:linear-gradient(160deg,var(--blue),#003a78);border:2px solid #fff;border-radius:22px;padding:26px 22px;margin:18px 0}
+.price .amount{font-size:2.6rem;font-weight:900}
+.price .amount small{font-size:1rem}
+footer{color:var(--muted);text-align:center;padding:26px 16px;font-size:.92rem}
+footer a{color:#fff;font-weight:700}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="roadline" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <div class="logo"><span class="psign" aria-hidden="true">P</span> ParkeringsVakt</div>
+  <p class="tagline">Nedräkning, varningar och bevisfoto — för p-skiva och tidsbegränsad gratisparkering.</p>
+</header>
+
+<div id="demoBanner" role="status">⭐ DEMODATA — exempelparkering, inte din bil.
+  <button id="demoOffBtn" type="button">Stäng av demo &amp; börja själv</button>
+</div>
+<div id="warnBanner" role="alert"></div>
+
+<!-- AKTIV PARKERING -->
+<section class="card" id="activeCard" hidden>
+  <p class="place-line"><b id="activePlace">—</b><span id="activeSub">—</span></p>
+  <p class="count-label" style="margin-top:16px">Kvar av parkeringen</p>
+  <p class="count" id="count">--:--</p>
+  <p class="status" id="statusText"></p>
+  <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+  <div class="meta">
+    <div><span>Flytta bilen senast</span><b id="endClock">--:--</b></div>
+    <div><span>Parkerad sedan <span id="startClock"></span></span><b id="elapsed">—</b></div>
+  </div>
+  <div class="photos" id="activePhotos"></div>
+  <p class="note" id="gpsLine"></p>
+  <h3>Förläng (om skylten tillåter)</h3>
+  <div class="row">
+    <button class="btn ghost" id="extend15" type="button">+15 min</button>
+    <button class="btn ghost" id="extend30" type="button">+30 min</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn blue" id="icsBtn" type="button">📅 Lägg varning i kalendern (.ics)</button>
+    <a class="btn ghost" id="mapsLink" href="#" target="_blank" rel="noopener" hidden>🧭 Hitta bilen (Google Maps)</a>
+  </div>
+  <button class="btn block" id="finishBtn" type="button">✓ Jag är tillbaka — avsluta parkeringen</button>
+</section>
+
+<!-- STARTA -->
+<section class="card" id="startCard">
+  <h2>🚗 Starta parkering</h2>
+  <label>Hur länge får du stå?</label>
+  <div class="chips" id="durationChips" role="group" aria-label="Snabbval parkeringstid">
+    <button class="chip" type="button" data-min="30">30 min</button>
+    <button class="chip on" type="button" data-min="60">1 h</button>
+    <button class="chip" type="button" data-min="120">2 h</button>
+    <button class="chip" type="button" data-min="180">3 h</button>
+  </div>
+  <div class="row">
+    <div>
+      <label for="customMin">…eller egen tid (minuter)</label>
+      <input type="number" id="customMin" min="1" max="1440" inputmode="numeric" placeholder="t.ex. 45">
+    </div>
+    <div>
+      <label for="endClockInput">…eller sluttid (klockslag)</label>
+      <input type="time" id="endClockInput">
+    </div>
+  </div>
+  <p class="note">Anger du sluttid vinner den över snabbvalet. Ett klockslag som redan passerat i dag tolkas som i morgon (över midnatt).</p>
+  <label for="placeInput">Platsanteckning — gata / våning / plats</label>
+  <input type="text" id="placeInput" placeholder="t.ex. Storgatan, p-skiva 2 h · eller Garage plan 2, plats 14" autocomplete="off">
+  <label for="regInput">Registreringsnummer (sparas till nästa gång)</label>
+  <input type="text" id="regInput" placeholder="t.ex. ABC 123" autocomplete="off" style="text-transform:uppercase">
+  <h3>📸 Bevisfoto — skylt, p-skiva, bilen</h3>
+  <p class="note">Fota skylten och p-skivan nu, så har du tidsstämplat underlag om det blir tvist. Flera foton går bra. Foton skalas ned till max ~800 px och sparas <strong>lokalt i din telefon</strong> — inget laddas upp.</p>
+  <label class="btn blue block" for="photoInput" style="cursor:pointer">📷 Ta / välj bevisfoto</label>
+  <input type="file" id="photoInput" accept="image/*" capture="environment" multiple hidden>
+  <div class="photos" id="pendingPhotos"></div>
+  <h3>🧭 Position för ”hitta bilen”</h3>
+  <button class="btn ghost block" id="gpsBtn" type="button" style="margin-top:0">Spara GPS-position (om du tillåter)</button>
+  <p class="note" id="gpsStatus">Frivilligt. Positionen sparas bara lokalt och används för en Google Maps-länk tillbaka till bilen.</p>
+  <button class="btn block" id="startBtn" type="button" style="font-size:1.2rem;padding:18px">▶ Starta vakten</button>
+</section>
+
+<!-- VARNINGAR -->
+<section class="card">
+  <h2>⏰ Varningar</h2>
+  <label class="check"><input type="checkbox" id="warn15"> Varna 15 minuter före</label>
+  <label class="check"><input type="checkbox" id="warn5"> Varna 5 minuter före</label>
+  <label class="check"><input type="checkbox" id="warnEnd"> Varna när tiden går ut</label>
+  <button class="btn ghost block" id="notifyBtn" type="button">Tillåt notiser på den här enheten</button>
+  <p class="note" id="notifyStatus"><strong>Ärligt om notiser:</strong> en webbapp (PWA) kan inte garantera bakgrundsnotiser på alla telefoner — på iPhone krävs att appen lagts till på hemskärmen, och även då kan systemet fördröja dem. Därför varnar ParkeringsVakt alltid med stor banner + vibration när appen är öppen, och kalenderexporten (.ics) på den aktiva parkeringen är den pålitliga fallbacken.</p>
+</section>
+
+<!-- STATISTIK + HISTORIK -->
+<section class="card">
+  <h2>🏆 Din vakt hittills</h2>
+  <div class="stats">
+    <div><b id="statAvoided">0</b><span>Böter undvikna</span></div>
+    <div><b id="statCount">0</b><span>Parkeringar</span></div>
+    <div><b id="statTotal">0 min</b><span>Total tid</span></div>
+  </div>
+  <h3>Historik</h3>
+  <div id="historyList"><p class="note">Inga avslutade parkeringar än.</p></div>
+</section>
+
+<!-- DEMO / DATA -->
+<section class="card">
+  <h2>⭐ Demodata &amp; din data</h2>
+  <label class="check"><input type="checkbox" id="demoToggle"> Visa demodata (exempelparkering + historik)</label>
+  <p class="note">Demodata är tydligt märkt och på som standard tills du har egen data. Din egen data sparas undan separat när du växlar — den raderas inte. Allt lagras lokalt i webbläsaren (localStorage); rensar du webbläsardata försvinner den. Appen fungerar offline efter första laddningen och kan installeras på hemskärmen.</p>
+</section>
+
+<!-- PRIS -->
+<section class="price">
+  <p style="font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#bcd9ff">ParkeringsVakt</p>
+  <p class="amount">29 kr<small>/mån inkl. moms</small></p>
+  <p style="margin:8px 0 18px">14 dagar gratis utan kort · ingen bindningstid · ingen bankkoppling. En enda bot på 800 kr = över två års abonnemang.</p>
+  <a class="btn" href="https://buy.stripe.com/eVq4gy6bS4Ez3YNeKQg7e0O">Starta 14 dagar gratis</a>
+</section>
+
+<p class="note" style="text-align:center">Appen garanterar inte att böter uteblir — du som förare ansvarar alltid för skyltarna på platsen. Betalar appen parkeringen? Nej, den vaktar tiden.</p>
+</div>
+<footer>ParkeringsVakt · 29 kr/mån inkl. moms · Frågor? <a href="mailto:hej@freeline.se">hej@freeline.se</a> · <a href="../">Till startsidan</a></footer>
+
+<script src="core.js"></script>
+<script>
+(function(){
+'use strict';
+var C = window.ParkeringsVaktCore, MIN = 60000;
+var KEY_OWN='parkeringsvakt-own-v1', KEY_DEMO='parkeringsvakt-demo-on';
+function $(id){return document.getElementById(id);}
+function loadOwn(){
+  try{ var raw=localStorage.getItem(KEY_OWN); if(raw) return JSON.parse(raw); }catch(e){}
+  return {active:null, history:[], settings:{warn15:true,warn5:true,warnEnd:true}, reg:''};
+}
+function saveOwn(){ try{ localStorage.setItem(KEY_OWN, JSON.stringify(own)); }catch(e){
+  alert('Lagringen är full — foton tar plats. Ta bort gamla parkeringar eller spara färre foton.'); } }
+var own = loadOwn();
+var hasOwnData = !!(own.active || (own.history&&own.history.length));
+var demoOn = localStorage.getItem(KEY_DEMO);
+demoOn = demoOn===null ? !hasOwnData : demoOn==='1';
+var demo = C.demoData(Date.now());
+var pendingPhotos=[], pendingGps=null, selectedMin=60, shownWarnings=[];
+
+function state(){ return demoOn ? demo : own; }
+function persist(){ if(!demoOn) saveOwn(); }
+
+function photoFigure(p){
+  var f=document.createElement('figure'); f.className='photo';
+  var img=document.createElement('img'); img.src=p.dataUrl; img.alt='Bevisfoto';
+  var cap=document.createElement('figcaption');
+  cap.textContent='📸 '+C.formatDateTime(p.takenMs);
+  f.appendChild(img); f.appendChild(cap); return f;
+}
+
+function render(){
+  var s=state();
+  $('demoBanner').style.display=demoOn?'block':'none';
+  $('demoToggle').checked=demoOn;
+  $('warn15').checked=s.settings.warn15!==false;
+  $('warn5').checked=s.settings.warn5!==false;
+  $('warnEnd').checked=s.settings.warnEnd!==false;
+  if(document.activeElement!==$('regInput')) $('regInput').value=s.reg||'';
+  var a=s.active;
+  $('activeCard').hidden=!a;
+  $('startCard').style.display=a?'none':'block';
+  if(a){
+    $('activePlace').textContent=(a.place||'Parkering')+(a.demo?' (exempel)':'');
+    $('activeSub').textContent=(a.reg||'')+(a.note?' · '+a.note:'');
+    $('endClock').textContent=C.formatClock(a.endMs);
+    $('startClock').textContent=C.formatClock(a.startMs);
+    var box=$('activePhotos'); box.innerHTML='';
+    (a.photos||[]).forEach(function(p){box.appendChild(photoFigure(p));});
+    if(a.gps){
+      $('gpsLine').textContent='🧭 Position sparad '+C.formatDateTime(a.gps.takenMs)+'.';
+      var link=$('mapsLink'); link.hidden=false;
+      link.href='https://www.google.com/maps?q='+a.gps.lat+','+a.gps.lng;
+    } else { $('gpsLine').textContent=''; $('mapsLink').hidden=true; }
+    tick();
+  }
+  var stats=C.historyStats(s.history);
+  $('statAvoided').textContent=stats.avoided;
+  $('statCount').textContent=stats.count;
+  $('statTotal').textContent=stats.totalLabel;
+  var list=$('historyList'); list.innerHTML='';
+  if(!s.history.length){ list.innerHTML='<p class="note">Inga avslutade parkeringar än.</p>'; }
+  s.history.slice().sort(function(x,y){return y.finishedMs-x.finishedMs;}).forEach(function(h){
+    var div=document.createElement('div'); div.className='hist';
+    if(h.photos&&h.photos.length){
+      var img=document.createElement('img'); img.src=h.photos[0].dataUrl; img.alt='Bevisfoto';
+      div.appendChild(img);
+    } else {
+      var ph=document.createElement('div'); ph.className='noimg'; ph.textContent='P'; div.appendChild(ph);
+    }
+    var body=document.createElement('div');
+    body.innerHTML='<b></b> <span class="badge '+(h.onTime?'ok':'late')+'">'+(h.onTime?'✓ I tid':'⛔ Sen')+'</span>'+
+      (h.demo?' <span class="badge demo">Exempel</span>':'')+
+      '<p>'+C.formatDateTime(h.startMs)+' → '+C.formatClock(h.finishedMs)+
+      ' · '+C.formatDuration(h.durationMs)+' · slutade '+C.formatClock(h.endMs)+
+      (h.reg?' · '+h.reg.replace(/</g,'&lt;'):'')+
+      (h.photos&&h.photos.length?' · 📸 '+h.photos.length+' foto':'')+'</p>';
+    body.querySelector('b').textContent=h.place||'Parkering';
+    div.appendChild(body); list.appendChild(div);
+  });
+}
+
+function tick(){
+  var a=state().active; if(!a) return;
+  var now=Date.now(), left=C.remainingMs(a.endMs,now), st=C.statusFor(left);
+  var count=$('count');
+  count.textContent=C.formatCountdown(left);
+  count.className='count '+st;
+  $('statusText').textContent=(st==='green'?'🟢 ':st==='yellow'?'🟡 ':st==='red'?'🔴 ':'⛔ ')+C.statusLabel(st);
+  $('elapsed').textContent=C.formatDuration(C.elapsedMs(a.startMs,now));
+  var total=Math.max(1,a.endMs-a.startMs);
+  var bar=$('barFill');
+  bar.style.width=Math.max(0,Math.min(100,left/total*100))+'%';
+  bar.style.background=st==='green'?'var(--green)':st==='yellow'?'var(--amber)':'var(--red)';
+  var due=C.dueWarnings(a.endMs,now,state().settings,shownWarnings);
+  due.forEach(function(w){
+    shownWarnings.push(w.key);
+    var banner=$('warnBanner');
+    banner.textContent=(w.key==='warnEnd'?'⛔ ':'⏰ ')+w.label+' — '+(a.place||'din parkering')+'!';
+    banner.className=w.key==='warn15'?'amber':'';
+    banner.style.display='block';
+    if(navigator.vibrate) navigator.vibrate(w.key==='warnEnd'?[250,120,250]:150);
+    if('Notification' in window && Notification.permission==='granted'){
+      try{ new Notification('ParkeringsVakt',{body:w.label+' — flytta bilen senast '+C.formatClock(a.endMs)+'.',icon:'icon.svg'}); }catch(e){}
+    }
+  });
+}
+setInterval(tick,500);
+
+/* snabbval */
+$('durationChips').addEventListener('click',function(e){
+  var chip=e.target.closest('.chip'); if(!chip) return;
+  document.querySelectorAll('#durationChips .chip').forEach(function(c){c.classList.remove('on');});
+  chip.classList.add('on'); selectedMin=+chip.dataset.min;
+  $('customMin').value=''; $('endClockInput').value='';
+});
+
+/* foton: nedskala till max ~800px */
+$('photoInput').addEventListener('change',function(e){
+  Array.prototype.forEach.call(e.target.files,function(file){
+    var reader=new FileReader();
+    reader.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var scale=Math.min(1,800/Math.max(img.width,img.height));
+        var canvas=document.createElement('canvas');
+        canvas.width=Math.round(img.width*scale); canvas.height=Math.round(img.height*scale);
+        canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+        pendingPhotos.push({dataUrl:canvas.toDataURL('image/jpeg',0.82), takenMs:Date.now()});
+        $('pendingPhotos').appendChild(photoFigure(pendingPhotos[pendingPhotos.length-1]));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value='';
+});
+
+/* GPS */
+$('gpsBtn').addEventListener('click',function(){
+  if(!navigator.geolocation){ $('gpsStatus').textContent='GPS stöds inte i den här webbläsaren.'; return; }
+  $('gpsStatus').textContent='Hämtar position…';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    pendingGps={lat:pos.coords.latitude,lng:pos.coords.longitude,takenMs:Date.now()};
+    $('gpsStatus').textContent='🧭 Position sparad '+C.formatDateTime(pendingGps.takenMs)+' — du får en ”hitta bilen”-länk.';
+  },function(){
+    $('gpsStatus').textContent='Positionen kunde inte hämtas (tillstånd nekades?). Platsanteckningen räcker långt.';
+  },{timeout:10000});
+});
+
+/* starta */
+$('startBtn').addEventListener('click',function(){
+  if(demoOn){ setDemo(false); }
+  var now=Date.now(), endMs=null;
+  var clock=$('endClockInput').value, custom=parseInt($('customMin').value,10);
+  if(clock){ endMs=C.endFromClock(now,clock); }
+  else if(custom>0){ endMs=C.endFromDuration(now,custom); }
+  else { endMs=C.endFromDuration(now,selectedMin); }
+  if(!endMs){ alert('Ogiltig sluttid — kontrollera klockslaget.'); return; }
+  var reg=$('regInput').value.trim().toUpperCase();
+  own.reg=reg;
+  own.active={ id:'p-'+now, place:$('placeInput').value.trim(), reg:reg,
+    startMs:now, endMs:endMs, photos:pendingPhotos, gps:pendingGps, note:'' };
+  pendingPhotos=[]; pendingGps=null; shownWarnings=[];
+  $('pendingPhotos').innerHTML=''; $('warnBanner').style.display='none';
+  saveOwn(); render();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* förläng / avsluta / ics */
+function extend(mins){
+  var s=state(); if(!s.active) return;
+  s.active.endMs=C.extendEnd(s.active.endMs,mins);
+  shownWarnings=shownWarnings.filter(function(k){return k==='__none__';});
+  $('warnBanner').style.display='none';
+  persist(); render();
+}
+$('extend15').addEventListener('click',function(){extend(15);});
+$('extend30').addEventListener('click',function(){extend(30);});
+$('finishBtn').addEventListener('click',function(){
+  var s=state(); if(!s.active) return;
+  var done=C.finishParking(s.active,Date.now());
+  s.history.push(done); s.active=null; shownWarnings=[];
+  $('warnBanner').style.display='none';
+  persist(); render();
+  alert(done.onTime
+    ? '🎉 Tillbaka i tid — böter undvikna! Räknaren är nu '+C.historyStats(s.history).avoided+'.'
+    : '⛔ Parkeringen avslutades efter utgången tid och markerades som sen i historiken.');
+});
+$('icsBtn').addEventListener('click',function(){
+  var a=state().active; if(!a) return;
+  var blob=new Blob([C.buildIcs(a)],{type:'text/calendar'});
+  var aEl=document.createElement('a');
+  aEl.href=URL.createObjectURL(blob); aEl.download='parkeringsvakt-varning.ics';
+  document.body.appendChild(aEl); aEl.click(); aEl.remove();
+  setTimeout(function(){URL.revokeObjectURL(aEl.href);},2000);
+});
+
+/* inställningar */
+['warn15','warn5','warnEnd'].forEach(function(key){
+  $(key).addEventListener('change',function(e){
+    state().settings[key]=e.target.checked; persist();
+  });
+});
+$('notifyBtn').addEventListener('click',function(){
+  if(!('Notification' in window)){
+    $('notifyStatus').innerHTML='<strong>Notiser stöds inte här.</strong> Använd kalenderexporten (.ics) som varning i stället.';
+    return;
+  }
+  Notification.requestPermission().then(function(p){
+    $('notifyStatus').innerHTML=p==='granted'
+      ? '<strong>Notiser tillåtna.</strong> Du får varningar när appen körs — komplettera gärna med kalenderexporten för säkerhets skull.'
+      : '<strong>Notiser nekades.</strong> Inga problem: banner + vibration i appen och kalenderexporten (.ics) fungerar ändå.';
+  });
+});
+
+/* demo på/av — egen data sparas undan separat */
+function setDemo(on){
+  demoOn=on;
+  try{ localStorage.setItem(KEY_DEMO,on?'1':'0'); }catch(e){}
+  if(on) demo=C.demoData(Date.now());
+  shownWarnings=[]; $('warnBanner').style.display='none';
+  render();
+}
+$('demoToggle').addEventListener('change',function(e){ setDemo(e.target.checked); });
+$('demoOffBtn').addEventListener('click',function(){ setDemo(false); });
+
+render();
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+})();
+</script>
+</body>
+</html>
