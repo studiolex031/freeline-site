@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valpklocka-appen – nästa rastning, nedräkning och vems tur</title>
+<meta name="description" content="Logga kiss, bajs, mat, sömn och lek med ett tryck. Valpklocka räknar ut nästa rastning och vem i hushållet som tar den. Data sparas lokalt på enheten.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Valpklocka">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--ink:#191932;--cream:#fff6e5;--paper:#fffdf7;--yellow:#ffd23f;--orange:#ff8a3d;
+--pink:#ff6fa5;--turq:#2ec4b6;--lime:#8fe388;--sky:#7ed6ff;--purple:#9b7bff;--muted:#4c4c68;
+--font:'Baloo 2','Nunito',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;
+--shadow:6px 6px 0 var(--ink);--shadow-sm:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box}html{overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.5 var(--body);font-weight:700;-webkit-font-smoothing:antialiased}
+a{color:#0b6e63}::selection{background:var(--yellow)}
+:focus-visible{outline:4px solid var(--turq);outline-offset:3px;border-radius:10px}
+h1,h2,h3{font-family:var(--font);line-height:1.05;margin:0}
+.dots{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(circle at 10% 12%,rgba(255,210,63,.5) 0 80px,transparent 81px),
+radial-gradient(circle at 94% 20%,rgba(126,214,255,.45) 0 100px,transparent 101px),
+radial-gradient(circle at 90% 90%,rgba(255,111,165,.25) 0 110px,transparent 111px),var(--cream)}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px 60px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--paper);
+border:3px solid var(--ink);border-radius:999px;box-shadow:var(--shadow-sm);padding:9px 12px 9px 16px;margin-bottom:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--font);font-weight:800;font-size:23px}
+.logo svg{width:40px;height:40px}.logo b{color:#e04f83}
+.top-actions{display:flex;gap:10px;align-items:center}
+.badge{background:var(--yellow);border:2.5px solid var(--ink);border-radius:999px;padding:4px 14px;
+font-family:var(--font);font-weight:800;font-size:14px;transform:rotate(2deg);display:none}
+.badge.show{display:inline-block}
+.badge.night{background:#2c2c6e;color:#fff3c4;transform:rotate(-2deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--yellow);color:var(--ink);
+font-family:var(--font);font-weight:800;font-size:17px;text-decoration:none;padding:12px 20px;border-radius:999px;
+border:3px solid var(--ink);box-shadow:var(--shadow-sm);cursor:pointer;min-height:52px;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-2px) rotate(-.5deg)}
+.btn:active{transform:translate(4px,4px) scale(.96);box-shadow:0 0 0 var(--ink)}
+.btn.pink{background:var(--pink);color:#fff}.btn.turq{background:var(--turq);color:#fff}
+.btn.ghost{background:var(--paper)}.btn.small{font-size:15px;padding:8px 16px;min-height:44px}
+.layout{display:grid;gap:24px}
+@media(min-width:980px){.layout{grid-template-columns:1.05fr .95fr;align-items:start}}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:30px;box-shadow:var(--shadow);padding:24px;margin-bottom:24px}
+.card h2{font-size:30px;margin-bottom:6px}
+.card .hint{color:var(--muted);margin:0 0 16px}
+/* demo-banner */
+.demo-banner{display:none;background:#fff3c4;border:3px dashed var(--ink);border-radius:26px;padding:18px 22px;margin-bottom:24px}
+.demo-banner.show{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.demo-banner p{margin:0;font-size:17px}
+.demo-banner strong{font-family:var(--font);font-size:20px}
+/* scen */
+.scene-card{padding:0;overflow:hidden}
+.scene{position:relative;min-height:400px;border-bottom:4px solid var(--ink);overflow:hidden;
+background:linear-gradient(180deg,#aee7ff 0 58%,#b9f0a4 58% 100%);transition:background .8s}
+.scene.night{background:linear-gradient(180deg,#1b1b4d 0 62%,#2c2c6e 62% 100%)}
+.sun{position:absolute;top:24px;right:28px;width:76px;height:76px;border-radius:50%;background:var(--yellow);
+border:4px solid var(--ink);box-shadow:0 0 0 13px rgba(255,210,63,.35);animation:sunspin 16s linear infinite;transition:opacity .5s}
+.sun::before{content:"";position:absolute;inset:-24px;border-radius:50%;
+background:repeating-conic-gradient(from 0deg,rgba(255,138,61,.9) 0 7deg,transparent 7deg 30deg);
+-webkit-mask:radial-gradient(circle,transparent 52px,#000 53px);mask:radial-gradient(circle,transparent 52px,#000 53px)}
+@keyframes sunspin{to{transform:rotate(360deg)}}
+.moon{position:absolute;top:28px;right:36px;width:72px;height:72px;border-radius:50%;background:#fff3c4;border:4px solid var(--ink);
+box-shadow:inset -17px 6px 0 rgba(255,210,63,.7);opacity:0;transform:translateY(-16px);transition:opacity .5s,transform .5s}
+.scene.night .sun{opacity:0}.scene.night .moon{opacity:1;transform:none}
+.star{position:absolute;background:#fff;opacity:0;transition:opacity .6s;
+clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.8s ease-in-out infinite alternate}
+.scene.night .star{opacity:1}
+@keyframes twinkle{from{transform:scale(.7)}to{transform:scale(1.15)}}
+.cloud{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:999px;width:118px;height:40px;animation:drift 9s ease-in-out infinite alternate;transition:opacity .5s}
+.cloud::before{content:"";position:absolute;left:20px;top:-24px;width:50px;height:50px;background:#fff;border:3px solid var(--ink);border-bottom:none;border-radius:50%}
+.cloud.c1{top:46px;left:28px}.cloud.c2{top:112px;right:126px;transform:scale(.68);animation-delay:-4s}
+.scene.night .cloud{opacity:.25}
+@keyframes drift{from{margin-left:0}to{margin-left:30px}}
+.grass{position:absolute;left:0;right:0;bottom:0;height:104px;background:
+radial-gradient(ellipse 60% 100% at 18% 115%,#8fe388 62%,transparent 63%),
+radial-gradient(ellipse 70% 110% at 82% 118%,#6fd968 62%,transparent 63%);transition:filter .6s}
+.scene.night .grass{filter:brightness(.45) saturate(.7)}
+.bubble{position:absolute;top:22px;left:22px;max-width:300px;z-index:3;background:#fff;border:3px solid var(--ink);
+border-radius:24px;box-shadow:var(--shadow-sm);padding:14px 18px;font-family:var(--font);font-weight:800;font-size:19px;line-height:1.3}
+.bubble::after{content:"";position:absolute;left:42px;bottom:-15px;width:22px;height:22px;background:#fff;
+border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);border-bottom-right-radius:6px}
+.bubble.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.85) rotate(-2deg)}60%{transform:scale(1.06) rotate(1deg)}100%{transform:scale(1)}}
+.mascot-wrap{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(300px,68%);cursor:pointer;background:none;border:none;padding:0;z-index:2}
+.mascot{width:100%;height:auto;display:block;overflow:visible}
+.mascot .tail{transform-origin:238px 232px;animation:wag .45s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-16deg)}to{transform:rotate(22deg)}}
+.mascot .ear-l{transform-origin:92px 78px;animation:earb 1.8s ease-in-out infinite}
+.mascot .ear-r{transform-origin:228px 78px;animation:earb 1.8s ease-in-out infinite reverse}
+@keyframes earb{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg) translateY(-4px)}}
+.mascot .eyes{transform-origin:160px 118px;animation:blink 4.2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.mascot .body-bob{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mascot .tongue{transform-origin:160px 182px;animation:tongue 2.2s ease-in-out infinite}
+@keyframes tongue{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.18)}}
+.mascot .zzz{opacity:0;font-family:var(--font);font-weight:800;fill:#c9b8ff}
+.react-happy .mascot{animation:jump .7s cubic-bezier(.2,1.8,.4,1)}
+.react-happy .mascot .tail{animation-duration:.14s}
+@keyframes jump{0%{transform:translateY(0)}35%{transform:translateY(-46px) rotate(-4deg)}60%{transform:translateY(0) scaleY(.92)}80%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+.react-oops .mascot{animation:oops .9s ease-in-out}
+.react-oops .mascot .ear-l,.react-oops .mascot .ear-r{animation:none}
+@keyframes oops{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) translateY(8px)}55%{transform:rotate(5deg) translateY(8px)}}
+.react-yum .mascot .muzzle{transform-origin:160px 165px;animation:yum .38s ease-in-out 4}
+@keyframes yum{0%,100%{transform:scale(1)}50%{transform:scale(1.1,.86)}}
+.react-spin .mascot{animation:spin .8s cubic-bezier(.3,1.4,.5,1)}
+@keyframes spin{0%{transform:rotate(0) translateY(0)}50%{transform:rotate(180deg) translateY(-30px)}100%{transform:rotate(360deg) translateY(0)}}
+.react-sleep .mascot .eyes{animation:none;transform:scaleY(.08)}
+.react-sleep .mascot .tail{animation:none}
+.react-sleep .mascot .zzz{opacity:1;animation:zfloat 2s ease-in-out infinite}
+@keyframes zfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.react-wake .mascot{animation:wake .8s cubic-bezier(.2,1.8,.4,1)}
+@keyframes wake{0%{transform:scaleY(.9)}45%{transform:scaleY(1.08) translateY(-14px)}100%{transform:scaleY(1)}}
+/* nedräkning */
+.countdown{padding:24px}
+.cd-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.cd-label{font-family:var(--font);font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0}
+.cd-big{font-family:var(--font);font-size:clamp(54px,10vw,84px);font-weight:800;line-height:.95;margin:2px 0}
+.cd-big.due{color:#e04f83;animation:duepulse 1s ease-in-out infinite}
+@keyframes duepulse{50%{transform:scale(1.045) rotate(-1deg)}}
+.cd-meta{font-size:19px;margin:4px 0 0}
+.cd-meta .who{background:var(--yellow);border:2.5px solid var(--ink);border-radius:999px;padding:2px 14px;font-family:var(--font);font-weight:800;white-space:nowrap}
+.cd-reason{color:var(--muted);margin:8px 0 0}
+.bone-meter{margin-top:20px}
+.bone-meter .track{position:relative;height:36px;background:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:var(--shadow-sm)}
+.bone-meter .fill{height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--turq) 0 18px,#25a99b 18px 36px);transition:width .7s cubic-bezier(.2,1.4,.4,1)}
+.bone-meter .fill.late{background:repeating-linear-gradient(-45deg,var(--pink) 0 18px,#e04f83 18px 36px)}
+.bone-meter .knob{position:absolute;top:50%;left:0;transform:translate(-50%,-50%) rotate(-18deg);width:54px;height:54px;transition:left .7s cubic-bezier(.2,1.4,.4,1)}
+.bone-meter .labels{display:flex;justify-content:space-between;gap:12px;font-family:var(--font);font-weight:800;margin-top:10px;font-size:15px;color:var(--muted)}
+.reminder{display:none;margin-top:18px;border:3px solid var(--ink);border-radius:20px;box-shadow:var(--shadow-sm);
+padding:16px 20px;font-family:var(--font);font-weight:800;font-size:20px;background:#ffe3ee}
+.reminder.show{display:block;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.reminder.soon{background:#fff3c4}
+.reminder.quiet{background:#e6e2ff;font-size:18px}
+/* ansvarig */
+.people{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+.person{display:flex;align-items:center;gap:11px;background:#fff;border:3px solid var(--ink);border-radius:999px;
+padding:7px 20px 7px 7px;box-shadow:var(--shadow-sm);font-family:var(--font);font-weight:800;font-size:19px;cursor:pointer;color:var(--ink);
+transition:transform .1s,box-shadow .1s}
+.person:hover{transform:translateY(-3px) rotate(-1deg)}
+.person:active{transform:translate(3px,3px) scale(.95);box-shadow:0 0 0 var(--ink)}
+.person.turn{background:var(--yellow);transform:rotate(-2deg) scale(1.06)}
+.avatar{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;
+font-family:var(--font);font-weight:800;font-size:21px;color:#fff;flex:none}
+.turn-tag{background:var(--ink);color:var(--yellow);font-size:12px;padding:3px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+/* loggknappar */
+.log-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.log-btn{display:flex;align-items:center;gap:13px;font-family:var(--font);font-weight:800;font-size:21px;text-align:left;
+padding:18px;border-radius:24px;border:3px solid var(--ink);box-shadow:var(--shadow-sm);cursor:pointer;color:var(--ink);
+transition:transform .1s,box-shadow .1s;min-height:82px}
+.log-btn svg{width:42px;height:42px;flex:none}
+.log-btn small{display:block;font-family:var(--body);font-weight:800;font-size:14px;opacity:.75}
+.log-btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.log-btn:active{transform:translate(4px,4px) scale(.93);box-shadow:0 0 0 var(--ink)}
+.lb-kiss{background:var(--sky)}.lb-bajs{background:#e8b07d}.lb-olycka{background:#ffc2d6}
+.lb-mat{background:var(--orange);color:#fff}.lb-somn_start{background:var(--purple);color:#fff}
+.lb-somn_slut{background:var(--yellow)}.lb-lek{background:var(--lime)}
+.log-btn.wide{grid-column:1/-1;justify-content:center}
+.undo-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.last-log{color:var(--muted);margin:0}
+/* mönster */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.stat{border:3px solid var(--ink);border-radius:24px;box-shadow:var(--shadow-sm);padding:18px 20px;background:#fff}
+.stat .label{font-family:var(--font);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--muted);margin:0}
+.stat .value{font-family:var(--font);font-size:40px;font-weight:800;line-height:1.05;margin:4px 0 2px}
+.stat .note{color:var(--muted);font-size:15px;margin:0}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:14px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.bar-count{font-family:var(--font);font-weight:800;font-size:18px}
+.bar{width:100%;max-width:52px;border:3px solid var(--ink);border-radius:14px 14px 6px 6px;background:var(--pink);min-height:14px;transition:height .6s cubic-bezier(.2,1.4,.4,1)}
+.bar.zero{background:var(--lime)}
+.bar.today{box-shadow:3px 3px 0 var(--ink)}
+.bar-day{font-family:var(--font);font-weight:800;color:var(--muted);text-transform:uppercase;font-size:13px}
+.timeline{list-style:none;padding:0;margin:14px 0 0}
+.timeline li{display:flex;align-items:center;gap:13px;background:#fff;border:3px solid var(--ink);border-radius:18px;
+box-shadow:3px 3px 0 var(--ink);padding:11px 16px;margin-bottom:11px;font-weight:900}
+.timeline .dot{width:20px;height:20px;border-radius:50%;border:3px solid var(--ink);flex:none}
+.timeline .when{margin-left:auto;color:var(--muted);font-family:var(--font);white-space:nowrap}
+.timeline .by{color:var(--muted);font-size:15px}
+.empty{color:var(--muted);background:#fff;border:3px dashed rgba(25,25,50,.4);border-radius:18px;padding:18px;text-align:center}
+/* formulär */
+label.f{display:block;font-family:var(--font);font-weight:800;font-size:18px;margin:18px 0 7px}
+input[type=text],input[type=number],input[type=time],select{width:100%;font:800 18px var(--body);color:var(--ink);
+background:#fff;border:3px solid var(--ink);border-radius:16px;padding:13px 16px;box-shadow:3px 3px 0 var(--ink)}
+input:focus,select:focus{outline:4px solid var(--sky);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.person-row{display:flex;gap:11px;margin-bottom:11px}
+.person-row input{flex:1}
+.icon-btn{flex:none;width:54px;border-radius:16px;border:3px solid var(--ink);background:#ffc2d6;box-shadow:3px 3px 0 var(--ink);
+font-family:var(--font);font-weight:800;font-size:22px;cursor:pointer;color:var(--ink)}
+.icon-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.errors{display:none;background:#ffe3ee;border:3px solid var(--ink);border-radius:18px;padding:14px 20px;margin-top:18px;font-weight:900}
+.errors.show{display:block}
+.notice{background:#fff;border:3px solid var(--ink);border-left:12px solid var(--orange);border-radius:20px;
+box-shadow:var(--shadow-sm);padding:18px 22px;color:var(--muted);margin:18px 0}
+.notice strong{color:var(--ink)}
+.confetti{position:fixed;z-index:200;pointer-events:none;width:34px;height:34px}
+footer{color:var(--muted);font-weight:900;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 4px}
+@media(max-width:560px){
+.scene{min-height:430px}.bubble{max-width:235px;font-size:17px}
+.log-btn{font-size:19px;padding:15px;min-height:76px}.log-btn svg{width:36px;height:36px}
+.card{padding:20px}.countdown{padding:20px}
+.logo{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="dots" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="topbar">
+    <a class="logo" href="../" aria-label="Valpklocka — till startsidan">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="18" fill="#ffd23f" stroke="#191932" stroke-width="4"/><ellipse cx="32" cy="40" rx="11" ry="9" fill="#191932"/><circle cx="18" cy="28" r="5.5" fill="#191932"/><circle cx="27" cy="21" r="5.5" fill="#191932"/><circle cx="37" cy="21" r="5.5" fill="#191932"/><circle cx="46" cy="28" r="5.5" fill="#191932"/></svg>
+      <span>VALP<b>KLOCKA</b></span>
+    </a>
+    <div class="top-actions">
+      <span class="badge" id="demo-badge">DEMODATA</span>
+      <span class="badge night" id="night-badge">🌙 NATTLÄGE</span>
+      <button class="btn turq small" id="install-btn" type="button" hidden>Installera appen</button>
+    </div>
+  </header>
+
+  <div class="demo-banner" id="demo-banner">
+    <p><strong>Demodata är på.</strong><br>Det här är Milo, 10 veckor, med Anna och Erik.
+    Prova knapparna — gör den sedan till er egen valp.</p>
+    <button class="btn pink" id="goto-setup" type="button">Gör den till vår valp</button>
+  </div>
+
+  <div class="layout">
+    <div>
+      <section class="card scene-card" aria-labelledby="next-h">
+        <div class="scene" id="scene">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="moon" aria-hidden="true"></div>
+          <div class="cloud c1" aria-hidden="true"></div>
+          <div class="cloud c2" aria-hidden="true"></div>
+          <div class="bubble" id="bubble">Voff!</div>
+          <div class="grass" aria-hidden="true"></div>
+          <button class="mascot-wrap" id="mascot" type="button" aria-label="Valpmaskoten. Tryck för en reaktion."></button>
+        </div>
+        <div class="countdown">
+          <div class="cd-top">
+            <div>
+              <p class="cd-label" id="next-h">Nästa rastning</p>
+              <p class="cd-big" id="cd-big">–</p>
+            </div>
+            <div>
+              <p class="cd-meta">kl <strong id="cd-clock">–:–</strong> · <span class="who" id="cd-who">–</span></p>
+              <p class="cd-reason" id="cd-reason"></p>
+            </div>
+          </div>
+          <div class="bone-meter" aria-hidden="true">
+            <div class="track"><div class="fill" id="bone-fill"></div>
+              <svg class="knob" id="bone-knob" viewBox="0 0 64 64"><path d="M18 14a8 8 0 1 1 8 8l12 12a8 8 0 1 1 8 8 8 8 0 1 1-8-8L26 22a8 8 0 1 1-8-8z" fill="#fff" stroke="#191932" stroke-width="4" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="labels"><span id="bone-left">Senaste rastning –</span><span id="bone-right">Nästa –</span></div>
+          </div>
+          <div class="reminder" id="reminder" role="status"></div>
+          <h3 style="margin-top:24px;font-size:22px">Vem tar nästa rastning?</h3>
+          <p class="hint" style="margin-bottom:0">Turen roterar efter varje kiss/bajs ute. Tryck på ett namn för att byta.</p>
+          <div class="people" id="people"></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="log-h">
+        <h2 id="log-h">Logga med ett tryck</h2>
+        <p class="hint" id="log-hint">Stora knappar för trötta händer. Varje tryck räknar om nästa rastning.</p>
+        <div class="log-grid" id="log-grid"></div>
+        <div class="undo-row">
+          <p class="last-log" id="last-log"></p>
+          <button class="btn ghost small" id="undo-btn" type="button">Ångra senaste</button>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="card" aria-labelledby="pattern-h">
+        <h2 id="pattern-h">Mönstret</h2>
+        <p class="hint" id="pattern-hint"></p>
+        <div class="stat-grid">
+          <div class="stat" style="background:#e6f9df"><p class="label">Torra dagar i rad</p><p class="value" id="st-streak">–</p><p class="note">Streak utan olycka inne</p></div>
+          <div class="stat" style="background:#d9f6f2"><p class="label">Längsta torra period</p><p class="value" id="st-dry">–</p><p class="note">Mellan två urineringar</p></div>
+          <div class="stat" style="background:#e1f4ff"><p class="label">Kiss / bajs i dag</p><p class="value" id="st-today">–</p><p class="note" id="st-today-note"></p></div>
+          <div class="stat" style="background:#ffe3ee"><p class="label">Olyckor i dag</p><p class="value" id="st-acc">–</p><p class="note">Ingen skuld — bara data</p></div>
+        </div>
+        <h3 style="font-size:22px">Olyckor per dag, senaste 7 dagarna</h3>
+        <div class="bars" id="bars" aria-label="Stapeldiagram över olyckor per dag"></div>
+        <h3 style="font-size:22px;margin-top:26px">Dagens logg</h3>
+        <ul class="timeline" id="timeline"></ul>
+        <div class="empty" id="timeline-empty" hidden>Inget loggat i dag ännu. Tryck på en knapp när det händer!</div>
+      </section>
+
+      <section class="card" id="setup" aria-labelledby="setup-h">
+        <h2 id="setup-h">Er valp och ert hushåll</h2>
+        <p class="hint">Namn, ålder i veckor och alla som rastar. Sparas lokalt på den här enheten.</p>
+        <form id="setup-form" novalidate>
+          <div class="row2">
+            <div><label class="f" for="f-name">Valpens namn</label>
+              <input type="text" id="f-name" autocomplete="off" maxlength="30" placeholder="T.ex. Milo"></div>
+            <div><label class="f" for="f-age">Ålder (veckor)</label>
+              <input type="number" id="f-age" min="4" max="104" step="1" inputmode="numeric"></div>
+          </div>
+          <p class="hint" id="age-hint" style="margin-top:10px"></p>
+          <label class="f">Personer i hushållet</label>
+          <div id="people-inputs"></div>
+          <button class="btn ghost small" id="add-person" type="button">+ Lägg till person</button>
+          <div class="row2">
+            <div><label class="f" for="f-night-start">Nattläge från</label>
+              <input type="time" id="f-night-start" value="23:00"></div>
+            <div><label class="f" for="f-night-end">Nattläge till</label>
+              <input type="time" id="f-night-end" value="06:00"></div>
+          </div>
+          <label class="f" for="f-trigger">Rastning efter sömn/mat/lek inom</label>
+          <select id="f-trigger">
+            <option value="5">ca 5 minuter</option>
+            <option value="10">ca 10 minuter</option>
+            <option value="15" selected>ca 15 minuter</option>
+            <option value="20">ca 20 minuter</option>
+            <option value="30">ca 30 minuter</option>
+          </select>
+          <div class="errors" id="setup-errors" role="alert"></div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px">
+            <button class="btn pink" type="submit" id="save-btn">Spara och börja</button>
+            <button class="btn ghost" type="button" id="demo-toggle">Stäng av demodata</button>
+          </div>
+        </form>
+        <div class="notice"><strong>Data lokalt i den här versionen:</strong> allt sparas på den här
+        enheten i webbläsarens lagring. Ingen server-synk ännu, så använd helst samma telefon i
+        hushållet — och tänk på att data försvinner om webbläsardata rensas. Appen fungerar offline
+        efter första laddningen och kan installeras på hemskärmen.</div>
+        <h3 style="font-size:22px">Påminnelser</h3>
+        <p class="hint">Påminnelsen visas alltid stort i appen när tiden är inne, ljudlöst och extra
+        tyst i nattläge. Vill du även ha en notis kan du ge tillstånd här. Ärligt: som webbapp (PWA)
+        måste appen vara öppen eller installerad för att kunna påminna, och iOS begränsar notiser
+        från webbappar.</p>
+        <button class="btn turq" id="notify-btn" type="button">Tillåt notiser</button>
+        <p class="hint" id="notify-status" style="margin-top:12px"></p>
+        <div class="notice" style="border-left-color:var(--pink)"><strong>Viktigt:</strong>
+        Intervallen är allmänna riktlinjer för rumsrenhetsträning, ingen diagnos. Kontakta veterinär
+        vid plötslig förändring, ökad törst, frekventa små urinmängder eller om valpen verkar sjuk.
+        Belöna ute, torka lugnt inne — inga straff.</div>
+        <p style="margin:0">Valpklocka kostar 49 kr/mån inkl. moms efter 14 dagar gratis utan kort.
+        <a href="https://buy.stripe.com/bJe7sK8k0b2X1QF1Y4g7e0L">Starta provperioden</a> ·
+        Frågor? <a href="mailto:hej@freeline.se">hej@freeline.se</a></p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <span>Valpklocka är en del av <a href="https://freeline.se/">FreeLine</a>.</span>
+    <span><a href="../">Om Valpklocka</a> · <a href="mailto:hej@freeline.se">hej@freeline.se</a></span>
+  </footer>
+</div>
+<script src="core.js"></script>
+<script>
+"use strict";
+var C = window.ValpklockaCore;
+var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var KEY = "valpklocka.state.v1", OWN_KEY = "valpklocka.own.v1";
+var AVATAR_COLORS = ["#ff6fa5", "#2ec4b6", "#ff8a3d", "#9b7bff", "#e04f83", "#0b6e63"];
+var DOT_COLORS = { kiss: "#7ed6ff", bajs: "#e8a04c", olycka: "#ff6fa5", mat: "#ff8a3d",
+  somn_start: "#9b7bff", somn_slut: "#ffd23f", lek: "#8fe388" };
+var ICONS = {
+  kiss: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C24 5 10 22 10 31a14 14 0 0 0 28 0C38 22 24 5 24 5z" fill="#2ec4b6" stroke="#191932" stroke-width="3.5" stroke-linejoin="round"/><circle cx="18" cy="30" r="3.5" fill="#fff"/></svg>',
+  bajs: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 40c-4-6 2-10 6-11-3-4 1-9 5-9 1-5 8-6 9-1 5 0 7 6 3 9 5 2 6 8 1 12z" fill="#b5651d" stroke="#191932" stroke-width="3.5" stroke-linejoin="round"/></svg>',
+  olycka: '<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="36" rx="17" ry="7" fill="#7ed6ff" stroke="#191932" stroke-width="3.5"/><path d="M24 8c0 0-7 9-7 13a7 7 0 0 0 14 0c0-4-7-13-7-13z" fill="#ff6fa5" stroke="#191932" stroke-width="3.5" stroke-linejoin="round"/></svg>',
+  mat: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h36l-4 14a6 6 0 0 1-6 4H16a6 6 0 0 1-6-4z" fill="#ff6fa5" stroke="#191932" stroke-width="3.5" stroke-linejoin="round"/><circle cx="17" cy="19" r="6" fill="#b5651d" stroke="#191932" stroke-width="3"/><circle cx="29" cy="17" r="7" fill="#e8a04c" stroke="#191932" stroke-width="3"/></svg>',
+  somn_start: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M34 6a18 18 0 1 0 8 26A20 20 0 0 1 34 6z" fill="#ffd23f" stroke="#191932" stroke-width="3.5" stroke-linejoin="round"/></svg>',
+  somn_slut: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11" fill="#ffd23f" stroke="#191932" stroke-width="3.5"/><g stroke="#ff8a3d" stroke-width="4.5" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></g></svg>',
+  lek: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#ff6fa5" stroke="#191932" stroke-width="3.5"/><path d="M10 16q14 10 28 0M10 34q14-10 28 0" fill="none" stroke="#fff" stroke-width="4"/></svg>'
+};
+var LOG_BUTTONS = [
+  { type: "kiss", label: "Kiss ute", sub: "Belöna stort!", react: "react-happy", confetti: true },
+  { type: "bajs", label: "Bajs ute", sub: "Dubbelvinst", react: "react-happy", confetti: true },
+  { type: "olycka", label: "Olycka inne", sub: "Ingen skuld", react: "react-oops", confetti: false },
+  { type: "mat", label: "Mat", sub: "Ut inom ca 15 min", react: "react-yum", confetti: false },
+  { type: "somn_start", label: "Sömn start", sub: "Gäsp… Zzz", react: "react-sleep", confetti: false },
+  { type: "somn_slut", label: "Sömn slut", sub: "Ut inom ca 15 min", react: "react-wake", confetti: false },
+  { type: "lek", label: "Lek", sub: "Ut inom ca 15 min", react: "react-spin", confetti: true }
+];
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+  });
+}
+function load(key) {
+  try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; }
+  catch (e) { return null; }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+var state = load(KEY);
+if (!state || !state.puppy || !state.people) {
+  state = C.demoState(new Date()); /* demodata på som standard */
+  save();
+}
+var undoSnapshot = null;
+var notifiedFor = null;
+var reactUntil = 0;
+
+function mascotSVG() {
+  return '<svg class="mascot" viewBox="0 0 320 300" role="img" aria-label="Valpmaskoten">' +
+  '<g class="tail"><path d="M232 238 Q292 226 288 168" fill="none" stroke="#191932" stroke-width="30" stroke-linecap="round"/>' +
+  '<path d="M232 238 Q292 226 288 168" fill="none" stroke="#f2a65a" stroke-width="19" stroke-linecap="round"/>' +
+  '<circle cx="288" cy="164" r="17" fill="#fff" stroke="#191932" stroke-width="5"/></g>' +
+  '<g class="body-bob">' +
+  '<ellipse cx="160" cy="242" rx="88" ry="52" fill="#f7c873" stroke="#191932" stroke-width="6"/>' +
+  '<ellipse cx="160" cy="254" rx="50" ry="34" fill="#fff3d6"/>' +
+  '<ellipse cx="98" cy="286" rx="30" ry="14" fill="#fff" stroke="#191932" stroke-width="5"/>' +
+  '<ellipse cx="222" cy="286" rx="30" ry="14" fill="#fff" stroke="#191932" stroke-width="5"/>' +
+  '<path d="M104 208 Q160 232 216 208 L212 226 Q160 248 108 226 Z" fill="#2ec4b6" stroke="#191932" stroke-width="5" stroke-linejoin="round"/>' +
+  '<g transform="translate(160 238) rotate(-18)"><path d="M-16 -8 a7 7 0 1 1 7 7 l9 9 a7 7 0 1 1 7 7 7 7 0 1 1-7-7 l-9-9 a7 7 0 1 1-7-7z" fill="#ffd23f" stroke="#191932" stroke-width="4" stroke-linejoin="round"/></g>' +
+  '<ellipse class="ear-l" cx="80" cy="122" rx="34" ry="64" fill="#b5651d" stroke="#191932" stroke-width="6" transform="rotate(14 80 122)"/>' +
+  '<ellipse class="ear-r" cx="240" cy="122" rx="34" ry="64" fill="#b5651d" stroke="#191932" stroke-width="6" transform="rotate(-14 240 122)"/>' +
+  '<circle cx="160" cy="128" r="84" fill="#ffd9a0" stroke="#191932" stroke-width="6"/>' +
+  '<circle cx="208" cy="100" r="36" fill="#f2a65a" opacity=".85"/>' +
+  '<circle cx="102" cy="158" r="15" fill="#ff6fa5" opacity=".55"/>' +
+  '<circle cx="218" cy="158" r="15" fill="#ff6fa5" opacity=".55"/>' +
+  '<g class="eyes"><circle cx="122" cy="118" r="12" fill="#191932"/><circle cx="198" cy="118" r="12" fill="#191932"/>' +
+  '<circle cx="126" cy="113" r="4" fill="#fff"/><circle cx="202" cy="113" r="4" fill="#fff"/></g>' +
+  '<path d="M104 92 Q122 82 140 92" fill="none" stroke="#191932" stroke-width="6" stroke-linecap="round"/>' +
+  '<path d="M180 92 Q198 82 216 92" fill="none" stroke="#191932" stroke-width="6" stroke-linecap="round"/>' +
+  '<g class="muzzle"><ellipse cx="160" cy="168" rx="48" ry="36" fill="#fff3d6" stroke="#191932" stroke-width="5"/>' +
+  '<ellipse cx="160" cy="152" rx="17" ry="12" fill="#191932"/>' +
+  '<ellipse cx="154" cy="148" rx="5" ry="3.5" fill="#fff" opacity=".8"/>' +
+  '<path d="M160 164 Q160 178 142 180 M160 164 Q160 178 178 180" fill="none" stroke="#191932" stroke-width="5" stroke-linecap="round"/>' +
+  '<path class="tongue" d="M146 182 h28 v16 a14 14 0 0 1 -28 0 Z" fill="#ff6fa5" stroke="#191932" stroke-width="4"/></g>' +
+  '<text class="zzz" x="238" y="58" font-size="34">Z</text>' +
+  '<text class="zzz" x="262" y="34" font-size="24">z</text>' +
+  '</g></svg>';
+}
+var scene = document.getElementById("scene");
+var bubble = document.getElementById("bubble");
+document.getElementById("mascot").innerHTML = mascotSVG();
+/* stjärnor i nattscenen */
+[[8,40,22],[20,110,16],[34,54,26],[52,130,15],[64,44,20],[86,150,16],[14,190,18],[92,220,20]].forEach(function (s, i) {
+  var el = document.createElement("span");
+  el.className = "star"; el.setAttribute("aria-hidden", "true");
+  el.style.cssText = "left:" + s[0] + "%;top:" + s[1] + "px;width:" + s[2] + "px;height:" + s[2] +
+    "px;animation-delay:" + (i * 0.3) + "s";
+  scene.appendChild(el);
+});
+
+var CONFETTI = [
+  '<svg viewBox="0 0 64 64"><path d="M18 14a8 8 0 1 1 8 8l12 12a8 8 0 1 1 8 8 8 8 0 1 1-8-8L26 22a8 8 0 1 1-8-8z" fill="#fff" stroke="#191932" stroke-width="4" stroke-linejoin="round"/></svg>',
+  '<svg viewBox="0 0 64 64"><g fill="#ff6fa5" stroke="#191932" stroke-width="3.5"><ellipse cx="32" cy="42" rx="13" ry="10.5"/><circle cx="14" cy="29" r="6.5"/><circle cx="24" cy="19" r="6.5"/><circle cx="37" cy="19" r="6.5"/><circle cx="48" cy="29" r="6.5"/></g></svg>',
+  '<svg viewBox="0 0 64 64"><path d="M32 4l7 18 19 2-14 13 4 19-16-10-16 10 4-19L6 24l19-2z" fill="#ffd23f" stroke="#191932" stroke-width="4" stroke-linejoin="round"/></svg>',
+  '<svg viewBox="0 0 64 64"><path d="M32 4l7 18 19 2-14 13 4 19-16-10-16 10 4-19L6 24l19-2z" fill="#2ec4b6" stroke="#191932" stroke-width="4" stroke-linejoin="round"/></svg>'
+];
+function confetti(count) {
+  if (REDUCED) return;
+  var r = scene.getBoundingClientRect();
+  var x = r.left + r.width / 2, y = r.top + r.height / 2;
+  for (var i = 0; i < (count || 16); i++) {
+    var el = document.createElement("div");
+    el.className = "confetti"; el.innerHTML = CONFETTI[i % CONFETTI.length];
+    el.style.left = x + "px"; el.style.top = y + "px";
+    document.body.appendChild(el);
+    var dx = (Math.random() - 0.5) * 380, up = -(90 + Math.random() * 190);
+    var rot = (Math.random() - 0.5) * 540;
+    el.animate([
+      { transform: "translate(-50%,-50%) rotate(0deg)", opacity: 1 },
+      { transform: "translate(calc(-50% + " + dx * 0.6 + "px), calc(-50% + " + up + "px)) rotate(" + rot * 0.6 + "deg)", opacity: 1, offset: 0.45 },
+      { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + 190px)) rotate(" + rot + "deg)", opacity: 0 }
+    ], { duration: 1150 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.4,1)" })
+    .onfinish = (function (node) { return function () { node.remove(); }; })(el);
+  }
+}
+var REACTIONS = ["react-happy", "react-oops", "react-yum", "react-spin", "react-sleep", "react-wake"];
+function react(cls, text, withConfetti) {
+  REACTIONS.forEach(function (c) { scene.classList.remove(c); });
+  void scene.offsetWidth;
+  scene.classList.add(cls);
+  reactUntil = Date.now() + 2200;
+  if (text) {
+    bubble.textContent = text;
+    bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
+  }
+  if (withConfetti) confetti(18);
+  setTimeout(function () {
+    if (Date.now() >= reactUntil) { scene.classList.remove(cls); render(); }
+  }, 2300);
+}
+
+function personName(id) {
+  var p = state.people.filter(function (x) { return x.id === id; })[0];
+  return p ? p.name : "";
+}
+function reasonText(next) {
+  var name = state.puppy.name;
+  if (next.reason === "trigger") {
+    var what = { somn_slut: "vaknade nyss", mat: "åt nyss", lek: "lekte nyss" }[next.triggerType];
+    return name + " " + what + " — triggermoment! Ut inom ca " +
+      C.settingsWith(state.settings).triggerDelayMin + " minuter.";
+  }
+  if (next.reason === "start") {
+    return "Ingen rastning loggad ännu. Intervallet för " + C.ageLabel(state.puppy.ageWeeks).toLowerCase() +
+      " är ca " + C.formatDurationMin(next.intervalMin) + " — logga första kisset ute så räknar klockan därifrån.";
+  }
+  return "Räknat från senaste kiss/bajs ute + intervall ca " + C.formatDurationMin(next.intervalMin) +
+    " för " + C.ageLabel(state.puppy.ageWeeks).toLowerCase() +
+    (next.night ? " (nattläge: glesare intervall)" : "") + ".";
+}
+function bubbleText(next, rem) {
+  var name = state.puppy.name, who = C.currentPerson(state);
+  var whoName = who ? who.name : "Någon";
+  if (rem.level === "overdue") return "Voff voff! " + name + " behöver ut NU — " +
+    C.formatDurationMin(rem.overdueMin) + " sen. " + whoName + ", kopplet!";
+  if (rem.level === "due") return "Nu är det dags! " + whoName + " tar " + name + " ut.";
+  if (rem.level === "soon") return "Snart dags — om " + rem.minutesLeft + " min. " + whoName + ", gör dig redo!";
+  if (next.reason === "trigger") return "Efter " +
+    ({ somn_slut: "sömnen", mat: "maten", lek: "leken" }[next.triggerType]) +
+    " behöver jag ut snart. " + whoName + " tar den!";
+  if (rem.quiet) return "Zzz… nästa rastning " + C.formatCountdown(next.minutesLeft) +
+    ". " + whoName + " tar den, tyst och lugnt.";
+  return "Allt lugnt! Nästa rastning " + C.formatCountdown(next.minutesLeft) +
+    " kl " + C.formatClock(next.dueAt) + ". " + whoName + " tar den.";
+}
+var WEEKDAYS = ["sön", "mån", "tis", "ons", "tor", "fre", "lör"];
+function render() {
+  var now = new Date();
+  var rem = C.reminderState(state, now);
+  var next = rem.next;
+  var who = C.currentPerson(state);
+  var night = C.isNight(now, state.settings);
+
+  document.getElementById("demo-badge").classList.toggle("show", !!state.demo);
+  document.getElementById("demo-banner").classList.toggle("show", !!state.demo);
+  document.getElementById("night-badge").classList.toggle("show", night);
+  scene.classList.toggle("night", night);
+  if (Date.now() >= reactUntil) {
+    REACTIONS.forEach(function (c) { scene.classList.remove(c); });
+    if (night) scene.classList.add("react-sleep");
+    bubble.textContent = bubbleText(next, rem);
+  }
+
+  var big = document.getElementById("cd-big");
+  big.textContent = next.minutesLeft > 0 ? "om " + C.formatDurationMin(next.minutesLeft)
+    : next.minutesLeft === 0 ? "NU!" : C.formatDurationMin(next.overdueMin) + " sen";
+  big.classList.toggle("due", rem.level === "due" || rem.level === "overdue");
+  document.getElementById("cd-clock").textContent = C.formatClock(next.dueAt);
+  document.getElementById("cd-who").textContent = (who ? who.name : "–") + " tar den";
+  document.getElementById("cd-reason").textContent = reasonText(next);
+
+  var windowMin = next.reason === "trigger"
+    ? C.settingsWith(state.settings).triggerDelayMin : next.intervalMin;
+  var frac = windowMin > 0 ? 1 - next.minutesLeft / windowMin : 1;
+  frac = Math.max(0.04, Math.min(1, frac));
+  var fill = document.getElementById("bone-fill");
+  fill.style.width = (frac * 100) + "%";
+  fill.classList.toggle("late", next.minutesLeft < 0);
+  document.getElementById("bone-knob").style.left = (frac * 100) + "%";
+  document.getElementById("bone-left").textContent = next.lastReliefAt
+    ? "Senaste rastning " + C.formatClock(next.lastReliefAt) : "Ingen rastning loggad ännu";
+  document.getElementById("bone-right").textContent = "Nästa " + C.formatClock(next.dueAt);
+
+  var reminder = document.getElementById("reminder");
+  reminder.className = "reminder";
+  if (rem.level === "overdue" || rem.level === "due") {
+    reminder.classList.add("show");
+    if (rem.quiet) reminder.classList.add("quiet");
+    reminder.textContent = (rem.quiet ? "🌙 Tyst påminnelse: " : "🔔 ") +
+      state.puppy.name + " behöver ut nu" +
+      (rem.overdueMin ? " (" + C.formatDurationMin(rem.overdueMin) + " sen)" : "") +
+      " — " + (who ? who.name : "") + " tar den.";
+    maybeNotify(next, who);
+  } else if (rem.level === "soon") {
+    reminder.classList.add("show", "soon");
+    if (rem.quiet) reminder.classList.add("quiet");
+    reminder.textContent = "⏰ Snart dags: rastning om " + rem.minutesLeft + " min, kl " +
+      C.formatClock(next.dueAt) + ". " + (who ? who.name : "") + " tar den.";
+  }
+
+  /* ansvarig-chips */
+  var peopleEl = document.getElementById("people");
+  peopleEl.innerHTML = "";
+  state.people.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "person" + (who && p.id === who.id ? " turn" : "");
+    b.setAttribute("aria-label", "Gör " + p.name + " ansvarig för nästa rastning");
+    b.innerHTML = '<span class="avatar" style="background:' + AVATAR_COLORS[i % AVATAR_COLORS.length] + '">' +
+      esc(p.name.charAt(0).toUpperCase()) + "</span>" + esc(p.name) +
+      (who && p.id === who.id ? ' <span class="turn-tag">Din tur</span>' : "");
+    b.addEventListener("click", function () {
+      state.currentIndex = C.switchResponsible(state, p.id);
+      save(); render();
+      react("react-wake", "Okej! " + p.name + " tar nästa rastning. Tack!", false);
+    });
+    peopleEl.appendChild(b);
+  });
+
+  /* mönster */
+  var st = C.stats(state, now);
+  document.getElementById("pattern-hint").textContent = state.puppy.name + ", " +
+    state.puppy.ageWeeks + " veckor · intervall dagtid ca " +
+    C.formatDurationMin(C.intervalForAge(state.puppy.ageWeeks)) +
+    (state.demo ? " · demodata" : "");
+  document.getElementById("st-streak").textContent = st.dryStreakDays + (st.dryStreakDays === 1 ? " dag" : " dagar");
+  document.getElementById("st-dry").textContent = st.longestDryMin ? C.formatDurationMin(st.longestDryMin) : "–";
+  document.getElementById("st-today").textContent = st.today.kiss + " / " + st.today.bajs;
+  document.getElementById("st-today-note").textContent = "Valpar kissar ofta 10–15 gånger per dag";
+  document.getElementById("st-acc").textContent = st.today.olycka + " st";
+
+  var bars = document.getElementById("bars");
+  bars.innerHTML = "";
+  var maxAcc = Math.max(1, Math.max.apply(null, st.accidents7.map(function (d) { return d.count; })));
+  st.accidents7.forEach(function (d, i) {
+    var date = new Date(d.date + "T12:00:00");
+    var col = document.createElement("div");
+    col.className = "bar-col";
+    var h = d.count === 0 ? 14 : 26 + (d.count / maxAcc) * 78;
+    col.innerHTML = '<span class="bar-count">' + d.count + '</span>' +
+      '<div class="bar' + (d.count === 0 ? " zero" : "") + (i === 6 ? " today" : "") +
+      '" style="height:' + h + 'px"></div>' +
+      '<span class="bar-day">' + (i === 6 ? "i dag" : WEEKDAYS[date.getDay()]) + "</span>";
+    bars.appendChild(col);
+  });
+
+  var tl = document.getElementById("timeline");
+  tl.innerHTML = "";
+  var items = st.timeline.slice().reverse();
+  document.getElementById("timeline-empty").hidden = items.length > 0;
+  items.forEach(function (e) {
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="dot" style="background:' + DOT_COLORS[e.type] + '"></span>' +
+      "<span>" + esc(C.EVENT_LABELS[e.type]) +
+      (personName(e.personId) ? ' <span class="by">· ' + esc(personName(e.personId)) + "</span>" : "") +
+      '</span><span class="when">' + C.formatClock(e.ts) + "</span>";
+    tl.appendChild(li);
+  });
+
+  var last = C.sortedEvents(state.events).slice(-1)[0];
+  document.getElementById("last-log").textContent = last
+    ? "Senast loggat: " + C.EVENT_LABELS[last.type] + " kl " + C.formatClock(last.ts)
+    : "Inget loggat ännu.";
+  document.getElementById("undo-btn").disabled = !last;
+  document.getElementById("demo-toggle").textContent = state.demo
+    ? "Stäng av demodata" : "Slå på demodata";
+}
+
+/* ---------- Loggknappar ---------- */
+var LOG_TEXTS = {
+  kiss: function (n, who) { return "YES! Kiss ute! Benkonfetti! Nästa rastning " +
+    C.formatCountdown(n.minutesLeft) + " — " + who + " tar den."; },
+  bajs: function (n, who) { return "Bajs ute! Dubbelvinst! Nästa rastning " +
+    C.formatCountdown(n.minutesLeft) + " — " + who + " tar den."; },
+  olycka: function () { return "Oops… ingen skuld. Torka lugnt och ta ut lite oftare ett tag. Mönstret är loggat."; },
+  mat: function (n) { return "Mums mums! Efter mat: ut " + C.formatCountdown(n.minutesLeft) +
+    " kl " + C.formatClock(n.dueAt) + "."; },
+  somn_start: function () { return "Gäsp… Zzz. När jag vaknar behöver jag ut inom en kvart."; },
+  somn_slut: function (n) { return "Jag är vaken! Ut " + C.formatCountdown(n.minutesLeft) +
+    " kl " + C.formatClock(n.dueAt) + ", tack!"; },
+  lek: function (n) { return "LEK! Snurr och studs! Efter lek: ut " +
+    C.formatCountdown(n.minutesLeft) + " kl " + C.formatClock(n.dueAt) + "."; }
+};
+var grid = document.getElementById("log-grid");
+LOG_BUTTONS.forEach(function (b, i) {
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "log-btn lb-" + b.type + (i === LOG_BUTTONS.length - 1 ? " wide" : "");
+  btn.innerHTML = ICONS[b.type] + "<span>" + b.label + "<small>" + b.sub + "</small></span>";
+  btn.addEventListener("click", function () {
+    undoSnapshot = JSON.stringify(state);
+    state = C.logEvent(state, b.type, new Date());
+    save(); render();
+    var next = C.nextWalk(state, new Date());
+    var who = C.currentPerson(state);
+    react(b.react, LOG_TEXTS[b.type](next, who ? who.name : ""), b.confetti);
+    if (navigator.vibrate && !REDUCED) navigator.vibrate(18);
+  });
+  grid.appendChild(btn);
+});
+document.getElementById("undo-btn").addEventListener("click", function () {
+  if (undoSnapshot) {
+    state = JSON.parse(undoSnapshot); undoSnapshot = null;
+  } else if (state.events.length) {
+    state.events = C.sortedEvents(state.events).slice(0, -1);
+  }
+  save(); render();
+  react("react-wake", "Ångrat! Som om det aldrig hänt.", false);
+});
+var mascotPhrases = [
+  "Voff! Tryck på en knapp när något händer, så räknar jag.",
+  "Efter sömn, mat och lek behöver jag ut inom en kvart.",
+  "Belöna mig ute så lär jag mig fortast!",
+  "Olycka inne? Ingen skuld. Bara torka och ta ut oftare.",
+  "Vem tar nästa? Det står med stora bokstäver här under."
+];
+var phraseIdx = 0;
+document.getElementById("mascot").addEventListener("click", function () {
+  phraseIdx = (phraseIdx + 1) % mascotPhrases.length;
+  react("react-happy", mascotPhrases[phraseIdx], phraseIdx % 2 === 0);
+});
+
+/* ---------- Setup / onboarding ---------- */
+function personInputRow(name) {
+  var row = document.createElement("div");
+  row.className = "person-row";
+  row.innerHTML = '<input type="text" class="person-name" maxlength="30" autocomplete="off" ' +
+    'placeholder="Namn, t.ex. Anna" value="' + esc(name || "") + '" aria-label="Personens namn">' +
+    '<button type="button" class="icon-btn" aria-label="Ta bort person">×</button>';
+  row.querySelector(".icon-btn").addEventListener("click", function () {
+    var rows = document.querySelectorAll(".person-row");
+    if (rows.length > 1) row.remove();
+  });
+  return row;
+}
+function renderSetup() {
+  document.getElementById("f-name").value = state.demo ? "" : state.puppy.name;
+  document.getElementById("f-name").placeholder = state.demo ? "T.ex. " + state.puppy.name : "Valpens namn";
+  document.getElementById("f-age").value = state.puppy.ageWeeks;
+  var box = document.getElementById("people-inputs");
+  box.innerHTML = "";
+  (state.demo ? [""] : state.people.map(function (p) { return p.name; }))
+    .forEach(function (n) { box.appendChild(personInputRow(n)); });
+  var s = C.settingsWith(state.settings);
+  document.getElementById("f-night-start").value = s.nightStart;
+  document.getElementById("f-night-end").value = s.nightEnd;
+  document.getElementById("f-trigger").value = String(s.triggerDelayMin);
+  document.getElementById("save-btn").textContent = state.demo ? "Spara och börja med vår valp" : "Spara ändringar";
+  updateAgeHint();
+}
+function updateAgeHint() {
+  var age = Number(document.getElementById("f-age").value);
+  document.getElementById("age-hint").textContent = age >= 4 && age <= 104
+    ? C.ageLabel(age) + ": riktlinje ca " + C.formatDurationMin(C.intervalForAge(age)) +
+      " mellan rastningar dagtid, " + C.formatDurationMin(C.nightIntervalForAge(age, state.settings)) +
+      " på natten."
+    : "Åldern i veckor styr intervallet: 8–10 v ca 60 min, 11–14 v ca 90 min, 15–20 v ca 2 timmar.";
+}
+document.getElementById("f-age").addEventListener("input", updateAgeHint);
+document.getElementById("add-person").addEventListener("click", function () {
+  var row = personInputRow("");
+  document.getElementById("people-inputs").appendChild(row);
+  row.querySelector("input").focus();
+});
+document.getElementById("goto-setup").addEventListener("click", function () {
+  document.getElementById("setup").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+  setTimeout(function () { document.getElementById("f-name").focus(); }, REDUCED ? 0 : 500);
+});
+document.getElementById("setup-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var names = Array.prototype.map.call(
+    document.querySelectorAll(".person-name"), function (i) { return i.value; });
+  var settings = {
+    nightStart: document.getElementById("f-night-start").value || "23:00",
+    nightEnd: document.getElementById("f-night-end").value || "06:00",
+    triggerDelayMin: Number(document.getElementById("f-trigger").value) || 15,
+    nightEnabled: true
+  };
+  var input = {
+    name: document.getElementById("f-name").value,
+    ageWeeks: Number(document.getElementById("f-age").value),
+    people: names, settings: settings
+  };
+  var v = C.validateSetup(input);
+  var errBox = document.getElementById("setup-errors");
+  if (!v.ok) {
+    errBox.innerHTML = v.errors.map(esc).join("<br>");
+    errBox.classList.add("show");
+    return;
+  }
+  errBox.classList.remove("show");
+  var wasDemo = state.demo;
+  var fresh = C.makeState(input, new Date());
+  if (!wasDemo) { /* behåll loggen vid ändring av egen data */
+    fresh.events = state.events;
+    fresh.currentIndex = Math.min(state.currentIndex || 0, fresh.people.length - 1);
+    fresh.createdAt = state.createdAt;
+  }
+  state = fresh;
+  try { localStorage.setItem(OWN_KEY, JSON.stringify(state)); } catch (err) {}
+  save(); render(); renderSetup();
+  react("react-happy", "Voff! Hej, jag heter " + state.puppy.name +
+    "! Logga första kisset ute så börjar klockan räkna.", true);
+  window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
+});
+document.getElementById("demo-toggle").addEventListener("click", function () {
+  if (state.demo) {
+    var own = load(OWN_KEY);
+    if (own && own.puppy) {
+      state = own; save(); render(); renderSetup();
+      react("react-wake", "Demodata av. Det här är er riktiga logg.", false);
+    } else {
+      document.getElementById("setup").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+      var errBox = document.getElementById("setup-errors");
+      errBox.textContent = "Fyll i valpens namn, ålder och minst en person här, så stängs demodatan av och er egen logg börjar.";
+      errBox.classList.add("show");
+      setTimeout(function () { document.getElementById("f-name").focus(); }, REDUCED ? 0 : 500);
+    }
+  } else {
+    try { localStorage.setItem(OWN_KEY, JSON.stringify(state)); } catch (e) {}
+    state = C.demoState(new Date());
+    save(); render(); renderSetup();
+    react("react-happy", "Demodata på! Det här är Milo. Er egen logg är sparad och kommer tillbaka när ni stänger av demon.", true);
+  }
+});
+
+/* ---------- Notiser (endast med tillstånd) ---------- */
+function notifyStatus() {
+  var el = document.getElementById("notify-status");
+  if (!("Notification" in window)) {
+    el.textContent = "Den här webbläsaren stöder inte notiser. Påminnelsen i appen fungerar ändå.";
+  } else if (Notification.permission === "granted") {
+    el.textContent = "Notiser är tillåtna. Du får en notis när rastningen är due, om appen är öppen eller installerad.";
+  } else if (Notification.permission === "denied") {
+    el.textContent = "Notiser är blockerade i webbläsaren. Påminnelsen i appen fungerar ändå — ändra i webbläsarens inställningar om du vill ha notiser.";
+  } else {
+    el.textContent = "Inga notiser ännu. Tryck på knappen om du vill ge tillstånd.";
+  }
+}
+document.getElementById("notify-btn").addEventListener("click", function () {
+  if (!("Notification" in window)) { notifyStatus(); return; }
+  Notification.requestPermission().then(notifyStatus).catch(notifyStatus);
+});
+function maybeNotify(next, who) {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  var key = next.dueAt.toISOString();
+  if (notifiedFor === key) return;
+  notifiedFor = key;
+  try {
+    new Notification("Valpklocka: dags för rastning 🐾", {
+      body: state.puppy.name + " behöver ut nu. " + (who ? who.name + " tar den." : ""),
+      icon: "icon.svg", tag: "valpklocka-rastning"
+    });
+  } catch (e) {}
+}
+
+/* ---------- Installera + service worker ---------- */
+var deferredInstall = null;
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  deferredInstall = e;
+  document.getElementById("install-btn").hidden = false;
+});
+document.getElementById("install-btn").addEventListener("click", function () {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  deferredInstall.userChoice.then(function () {
+    deferredInstall = null;
+    document.getElementById("install-btn").hidden = true;
+  });
+});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+
+render();
+renderSetup();
+notifyStatus();
+setInterval(render, 20000);
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden) render();
+});
+</script>
+</body>
+</html>
