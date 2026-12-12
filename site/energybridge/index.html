@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnergyBridge – Se kvartspriser och spara på elen | FreeLine</title>
+<meta name="description" content="EnergyBridge visar dagens och morgondagens kvartspriser för SE1–SE4, billigaste timmarna för elbil, tvätt och disk, och räknar ut vad du kan spara med en öppen besparingskalkylator.">
+<link rel="canonical" href="https://freeline.se/energybridge/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreeLine">
+<meta property="og:title" content="EnergyBridge – Se kvartspriser och spara på elen">
+<meta property="og:description" content="Live kvartspriser SE1–SE4, billigaste fönstren för elbil och tvätt, och en öppen kalkylator som visar vad flyttad förbrukning kan spara.">
+<meta property="og:url" content="https://freeline.se/energybridge/">
+<meta name="theme-color" content="#05070d">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="twitter:title" content="EnergyBridge – Se kvartspriser och spara på elen">
+<meta name="twitter:description" content="Live kvartspriser SE1–SE4, billigaste fönstren och en öppen besparingskalkylator.">
+<style>
+:root{--bg:#05070d;--bg2:#0a0f1c;--panel:rgba(13,20,36,.66);--line:rgba(148,178,230,.12);--line2:rgba(148,178,230,.22);
+--text:#eaf1fb;--muted:#8e9cb6;--cyan:#4fe3ff;--violet:#9b7bff;--lime:#b6f35a;--pink:#ff6f8f;
+--accent:#3b82f6;--radius:22px;--ease:cubic-bezier(.2,.8,.2,1);
+--font:'Inter Tight',Inter,system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:var(--cyan)}::selection{background:var(--violet);color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+.grain{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grad{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 32px));
+display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 16px;border-radius:18px;
+background:rgba(8,12,22,.55);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.12em;font-size:14px;color:var(--text)}
+.logo svg{width:32px;height:32px}.logo b{color:var(--cyan)}
+.nav nav{display:flex;gap:4px}.nav nav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:8px 12px;border-radius:10px}
+.nav nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px}
+.hero{padding:170px 0 40px}
+.eyebrow{font:500 12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.pulse{width:8px;height:8px;flex:none;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(182,243,90,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(182,243,90,0)}100%{box-shadow:0 0 0 0 rgba(182,243,90,0)}}
+h1{font-size:clamp(44px,8.4vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:0 0 28px}
+h1 .hl{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:680px;font-size:clamp(17px,1.6vw,20px);color:#b7c3d9;margin:0 0 34px}
+h2{font-size:clamp(38px,5.4vw,68px);letter-spacing:-.04em;line-height:1.02;margin:110px 0 14px;font-weight:800}
+h3{font-size:21px;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:720px;font-size:17px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:16px 0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.grid{display:grid;gap:16px}
+@media(min-width:720px){.grid.cols2{grid-template-columns:1fr 1fr}.grid.cols3{grid-template-columns:repeat(3,1fr)}.grid.cols4{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(7,11,20,.85);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.stat .label{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+.stat .value{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.stat .note{color:var(--muted);font-size:14px;margin:0}
+.value.good{color:var(--lime)}.value.bad{color:var(--pink)}.value.now{color:var(--cyan)}
+.controls{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;margin:26px 0 8px}
+.control-group .cg-label{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:8px}
+.seg button{font:500 13px var(--font);padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);cursor:pointer;min-height:40px;transition:all .2s}
+.seg button:hover{color:var(--text);border-color:var(--line2)}
+.seg button[aria-pressed="true"]{color:#05070d;background:var(--text);border-color:var(--text);font-weight:700}
+label.field{display:block;color:var(--muted);font-size:14px;font-weight:600;margin-bottom:16px}
+label.field input,label.field select{display:block;width:100%;margin-top:7px;background:rgba(7,11,20,.85);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:15px var(--font);min-height:48px}
+.markup-input{width:150px;color:var(--muted);font-size:14px;font-weight:600}
+.markup-input input{display:block;width:100%;margin-top:7px;background:rgba(7,11,20,.85);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:15px var(--font);min-height:46px}
+.small{font-size:14px;color:var(--muted)}
+.status{font:500 13px var(--mono);color:var(--muted);margin:16px 0 0}.status .warn{color:#ffc35a}
+.chart-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px 8px;margin-top:16px;backdrop-filter:blur(12px)}
+.chart-box svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 12px var(--mono);color:var(--muted);padding:10px 6px 12px}
+.legend .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(110deg,#c6ff6a,var(--lime));color:#0b1405;font:600 15px var(--font);font-weight:700;text-decoration:none;padding:13px 20px;border-radius:14px;border:1px solid transparent;cursor:pointer;min-height:50px;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px -8px rgba(182,243,90,.55)}
+.btn.ghost{background:rgba(255,255,255,.03);border-color:var(--line2);color:var(--text)}
+.btn.ghost:hover{box-shadow:none;border-color:rgba(255,255,255,.3)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.plan-card .when{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--cyan);margin:6px 0}
+.plan-card .save{font-size:26px;font-weight:800;color:var(--lime);margin:12px 0 2px}
+ul.check{list-style:none;padding:0;margin:14px 0}
+ul.check li{padding:6px 0 6px 26px;position:relative;color:var(--muted)}
+ul.check li::before{content:'';position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+ul.check li strong{color:var(--text)}
+.price-big{font-size:52px;font-weight:800;letter-spacing:-.03em;margin:8px 0}
+.price-big small{font-size:15px;color:var(--muted);font-weight:600}
+.card.featured{border-color:rgba(182,243,90,.45);background:radial-gradient(circle at 85% 0%,rgba(155,123,255,.22),transparent 50%),radial-gradient(circle at 0% 100%,rgba(79,227,255,.14),transparent 50%),var(--panel)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:#071006;font:800 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 10px;vertical-align:6px;margin-left:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+tr.hl td{color:var(--lime);font-weight:700}
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 26px;margin:12px 0;backdrop-filter:blur(12px)}
+summary{cursor:pointer;font-weight:700;font-size:18px}
+details p{color:var(--muted)}
+.result-save{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.03em;color:var(--lime);margin:6px 0 2px}
+.notice{background:rgba(7,11,20,.85);border:1px solid var(--line);border-left:4px solid #ffc35a;border-radius:14px;padding:16px 20px;color:var(--muted);margin:18px 0}
+.notice strong{color:var(--text)}
+footer{border-top:1px solid var(--line);margin-top:110px;padding:30px 0 10px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--cyan)}
+.hour-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:12px}
+.hour-list .h{background:rgba(7,11,20,.85);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.hour-list .h b{display:block}
+.hour-list .h.cheap{border-color:rgba(182,243,90,.45)}.hour-list .h.exp{border-color:rgba(255,111,143,.45)}
+@media(max-width:680px){.wrap{padding:0 16px 60px}.hero{padding-top:130px}h2{margin-top:80px}.nav nav a:not(:last-child){display:none}.card{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="logo" href="https://freeline.se/" aria-label="FreeLine — till startsidan">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe3ff"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1120"/><path d="M18 46V18h28M18 32h20" stroke="url(#lg)" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+    <span>FREE<b>LINE</b></span>
+  </a>
+  <nav aria-label="Sidnavigering">
+    <a href="#priser">Priser idag</a>
+    <a href="#plan">Din plan</a>
+    <a href="#kalkylator">Kalkylator</a>
+    <a href="app/">Appen</a>
+    <a href="#priser-produkt">Bevakning</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow"><span class="pulse"></span> EnergyBridge · för hushåll med rörligt eller kvartspris</p>
+  <h1>Elpriset ändras varje kvart. <span class="hl">Betala för de billiga.</span></h1>
+  <p class="lead">EnergyBridge visar dagens och morgondagens kvartspriser för ditt elområde,
+  pekar ut de billigaste timmarna för elbil, tvätt och disk — och räknar i kronor vad det
+  är värt att flytta förbrukningen. Gratis, utan inloggning.</p>
+  <div class="btn-row"><a class="btn primary" href="app/">Öppna appen gratis</a><a class="btn ghost" href="#plan">Se dagens plan</a></div>
+
+  <div class="controls">
+    <div class="control-group">
+      <span class="cg-label" id="area-label">Ditt elområde</span>
+      <div class="seg" role="group" aria-labelledby="area-label" id="area-seg">
+        <button type="button" data-area="SE1" aria-pressed="false">SE1 Norr</button>
+        <button type="button" data-area="SE2" aria-pressed="false">SE2 Mitt</button>
+        <button type="button" data-area="SE3" aria-pressed="true">SE3 Sthlm</button>
+        <button type="button" data-area="SE4" aria-pressed="false">SE4 Syd</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <span class="cg-label" id="mode-label">Visa priser som</span>
+      <div class="seg" role="group" aria-labelledby="mode-label" id="mode-seg">
+        <button type="button" data-mode="spot" aria-pressed="false">Spotpris</button>
+        <button type="button" data-mode="moms" aria-pressed="false">Inkl. moms</button>
+        <button type="button" data-mode="total" aria-pressed="true">Totalpris*</button>
+      </div>
+    </div>
+    <label class="markup-input">Ditt påslag (öre/kWh exkl. moms)
+      <input type="number" id="markup" min="0" max="100" step="0.5" value="0" inputmode="decimal">
+    </label>
+  </div>
+  <p class="small">*Totalpris = (spotpris + energiskatt 36,0 öre/kWh exkl. moms för 2026 + ditt påslag) × 1,25 moms.
+  Elnätsavgiften ingår <strong>inte</strong> — den beror på ditt nätbolag och ändras inte av när du förbrukar el.
+  Spotpris är börspriset exkl. moms, skatt och påslag. Står påslaget på 0 har vi inte räknat med något påslag;
+  fyll i ditt eget från elräkningen för ett mer träffsäkert totalpris.</p>
+  <p class="status" id="fetch-status" role="status">Hämtar dagens priser…</p>
+</section>
+
+<section id="priser" aria-labelledby="priser-h">
+  <h2 id="priser-h">Dagens läge <span id="today-area"></span></h2>
+  <p class="sub" id="today-date">Laddar…</p>
+  <div class="grid cols4">
+    <div class="stat"><p class="label">Pris just nu</p><p class="value now" id="stat-now">Hämtar…</p><p class="note" id="stat-now-note"></p></div>
+    <div class="stat"><p class="label">Dygnssnitt</p><p class="value" id="stat-avg">Hämtar…</p><p class="note" id="stat-avg-note"></p></div>
+    <div class="stat"><p class="label">Billigaste timmen</p><p class="value good" id="stat-cheap">Hämtar…</p><p class="note" id="stat-cheap-note"></p></div>
+    <div class="stat"><p class="label">Dyraste timmen</p><p class="value bad" id="stat-exp">Hämtar…</p><p class="note" id="stat-exp-note"></p></div>
+  </div>
+  <div class="chart-box">
+    <div id="chart-today" role="img" aria-label="Stapeldiagram över dagens elpriser per kvart"></div>
+    <div class="legend">
+      <span><span class="dot" style="background:#3b82f6"></span>Just nu</span>
+      <span><span class="dot" style="background:#b6f35a"></span>Billigast</span>
+      <span><span class="dot" style="background:#ff6f8f"></span>Dyrast</span>
+      <span><span class="dot" style="background:#2a3c5e"></span>Övriga kvartar</span>
+    </div>
+  </div>
+  <p class="small">Elpriser tillhandahålls av <a href="https://www.elprisetjustnu.se" rel="noopener">Elpriset just nu.se</a>
+  (öppna data, spotpriser exkl. moms, skatt och påslag). <span id="updated-today"></span></p>
+</section>
+
+<section id="imorgon" aria-labelledby="imorgon-h">
+  <h2 id="imorgon-h">Imorgon</h2>
+  <div id="tomorrow-box">
+    <p class="sub">Kontrollerar om morgondagens priser har släppts…</p>
+  </div>
+</section>
+
+<section id="plan" aria-labelledby="plan-h">
+  <h2 id="plan-h">Din plan idag</h2>
+  <p class="sub">Tre konkreta åtgärder, räknade på dagens riktiga priser i ditt elområde.
+  Kronorna avser totalpris (spot + energiskatt + ditt påslag, inkl. moms) — elnät ingår inte,
+  eftersom nätavgiften är densamma oavsett när du kör.</p>
+  <div class="grid cols3" id="plan-cards">
+    <div class="card plan-card"><h3>🚗 Ladda elbilen</h3><p class="small">Hämtar priser för att räkna ut billigaste laddfönstret…</p></div>
+    <div class="card plan-card"><h3>🧺 Tvätt + disk</h3><p class="small">Hämtar priser för att räkna ut billigaste fönstret…</p></div>
+    <div class="card plan-card"><h3>⚠️ Undvik topparna</h3><p class="small">Hämtar priser för att hitta dyraste timmarna…</p></div>
+  </div>
+</section>
+
+<section id="kalkylator" aria-labelledby="kalkyl-h">
+  <h2 id="kalkyl-h">Besparingskalkylator</h2>
+  <p class="sub">Vad kan du spara på ett år genom att flytta förbrukning till billiga kvartar?
+  Kalkylen bygger på <strong>dagens prisfördelning</strong> i valt elområde — det är en uppskattning,
+  aldrig en garanti. Priserna varierar kraftigt mellan dagar och årstider.</p>
+  <div class="card">
+    <div class="grid cols2">
+      <div>
+        <label class="field">Boende
+          <select id="calc-home">
+            <option value="lagenhet">Lägenhet</option>
+            <option value="villa" selected>Villa / radhus</option>
+          </select>
+        </label>
+        <label class="field">Årsförbrukning (kWh, inkl. elbil om du har)
+          <input type="number" id="calc-annual" min="0" max="200000" step="100" value="15000" inputmode="numeric">
+        </label>
+        <label class="field">Avtalstyp idag
+          <select id="calc-contract">
+            <option value="kvarts" selected>Kvartspris (tim-/kvartspris)</option>
+            <option value="rorligt">Rörligt (månadssnitt)</option>
+            <option value="fast">Fast pris</option>
+          </select>
+        </label>
+        <label class="field" id="calc-current-wrap" hidden>Nuvarande pris (öre/kWh inkl. moms, elhandel exkl. energiskatt &amp; elnät)
+          <input type="number" id="calc-current" min="0" max="1000" step="1" value="110" inputmode="decimal">
+        </label>
+      </div>
+      <div>
+        <label class="field">Elbilsladdning hemma (kWh/vecka, 0 om ingen elbil)
+          <input type="number" id="calc-ev" min="0" max="1000" step="5" value="60" inputmode="numeric">
+        </label>
+        <label class="field">Flyttbar andel av övrig förbrukning (%)
+          <input type="number" id="calc-movable" min="0" max="80" step="5" value="20" inputmode="numeric">
+        </label>
+        <p class="small">Flyttbar förbrukning är sådant som kan köras vid en annan tid:
+        tvätt, disk, torktumlare, varmvatten, elvärme med termostat, poolpump m.m.
+        Elbil räknas separat ovan. Påslaget från inställningen högst upp på sidan används även här.</p>
+      </div>
+    </div>
+    <div id="calc-result" aria-live="polite">
+      <p class="small">Hämtar dagens priser för att räkna…</p>
+    </div>
+  </div>
+</section>
+
+<section id="priser-produkt" aria-labelledby="produkt-h">
+  <h2 id="produkt-h">Gratis här — bevakning varje dag</h2>
+  <p class="sub">Den här sidan är gratis för alltid. Vill du slippa kolla själv skickar
+  EnergyBridge Bevakning planen till dig varje dag.</p>
+  <div class="grid cols2">
+    <div class="card">
+      <h3>Gratis</h3>
+      <p class="price-big">0 kr</p>
+      <ul class="check">
+        <li><strong>Live kvartspriser</strong> idag och imorgon, SE1–SE4</li>
+        <li><strong>Billigaste fönstren</strong> för elbil, tvätt och disk</li>
+        <li><strong>Besparingskalkylator</strong> med öppna antaganden</li>
+        <li>Ingen inloggning, ingen registrering</li>
+        <li>App med personlig plan och besparingslogg — lägg till på hemskärmen</li>
+          <li>App med personlig plan och besparingslogg — lägg till på hemskärmen</li>
+      </ul>
+      <div class="btn-row"><a class="btn ghost" href="app/">Öppna appen gratis</a></div>
+    </div>
+    <div class="card featured">
+      <h3>EnergyBridge Bevakning<span class="badge">14 dagar gratis</span></h3>
+      <p class="price-big">49 kr/mån <small>inkl. moms</small></p>
+      <ul class="check">
+        <li><strong>Daglig plan efter kl 13</strong> när morgondagens priser släpps</li>
+        <li><strong>Billigaste timmarna</strong> och timmarna att undvika</li>
+        <li><strong>Åtgärdslista per profil</strong> — elbil, elvärme, villa eller lägenhet</li>
+        <li><strong>Larm vid dyra dagar</strong> så topparna inte överraskar</li>
+        <li>14 dagar gratis <strong>utan kort</strong> — saknas kort efter provperioden pausas prenumerationen, du debiteras inte</li>
+        <li>Säg upp när som helst</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="https://buy.stripe.com/6oU8wO8k0db51QFdGMg7e0I" rel="noopener">Starta 14 dagar gratis</a>
+        <a class="btn ghost" href="mailto:hej@freeline.se?subject=EnergyBridge%20pilot&amp;body=Hej!%20Jag%20vill%20vara%20med%20i%20EnergyBridge-piloten.%0AElomr%C3%A5de%20(SE1%E2%80%93SE4)%3A%20%0ABoende%3A%20%0AElbil%2Felv%C3%A4rme%3A%20">Anmäl dig till piloten</a>
+      </div>
+      <p class="small">Pilotanmälan går via e-post till <a href="mailto:hej@freeline.se">hej@freeline.se</a> —
+      berätta ditt elområde och om du har elbil eller elvärme, så hör vi av oss.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Vanliga frågor</h2>
+  <details>
+    <summary>Vad är kvartspris?</summary>
+    <p>Sedan 2025 sätts börspriset på el var 15:e minut i stället för varje timme — 96 priser per dygn.
+    Har du ett kvartsprisavtal (ibland kallat timpris) betalar du det pris som gäller just den kvart du förbrukar.
+    Det betyder att samma tvätt kan kosta flera gånger mer på eftermiddagen än på natten.</p>
+  </details>
+  <details>
+    <summary>Vad är skillnaden mellan rörligt pris och kvartspris?</summary>
+    <p>Med rörligt pris betalar du ett månadssnitt av börspriset — det spelar ingen roll när på dygnet du förbrukar.
+    Med kvartspris följer din kostnad priset kvart för kvart: du tjänar på att flytta förbrukning till billiga
+    timmar, men betalar mer om du förbrukar mycket när det är dyrt. Kalkylatorn ovan jämför båda.</p>
+  </details>
+  <details>
+    <summary>Varför är SE4 (och SE3) dyrare än SE1?</summary>
+    <p>Sverige är indelat i fyra elområden. Det mesta av elproduktionen (vattenkraft) finns i norr (SE1/SE2),
+    medan förbrukningen är störst i söder (SE3/SE4). När överföringskapaciteten mellan områdena inte räcker
+    blir priset högre i söder. Därför lönar det sig extra mycket att styra förbrukningen i SE3 och SE4.</p>
+  </details>
+  <details>
+    <summary>Vad ingår inte i priserna här?</summary>
+    <p>Spotpriset är börspriset exklusive moms, energiskatt, elhandlarens påslag och elnät.
+    Totalpriset på sidan lägger till energiskatt (36,0 öre/kWh exkl. moms 2026), ditt påslag och moms —
+    men <strong>elnätsavgiften ingår aldrig</strong>, eftersom den beror på ditt nätbolag och till stor del
+    är fast. Besparingen av att flytta förbrukning påverkas inte av nätavgiften.</p>
+  </details>
+  <details>
+    <summary>Behöver jag smart styrning eller hembatteri?</summary>
+    <p>Nej. De största vinsterna kommer ofta av enkla vanor: ladda elbilen på natten med bilens eller
+    laddboxens schema, kör tvätt och disk med fördröjd start, och undvik ugn/torktumlare under de dyraste
+    timmarna. Smart styrning gör det automatiskt, men planen här fungerar manuellt.</p>
+  </details>
+  <details>
+    <summary>Hur säkra är besparingssiffrorna?</summary>
+    <p>De är uppskattningar baserade på dagens prisfördelning, redovisade som intervall med ±25 % osäkerhet.
+    En lugn sommardag ger små skillnader mellan timmarna; en kall vinterdag i SE4 kan ge mycket stora.
+    Se kalkylen som en storleksordning — aldrig som en garanti.</p>
+  </details>
+</section>
+
+<section aria-labelledby="metod-h">
+  <h2 id="metod-h">Metod, källor och integritet</h2>
+  <div class="card">
+    <h3>Metod</h3>
+    <p class="small">Priser hämtas live från Elpriset just nu.se öppna API (spotpriser per kvart, 96 per dygn;
+    äldre dygn med 24 timpriser hanteras också). Morgondagens priser släpps tidigast runt kl 13.
+    Billigaste fönster beräknas glidande över alla sammanhängande kvartar. I kalkylatorn antas flyttbar
+    förbrukning idag ligga i dygnets dyraste kvartar och flyttas till de billigaste; elbilsladdning antas
+    idag ske till dygnssnitt och flyttas till billigaste sammanhängande 5-timmarsfönstret.
+    Energiskatt och moms räknas konsekvent på båda alternativen; elnät exkluderas.</p>
+    <h3>Källor</h3>
+    <p class="small">Elpriser tillhandahålls av <a href="https://www.elprisetjustnu.se" rel="noopener">Elpriset just nu.se</a>.
+    Energiskatt 36,0 öre/kWh exkl. moms (2026). Priserna är spotpriser exkl. moms, skatt och påslag om inget annat anges.</p>
+    <h3>Integritet</h3>
+    <p class="small">Ingen inloggning och ingen registrering. Ditt elområde, påslag och priserna cachas
+    endast i din egen webbläsare (localStorage) för att sidan ska ladda snabbare. Kalkylatorns indata
+    skickas ingenstans.</p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>EnergyBridge</strong> är en produkt från <a href="https://freeline.se/">FreeLine</a>.
+  Frågor eller pilotanmälan: <a href="mailto:hej@freeline.se">hej@freeline.se</a></p>
+  <p>Elpriser tillhandahålls av <a href="https://www.elprisetjustnu.se" rel="noopener">Elpriset just nu.se</a>.
+  Besparingar är uppskattningar baserade på dagens prisfördelning, inte garantier.</p>
+</footer>
+</div>
+<script>
+"use strict";
+/*CALC_START*/
+/* Rena kalkylfunktioner — inga DOM- eller nätverksberoenden. Testas av tests/calc-test.js. */
+var EnergyBridgeCalc = (function () {
+  var ENERGY_TAX_ORE = 36.0; /* öre/kWh exkl. moms, 2026 */
+  var VAT = 1.25;
+
+  /* Omräkning spot (kr/kWh) -> öre/kWh enligt visningsläge.
+     mode: "spot" | "moms" | "total". markupOre = påslag öre/kWh exkl. moms. */
+  function toOre(sekPerKwh, mode, markupOre) {
+    var spotOre = sekPerKwh * 100;
+    var markup = (typeof markupOre === "number" && isFinite(markupOre)) ? markupOre : 0;
+    if (mode === "spot") return spotOre;
+    if (mode === "moms") return spotOre * VAT;
+    return (spotOre + ENERGY_TAX_ORE + markup) * VAT; /* total */
+  }
+
+  /* Normalisera rådata från elprisetjustnu.se. Hanterar 96 kvartar och 24 timmar.
+     Returnerar sorterad lista {startISO,endISO,sek,slotHours} eller [] vid ogiltig data. */
+  function normalizePrices(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var r = raw[i];
+      if (!r || typeof r.SEK_per_kWh !== "number" || !isFinite(r.SEK_per_kWh)) continue;
+      var start = Date.parse(r.time_start);
+      var end = Date.parse(r.time_end);
+      if (!isFinite(start)) continue;
+      var slotHours = (isFinite(end) && end > start) ? (end - start) / 3600000 : 0.25;
+      out.push({ startISO: r.time_start, endISO: r.time_end || null,
+                 startMs: start, endMs: isFinite(end) ? end : start + slotHours * 3600000,
+                 sek: r.SEK_per_kWh, slotHours: slotHours });
+    }
+    out.sort(function (a, b) { return a.startMs - b.startMs; });
+    return out;
+  }
+
+  function avg(list) {
+    if (!list.length) return NaN;
+    var s = 0; for (var i = 0; i < list.length; i++) s += list[i];
+    return s / list.length;
+  }
+  function avgSek(prices) { return avg(prices.map(function (p) { return p.sek; })); }
+
+  /* Billigaste/dyraste sammanhängande fönster om durationHours, glidande över kvartarna.
+     kind: "cheapest" | "expensive". Returnerar null om data saknas. */
+  function bestWindow(prices, durationHours, kind) {
+    if (!prices || !prices.length || !(durationHours > 0)) return null;
+    var slotHours = prices[0].slotHours || 0.25;
+    var slots = Math.max(1, Math.round(durationHours / slotHours));
+    if (slots > prices.length) slots = prices.length;
+    var best = null;
+    var sum = 0;
+    for (var i = 0; i < prices.length; i++) {
+      sum += prices[i].sek;
+      if (i >= slots) sum -= prices[i - slots].sek;
+      if (i >= slots - 1) {
+        var mean = sum / slots;
+        if (!best || (kind === "expensive" ? mean > best.avgSek : mean < best.avgSek)) {
+          best = { startIndex: i - slots + 1, endIndex: i, slots: slots,
+                   startMs: prices[i - slots + 1].startMs, endMs: prices[i].endMs,
+                   avgSek: mean };
+        }
+      }
+    }
+    return best;
+  }
+
+  /* Snitt (kr/kWh) för billigaste resp. dyraste andelen (0–1) av kvartarna. */
+  function tailAvgSek(prices, fraction, kind) {
+    if (!prices || !prices.length) return NaN;
+    var sorted = prices.map(function (p) { return p.sek; }).sort(function (a, b) { return a - b; });
+    var n = Math.max(1, Math.round(sorted.length * Math.min(1, Math.max(0, fraction))));
+    var part = kind === "expensive" ? sorted.slice(sorted.length - n) : sorted.slice(0, n);
+    return avg(part);
+  }
+
+  function costKr(orePerKwh, kwh) { return orePerKwh / 100 * kwh; }
+
+  /* Besparingskalkyl. input:
+       annualKwh, contract ("kvarts"|"rorligt"|"fast"), currentOreInclVat (elhandel inkl moms,
+       exkl skatt/nät; används för rörligt/fast), evKwhPerWeek, movablePct (0–80), markupOre.
+     Antaganden: flyttbar last ligger idag i dyraste kvartarna (samma andel) och flyttas till
+     billigaste; elbil laddas idag till dygnssnitt och flyttas till billigaste 5h-fönstret.
+     Vid rörligt/fast antas optimering ske via byte till kvartspris.
+     Energiskatt+moms på båda alternativen; elnät exkluderas. */
+  function estimateSavings(input, prices) {
+    if (!prices || !prices.length) return null;
+    var annual = Math.max(0, +input.annualKwh || 0);
+    var evAnnual = Math.min(annual, Math.max(0, (+input.evKwhPerWeek || 0) * 52));
+    var rest = annual - evAnnual;
+    var markup = Math.max(0, +input.markupOre || 0);
+    var spotAvgOre = avgSek(prices) * 100;
+    var evCheapWin = bestWindow(prices, 5, "cheapest");
+    var evCheapOre = evCheapWin ? evCheapWin.avgSek * 100 : spotAvgOre;
+
+    function scenario(movablePct) {
+      var f = Math.min(0.8, Math.max(0, movablePct / 100));
+      var movableKwh = rest * f;
+      var fixedKwh = rest - movableKwh;
+      var cheapOre = tailAvgSek(prices, f || 0.01, "cheapest") * 100;
+      var expOre = tailAvgSek(prices, f || 0.01, "expensive") * 100;
+      /* Optimerat spotpris (öre exkl moms, före påslag/skatt), viktat över alla kWh. */
+      var optSpotOre = annual > 0
+        ? (fixedKwh * spotAvgOre + movableKwh * cheapOre + evAnnual * evCheapOre) / annual
+        : spotAvgOre;
+      var optimizedOreIncl = (optSpotOre + markup + ENERGY_TAX_ORE) * VAT;
+      var baselineOreIncl;
+      if (input.contract === "kvarts") {
+        var baseSpotOre = annual > 0
+          ? (fixedKwh * spotAvgOre + movableKwh * expOre + evAnnual * spotAvgOre) / annual
+          : spotAvgOre;
+        baselineOreIncl = (baseSpotOre + markup + ENERGY_TAX_ORE) * VAT;
+      } else {
+        var current = +input.currentOreInclVat;
+        if (!(current > 0)) current = (spotAvgOre + markup) * VAT;
+        baselineOreIncl = current + ENERGY_TAX_ORE * VAT; /* lägg till skatt inkl moms */
+      }
+      var baselineKr = costKr(baselineOreIncl, annual);
+      var optimizedKr = costKr(optimizedOreIncl, annual);
+      return { movablePct: movablePct, baselineKr: baselineKr, optimizedKr: optimizedKr,
+               savingKr: baselineKr - optimizedKr,
+               baselineOreIncl: baselineOreIncl, optimizedOreIncl: optimizedOreIncl,
+               cheapOre: cheapOre, expOre: expOre };
+    }
+
+    var main = scenario(Math.min(80, Math.max(0, +input.movablePct || 0)));
+    var saving = main.savingKr;
+    var low = Math.min(saving * 0.75, saving * 1.25);
+    var high = Math.max(saving * 0.75, saving * 1.25);
+    return {
+      annualKwh: annual, evAnnualKwh: evAnnual, restKwh: rest,
+      spotAvgOre: spotAvgOre, evCheapOre: evCheapOre,
+      cheapOre: main.cheapOre, expOre: main.expOre,
+      baselineKr: main.baselineKr, optimizedKr: main.optimizedKr,
+      baselineOreIncl: main.baselineOreIncl, optimizedOreIncl: main.optimizedOreIncl,
+      savingKrYear: saving, savingLowKrYear: low, savingHighKrYear: high,
+      savingKrMonth: saving / 12,
+      sensitivity: [10, 20, 30].map(function (pct) {
+        var s = scenario(pct);
+        return { movablePct: pct, savingKrYear: s.savingKr, optimizedKr: s.optimizedKr };
+      })
+    };
+  }
+
+  return { ENERGY_TAX_ORE: ENERGY_TAX_ORE, VAT: VAT, toOre: toOre,
+           normalizePrices: normalizePrices, avgSek: avgSek, bestWindow: bestWindow,
+           tailAvgSek: tailAvgSek, costKr: costKr, estimateSavings: estimateSavings };
+})();
+/*CALC_END*/
+if (typeof window !== "undefined") window.EnergyBridgeCalc = EnergyBridgeCalc;
+</script>
+<script>
+(function () {
+  "use strict";
+  var C = window.EnergyBridgeCalc;
+  var AREAS = ["SE1", "SE2", "SE3", "SE4"];
+  var state = {
+    area: "SE3", mode: "total", markup: 0,
+    today: null, tomorrow: null, todayMeta: null, tomorrowMeta: null,
+    todayError: null, tomorrowError: null
+  };
+  try {
+    var savedArea = localStorage.getItem("eb_area");
+    if (AREAS.indexOf(savedArea) >= 0) state.area = savedArea;
+    var savedMode = localStorage.getItem("eb_mode");
+    if (["spot", "moms", "total"].indexOf(savedMode) >= 0) state.mode = savedMode;
+    var savedMarkup = parseFloat(localStorage.getItem("eb_markup"));
+    if (isFinite(savedMarkup) && savedMarkup >= 0) state.markup = savedMarkup;
+  } catch (e) { /* localStorage kan vara blockerad — kör utan */ }
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fmtOre(ore) {
+    if (!isFinite(ore)) return "okänt";
+    return ore.toLocaleString("sv-SE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " öre/kWh";
+  }
+  function fmtKr(kr) {
+    if (!isFinite(kr)) return "okänt";
+    return Math.round(kr).toLocaleString("sv-SE") + " kr";
+  }
+  function fmtTime(ms) {
+    return new Intl.DateTimeFormat("sv-SE", { hour: "2-digit", minute: "2-digit",
+      timeZone: "Europe/Stockholm" }).format(new Date(ms));
+  }
+  function fmtClock(ts) {
+    return new Intl.DateTimeFormat("sv-SE", { hour: "2-digit", minute: "2-digit",
+      timeZone: "Europe/Stockholm" }).format(new Date(ts));
+  }
+  /* Dagens datum i Europe/Stockholm som {y,m,d}; offsetDays för imorgon. */
+  function stockholmDate(offsetDays) {
+    var parts = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit",
+      day: "2-digit", timeZone: "Europe/Stockholm" }).formatToParts(new Date());
+    var y, m, d;
+    parts.forEach(function (p) {
+      if (p.type === "year") y = +p.value;
+      if (p.type === "month") m = +p.value;
+      if (p.type === "day") d = +p.value;
+    });
+    var dt = new Date(Date.UTC(y, m - 1, d + (offsetDays || 0)));
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate(),
+             label: new Intl.DateTimeFormat("sv-SE", { weekday: "long", day: "numeric",
+               month: "long", year: "numeric", timeZone: "UTC" }).format(dt) };
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function apiUrl(date, area) {
+    return "https://www.elprisetjustnu.se/api/v1/prices/" + date.y + "/" +
+           pad(date.m) + "-" + pad(date.d) + "_" + area + ".json";
+  }
+  function cacheKey(date, area) { return "eb_prices_" + area + "_" + date.y + "-" + pad(date.m) + "-" + pad(date.d); }
+  function readCache(date, area) {
+    try {
+      var raw = localStorage.getItem(cacheKey(date, area));
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || !Array.isArray(obj.data) || !obj.fetchedAt) return null;
+      return obj;
+    } catch (e) { return null; }
+  }
+  function writeCache(date, area, data) {
+    try { localStorage.setItem(cacheKey(date, area),
+      JSON.stringify({ fetchedAt: Date.now(), data: data })); } catch (e) {}
+  }
+
+  /* Hämta priser: färsk cache (<30 min) används direkt; annars nätverk med cache som fallback. */
+  function fetchPrices(date, area) {
+    var cached = readCache(date, area);
+    if (cached && Date.now() - cached.fetchedAt < 30 * 60 * 1000) {
+      return Promise.resolve({ data: cached.data, fetchedAt: cached.fetchedAt, fromCache: true });
+    }
+    return fetch(apiUrl(date, area), { headers: { "Accept": "application/json" } })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data) || !data.length) throw new Error("tomt svar");
+        writeCache(date, area, data);
+        return { data: data, fetchedAt: Date.now(), fromCache: false };
+      })
+      .catch(function (err) {
+        if (cached) return { data: cached.data, fetchedAt: cached.fetchedAt,
+                             fromCache: true, stale: true, error: err };
+        throw err;
+      });
+  }
+
+  function oreOf(sek) { return C.toOre(sek, state.mode, state.markup); }
+  function totalOreOf(sek) { return C.toOre(sek, "total", state.markup); }
+  function modeLabel() {
+    return state.mode === "spot" ? "spotpris exkl. moms/skatt/påslag"
+         : state.mode === "moms" ? "spotpris inkl. moms"
+         : "totalpris inkl. energiskatt, påslag och moms (elnät ingår ej)";
+  }
+
+  function chartSvg(prices, highlightNow) {
+    var W = 960, H = 260, padB = 28, padT = 14;
+    var ores = prices.map(function (p) { return oreOf(p.sek); });
+    var min = Math.min.apply(null, ores), max = Math.max.apply(null, ores);
+    var lo = Math.min(0, min), hi = max > lo ? max : lo + 1;
+    var now = Date.now();
+    var iMin = ores.indexOf(min), iMax = ores.indexOf(max);
+    var bw = W / prices.length;
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true">';
+    /* nollinje */
+    var y0 = padT + (hi - 0) / (hi - lo) * (H - padB - padT);
+    if (lo < 0) s += '<line x1="0" x2="' + W + '" y1="' + y0 + '" y2="' + y0 + '" stroke="#9db2cc" stroke-width="1"/>';
+    prices.forEach(function (p, i) {
+      var v = ores[i];
+      var y = padT + (hi - Math.max(v, 0)) / (hi - lo) * (H - padB - padT);
+      var yb = padT + (hi - Math.min(v, 0)) / (hi - lo) * (H - padB - padT);
+      var isNow = highlightNow && now >= p.startMs && now < p.endMs;
+      var fill = isNow ? "#3b82f6" : i === iMin ? "#b6f35a" : i === iMax ? "#ff6f8f" : "#2a3c5e";
+      s += '<rect x="' + (i * bw + 0.5).toFixed(1) + '" y="' + y.toFixed(1) +
+           '" width="' + Math.max(1, bw - 1).toFixed(1) + '" height="' + Math.max(1, yb - y).toFixed(1) +
+           '" fill="' + fill + '"><title>' + esc(fmtTime(p.startMs)) + "–" + esc(fmtTime(p.endMs)) +
+           ": " + esc(fmtOre(v)) + "</title></rect>";
+    });
+    for (var h = 0; h <= 24; h += 3) {
+      var x = h / 24 * W;
+      s += '<text x="' + Math.min(x, W - 34) + '" y="' + (H - 8) +
+           '" fill="#9db2cc" font-size="15">' + pad(h) + ":00</text>";
+    }
+    s += "</svg>";
+    return s;
+  }
+
+  function hourExtremes(prices) {
+    /* Billigaste/dyraste klocktimmen (snitt av timmens kvartar). */
+    var byHour = {};
+    prices.forEach(function (p) {
+      var h = fmtTime(p.startMs).slice(0, 2);
+      (byHour[h] = byHour[h] || []).push(p.sek);
+    });
+    var rows = Object.keys(byHour).sort().map(function (h) {
+      var vals = byHour[h];
+      return { hour: h, avgSek: vals.reduce(function (a, b) { return a + b; }, 0) / vals.length };
+    });
+    var cheap = rows.reduce(function (a, b) { return b.avgSek < a.avgSek ? b : a; }, rows[0]);
+    var exp = rows.reduce(function (a, b) { return b.avgSek > a.avgSek ? b : a; }, rows[0]);
+    return { cheap: cheap, exp: exp, rows: rows };
+  }
+
+  function renderToday() {
+    $("today-area").textContent = "i " + state.area;
+    var prices = state.today;
+    if (!prices || !prices.length) {
+      var msg = state.todayError
+        ? "Kunde inte hämta dagens priser just nu (" + esc(state.todayError) +
+          "). Kontrollera uppkopplingen och ladda om sidan — vi visar inga påhittade siffror."
+        : "Hämtar dagens priser…";
+      ["stat-now", "stat-avg", "stat-cheap", "stat-exp"].forEach(function (id) {
+        $(id).textContent = state.todayError ? "Ej tillgängligt" : "Hämtar…";
+      });
+      $("stat-now-note").textContent = msg;
+      $("chart-today").innerHTML = '<p class="small" style="padding:8px">' + msg + "</p>";
+      $("updated-today").textContent = "";
+      return;
+    }
+    var now = Date.now();
+    var cur = null;
+    prices.forEach(function (p) { if (now >= p.startMs && now < p.endMs) cur = p; });
+    var ext = hourExtremes(prices);
+    if (cur) {
+      $("stat-now").textContent = fmtOre(oreOf(cur.sek));
+      $("stat-now-note").textContent = "kl " + fmtTime(cur.startMs) + "–" + fmtTime(cur.endMs) +
+        " · " + modeLabel();
+    } else {
+      $("stat-now").textContent = "Ingen aktuell kvart";
+      $("stat-now-note").textContent = "Dagens priser täcker inte klockslaget just nu (t.ex. vid dygnsskifte).";
+    }
+    $("stat-avg").textContent = fmtOre(oreOf(C.avgSek(prices)));
+    $("stat-avg-note").textContent = prices.length + " prispunkter · " + modeLabel();
+    $("stat-cheap").textContent = fmtOre(oreOf(ext.cheap.avgSek));
+    $("stat-cheap-note").textContent = "kl " + ext.cheap.hour + ":00–" + pad((+ext.cheap.hour + 1) % 24) + ":00 (timmesnitt)";
+    $("stat-exp").textContent = fmtOre(oreOf(ext.exp.avgSek));
+    $("stat-exp-note").textContent = "kl " + ext.exp.hour + ":00–" + pad((+ext.exp.hour + 1) % 24) + ":00 (timmesnitt)";
+    $("chart-today").innerHTML = chartSvg(prices, true);
+    if (state.todayMeta) {
+      $("updated-today").textContent = "Senast uppdaterad kl " + fmtClock(state.todayMeta.fetchedAt) +
+        (state.todayMeta.stale ? " (cachad kopia — nätverket svarade inte, siffrorna kan vara inaktuella)." :
+         state.todayMeta.fromCache ? " (från cache i din webbläsare)." : ".");
+    }
+  }
+
+  function renderTomorrow() {
+    var box = $("tomorrow-box");
+    var prices = state.tomorrow;
+    if (!prices || !prices.length) {
+      var nowH = (+new Intl.DateTimeFormat("sv-SE", { hour: "2-digit", hour12: false,
+        timeZone: "Europe/Stockholm" }).format(new Date())) % 24;
+      box.innerHTML = '<div class="notice"><strong>Morgondagens priser har inte släppts än.</strong> ' +
+        "De publiceras tidigast runt kl 13 svensk tid. " +
+        (nowH < 13 ? "Klockan är ännu inte 13 — kom tillbaka efter lunch, eller låt Bevakningen skicka planen automatiskt."
+                   : "De borde vara ute nu; hämtningen lyckades inte den här gången. Ladda om sidan om en stund.") +
+        "</div>";
+      return;
+    }
+    var ext = hourExtremes(prices);
+    var evWin = C.bestWindow(prices, 5, "cheapest");
+    var html = '<p class="sub">' + esc(stockholmDate(1).label) + " · " + esc(state.area) + " · " + esc(modeLabel()) + "</p>" +
+      '<div class="grid cols4">' +
+      '<div class="stat"><p class="label">Dygnssnitt imorgon</p><p class="value">' + esc(fmtOre(oreOf(C.avgSek(prices)))) + "</p></div>" +
+      '<div class="stat"><p class="label">Billigaste timmen</p><p class="value good">' + esc(fmtOre(oreOf(ext.cheap.avgSek))) +
+        '</p><p class="note">kl ' + ext.cheap.hour + ":00–" + pad((+ext.cheap.hour + 1) % 24) + ":00</p></div>" +
+      '<div class="stat"><p class="label">Dyraste timmen</p><p class="value bad">' + esc(fmtOre(oreOf(ext.exp.avgSek))) +
+        '</p><p class="note">kl ' + ext.exp.hour + ":00–" + pad((+ext.exp.hour + 1) % 24) + ":00</p></div>" +
+      '<div class="stat"><p class="label">Billigaste 5h för elbil</p><p class="value good">' +
+        esc(fmtTime(evWin.startMs)) + "–" + esc(fmtTime(evWin.endMs)) +
+        '</p><p class="note">snitt ' + esc(fmtOre(oreOf(evWin.avgSek))) + "</p></div></div>" +
+      '<div class="chart-box"><div role="img" aria-label="Stapeldiagram över morgondagens elpriser">' +
+      chartSvg(prices, false) + "</div></div>" +
+      '<p class="small">Senast uppdaterad kl ' + esc(fmtClock(state.tomorrowMeta.fetchedAt)) +
+      ". Elpriser tillhandahålls av " +
+      '<a href="https://www.elprisetjustnu.se" rel="noopener">Elpriset just nu.se</a>.</p>';
+    box.innerHTML = html;
+  }
+
+  function renderPlan() {
+    var prices = state.today;
+    var box = $("plan-cards");
+    if (!prices || !prices.length) {
+      box.innerHTML = '<div class="card"><h3>Planen kräver dagens priser</h3>' +
+        '<p class="small">' + (state.todayError
+          ? "Priserna kunde inte hämtas (" + esc(state.todayError) + "), så vi räknar inte fram någon plan på gissade siffror. Ladda om sidan."
+          : "Hämtar dagens priser…") + "</p></div>";
+      return;
+    }
+    var now = Date.now(), cur = null;
+    prices.forEach(function (p) { if (now >= p.startMs && now < p.endMs) cur = p; });
+    var evCheap = C.bestWindow(prices, 5, "cheapest");
+    var evExp = C.bestWindow(prices, 5, "expensive");
+    var washCheap = C.bestWindow(prices, 2, "cheapest");
+    var exp3 = C.bestWindow(prices, 3, "expensive");
+    var cheapestSlot = prices.reduce(function (a, b) { return b.sek < a.sek ? b : a; }, prices[0]);
+
+    var evCheapKr = C.costKr(totalOreOf(evCheap.avgSek), 40);
+    var evExpKr = C.costKr(totalOreOf(evExp.avgSek), 40);
+    var evNowTxt = cur
+      ? " Laddar du 40 kWh till priset just nu (" + fmtOre(totalOreOf(cur.sek)) + ") blir det " +
+        fmtKr(C.costKr(totalOreOf(cur.sek), 40)) + "."
+      : "";
+    var washCheapKr = C.costKr(totalOreOf(washCheap.avgSek), 3.2);
+    var washNowTxt = cur
+      ? " Kör du dem nu (" + fmtOre(totalOreOf(cur.sek)) + ") kostar det " +
+        fmtKr(C.costKr(totalOreOf(cur.sek), 3.2)) + " — du sparar " +
+        fmtKr(Math.max(0, C.costKr(totalOreOf(cur.sek), 3.2) - washCheapKr)) + " på att vänta."
+      : "";
+    var exp3Ore = totalOreOf(exp3.avgSek), cheapOre = totalOreOf(cheapestSlot.sek);
+
+    box.innerHTML =
+      '<div class="card plan-card"><h3>🚗 Ladda elbilen (40 kWh)</h3>' +
+      '<p class="when">kl ' + esc(fmtTime(evCheap.startMs)) + "–" + esc(fmtTime(evCheap.endMs)) + "</p>" +
+      "<p class=\"small\">Billigaste sammanhängande 5 timmarna idag, snitt " + esc(fmtOre(totalOreOf(evCheap.avgSek))) +
+      " totalpris. Kostnad: <strong>" + esc(fmtKr(evCheapKr)) + "</strong>." + esc(evNowTxt) +
+      " Dyraste 5 timmarna (kl " + esc(fmtTime(evExp.startMs)) + "–" + esc(fmtTime(evExp.endMs)) +
+      ") skulle kosta " + esc(fmtKr(evExpKr)) + ".</p>" +
+      '<p class="save">Spara ' + esc(fmtKr(Math.max(0, evExpKr - evCheapKr))) + "</p>" +
+      '<p class="small">jämfört med att ladda under dyraste fönstret. Ställ in laddboxens/bilens schema på fönstret ovan.</p></div>' +
+
+      '<div class="card plan-card"><h3>🧺 Tvätt + disk (ca 3,2 kWh)</h3>' +
+      '<p class="when">kl ' + esc(fmtTime(washCheap.startMs)) + "–" + esc(fmtTime(washCheap.endMs)) + "</p>" +
+      "<p class=\"small\">Billigaste 2 timmarna idag, snitt " + esc(fmtOre(totalOreOf(washCheap.avgSek))) +
+      " totalpris. Kostnad: <strong>" + esc(fmtKr(washCheapKr)) + "</strong>." + esc(washNowTxt) + "</p>" +
+      '<p class="small">Använd fördröjd start på tvätt- och diskmaskinen så kör de själva i fönstret.</p></div>' +
+
+      '<div class="card plan-card"><h3>⚠️ Undvik dyraste 3 timmarna</h3>' +
+      '<p class="when">kl ' + esc(fmtTime(exp3.startMs)) + "–" + esc(fmtTime(exp3.endMs)) + "</p>" +
+      "<p class=\"small\">Då kostar 1 kWh i snitt <strong>" + esc(fmtOre(exp3Ore)) + "</strong> totalpris, " +
+      "mot <strong>" + esc(fmtOre(cheapOre)) + "</strong> under dagens billigaste kvart (kl " +
+      esc(fmtTime(cheapestSlot.startMs)) + ").</p>" +
+      '<p class="save">' + esc(fmtOre(Math.max(0, exp3Ore - cheapOre))) + " billigare per kWh</p>" +
+      '<p class="small">om du flyttar förbrukning från topparna till billigaste kvarten. Skjut upp ugn, torktumlare och elvärme om du kan.</p></div>';
+  }
+
+  function renderCalc() {
+    var box = $("calc-result");
+    var prices = state.today && state.today.length ? state.today
+               : state.tomorrow && state.tomorrow.length ? state.tomorrow : null;
+    if (!prices) {
+      box.innerHTML = '<p class="small">' + (state.todayError
+        ? "Dagens priser kunde inte hämtas (" + esc(state.todayError) +
+          "), så kalkylatorn kan inte räkna just nu. Vi visar hellre det än en påhittad besparing — ladda om sidan."
+        : "Hämtar dagens priser för att räkna…") + "</p>";
+      return;
+    }
+    var input = {
+      annualKwh: parseFloat($("calc-annual").value) || 0,
+      contract: $("calc-contract").value,
+      currentOreInclVat: parseFloat($("calc-current").value) || 0,
+      evKwhPerWeek: parseFloat($("calc-ev").value) || 0,
+      movablePct: parseFloat($("calc-movable").value) || 0,
+      markupOre: state.markup
+    };
+    var r = C.estimateSavings(input, prices);
+    if (!r || !(r.annualKwh > 0)) {
+      box.innerHTML = '<p class="small">Fyll i en årsförbrukning över 0 kWh så räknar vi.</p>';
+      return;
+    }
+    var contractTxt = input.contract === "kvarts"
+      ? "med kvartspris, där flyttbar last idag antas ligga i dyraste kvartarna"
+      : "med ditt nuvarande pris — optimeringen antar byte till kvartspris";
+    var sensRows = r.sensitivity.map(function (s) {
+      var hl = Math.round(input.movablePct) === s.movablePct ? ' class="hl"' : "";
+      return "<tr" + hl + "><td>" + s.movablePct + " % flyttad</td><td>" +
+        esc(fmtKr(s.optimizedKr)) + "/år</td><td>" + esc(fmtKr(s.savingKrYear)) + "/år</td></tr>";
+    }).join("");
+    box.innerHTML =
+      '<div class="grid cols3">' +
+      '<div class="stat"><p class="label">Kostnad idag (uppskattad)</p><p class="value">' +
+        esc(fmtKr(r.baselineKr)) + '/år</p><p class="note">snitt ' + esc(fmtOre(r.baselineOreIncl)) +
+        " inkl. energiskatt &amp; moms, exkl. elnät</p></div>" +
+      '<div class="stat"><p class="label">Optimerat (uppskattat)</p><p class="value good">' +
+        esc(fmtKr(r.optimizedKr)) + '/år</p><p class="note">snitt ' + esc(fmtOre(r.optimizedOreIncl)) +
+        " inkl. energiskatt &amp; moms, exkl. elnät</p></div>" +
+      '<div class="stat"><p class="label">Möjlig besparing</p><p class="result-save">' +
+        esc(fmtKr(r.savingLowKrYear)) + "–" + esc(fmtKr(r.savingHighKrYear)) + '/år</p>' +
+        '<p class="note">ca ' + esc(fmtKr(r.savingKrMonth)) + "/mån i mitten av intervallet (±25 % osäkerhet)</p></div></div>" +
+      "<h3 style=\"margin-top:20px\">Känslighet: hur mycket du flyttar</h3>" +
+      "<table><thead><tr><th>Flyttbar andel</th><th>Optimerad kostnad</th><th>Besparing</th></tr></thead>" +
+      "<tbody>" + sensRows + "</tbody></table>" +
+      '<div class="notice"><strong>Antaganden — läs dem.</strong> Uppskattningen bygger på ' +
+      "<strong>dagens prisfördelning</strong> i " + esc(state.area) + " (dygnssnitt spot " +
+      esc(fmtOre(r.spotAvgOre)) + " exkl. moms; billigaste kvartarna snittar " + esc(fmtOre(r.cheapOre)) +
+      ", dyraste " + esc(fmtOre(r.expOre)) + " exkl. moms) och är <strong>ingen garanti</strong>. " +
+      "Vi antar att flyttbar förbrukning " + esc(contractTxt) + " och flyttas till billigaste kvartarna, " +
+      "och att elbilsladdning (" + esc(Math.round(r.evAnnualKwh).toLocaleString("sv-SE")) +
+      " kWh/år) flyttas från dygnssnitt till billigaste 5-timmarsfönstret (snitt " +
+      esc(fmtOre(r.evCheapOre)) + " exkl. moms). Energiskatt 36,0 öre/kWh exkl. moms och moms ingår i båda " +
+      "alternativen; påslag " + esc(String(state.markup).replace(".", ",")) +
+      " öre/kWh exkl. moms; <strong>elnät ingår inte</strong>. " +
+      (r.savingKrYear < 0
+        ? "Med dagens priser och ditt nuvarande pris blir optimeringen dyrare — ett fast pris kan vara bra när spotpriset är högt."
+        : "Verklig besparing beror på väder, årstid och hur konsekvent du flyttar förbrukningen.") +
+      "</div>";
+  }
+
+  function renderAll() { renderToday(); renderTomorrow(); renderPlan(); renderCalc(); }
+
+  function load() {
+    var today = stockholmDate(0), tomorrow = stockholmDate(1);
+    $("today-date").textContent = today.label.charAt(0).toUpperCase() + today.label.slice(1) +
+      " · elområde " + state.area;
+    $("fetch-status").textContent = "Hämtar priser för " + state.area + "…";
+    state.today = null; state.tomorrow = null; state.todayError = null; state.tomorrowError = null;
+    renderAll();
+    fetchPrices(today, state.area).then(function (res) {
+      state.today = C.normalizePrices(res.data);
+      state.todayMeta = res;
+      if (!state.today.length) state.todayError = "priserna gick inte att tolka";
+      $("fetch-status").innerHTML = state.today.length
+        ? "Priser för <strong>" + esc(state.area) + "</strong> laddade · senast uppdaterad kl " +
+          esc(fmtClock(res.fetchedAt)) + (res.stale ? ' <span class="warn">(cachad kopia — nätverket svarade inte)</span>' : "")
+        : '<span class="warn">Kunde inte tolka dagens priser. Ladda om sidan.</span>';
+      renderAll();
+    }).catch(function (err) {
+      state.todayError = err && err.message ? err.message : "nätverksfel";
+      $("fetch-status").innerHTML = '<span class="warn">Kunde inte hämta dagens priser (' +
+        esc(state.todayError) + "). Kontrollera uppkopplingen och ladda om sidan.</span>";
+      renderAll();
+    });
+    fetchPrices(tomorrow, state.area).then(function (res) {
+      state.tomorrow = C.normalizePrices(res.data);
+      state.tomorrowMeta = res;
+      renderTomorrow(); renderCalc();
+    }).catch(function (err) {
+      state.tomorrowError = err && err.message ? err.message : "ej släppta";
+      state.tomorrow = null;
+      renderTomorrow();
+    });
+  }
+
+  function syncSeg(id, attr, value) {
+    Array.prototype.forEach.call($(id).querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute(attr) === value ? "true" : "false");
+    });
+  }
+  $("area-seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-area]"); if (!b) return;
+    state.area = b.getAttribute("data-area");
+    try { localStorage.setItem("eb_area", state.area); } catch (err) {}
+    syncSeg("area-seg", "data-area", state.area);
+    load();
+  });
+  $("mode-seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-mode]"); if (!b) return;
+    state.mode = b.getAttribute("data-mode");
+    try { localStorage.setItem("eb_mode", state.mode); } catch (err) {}
+    syncSeg("mode-seg", "data-mode", state.mode);
+    renderAll();
+  });
+  $("markup").value = state.markup;
+  $("markup").addEventListener("input", function () {
+    var v = parseFloat(this.value);
+    state.markup = isFinite(v) && v >= 0 ? Math.min(v, 100) : 0;
+    try { localStorage.setItem("eb_markup", String(state.markup)); } catch (err) {}
+    renderAll();
+  });
+  $("calc-home").addEventListener("change", function () {
+    $("calc-annual").value = this.value === "lagenhet" ? 2500 : 15000;
+    if (this.value === "lagenhet" && parseFloat($("calc-ev").value) > 0 && !$("calc-ev").dataset.touched) {
+      $("calc-ev").value = 0;
+    }
+    renderCalc();
+  });
+  $("calc-contract").addEventListener("change", function () {
+    $("calc-current-wrap").hidden = this.value === "kvarts";
+    renderCalc();
+  });
+  ["calc-annual", "calc-current", "calc-ev", "calc-movable"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      if (id === "calc-ev") this.dataset.touched = "1";
+      renderCalc();
+    });
+  });
+
+  syncSeg("area-seg", "data-area", state.area);
+  syncSeg("mode-seg", "data-mode", state.mode);
+  load();
+  /* Uppdatera "just nu" varje minut utan ny hämtning. */
+  setInterval(function () { if (state.today) { renderToday(); renderPlan(); } }, 60000);
+})();
+</script>
+<script>
+(function(){var c=document.getElementById("field");if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var x=c.getContext&&c.getContext("2d");if(!x)return;var W,H,pts=[],cols=["79,227,255","155,123,255","59,130,246","182,243,90"];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}
+rs();addEventListener("resize",rs);
+for(var i=0;i<70;i++)pts.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,s:Math.random()*.00025+.00005,c:cols[i%4],p:Math.random()*6.28});
+(function tick(t){x.clearRect(0,0,W,H);pts.forEach(function(p){p.y-=p.s;if(p.y<0)p.y=1;
+var a=.25+.55*Math.abs(Math.sin(t/1600+p.p));x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,6.29);
+x.fillStyle="rgba("+p.c+","+a+")";x.fill()});requestAnimationFrame(tick)})(0)})();
+</script>
+</body>
+</html>
