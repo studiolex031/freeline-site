@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BetaldSnällt — appen</title>
+<meta name="description" content="Håll koll på förfallodatum och skicka vänliga betalningspåminnelser i rätt tonläge, med ett tryck från din egen mejl.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#16283f">
+<style>
+:root{
+  --paper:#faf6ee; --paper2:#fffdf7; --ink:#16283f; --ink2:#43536b;
+  --mint:#2fbf8f; --mint-soft:#d9f2e6; --amber:#e8a33d; --amber-soft:#fbeed3;
+  --red:#d95f4b; --red-soft:#fbe3dd; --line:#e7ddc9;
+  --shadow:0 10px 30px rgba(22,40,63,.12);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(720px 440px at 92% -4%,rgba(47,191,143,.20),transparent 62%),
+    radial-gradient(680px 440px at -14% 30%,rgba(232,163,61,.17),transparent 60%),
+    radial-gradient(640px 460px at 110% 88%,rgba(217,95,75,.09),transparent 60%),
+    var(--paper);
+  color:var(--ink);line-height:1.5}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(22,40,63,.07) 1px,transparent 1.4px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,transparent 380px);
+          mask-image:linear-gradient(180deg,#000 0,transparent 380px)}
+::selection{background:var(--mint-soft)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 90px;position:relative}
+header{display:flex;align-items:center;gap:14px;margin:10px 0 4px}
+.logo{width:54px;height:54px;border-radius:15px;flex:none;box-shadow:0 12px 28px rgba(22,40,63,.24)}
+h1{font-size:32px;margin:0;letter-spacing:-.03em;font-weight:900}
+.tagline{color:var(--ink2);margin:2px 0 18px}
+.card{background:linear-gradient(180deg,var(--paper2),#fffaf0);border:1px solid var(--line);
+  border-radius:22px;box-shadow:0 16px 42px rgba(22,40,63,.12);padding:20px;margin:16px 0;position:relative}
+.receipt{background:linear-gradient(180deg,var(--paper2),#fffaf0);border:1px solid var(--line);
+  border-radius:8px 8px 0 0;box-shadow:0 20px 48px rgba(22,40,63,.15);padding:20px;margin:16px 0 28px;position:relative}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;
+  background:linear-gradient(-45deg,transparent 8px,var(--paper2) 0) 0 0/16px 16px repeat-x,
+             linear-gradient(45deg,transparent 8px,var(--paper2) 0) 8px 0/16px 16px repeat-x}
+h2{font-size:20px;margin:0 0 12px;letter-spacing:-.015em}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--paper);border:1px dashed var(--line);border-top:4px solid var(--mint);
+  border-radius:15px;padding:12px 13px}
+.stat:nth-child(2){border-top-color:var(--amber)}
+.stat:nth-child(3){border-top-color:#7fc96b}
+.stat:nth-child(4){border-top-color:var(--red)}
+.stat b{display:block;font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--ink2);font-size:13px}
+.stat.overdue b{color:var(--amber)}
+.stat.paid b{color:var(--mint)}
+.demo-banner{background:linear-gradient(135deg,var(--amber-soft),#fdf6e3);
+  border:1.5px dashed var(--amber);border-radius:16px;box-shadow:0 10px 26px rgba(232,163,61,.16);
+  padding:12px 14px;margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:13px;border:1.5px solid var(--line);
+  background:var(--paper2);color:var(--ink);padding:10px 15px;font-weight:700;
+  transition:transform .16s ease,box-shadow .16s ease}
+button:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(22,40,63,.13)}
+button:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--ink),#274a73);color:#fff;border-color:var(--ink);
+  box-shadow:0 10px 24px rgba(22,40,63,.26)}
+.btn-mint{background:linear-gradient(135deg,#35cf9c,#1ea377);border-color:#1ea377;color:#fff;
+  box-shadow:0 10px 24px rgba(31,163,119,.32)}
+.btn-small{padding:6px 10px;font-size:14px;border-radius:10px}
+.btn-ghost{background:transparent}
+a.btn{display:inline-block;text-decoration:none;border-radius:13px;padding:10px 16px;font-weight:800;
+  background:linear-gradient(135deg,var(--ink),#274a73);color:#fff;
+  box-shadow:0 10px 24px rgba(22,40,63,.26);transition:transform .16s ease,box-shadow .16s ease}
+a.btn:hover{transform:translateY(-1px)}
+a.btn:active{transform:scale(.97)}
+a.btn.sms{background:var(--paper2);color:var(--ink);border:1px solid var(--line)}
+.todo-item{border-top:1px dashed var(--line);padding:14px 0}
+.todo-item:first-of-type{border-top:none}
+.todo-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.todo-head b{font-size:17px}
+.step-label{color:var(--amber);font-weight:700;font-size:14px}
+.step-label.late{color:var(--red)}
+.tone-row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;align-items:center}
+.tone-row span{color:var(--ink2);font-size:14px}
+.tone-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.msg{background:linear-gradient(180deg,#fffaf0,var(--paper));border:1px solid var(--line);
+  border-radius:15px;padding:14px 16px;box-shadow:inset 0 1px 0 #fff;
+  white-space:pre-wrap;font-size:15px;margin:8px 0}
+.msg .subj{font-weight:700;display:block;margin-bottom:6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.inv{border-top:1px dashed var(--line);padding:14px 0;position:relative}
+.inv:first-of-type{border-top:none}
+.inv-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.inv-top b{font-size:17px}
+.inv-amount{font-size:19px;font-weight:800}
+.inv-meta{color:var(--ink2);font-size:14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.pill.skickad{background:#e3eaf4;color:var(--ink)}
+.pill.forfaller-snart{background:var(--amber-soft);color:#8a5a12}
+.pill.forsenad{background:var(--red-soft);color:#93392a}
+.pill.betald{background:var(--mint-soft);color:#14714f}
+.stamp{position:absolute;right:6px;top:34px;transform:rotate(-12deg);
+  border:3px solid var(--mint);color:var(--mint);font-weight:900;letter-spacing:.12em;
+  padding:3px 12px;border-radius:8px;font-size:17px;opacity:.92;pointer-events:none;
+  background:rgba(217,242,230,.35)}
+.stamp.pop{animation:stampPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampPop{0%{transform:rotate(-12deg) scale(2.4);opacity:0}
+  60%{transform:rotate(-12deg) scale(.94);opacity:1}100%{transform:rotate(-12deg) scale(1)}}
+form label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+form input,form textarea{width:100%;font:inherit;padding:12px 13px;border:1.5px solid var(--line);
+  border-radius:13px;background:#fff;color:var(--ink);transition:border-color .16s ease,box-shadow .16s ease}
+form input:focus,form textarea:focus{outline:none;border-color:var(--mint);
+  box-shadow:0 0 0 4px rgba(47,191,143,.18)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+.honest{color:var(--ink2);font-size:14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);
+  color:#fff;border-radius:14px;padding:12px 16px;display:none;gap:14px;align-items:center;
+  box-shadow:var(--shadow);z-index:20;max-width:92vw}
+.toast.show{display:flex}
+.toast button{background:transparent;color:#9fe8c9;border:none;font-weight:800;padding:2px}
+footer{color:var(--ink2);font-size:14px;margin-top:26px;text-align:center}
+footer a{color:var(--ink)}
+.empty{color:var(--ink2);padding:8px 0}
+.price-card{border:2px solid var(--mint);box-shadow:0 22px 52px rgba(31,163,119,.2)}
+.price-card h2{font-size:30px;letter-spacing:-.03em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+  gtag('event', 'app_open', {product: 'BetaldSnällt'});
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
+    if (a) gtag('event', 'stripe_click', {product: 'BetaldSnällt', link_url: a.href});
+  });
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="icon.svg" alt="">
+    <div>
+      <h1>BetaldSnällt</h1>
+      <p class="tagline" style="margin:0">Vänliga påminnelser. Betalt i tid. Relationen kvar.</p>
+    </div>
+  </header>
+
+  <div class="demo-banner" id="demoBanner" hidden>
+    <span>🧾 <b>Demodata</b> — exempelkunder så du ser hur det funkar. Din egen data sparas separat.</span>
+    <button class="btn-small" id="demoOff">Stäng av demo</button>
+  </div>
+
+  <section class="card" aria-label="Översikt">
+    <h2>Översikt</h2>
+    <div class="stats">
+      <div class="stat"><b id="statOutstanding">–</b><span>Utestående</span></div>
+      <div class="stat overdue"><b id="statOverdue">–</b><span>Försenat</span></div>
+      <div class="stat paid"><b id="statPaidMonth">–</b><span>Betalt denna månad</span></div>
+      <div class="stat"><b id="statAvg">–</b><span>Snittdagar till betalning</span></div>
+    </div>
+  </section>
+
+  <section class="receipt" aria-label="Att göra idag">
+    <h2>📬 Att göra i dag</h2>
+    <p class="honest" style="margin-top:0">Påminnelser som bör skickas i dag enligt trappan.
+      Appen skriver — du skickar själv med ett tryck från din egen mejl eller SMS.</p>
+    <div id="todoList"></div>
+  </section>
+
+  <section class="card" aria-label="Fakturor">
+    <h2>Fakturor</h2>
+    <div id="invList"></div>
+  </section>
+
+  <section class="card" aria-label="Lägg till faktura">
+    <h2 id="formTitle">Lägg till faktura</h2>
+    <form id="invForm">
+      <label for="fCustomer">Kund</label>
+      <input id="fCustomer" required autocomplete="off" placeholder="T.ex. Anna Lindqvist, Café Solen">
+      <div class="grid2">
+        <div>
+          <label for="fAmount">Belopp (kr)</label>
+          <input id="fAmount" required type="number" min="1" step="1" inputmode="numeric" placeholder="12500">
+        </div>
+        <div>
+          <label for="fNumber">Fakturanummer</label>
+          <input id="fNumber" autocomplete="off" placeholder="1046">
+        </div>
+        <div>
+          <label for="fIssued">Fakturadatum</label>
+          <input id="fIssued" type="date">
+        </div>
+        <div>
+          <label for="fDue">Förfallodatum</label>
+          <input id="fDue" required type="date">
+        </div>
+        <div>
+          <label for="fEmail">Kundens mejl</label>
+          <input id="fEmail" type="email" autocomplete="off" placeholder="anna@foretaget.se">
+        </div>
+        <div>
+          <label for="fPhone">Kundens mobil (för SMS)</label>
+          <input id="fPhone" type="tel" autocomplete="off" placeholder="070-123 45 67">
+        </div>
+      </div>
+      <label for="fNote">Anteckning</label>
+      <input id="fNote" autocomplete="off" placeholder="Vad fakturan gäller">
+      <div class="actions">
+        <button class="btn-primary" type="submit" id="formSubmit">Lägg till faktura</button>
+        <button class="btn-ghost" type="button" id="formCancel" hidden>Avbryt redigering</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" aria-label="Inställningar">
+    <details>
+      <summary>⚙️ Påminnelsetrappan &amp; inställningar</summary>
+      <p class="honest">Dagar i förhållande till förfallodagen. Standard: mjuk påminnelse
+        3 dagar före, vänlig på förfallodagen, bestämd efter 7 dagar och sista
+        påminnelsen efter 14 dagar.</p>
+      <form id="settingsForm">
+        <div class="grid2">
+          <div><label for="sFore">Före förfallo (dagar)</label>
+            <input id="sFore" type="number" min="-30" max="0" step="1"></div>
+          <div><label for="sForfallo">Förfallodagen (dagar)</label>
+            <input id="sForfallo" type="number" min="0" max="30" step="1"></div>
+          <div><label for="sBestamd">Bestämd (dagar efter)</label>
+            <input id="sBestamd" type="number" min="1" max="60" step="1"></div>
+          <div><label for="sSista">Sista före inkasso (dagar efter)</label>
+            <input id="sSista" type="number" min="2" max="90" step="1"></div>
+        </div>
+        <div class="actions"><button class="btn-primary" type="submit">Spara trappan</button></div>
+      </form>
+      <hr style="border:none;border-top:1px dashed var(--line);margin:18px 0">
+      <div class="actions">
+        <button id="demoToggle" type="button">Visa demodata</button>
+      </div>
+      <p class="honest">Dina fakturor sparas lokalt i den här webbläsaren (localStorage) —
+        ingen server, ingen molnsynk i den här versionen. Appen skickar aldrig
+        något själv och är ingen inkassotjänst.</p>
+    </details>
+  </section>
+
+  <section class="card price-card" style="text-align:center">
+    <h2>49 kr/mån inkl. moms</h2>
+    <p class="honest">14 dagar gratis utan kort. Ingen bindningstid.<br>
+      En enda faktura betald i tid betalar abonnemanget många gånger om.</p>
+    <a class="btn" href="https://buy.stripe.com/9B600i1VCdb53YN8msg7e0Q">Starta 14 dagar gratis</a>
+  </section>
+
+  <footer>
+    BetaldSnällt · <a href="../">Om appen</a> · <a href="mailto:hej@freeline.se">hej@freeline.se</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"><span id="toastText"></span>
+  <button id="toastUndo">Ångra</button></div>
+
+<script src="core.js"></script>
+<script>
+(function(){
+'use strict';
+var C = window.BetaldCore;
+var today = C.todayISO();
+var KEY = 'betaldsnallt.v1', DEMO_KEY = 'betaldsnallt.demo';
+var state = load();
+var tones = {};       /* invId -> tonläge */
+var editingId = null;
+var undoSnapshot = null;
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && s.invoices) return s; }
+  }catch(e){}
+  return { invoices: [], settings: { offsets: {} } };
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function demoOn(){ return localStorage.getItem(DEMO_KEY) !== 'off' && state.invoices.length === 0; }
+function invoices(){ return demoOn() ? C.demoData(today) : state.invoices; }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function $(id){ return document.getElementById(id); }
+
+function snapshot(){ undoSnapshot = JSON.stringify(state); }
+function toast(msg){
+  $('toastText').textContent = msg;
+  $('toast').classList.add('show');
+  setTimeout(function(){ $('toast').classList.remove('show'); }, 6000);
+}
+$('toastUndo').addEventListener('click', function(){
+  if(undoSnapshot){ state = JSON.parse(undoSnapshot); undoSnapshot = null; save(); render(); }
+  $('toast').classList.remove('show');
+});
+
+function findInv(id){ return state.invoices.filter(function(i){ return i.id === id; })[0]; }
+function guardDemo(){
+  if(demoOn()){ toast('Det här är demodata — stäng av demon för att ändra.'); return true; }
+  return false;
+}
+
+function render(){
+  var invs = invoices();
+  var st = C.stats(invs, today);
+  $('statOutstanding').textContent = C.formatKr(st.outstanding);
+  $('statOverdue').textContent = C.formatKr(st.overdue);
+  $('statPaidMonth').textContent = C.formatKr(st.paidThisMonth);
+  $('statAvg').textContent = st.avgDaysToPay === null ? '–' : st.avgDaysToPay + ' dagar';
+  $('demoBanner').hidden = !demoOn();
+  $('demoToggle').textContent = demoOn() ? 'Stäng av demodata' : 'Visa demodata';
+  renderTodo(invs);
+  renderList(invs);
+  fillSettings();
+}
+
+function renderTodo(invs){
+  var items = invs.map(function(inv){
+    return { inv: inv, step: C.dueStep(inv, today, state.settings) };
+  }).filter(function(x){ return x.step; })
+    .sort(function(a,b){ return C.daysLeft(a.inv,today) - C.daysLeft(b.inv,today); });
+  if(!items.length){
+    $('todoList').innerHTML = '<p class="empty">Inget att påminna om i dag. 🎉 ' +
+      'Appen säger till när nästa steg i trappan är dags.</p>';
+    return;
+  }
+  $('todoList').innerHTML = items.map(function(x){
+    var inv = x.inv, step = x.step;
+    var tone = tones[inv.id] || (step.key === 'sista' || step.key === 'bestamd' ? 'neutral' : 'mjuk');
+    var t = C.template(step.key, tone, inv, today);
+    var late = Math.max(0, -C.daysLeft(inv, today));
+    var mail = 'mailto:' + encodeURIComponent(inv.email || '') +
+      '?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(t.body);
+    var sms = 'sms:' + encodeURIComponent((inv.phone || '').replace(/[\s-]/g,'')) +
+      '?&body=' + encodeURIComponent(t.body);
+    return '<div class="todo-item" data-id="' + esc(inv.id) + '">' +
+      '<div class="todo-head"><b>' + esc(inv.customer) + ' · ' + C.formatKr(C.remaining(inv)) + '</b>' +
+      '<span class="step-label' + (late >= 7 ? ' late' : '') + '">' + esc(step.label) +
+      (late ? ' · ' + late + ' dagar försenad' : '') + '</span></div>' +
+      '<div class="tone-row"><span>Tonläge:</span>' +
+      C.TONES.map(function(tn){
+        return '<button type="button" class="btn-small tone-btn" data-tone="' + tn +
+          '" aria-pressed="' + (tn === tone) + '">' +
+          (tn === 'mjuk' ? 'Mjuk' : tn === 'neutral' ? 'Neutral' : 'Bestämd') + '</button>';
+      }).join('') + '</div>' +
+      '<div class="msg"><span class="subj">' + esc(t.subject) + '</span>' + esc(t.body) + '</div>' +
+      '<div class="actions">' +
+      '<a class="btn" href="' + mail + '">✉️ Skicka mejl</a>' +
+      '<a class="btn sms" href="' + sms + '">💬 Skicka SMS</a>' +
+      '<button type="button" class="btn-mint" data-act="sent" data-step="' + step.key + '">Logga skickad</button>' +
+      '<button type="button" class="btn-ghost" data-act="snooze">Snooza 3 dagar</button>' +
+      '</div></div>';
+  }).join('');
+}
+
+function renderList(invs){
+  if(!invs.length){
+    $('invList').innerHTML = '<p class="empty">Inga fakturor ännu. Lägg till den första nedan — det tar tio sekunder.</p>';
+    return;
+  }
+  var sorted = invs.slice().sort(function(a,b){
+    var pa = C.isPaid(a) ? 1 : 0, pb = C.isPaid(b) ? 1 : 0;
+    if(pa !== pb) return pa - pb;
+    return C.daysLeft(a,today) - C.daysLeft(b,today);
+  });
+  $('invList').innerHTML = sorted.map(function(inv){
+    var status = C.statusFor(inv, today);
+    var left = C.daysLeft(inv, today);
+    var when = C.isPaid(inv)
+      ? 'Betald ' + C.formatDateSv(inv.paidAt || today)
+      : left < 0 ? Math.abs(left) + ' dagar försenad · förföll ' + C.formatDateSv(inv.due)
+      : left === 0 ? 'Förfaller i dag'
+      : 'Förfaller om ' + left + ' dagar · ' + C.formatDateSv(inv.due);
+    var sentInfo = (inv.sent && inv.sent.length)
+      ? ' · ' + inv.sent.length + ' påminnelse' + (inv.sent.length > 1 ? 'r' : '') + ' skickad' +
+        (inv.sent.length > 1 ? 'e' : '')
+      : '';
+    var partial = (!C.isPaid(inv) && inv.paidAmount > 0)
+      ? ' · delbetald ' + C.formatKr(inv.paidAmount) + ' av ' + C.formatKr(inv.amount) : '';
+    return '<div class="inv" data-id="' + esc(inv.id) + '">' +
+      (C.isPaid(inv) ? '<div class="stamp">BETALD</div>' : '') +
+      '<div class="inv-top"><b>' + esc(inv.customer) + '</b>' +
+      '<span class="inv-amount">' + C.formatKr(C.isPaid(inv) ? inv.amount : C.remaining(inv)) + '</span></div>' +
+      '<div class="inv-meta"><span class="pill ' + status + '">' + C.STATUS_LABELS[status] + '</span> ' +
+      esc(when) + (inv.number ? ' · Faktura ' + esc(inv.number) : '') + esc(partial) + esc(sentInfo) +
+      (inv.note ? '<br>' + esc(inv.note) : '') + '</div>' +
+      '<div class="actions">' +
+      (C.isPaid(inv) ? '' :
+        '<button type="button" class="btn-mint btn-small" data-act="pay">✓ Markera betald</button>' +
+        '<button type="button" class="btn-small" data-act="partial">Delbetalning</button>') +
+      '<button type="button" class="btn-small" data-act="edit">Redigera</button>' +
+      '<button type="button" class="btn-small btn-ghost" data-act="delete">Ta bort</button>' +
+      '</div></div>';
+  }).join('');
+}
+
+function fillSettings(){
+  var steps = C.stepsWithSettings(state.settings);
+  var by = {}; steps.forEach(function(s){ by[s.key] = s.offset; });
+  $('sFore').value = by.fore; $('sForfallo').value = by.forfallo;
+  $('sBestamd').value = by.bestamd; $('sSista').value = by.sista;
+}
+
+/* --- händelser --- */
+document.addEventListener('click', function(e){
+  var toneBtn = e.target.closest('.tone-btn');
+  if(toneBtn){
+    var wrap = toneBtn.closest('.todo-item');
+    tones[wrap.getAttribute('data-id')] = toneBtn.getAttribute('data-tone');
+    render(); return;
+  }
+  var btn = e.target.closest('[data-act]');
+  if(!btn) return;
+  var holder = btn.closest('[data-id]');
+  var id = holder && holder.getAttribute('data-id');
+  var act = btn.getAttribute('data-act');
+  if(guardDemo()) return;
+  var inv = findInv(id);
+  if(!inv) return;
+  snapshot();
+  if(act === 'sent'){
+    inv.sent = inv.sent || [];
+    inv.sent.push({ step: btn.getAttribute('data-step'), at: today, channel: 'mejl/SMS' });
+    toast('Påminnelse loggad för ' + inv.customer + '.');
+  } else if(act === 'snooze'){
+    inv.snoozeUntil = C.addDays(today, 3);
+    toast('Snoozad till ' + C.formatDateSv(inv.snoozeUntil) + '.');
+  } else if(act === 'pay'){
+    inv.paidAmount = inv.amount; inv.paidAt = today;
+    save(); render();
+    var el = document.querySelector('.inv[data-id="' + id + '"] .stamp');
+    if(el) el.classList.add('pop');
+    toast('Betald! ' + C.formatKr(inv.amount) + ' från ' + inv.customer + '. 🎉');
+    return;
+  } else if(act === 'partial'){
+    var v = prompt('Hur mycket har betalats av ' + C.formatKr(inv.amount) + '? (kr)',
+      String(inv.paidAmount || ''));
+    if(v === null) return;
+    var n = parseInt(String(v).replace(/\s/g,''), 10);
+    if(isNaN(n) || n < 0){ toast('Ogiltigt belopp.'); return; }
+    inv.paidAmount = Math.min(n, inv.amount);
+    if(inv.paidAmount >= inv.amount) inv.paidAt = today;
+    toast('Delbetalning sparad: ' + C.formatKr(inv.paidAmount) + ' av ' + C.formatKr(inv.amount) + '.');
+  } else if(act === 'edit'){
+    editingId = id;
+    $('formTitle').textContent = 'Redigera faktura';
+    $('formSubmit').textContent = 'Spara ändringar';
+    $('formCancel').hidden = false;
+    $('fCustomer').value = inv.customer; $('fAmount').value = inv.amount;
+    $('fNumber').value = inv.number || ''; $('fIssued').value = inv.issued || '';
+    $('fDue').value = inv.due; $('fEmail').value = inv.email || '';
+    $('fPhone').value = inv.phone || ''; $('fNote').value = inv.note || '';
+    $('invForm').scrollIntoView({ behavior: 'smooth' });
+    return;
+  } else if(act === 'delete'){
+    state.invoices = state.invoices.filter(function(i){ return i.id !== id; });
+    toast('Fakturan borttagen.');
+  }
+  save(); render();
+});
+
+$('invForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  if(guardDemo()) return;
+  snapshot();
+  var data = {
+    customer: $('fCustomer').value.trim(),
+    amount: parseInt($('fAmount').value, 10) || 0,
+    number: $('fNumber').value.trim(),
+    issued: $('fIssued').value || today,
+    due: $('fDue').value,
+    email: $('fEmail').value.trim(),
+    phone: $('fPhone').value.trim(),
+    note: $('fNote').value.trim()
+  };
+  if(editingId){
+    var inv = findInv(editingId);
+    Object.keys(data).forEach(function(k){ inv[k] = data[k]; });
+    toast('Fakturan uppdaterad.');
+  } else {
+    data.id = 'inv-' + Date.now().toString(36);
+    data.paidAmount = 0; data.paidAt = null; data.sent = []; data.snoozeUntil = null;
+    state.invoices.push(data);
+    toast('Faktura tillagd. Appen håller koll på förfallodagen.');
+  }
+  editingId = null;
+  $('formTitle').textContent = 'Lägg till faktura';
+  $('formSubmit').textContent = 'Lägg till faktura';
+  $('formCancel').hidden = true;
+  e.target.reset();
+  $('fIssued').value = today;
+  $('fDue').value = C.addDays(today, 30);
+  save(); render();
+});
+$('formCancel').addEventListener('click', function(){
+  editingId = null;
+  $('formTitle').textContent = 'Lägg till faktura';
+  $('formSubmit').textContent = 'Lägg till faktura';
+  $('formCancel').hidden = true;
+  $('invForm').reset();
+  $('fIssued').value = today; $('fDue').value = C.addDays(today, 30);
+});
+
+$('settingsForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  state.settings = { offsets: {
+    fore: parseInt($('sFore').value, 10),
+    forfallo: parseInt($('sForfallo').value, 10),
+    bestamd: parseInt($('sBestamd').value, 10),
+    sista: parseInt($('sSista').value, 10)
+  }};
+  save(); render();
+  toast('Trappan sparad.');
+});
+
+function setDemo(off){
+  localStorage.setItem(DEMO_KEY, off ? 'off' : 'on');
+  if(!off && state.invoices.length) toast('Demodata visas bara när du inte har egna fakturor.');
+  render();
+}
+$('demoOff').addEventListener('click', function(){ setDemo(true); });
+$('demoToggle').addEventListener('click', function(){ setDemo(demoOn()); });
+
+$('fIssued').value = today;
+$('fDue').value = C.addDays(today, 30);
+render();
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+})();
+</script>
+</body>
+</html>
