@@ -495,6 +495,29 @@ window.FREELINE_PROJECTS = [
     "noShot": true
   },
   {
+    "id": "atforst",
+    "name": "ÄtFörst",
+    "tagline": "Kylen säger vad som ska ätas först, innan det går ut.",
+    "category": "society",
+    "status": "live",
+    "year": 2026,
+    "accent": "#84cc16",
+    "description": "Håll koll på kylens innehåll och bäst-före-datum och ät maten i rätt ordning i stället för att slänga den. 14 dagar gratis utan kort, ingen bindningstid.",
+    "features": [
+      "14 dagar gratis utan kort",
+      "29 kr/mån inkl. moms",
+      "Installerbar app (PWA)"
+    ],
+    "stack": [
+      "HTML",
+      "JavaScript",
+      "Stripe"
+    ],
+    "live": "https://freeline.se/atforst/",
+    "livePayments": true,
+    "noShot": true
+  },
+  {
     "id": "stjarnknuff",
     "name": "StjärnKnuff",
     "tagline": "QR-kort och färdiga mallar så nöjda kunder lämnar Google-omdömen.",
