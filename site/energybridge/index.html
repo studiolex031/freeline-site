@@ -11,121 +11,128 @@
 <meta property="og:title" content="EnergyBridge – Se kvartspriser och spara på elen">
 <meta property="og:description" content="Live kvartspriser SE1–SE4, billigaste fönstren för elbil och tvätt, och en öppen kalkylator som visar vad flyttad förbrukning kan spara.">
 <meta property="og:url" content="https://freeline.se/energybridge/">
+<meta name="theme-color" content="#05070d">
 <meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <meta name="twitter:title" content="EnergyBridge – Se kvartspriser och spara på elen">
 <meta name="twitter:description" content="Live kvartspriser SE1–SE4, billigaste fönstren och en öppen besparingskalkylator.">
 <style>
-:root{
-  --bg:#0b1220; --bg2:#0f1a2e; --card:#111e33; --card2:#16263f;
-  --text:#e8eef7; --muted:#9db2cc; --accent:#3b82f6; --accent-dark:#2563eb;
-  --green:#34d399; --red:#f87171; --amber:#fbbf24; --border:#22385a;
-  --radius:16px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 420px,var(--bg) 100%);
-  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  line-height:1.55;-webkit-text-size-adjust:100%}
-a{color:#7db3fb}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
-header.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:18px 0 6px}
-.logo{font-weight:800;font-size:1.15rem;letter-spacing:.02em;color:var(--text);text-decoration:none}
-.logo span{color:var(--accent)}
-nav.topnav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.95rem}
-nav.topnav a{color:var(--muted);text-decoration:none}
-nav.topnav a:hover{color:var(--text)}
-.hero{padding:28px 0 8px}
-.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;margin:0 0 8px}
-h1{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.12;margin:0 0 12px}
-h1 .hl{color:var(--accent)}
-.lead{font-size:clamp(1.02rem,2.6vw,1.2rem);color:var(--muted);max-width:46rem;margin:0 0 18px}
-h2{font-size:clamp(1.4rem,4vw,1.9rem);margin:44px 0 6px;line-height:1.2}
-h3{font-size:1.08rem;margin:0 0 6px}
-.sub{color:var(--muted);margin:0 0 18px;max-width:48rem}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:14px 0}
-.grid{display:grid;gap:14px}
+:root{--bg:#05070d;--bg2:#0a0f1c;--panel:rgba(13,20,36,.66);--line:rgba(148,178,230,.12);--line2:rgba(148,178,230,.22);
+--text:#eaf1fb;--muted:#8e9cb6;--cyan:#4fe3ff;--violet:#9b7bff;--lime:#b6f35a;--pink:#ff6f8f;
+--accent:#3b82f6;--radius:22px;--ease:cubic-bezier(.2,.8,.2,1);
+--font:'Inter Tight',Inter,system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:var(--cyan)}::selection{background:var(--violet);color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+.grain{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grad{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 32px));
+display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 16px;border-radius:18px;
+background:rgba(8,12,22,.55);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.12em;font-size:14px;color:var(--text)}
+.logo svg{width:32px;height:32px}.logo b{color:var(--cyan)}
+.nav nav{display:flex;gap:4px}.nav nav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:8px 12px;border-radius:10px}
+.nav nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px}
+.hero{padding:170px 0 40px}
+.eyebrow{font:500 12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.pulse{width:8px;height:8px;flex:none;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(182,243,90,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(182,243,90,0)}100%{box-shadow:0 0 0 0 rgba(182,243,90,0)}}
+h1{font-size:clamp(44px,8.4vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:0 0 28px}
+h1 .hl{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:680px;font-size:clamp(17px,1.6vw,20px);color:#b7c3d9;margin:0 0 34px}
+h2{font-size:clamp(38px,5.4vw,68px);letter-spacing:-.04em;line-height:1.02;margin:110px 0 14px;font-weight:800}
+h3{font-size:21px;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:720px;font-size:17px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:16px 0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.grid{display:grid;gap:16px}
 @media(min-width:720px){.grid.cols2{grid-template-columns:1fr 1fr}.grid.cols3{grid-template-columns:repeat(3,1fr)}.grid.cols4{grid-template-columns:repeat(4,1fr)}}
-.stat{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px}
-.stat .label{color:var(--muted);font-size:.85rem;margin:0}
-.stat .value{font-size:1.55rem;font-weight:800;margin:2px 0}
-.stat .note{color:var(--muted);font-size:.88rem;margin:0}
-.value.good{color:var(--green)} .value.bad{color:var(--red)} .value.now{color:#7db3fb}
-.controls{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;margin:16px 0 4px}
-.control-group .cg-label{display:block;color:var(--muted);font-size:.85rem;font-weight:600;margin-bottom:6px}
-.seg{display:inline-flex;flex-wrap:wrap;background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
-.seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;
-  padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
-.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.seg button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-label.field{display:block;color:var(--muted);font-size:.9rem;font-weight:600;margin-bottom:14px}
-label.field input,label.field select{display:block;width:100%;margin-top:5px;background:var(--bg2);color:var(--text);
-  border:1px solid var(--border);border-radius:10px;padding:11px 12px;font:inherit;font-size:1rem;min-height:46px}
-.markup-input{width:110px}
-.markup-input input{display:block;width:100%;margin-top:5px;background:var(--bg2);color:var(--text);
-  border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit;min-height:44px}
-.small{font-size:.88rem;color:var(--muted)}
-.status{font-size:.9rem;color:var(--muted);margin:10px 0 0}
-.status .warn{color:var(--amber)}
-.chart-box{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px 10px 6px;margin-top:14px}
+.stat{background:rgba(7,11,20,.85);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.stat .label{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+.stat .value{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.stat .note{color:var(--muted);font-size:14px;margin:0}
+.value.good{color:var(--lime)}.value.bad{color:var(--pink)}.value.now{color:var(--cyan)}
+.controls{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;margin:26px 0 8px}
+.control-group .cg-label{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:8px}
+.seg button{font:500 13px var(--font);padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);cursor:pointer;min-height:40px;transition:all .2s}
+.seg button:hover{color:var(--text);border-color:var(--line2)}
+.seg button[aria-pressed="true"]{color:#05070d;background:var(--text);border-color:var(--text);font-weight:700}
+label.field{display:block;color:var(--muted);font-size:14px;font-weight:600;margin-bottom:16px}
+label.field input,label.field select{display:block;width:100%;margin-top:7px;background:rgba(7,11,20,.85);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:15px var(--font);min-height:48px}
+.markup-input{width:150px;color:var(--muted);font-size:14px;font-weight:600}
+.markup-input input{display:block;width:100%;margin-top:7px;background:rgba(7,11,20,.85);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:15px var(--font);min-height:46px}
+.small{font-size:14px;color:var(--muted)}
+.status{font:500 13px var(--mono);color:var(--muted);margin:16px 0 0}.status .warn{color:#ffc35a}
+.chart-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px 8px;margin-top:16px;backdrop-filter:blur(12px)}
 .chart-box svg{width:100%;height:auto;display:block}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted);padding:6px 6px 10px}
-.legend .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;
-  padding:14px 22px;border-radius:12px;border:0;font:inherit;cursor:pointer;min-height:50px;text-align:center}
-.btn:hover{background:var(--accent-dark)}
-.btn.ghost{background:transparent;border:1px solid var(--accent);color:#7db3fb}
-.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.plan-card .when{font-size:1.25rem;font-weight:800;color:#7db3fb;margin:4px 0}
-.plan-card .save{font-size:1.35rem;font-weight:800;color:var(--green);margin:8px 0 2px}
-ul.check{list-style:none;padding:0;margin:12px 0}
-ul.check li{padding:5px 0 5px 28px;position:relative;color:var(--muted)}
-ul.check li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 12px var(--mono);color:var(--muted);padding:10px 6px 12px}
+.legend .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(110deg,#c6ff6a,var(--lime));color:#0b1405;font:600 15px var(--font);font-weight:700;text-decoration:none;padding:13px 20px;border-radius:14px;border:1px solid transparent;cursor:pointer;min-height:50px;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px -8px rgba(182,243,90,.55)}
+.btn.ghost{background:rgba(255,255,255,.03);border-color:var(--line2);color:var(--text)}
+.btn.ghost:hover{box-shadow:none;border-color:rgba(255,255,255,.3)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.plan-card .when{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--cyan);margin:6px 0}
+.plan-card .save{font-size:26px;font-weight:800;color:var(--lime);margin:12px 0 2px}
+ul.check{list-style:none;padding:0;margin:14px 0}
+ul.check li{padding:6px 0 6px 26px;position:relative;color:var(--muted)}
+ul.check li::before{content:'';position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:2px;background:var(--accent)}
 ul.check li strong{color:var(--text)}
-.price-big{font-size:2.2rem;font-weight:800;margin:6px 0}
-.price-big small{font-size:1rem;color:var(--muted);font-weight:600}
-.card.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.badge{display:inline-block;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;
-  border-radius:999px;padding:3px 10px;vertical-align:2px;margin-left:8px}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:right}
+.price-big{font-size:52px;font-weight:800;letter-spacing:-.03em;margin:8px 0}
+.price-big small{font-size:15px;color:var(--muted);font-weight:600}
+.card.featured{border-color:rgba(182,243,90,.45);background:radial-gradient(circle at 85% 0%,rgba(155,123,255,.22),transparent 50%),radial-gradient(circle at 0% 100%,rgba(79,227,255,.14),transparent 50%),var(--panel)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:#071006;font:800 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 10px;vertical-align:6px;margin-left:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 th:first-child,td:first-child{text-align:left}
-th{color:var(--muted);font-weight:600}
-tr.hl td{color:var(--green);font-weight:700}
-details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:10px 0}
-summary{cursor:pointer;font-weight:700}
+th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+tr.hl td{color:var(--lime);font-weight:700}
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 26px;margin:12px 0;backdrop-filter:blur(12px)}
+summary{cursor:pointer;font-weight:700;font-size:18px}
 details p{color:var(--muted)}
-.result-save{font-size:clamp(1.6rem,5vw,2.3rem);font-weight:800;color:var(--green);margin:4px 0}
-.notice{background:#1a2a45;border:1px solid var(--border);border-left:4px solid var(--amber);
-  border-radius:10px;padding:12px 16px;color:var(--muted);margin:14px 0}
+.result-save{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.03em;color:var(--lime);margin:6px 0 2px}
+.notice{background:rgba(7,11,20,.85);border:1px solid var(--line);border-left:4px solid #ffc35a;border-radius:14px;padding:16px 20px;color:var(--muted);margin:18px 0}
 .notice strong{color:var(--text)}
-footer{border-top:1px solid var(--border);margin-top:56px;padding-top:22px;color:var(--muted);font-size:.92rem}
-footer a{color:#7db3fb}
+footer{border-top:1px solid var(--line);margin-top:110px;padding:30px 0 10px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--cyan)}
 .hour-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:12px}
-.hour-list .h{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:.88rem}
-.hour-list .h b{display:block;font-size:1rem}
-.hour-list .h.cheap{border-color:var(--green)} .hour-list .h.exp{border-color:var(--red)}
-@media(max-width:480px){.card{padding:15px}.seg button{padding:8px 11px}}
+.hour-list .h{background:rgba(7,11,20,.85);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.hour-list .h b{display:block}
+.hour-list .h.cheap{border-color:rgba(182,243,90,.45)}.hour-list .h.exp{border-color:rgba(255,111,143,.45)}
+@media(max-width:680px){.wrap{padding:0 16px 60px}.hero{padding-top:130px}h2{margin-top:80px}.nav nav a:not(:last-child){display:none}.card{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top">
-  <a class="logo" href="https://freeline.se/">Free<span>Line</span></a>
-  <nav class="topnav" aria-label="Sidnavigering">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="logo" href="https://freeline.se/" aria-label="FreeLine — till startsidan">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe3ff"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1120"/><path d="M18 46V18h28M18 32h20" stroke="url(#lg)" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+    <span>FREE<b>LINE</b></span>
+  </a>
+  <nav aria-label="Sidnavigering">
     <a href="#priser">Priser idag</a>
     <a href="#plan">Din plan</a>
     <a href="#kalkylator">Kalkylator</a>
+    <a href="app/">Appen</a>
     <a href="#priser-produkt">Bevakning</a>
-    <a href="#faq">FAQ</a>
   </nav>
 </header>
 
 <section class="hero">
-  <p class="eyebrow">EnergyBridge · för hushåll med rörligt eller kvartspris</p>
+  <p class="eyebrow"><span class="pulse"></span> EnergyBridge · för hushåll med rörligt eller kvartspris</p>
   <h1>Elpriset ändras varje kvart. <span class="hl">Betala för de billiga.</span></h1>
   <p class="lead">EnergyBridge visar dagens och morgondagens kvartspriser för ditt elområde,
   pekar ut de billigaste timmarna för elbil, tvätt och disk — och räknar i kronor vad det
   är värt att flytta förbrukningen. Gratis, utan inloggning.</p>
+  <div class="btn-row"><a class="btn primary" href="app/">Öppna appen gratis</a><a class="btn ghost" href="#plan">Se dagens plan</a></div>
 
   <div class="controls">
     <div class="control-group">
@@ -169,9 +176,9 @@ footer a{color:#7db3fb}
     <div id="chart-today" role="img" aria-label="Stapeldiagram över dagens elpriser per kvart"></div>
     <div class="legend">
       <span><span class="dot" style="background:#3b82f6"></span>Just nu</span>
-      <span><span class="dot" style="background:#34d399"></span>Billigast</span>
-      <span><span class="dot" style="background:#f87171"></span>Dyrast</span>
-      <span><span class="dot" style="background:#33507e"></span>Övriga kvartar</span>
+      <span><span class="dot" style="background:#b6f35a"></span>Billigast</span>
+      <span><span class="dot" style="background:#ff6f8f"></span>Dyrast</span>
+      <span><span class="dot" style="background:#2a3c5e"></span>Övriga kvartar</span>
     </div>
   </div>
   <p class="small">Elpriser tillhandahålls av <a href="https://www.elprisetjustnu.se" rel="noopener">Elpriset just nu.se</a>
@@ -256,8 +263,10 @@ footer a{color:#7db3fb}
         <li><strong>Billigaste fönstren</strong> för elbil, tvätt och disk</li>
         <li><strong>Besparingskalkylator</strong> med öppna antaganden</li>
         <li>Ingen inloggning, ingen registrering</li>
+        <li>App med personlig plan och besparingslogg — lägg till på hemskärmen</li>
+          <li>App med personlig plan och besparingslogg — lägg till på hemskärmen</li>
       </ul>
-      <div class="btn-row"><a class="btn ghost" href="#priser">Se dagens priser</a></div>
+      <div class="btn-row"><a class="btn ghost" href="app/">Öppna appen gratis</a></div>
     </div>
     <div class="card featured">
       <h3>EnergyBridge Bevakning<span class="badge">14 dagar gratis</span></h3>
@@ -622,7 +631,7 @@ if (typeof window !== "undefined") window.EnergyBridgeCalc = EnergyBridgeCalc;
       var y = padT + (hi - Math.max(v, 0)) / (hi - lo) * (H - padB - padT);
       var yb = padT + (hi - Math.min(v, 0)) / (hi - lo) * (H - padB - padT);
       var isNow = highlightNow && now >= p.startMs && now < p.endMs;
-      var fill = isNow ? "#3b82f6" : i === iMin ? "#34d399" : i === iMax ? "#f87171" : "#33507e";
+      var fill = isNow ? "#3b82f6" : i === iMin ? "#b6f35a" : i === iMax ? "#ff6f8f" : "#2a3c5e";
       s += '<rect x="' + (i * bw + 0.5).toFixed(1) + '" y="' + y.toFixed(1) +
            '" width="' + Math.max(1, bw - 1).toFixed(1) + '" height="' + Math.max(1, yb - y).toFixed(1) +
            '" fill="' + fill + '"><title>' + esc(fmtTime(p.startMs)) + "–" + esc(fmtTime(p.endMs)) +
@@ -932,6 +941,16 @@ if (typeof window !== "undefined") window.EnergyBridgeCalc = EnergyBridgeCalc;
   /* Uppdatera "just nu" varje minut utan ny hämtning. */
   setInterval(function () { if (state.today) { renderToday(); renderPlan(); } }, 60000);
 })();
+</script>
+<script>
+(function(){var c=document.getElementById("field");if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var x=c.getContext&&c.getContext("2d");if(!x)return;var W,H,pts=[],cols=["79,227,255","155,123,255","59,130,246","182,243,90"];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}
+rs();addEventListener("resize",rs);
+for(var i=0;i<70;i++)pts.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,s:Math.random()*.00025+.00005,c:cols[i%4],p:Math.random()*6.28});
+(function tick(t){x.clearRect(0,0,W,H);pts.forEach(function(p){p.y-=p.s;if(p.y<0)p.y=1;
+var a=.25+.55*Math.abs(Math.sin(t/1600+p.p));x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,6.29);
+x.fillStyle="rgba("+p.c+","+a+")";x.fill()});requestAnimationFrame(tick)})(0)})();
 </script>
 </body>
 </html>
