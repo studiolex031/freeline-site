@@ -122,6 +122,18 @@ footer a{color:#fff;font-weight:700}
   html{scroll-behavior:auto}
 }
 </style>
+<!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
+    if (a) gtag('event', 'stripe_click', {product: 'ParkeringsVakt', link_url: a.href});
+  });
+</script>
 </head>
 <body>
 <div id="tack" role="status">Tack! Din provperiod är igång — 14 dagar gratis utan kort. Öppna appen och starta din första parkering. 🚗</div>

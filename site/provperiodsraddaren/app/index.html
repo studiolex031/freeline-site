@@ -145,6 +145,19 @@ footer{margin-top:38px;color:var(--muted);font-weight:600;line-height:1.6;font-s
   *{transition:none!important;animation:none!important}
 }
 </style>
+<!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+  gtag('event', 'app_open', {product: 'Provperiodsräddaren'});
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
+    if (a) gtag('event', 'stripe_click', {product: 'Provperiodsräddaren', link_url: a.href});
+  });
+</script>
 </head>
 <body>
 <div class="wrap">

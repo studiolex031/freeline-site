@@ -332,21 +332,115 @@ window.FREELINE_PROJECTS = [
       "Stripe"
     ],
     "live": ""
+  },
+  {
+    "id": "offertpuls",
+    "name": "OffertPuls",
+    "tagline": "Offertuppföljning för hantverkare och enmansfirmor. Dag 3, 7 och 14, med färdiga SMS-mallar.",
+    "category": "society",
+    "status": "live",
+    "year": 2026,
+    "accent": "#22d3ee",
+    "description": "Offertuppföljning för hantverkare och enmansfirmor. Dag 3, 7 och 14, med färdiga SMS-mallar. 14 dagar gratis utan kort, ingen bindningstid.",
+    "features": [
+      "14 dagar gratis utan kort",
+      "49 kr/mån inkl. moms",
+      "Installerbar app (PWA)"
+    ],
+    "stack": [
+      "HTML",
+      "JavaScript",
+      "Stripe"
+    ],
+    "live": "https://freeline.se/offertpuls/",
+    "livePayments": true
+  },
+  {
+    "id": "valpklocka",
+    "name": "Valpklocka",
+    "tagline": "Rumsrenhetsschema för valpägare. Ett tryck loggar, appen räknar ut nästa rastning.",
+    "category": "society",
+    "status": "live",
+    "year": 2026,
+    "accent": "#fbbf24",
+    "description": "Rumsrenhetsschema för valpägare. Ett tryck loggar, appen räknar ut nästa rastning. 14 dagar gratis utan kort, ingen bindningstid.",
+    "features": [
+      "14 dagar gratis utan kort",
+      "49 kr/mån inkl. moms",
+      "Installerbar app (PWA)"
+    ],
+    "stack": [
+      "HTML",
+      "JavaScript",
+      "Stripe"
+    ],
+    "live": "https://freeline.se/valpklocka/",
+    "livePayments": true
+  },
+  {
+    "id": "provperiodsraddaren",
+    "name": "Provperiodsräddaren",
+    "tagline": "Varning innan gratisperioder och prenumerationer debiteras, utan bankkoppling.",
+    "category": "society",
+    "status": "live",
+    "year": 2026,
+    "accent": "#34d399",
+    "description": "Varning innan gratisperioder och prenumerationer debiteras, utan bankkoppling. 14 dagar gratis utan kort, ingen bindningstid.",
+    "features": [
+      "14 dagar gratis utan kort",
+      "29 kr/mån inkl. moms",
+      "Installerbar app (PWA)"
+    ],
+    "stack": [
+      "HTML",
+      "JavaScript",
+      "Stripe"
+    ],
+    "live": "https://freeline.se/provperiodsraddaren/",
+    "livePayments": true
+  },
+  {
+    "id": "hakuna-matata",
+    "name": "Hakuna Matata",
+    "tagline": "Wellbeing-app med maskoten Solle. Allt blir bra.",
+    "category": "society",
+    "status": "live",
+    "year": 2026,
+    "accent": "#fb923c",
+    "description": "Wellbeing-app med maskoten Solle. Allt blir bra. 14 dagar gratis utan kort, ingen bindningstid.",
+    "features": [
+      "14 dagar gratis utan kort",
+      "29 kr/mån inkl. moms",
+      "Installerbar app (PWA)"
+    ],
+    "stack": [
+      "HTML",
+      "JavaScript",
+      "Stripe"
+    ],
+    "live": "https://freeline.se/hakuna-matata/",
+    "livePayments": true
+  },
+  {
+    "id": "parkeringsvakt",
+    "name": "ParkeringsVakt",
+    "tagline": "Nedräkning, bevisfoto och varningar mot parkeringsböter vid p-skiva och tidsbegränsad parkering.",
+    "category": "society",
+    "status": "live",
+    "year": 2026,
+    "accent": "#ffd400",
+    "description": "Nedräkning, bevisfoto och varningar mot parkeringsböter vid p-skiva och tidsbegränsad parkering. 14 dagar gratis utan kort, ingen bindningstid.",
+    "features": [
+      "14 dagar gratis utan kort",
+      "29 kr/mån inkl. moms",
+      "Installerbar app (PWA)"
+    ],
+    "stack": [
+      "HTML",
+      "JavaScript",
+      "Stripe"
+    ],
+    "live": "https://freeline.se/parkeringsvakt/",
+    "livePayments": true
   }
 ];
-
-window.FREELINE_CATEGORIES = {
-  all: 'Alla',
-  ai: 'AI & automation',
-  society: 'Samhälle & arbete',
-  safety: 'Säkerhet & beredskap',
-  data: 'Data & finans',
-  infra: 'Infrastruktur'
-};
-
-window.FREELINE_STATUS = {
-  live: 'I drift',
-  demo: 'Demo',
-  prototype: 'Prototyp',
-  pilot: 'Pilot'
-};
