@@ -1,0 +1,5 @@
+DirectoryIndex index.php index.html
+<FilesMatch "^(config\.php|state\.json)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
