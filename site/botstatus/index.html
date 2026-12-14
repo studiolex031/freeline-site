@@ -53,13 +53,22 @@
   .jobbig{font-size:1.08rem;line-height:1.5}
   .jobbig b{color:var(--lime)}
   .err{color:var(--amber)}
+  .chainhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+  .chainhead h2{margin:0;color:var(--text);text-transform:none;letter-spacing:0;font-size:1.2rem}
+  .badge{font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--border)}
+  .badge.v6{color:var(--lime);border-color:rgba(163,230,53,.5)}
+  .badge.v5{color:var(--cyan);border-color:rgba(34,211,238,.5)}
+  .badge.ws{color:var(--violet)}
+  .bar{height:9px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:6px 0 2px}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--lime))}
+  .bar.low i{background:linear-gradient(90deg,var(--red),var(--amber))}
   footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:20px;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Likvidationsbot <span class="grad">status</span></h1>
-  <div class="sub">Småpositionsjakt på Base — Morpho · Aave · Moonwell · Compound III. Uppdateras automatiskt var 5:e minut.</div>
+  <div class="sub">Likvidationsjakt på tre kedjor — Base · Optimism · Arbitrum. Morpho · Aave · Moonwell · Compound III<span id="eulersub"></span>. Websocket-trigger, flashlån, max 5 000 USD. Uppdateras automatiskt var 5:e minut.</div>
 
   <div class="card">
     <div class="statusline"><span class="dot" id="dot"></span><span id="botstatus">Laddar…</span>
@@ -73,11 +82,11 @@
     <div class="jobbig" id="job">Laddar…</div>
   </div>
 
-  <div class="grid" id="protos"></div>
+  <div id="chains"></div>
 
   <div class="card">
     <h2>Pengar</h2>
-    <div class="kv"><span>Burner-saldo (gas)</span><span id="burner">–</span></div>
+    <div class="kv"><span>Auto-påfyllning av gas</span><span id="refill">–</span></div>
     <div class="kv"><span>Total egen kostnad hittills</span><span id="cost">–</span></div>
     <div class="kv"><span>Vinst hittills</span><span id="profit">–</span></div>
     <div class="kv"><span>Likvidationer / försök</span><span id="attempts">–</span></div>
@@ -89,7 +98,7 @@
   </div>
 
   <div class="card">
-    <h2>Adresser (Basescan)</h2>
+    <h2>Adresser (block explorer per kedja)</h2>
     <div id="addrs"></div>
   </div>
 
@@ -141,36 +150,46 @@ async function load(){
     (j.latestEvent ? `<br>Senaste händelse: ${esc(j.latestEvent)}` : '') +
     (j.nextTrigger ? `<br>Nästa trigger: ${esc(j.nextTrigger)}` : '');
 
-  const p = d.protocols || {};
-  let html = '';
-  if(p.morpho) html += protoCard('Morpho', [
-    ['Relevanta positioner', fmt(p.morpho.relevant)],
-    ['Närmaste HF', p.morpho.nearestHf != null ? fmt(p.morpho.nearestHf,4) + (p.morpho.nearestCollateral ? ' ('+esc(p.morpho.nearestCollateral)+')' : '') : '–'],
-    ['Kandidater', fmt(p.morpho.candidates)],
-  ]);
-  if(p.aave) html += protoCard('Aave', [
-    ['Spårade låntagare', fmt(p.aave.tracked)],
-    ['Nära likvidation', fmt(p.aave.near)],
-    ['Närmaste HF', p.aave.nearestHf != null ? fmt(p.aave.nearestHf,4) : '–'],
-    ['Kandidater', fmt(p.aave.candidates)],
-  ]);
-  if(p.moonwell) html += protoCard('Moonwell', [
-    ['Spårade låntagare', fmt(p.moonwell.tracked)],
-    ['Nära likvidation', fmt(p.moonwell.near)],
-    ['Kandidater (mest illikvid skuld)', fmt(p.moonwell.candidates)],
-  ]);
-  if(p.compound) html += protoCard('Compound III', [
-    ['Spårade låntagare', fmt(p.compound.tracked)],
-    ['Med skuld', fmt(p.compound.withDebt)],
-    ['Nära likvidation', fmt(p.compound.near)],
-    ['Närmaste ratio', p.compound.nearestRatio != null ? fmt(p.compound.nearestRatio,4) : '–'],
-    ['Likviderbara', fmt(p.compound.liquidatable)],
-  ]);
-  $('protos').innerHTML = html;
+  if(d.euler && d.euler.live) $('eulersub').textContent = ' · Euler';
 
+  const protoRows = (name, v) => {
+    if(!v) return '';
+    const rows = [];
+    if(v.relevant != null) rows.push(['Relevanta positioner', fmt(v.relevant)]);
+    if(v.tracked != null) rows.push(['Spårade låntagare', fmt(v.tracked)]);
+    if(v.withDebt != null) rows.push(['Med skuld', fmt(v.withDebt)]);
+    if(v.markets != null) rows.push(['Marknader', fmt(v.markets) + (v.routableMarkets != null ? ' (' + fmt(v.routableMarkets) + ' routbara)' : '')]);
+    if(v.near != null) rows.push(['Nära likvidation', fmt(v.near)]);
+    if(v.nearestHf != null) rows.push(['Närmaste HF', fmt(v.nearestHf,4) + (v.nearestCollateral ? ' ('+esc(v.nearestCollateral)+')' : '')]);
+    if(v.nearestRatio != null) rows.push(['Närmaste ratio', fmt(v.nearestRatio,4)]);
+    if(v.liquidatable != null) rows.push(['Likviderbara', fmt(v.liquidatable)]);
+    if(v.candidates != null) rows.push(['Kandidater', fmt(v.candidates)]);
+    return protoCard(name, rows);
+  };
+  const NAMES = {morpho:'Morpho', aave:'Aave', moonwell:'Moonwell', compound:'Compound III', euler:'Euler'};
+  $('chains').innerHTML = (d.chains || []).map(c => {
+    const pct = c.pctOfTarget;
+    const barW = pct == null ? 0 : Math.min(100, pct);
+    const ws = c.ws || {};
+    return `<div class="card">
+      <div class="chainhead"><h2>${esc(c.name)}</h2>
+        ${c.executorVersion ? `<span class="badge ${c.executorVersion.toLowerCase()}">Kontrakt ${esc(c.executorVersion)}${c.executorVersion==='V6' ? ' · vinstsplit' : ''}</span>` : ''}
+        <span class="badge ws">websocket ${ws.connected ? 'ansluten' : 'okänd/frånkopplad'}${ws.lastBlock ? ' · block ' + fmt(ws.lastBlock) : ''}</span>
+      </div>
+      <div class="kv"><span>Burner-saldo (gas)</span><span>${c.burnerEth != null ? fmt(c.burnerEth,6) + ' ETH' + (c.burnerUsd != null ? ' (≈ ' + fmt(c.burnerUsd,2) + ' USD)' : '') : '–'}
+        av målbuffert ${fmt(c.targetEth,4)} ETH${pct != null ? ' (' + fmt(pct,1) + ' %)' : ''}</span></div>
+      <div class="bar${pct != null && pct < 50 ? ' low' : ''}"><i style="width:${barW}%"></i></div>
+      <div class="grid" style="margin-top:12px">${Object.keys(NAMES).map(k => protoRows(NAMES[k], (c.protocols||{})[k])).join('')}</div>
+    </div>`;
+  }).join('') || '<div class="card">Ingen kedjedata ännu.</div>';
+
+  const rf = d.refill || {};
+  $('refill').textContent = rf.enabled
+    ? 'på — målbuffertar Base ' + fmt((rf.targetsEth||{}).base,4) + ' · OP ' + fmt((rf.targetsEth||{}).optimism,4) +
+      ' · Arb ' + fmt((rf.targetsEth||{}).arbitrum,4) + ' ETH, fylls från små vinster' +
+      (rf.lastStatusAt ? ' (senast kontrollerad ' + time(rf.lastStatusAt) + ')' : '')
+    : 'av';
   const m = d.money || {};
-  $('burner').textContent = m.burnerEth != null
-    ? fmt(m.burnerEth,6) + ' ETH' + (m.burnerUsd != null ? ' (≈ ' + fmt(m.burnerUsd,2) + ' USD)' : '') : '–';
   $('cost').textContent = m.costUsd != null ? fmt(m.costUsd,2) + ' USD' : '–';
   $('profit').textContent = m.profitUsd != null ? fmt(m.profitUsd,2) + ' USD' : '–';
   $('attempts').textContent = fmt(m.liquidations) + ' / ' + fmt(m.attempts);
@@ -182,7 +201,7 @@ async function load(){
   term.scrollTop = term.scrollHeight;
 
   $('addrs').innerHTML = (d.addresses || []).map(a =>
-    `<div class="kv"><span>${esc(a.label)}</span><a class="mono" href="https://basescan.org/address/${esc(a.address)}" target="_blank" rel="noopener">${esc(a.address)}</a></div>`
+    `<div class="kv"><span>${esc(a.label)}</span><a class="mono" href="${esc(a.url || ('https://basescan.org/address/' + a.address))}" target="_blank" rel="noopener">${esc(a.address)}</a></div>`
   ).join('');
 }
 load();
