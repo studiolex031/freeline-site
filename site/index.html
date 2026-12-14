@@ -204,8 +204,7 @@
 <script src="assets/app.js?v=656205ba"></script>
 
 <script>
-(function(){function nextEp(){var n=new Date();var t=[[11,30],[17,30]].map(function(x){var d=new Date(n);d.setHours(x[0],x[1],0,0);return d}).filter(function(d){return d>n});
-if(t.length)return t[0];var d=new Date(n);d.setDate(d.getDate()+1);d.setHours(11,30,0,0);return d}
+(function(){function nextEp(now=new Date()){const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const p=Object.fromEntries(fmt.formatToParts(now).map(x=>[x.type,x.value]));const wallAsUTC=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second);const offset=wallAsUTC-now.getTime();for(let add=0;add<2;add++){for(const[h,m]of[[11,30],[17,30]]){const target=new Date(Date.UTC(+p.year,+p.month-1,+p.day+add,h,m,0)-offset);if(target>now)return target}}}
 function tick(){var el=document.getElementById('pal-cd');if(!el)return;var s=Math.max(0,Math.floor((nextEp()-new Date())/1000));
 var h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
 el.textContent=h+':'+m+':'+x}
