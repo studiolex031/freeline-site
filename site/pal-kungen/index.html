@@ -65,6 +65,14 @@ footer{padding:34px 18px;color:#93a9cc;text-align:center}
 .deadline{font-size:clamp(22px,5vw,36px);font-weight:1000;text-transform:uppercase}.deadline em{color:#ff3b30;font-style:normal}
 @media(max-width:600px){.war{grid-template-columns:1fr}.vs{text-align:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+.episode{text-align:center}
+.episode h2{font-size:clamp(30px,6vw,52px);line-height:1;margin:14px 0}
+.tiktok-slot{max-width:420px;margin:18px auto;border:3px solid #22d3ee;border-radius:28px;overflow:hidden;background:#050d24;box-shadow:0 0 0 5px rgba(255,210,63,.18),0 30px 80px rgba(34,211,238,.28)}
+.tiktok-wait{aspect-ratio:9/16;max-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;background:radial-gradient(circle at 78% 18%,rgba(255,60,40,.4),transparent 42%),radial-gradient(circle at 12% 82%,rgba(34,211,238,.4),transparent 46%),#050d24}
+.tiktok-wait .play{font-size:76px;line-height:1;filter:drop-shadow(0 0 24px rgba(255,210,63,.8))}
+.tiktok-wait b{font-size:30px;text-transform:uppercase;line-height:1.05}
+.tiktok-slot blockquote,.tiktok-slot iframe{margin:0 auto!important}
 </style></head><body>
 <div class="ticker"><div>👑 AVSNITT 1 I KVÄLL 17:30 &nbsp;•&nbsp; DU BESTÄMMER FORTSÄTTNINGEN &nbsp;•&nbsp; SÄTT IN DIG SJÄLV &nbsp;•&nbsp; MEST RÖSTADE BLIR NÄSTA AVSNITT &nbsp;•&nbsp; 👑 AVSNITT 1 I KVÄLL 17:30 &nbsp;•&nbsp; DU BESTÄMMER FORTSÄTTNINGEN &nbsp;•&nbsp; SÄTT IN DIG SJÄLV &nbsp;•&nbsp; MEST RÖSTADE BLIR NÄSTA AVSNITT &nbsp;•&nbsp;</div></div>
 <header class="hero"><div class="stars"></div><i class="laser a"></i><i class="laser b"></i><div class="wrap">
@@ -74,10 +82,23 @@ footer{padding:34px 18px;color:#93a9cc;text-align:center}
 <p class="hook">Galaxen väntar på <em>ditt</em> beslut.<br>Sätt in dig själv. Styr kriget. Bli avsnittet.</p>
 <p class="lead">Välj din roll, kliv upp på kommandobryggan bredvid Pål och bestäm vad som händer när fienden laddar vapnen. Dela din scen — mest röstade fortsättningen produceras som nästa officiella avsnitt.</p>
 <div class="count" aria-label="Nedräkning till nästa avsnitt"><div><b id="cdH">--</b><span>TIMMAR</span></div><div><b id="cdM">--</b><span>MINUTER</span></div><div><b id="cdS">--</b><span>SEKUNDER</span></div><div><b>11:30</b><span>+ 17:30 VARJE DAG</span></div></div>
-<div class="cta"><a class="btn primary bigcta" href="#skapa">👑 SÄTT IN MIG SJÄLV</a><a class="btn ghost" href="#rosta">🗳️ Rösta på fortsättningen</a></div>
+<div class="cta"><a class="btn ghost bigcta" href="#avsnitt-1">▶ SE AVSNITT 1 · 17:30</a><a class="btn primary bigcta" href="#skapa">👑 SÄTT IN MIG SJÄLV</a><a class="btn ghost" href="#rosta">🗳️ Rösta på fortsättningen</a></div>
 <p class="small">Nya avsnitt på TikTok varje dag 11:30 &amp; 17:30 · AI-genererad serie, märkt som AI · Ingen bild publiceras utan samtycke</p>
 </div></header>
 <main>
+
+<section id="avsnitt-1" class="card reveal in episode" style="margin-top:18px">
+<span class="badge">🎬 AVSNITT 1 · KRÖNINGEN · TIKTOK</span>
+<h2>Se avsnitt 1 här</h2>
+<p class="lead" style="margin:auto">År 3026 faller imperiet — och flottan väljer Pål till kung av galaxen. Första beslutet: anfalla eller förhandla?</p>
+<div class="tiktok-slot" id="tiktok-video" data-sentworth-post="62d0cf12-6ab3-4c27-b1eb-8e001a60f94c">
+<!-- TIKTOK-EMBED:START -->
+<div class="tiktok-wait"><div class="play">▶️</div><b>Premiär i kväll 17:30</b><p class="small">TikTok-videon läggs in här direkt vid publicering 17:30 på @savagel1ons. Ladda om sidan efter premiären om den inte syns än.</p></div>
+<!-- TIKTOK-EMBED:END -->
+</div>
+<div class="cta" style="justify-content:center"><a class="btn primary bigcta" id="tiktok-link" href="https://www.tiktok.com/@savagel1ons" target="_blank" rel="noopener">▶ Se avsnitt 1 på TikTok</a><a class="btn ghost" href="#rosta">🗳️ Rösta på fortsättningen</a></div>
+<p class="small">AI-genererad serie, märkt som AI på TikTok · Nya avsnitt 11:30 &amp; 17:30 varje dag</p>
+</section>
 <div class="marquee"><div>ANFALL <i>eller</i> FÖRHANDLA? &nbsp;👑&nbsp; <b>DU BESTÄMMER</b> &nbsp;🚀&nbsp; FÖLJ SIGNALEN &nbsp;•&nbsp; AVSLÖJA FÖRRÄDAREN &nbsp;•&nbsp; ANFALL <i>eller</i> FÖRHANDLA? &nbsp;👑&nbsp; <b>DU BESTÄMMER</b> &nbsp;🚀&nbsp; FÖLJ SIGNALEN &nbsp;•&nbsp; AVSLÖJA FÖRRÄDAREN &nbsp;•&nbsp;</div></div>
 <section class="grid">
 <div class="card reveal"><div class="num">1</div><h2>⚡ Kliv in i serien</h2><p>Ladda upp din bild, välj namn och roll. På under en minut står du på bryggan.</p></div>
