@@ -539,6 +539,29 @@ window.FREELINE_PROJECTS = [
     "live": "https://freeline.se/stjarnknuff/",
     "livePayments": true,
     "noShot": true
+  },
+  {
+    "id": "pal-kungen",
+    "name": "Pål: Kungen av galaxen",
+    "tagline": "Sätt in dig själv. Styr kriget. Bli avsnittet.",
+    "category": "ai",
+    "status": "live",
+    "year": 2026,
+    "accent": "#f59e0b",
+    "description": "Interaktiv TikTok-serie där publiken sätter in sig själv, väljer sida — Anfall eller Förhandla — och röstar fram nästa avsnitt. Nya avsnitt 11:30 och 17:30, mest röstade fortsättningen blir nästa officiella avsnitt.",
+    "features": [
+      "Sätt in dig själv och välj roll",
+      "Lagkrig: Anfall mot Förhandla",
+      "Rösta fram nästa avsnitt",
+      "Dela scenposter och utmana 3 vänner"
+    ],
+    "stack": [
+      "TikTok",
+      "HTML",
+      "JavaScript"
+    ],
+    "live": "https://freeline.se/pal-kungen/",
+    "noShot": true
   }
 ];
 
