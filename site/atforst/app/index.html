@@ -174,7 +174,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 16px 50px;color:var(--muted);fon
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
 }
-</style>
+.advice{margin-top:8px;padding:10px 12px;border-radius:14px;font-size:.88rem;line-height:1.45}.advice b{display:block}.advice.ofta{background:#e9f9ee;border:1px solid #9adbb0}.advice.sista{background:#fdecec;border:1px solid #f3a8a8}</style>
 <!-- Google Analytics (FreeLine) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
 <script>
@@ -457,13 +457,14 @@ footer{max-width:1060px;margin:0 auto;padding:0 16px 50px;color:var(--muted);fon
       var d = C.daysLeft(it), st = C.statusFor(d);
       var big = d < 0 ? '✕' : (d === 0 ? 'I DAG' : d);
       var small = d < 0 ? C.countdownText(d) : (d === 0 ? 'går ut' : (d === 1 ? 'dag kvar' : 'dagar kvar'));
-      var typeLabel = it.dateType === 'sista' ? 'Sista förbrukningsdag' : 'Bäst före';
+      var typeLabel = it.dateType === 'sista' ? 'Sista förbrukningsdag' : 'Bäst före'; var adv = C.dateAdvice(it); var advCls = it.dateType === 'sista' ? 'sista' : 'ofta';
       return '<article class="item ' + st.key + '" style="animation-delay:' + Math.min(i, 8) * 0.05 + 's">' +
         '<span class="em">' + it.emoji + '</span>' +
         '<div class="info"><span class="nm">' + esc(it.name) + (it.qty > 1 ? ' ×' + it.qty : '') + '</span>' +
         '<span class="badge ' + st.key + '">' + st.label + '</span>' +
         '<div class="meta">' + placeLabel(it.place) + ' · ' + typeLabel + ' ' + esc(it.expires) +
-        ' · värde ' + C.formatKr(it.value) + (it.demo ? ' · demo' : '') + '</div></div>' +
+        ' · värde ' + C.formatKr(it.value) + (it.demo ? ' · demo' : '') + '</div>' +
+        '<div class="advice ' + advCls + '"><b>' + adv.title + '</b>' + adv.text + '</div></div>' +
         '<div class="count"><div class="big">' + big + '</div><small>' + small + '</small></div>' +
         '<div class="actions">' +
           '<button class="act eat" data-eat="' + it.id + '">🍽️ Uppäten</button>' +

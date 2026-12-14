@@ -34,6 +34,12 @@
     { name: 'Yoghurt', emoji: '🍦', value: 24, days: 10, place: 'kyl', dateType: 'bast-fore' },
     { name: 'Rester', emoji: '🍲', value: 40, days: 2, place: 'kyl', dateType: 'sista' },
     { name: 'Bröd', emoji: '🍞', value: 28, days: 4, place: 'skafferi', dateType: 'bast-fore' },
+    { name: 'Julskinka', emoji: '🍖', value: 149, days: 4, place: 'kyl', dateType: 'sista' },
+    { name: 'Sill', emoji: '🐟', value: 49, days: 14, place: 'kyl', dateType: 'bast-fore' },
+    { name: 'Gravlax', emoji: '🐠', value: 99, days: 3, place: 'kyl', dateType: 'sista' },
+    { name: 'Prinskorv', emoji: '🌭', value: 45, days: 5, place: 'kyl', dateType: 'sista' },
+    { name: 'Janssons frestelse', emoji: '🥘', value: 69, days: 2, place: 'kyl', dateType: 'sista' },
+    { name: 'Risgrynsgröt', emoji: '🍚', value: 35, days: 3, place: 'kyl', dateType: 'bast-fore' },
     { name: 'Frysta ärtor', emoji: '🫛', value: 26, days: 90, place: 'frys', dateType: 'bast-fore' }
   ];
 
@@ -74,6 +80,20 @@
     if (days <= 1) return { key: 'red', label: days === 0 ? 'Går ut i dag' : 'Går ut i morgon', urgent: true };
     if (days <= 3) return { key: 'yellow', label: days + ' dagar kvar', urgent: false };
     return { key: 'green', label: days + ' dagar kvar', urgent: false };
+  }
+
+
+  /* Ofta bra efter: bäst före = kvalitetskontroll, sista = säkerhetsgräns. */
+  function dateAdvice(item, today) {
+    var d = daysLeft(item, today);
+    if (item && item.dateType === 'sista') {
+      if (d < 0) return { key:'sista-passerad', title:'⛔ Sista förbrukningsdag har passerat', text:'Ät inte. Sista förbrukningsdag är en säkerhetsgräns som aldrig ska passeras – släng varan.' };
+      if (d === 0) return { key:'sista-idag', title:'⛔ Sista förbrukningsdag är i dag', text:'Använd i dag eller släng. Ät aldrig efter sista förbrukningsdag.' };
+      return { key:'sista', title:'⛔ Sista förbrukningsdag = säkerhetsgräns', text:'Planera att använda före datumet. Ät aldrig efter sista förbrukningsdag.' };
+    }
+    if (d < 0) return { key:'ofta-bra-efter', title:'👃 Ofta bra efter bäst före', text:'Bäst före handlar om kvalitet, inte säkerhet. Titta, lukta och smaka en liten bit. Ser, luktar och smakar det bra kan det ofta användas. Vid minsta tveksamhet: släng.' };
+    if (d === 0) return { key:'bast-idag', title:'👃 Bäst före i dag – ofta bra efter', text:'Titta, lukta och smaka. Bäst före är en kvalitetsmärkning. Vid tveksamhet: släng.' };
+    return { key:'bast-fore', title:'👃 Bäst före = titta, lukta, smaka', text:'Kvalitetsdatum. Efter datumet: titta, lukta, smaka – ofta bra efter. Vid tveksamhet: släng.' };
   }
 
   function countdownText(days) {
@@ -180,6 +200,8 @@
       ['Yoghurt', '🍦', 1, 'kyl', 'bast-fore', 9, 24],
       ['Ägg', '🥚', 10, 'kyl', 'bast-fore', 13, 42],
       ['Ost', '🧀', 1, 'kyl', 'bast-fore', 20, 65],
+      ['Julskinka', '🍖', 1, 'kyl', 'sista', -1, 149],
+      ['Sill', '🐟', 1, 'kyl', 'bast-fore', -2, 49],
       ['Frysta ärtor', '🫛', 1, 'frys', 'bast-fore', 60, 26]
     ];
     return rows.map(function (r, i) {
@@ -240,7 +262,7 @@
     TRIAL_DAYS: TRIAL_DAYS, FOOD_WASTE_KR_YEAR: FOOD_WASTE_KR_YEAR,
     PLACES: PLACES, DATE_TYPES: DATE_TYPES, QUICK_ITEMS: QUICK_ITEMS,
     toISODate: toISODate, parseISODate: parseISODate, addDaysISO: addDaysISO, todayISO: todayISO,
-    daysLeft: daysLeft, statusFor: statusFor, countdownText: countdownText,
+    daysLeft: daysLeft, statusFor: statusFor, dateAdvice: dateAdvice, countdownText: countdownText,
     sortEatFirst: sortEatFirst, tonightList: tonightList, expiringWithin: expiringWithin,
     stats: stats, savingsCalc: savingsCalc, formatKr: formatKr, uid: uid, makeItem: makeItem,
     demoItems: demoItems, demoHistory: demoHistory,

@@ -542,5 +542,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 })();
 </script>
+
+<section id="ofta-bra-efter" style="max-width:880px;margin:28px auto;padding:0 18px">
+ <div style="background:#fff;border-radius:26px;box-shadow:0 16px 40px rgba(11,61,46,.14);padding:28px">
+  <h2>👃 Bäst före eller sista förbrukningsdag?</h2>
+  <p><strong>Bäst före = ofta bra efter.</strong> Det är en kvalitetsmärkning. Titta, lukta och smaka en liten bit. Ser, luktar och smakar det bra kan maten ofta användas efter datumet. Vid minsta tveksamhet: släng.</p>
+  <p><strong>⛔ Sista förbrukningsdag = säkerhetsgräns.</strong> Ät aldrig efter det datumet, även om maten ser och luktar bra ut.</p>
+  <p>🎄 Julmaten då? Sill och risgrynsgröt med bäst före: titta, lukta, smaka. Julskinka, gravlax och prinskorv med sista förbrukningsdag: använd före datumet eller släng.</p>
+  <button id="shareOfta" style="background:#123a5e;color:#fff;border:none;border-radius:99px;padding:13px 22px;font-weight:900;cursor:pointer">Dela förklaringen</button>
+  <span id="shareMsg" role="status" style="margin-left:10px;font-weight:700"></span>
+ </div>
+</section>
+<script>
+document.getElementById('shareOfta').addEventListener('click', async function(){
+  var text='Bäst före = ofta bra efter: titta, lukta, smaka. Vid tveksamhet: släng. Sista förbrukningsdag = säkerhetsgräns: ät aldrig efter. ÄtFörst hjälper dig hålla koll: https://freeline.se/atforst/';
+  var msg=document.getElementById('shareMsg');
+  try{ if(navigator.share){ await navigator.share({title:'Bäst före eller sista förbrukningsdag?', text:text, url:'https://freeline.se/atforst/#ofta-bra-efter'}); msg.textContent='Delat ✓'; }
+  else { await navigator.clipboard.writeText(text); msg.textContent='Kopierat ✓ Klistra in var du vill.'; } }
+  catch(e){ if(e && e.name==='AbortError'){ msg.textContent=''; } else { try{ await navigator.clipboard.writeText(text); msg.textContent='Kopierat ✓'; }catch(_){ msg.textContent=text; } } }
+});
+</script>
 </body>
 </html>
