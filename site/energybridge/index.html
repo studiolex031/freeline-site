@@ -40,16 +40,16 @@ label{display:block;font-weight:700;margin:16px 0 6px}input,select{width:100%;pa
 @media(max-width:640px){.vs{grid-template-columns:1fr}.vsmark{justify-self:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<div class="ticker"><span>⚡ TVÄTTA KL 18 = DUBBELT PRIS &nbsp;•&nbsp; LAG 18 VS LAG 23 &nbsp;•&nbsp; SE4 I MORGON: 472 → 229 ÖRE &nbsp;•&nbsp; SKICKA TILL DEN SOM ALLTID TVÄTTAR KL 18 &nbsp;•&nbsp; ⚡ TVÄTTA KL 18 = DUBBELT PRIS &nbsp;•&nbsp; LAG 18 VS LAG 23 &nbsp;•&nbsp; SE4 I MORGON: 472 → 229 ÖRE &nbsp;•&nbsp; SKICKA TILL DEN SOM ALLTID TVÄTTAR KL 18 &nbsp;•&nbsp;</span></div>
+<div class="ticker"><span id="ebTicker">⚡ TVÄTTA KL 18 = DUBBELT PRIS &nbsp;•&nbsp; LAG 18 VS LAG 23 &nbsp;•&nbsp; SE4 EXEMPEL TIS 15 DEC: 214 → 163 ÖRE &nbsp;•&nbsp; SKICKA TILL DEN SOM ALLTID TVÄTTAR KL 18 &nbsp;•&nbsp; ⚡ TVÄTTA KL 18 = DUBBELT PRIS &nbsp;•&nbsp; LAG 18 VS LAG 23 &nbsp;•&nbsp; SE4 EXEMPEL TIS 15 DEC: 214 → 163 ÖRE &nbsp;•&nbsp; SKICKA TILL DEN SOM ALLTID TVÄTTAR KL 18 &nbsp;•&nbsp;</span></div>
 <main class="wrap">
-<span class="badge">🔴 LAG 18 VS LAG 23 · SE4 I MORGON</span>
+<span class="badge" id="ebBadge">🔴 LAG 18 VS LAG 23 · SE4 · EXEMPEL TIS 15 DEC</span>
 <h1>Tvättar du kl 18?<br><span class="hot">Då betalar du dubbelt.</span><br><span class="cool">Lag 23 vinner.</span></h1>
 <p class="sub">Samma tvätt. Halva priset. EnergyBridge visar kvartspriserna för SE1–SE4 och säger exakt vilken timme du ska köra tvätt, disk och elbil.</p>
 
 <section class="vs">
-<div class="card bad"><div class="team">🔴 Lag 18 · kvällstvätt</div><div class="price">472 öre</div><p>SE4 i morgon kl 18. Dyraste fönstret — alla kör samtidigt.</p></div>
+<div class="card bad"><div class="team">🔴 Lag 18 · kvällstvätt</div><div class="price" id="ebPrice18">214 öre</div><p id="ebCard18">SE4 tis 15 dec kl 18 · spot exkl. moms.</p></div>
 <div class="vsmark">VS</div>
-<div class="card good"><div class="team">🟢 Lag 23 · nattvätt</div><div class="price">229 öre</div><p>Samma tvätt kl 23. Billigast kl 00: 149 öre.</p></div>
+<div class="card good"><div class="team">🟢 Lag 23 · nattvätt</div><div class="price" id="ebPrice23">163 öre</div><p id="ebCard23">Samma tvätt kl 23. Billigast kl 00: 149 öre.</p></div>
 </section>
 <div class="card"><strong>Vilket lag är du?</strong>
 <div class="vote"><button class="b18" onclick="vote(18)">🔴 Lag 18</button><button class="b23" onclick="vote(23)">🟢 Lag 23</button></div>
@@ -81,10 +81,64 @@ label{display:block;font-weight:700;margin:16px 0 6px}input,select{width:100%;pa
 <button onclick="navigator.share?navigator.share({title:'Lag 18 eller Lag 23?',text:'Tvättar du kl 18 betalar du dubbelt. Vilket lag är du?',url:location.href}):alert('Kopiera länken och skicka!')">Skicka till en Lag 18-tvättare</button>
 <button onclick="navigator.clipboard&&navigator.clipboard.writeText('POV: Du tvättar kl 18 och betalar dubbelt ⚡ Lag 18 eller Lag 23?');alert('Hook kopierad!')">Kopiera viral hook</button>
 </div>
-<p class="small" style="margin-top:40px">EnergyBridge · FreeLine · <a href="/energybridge/app/" style="color:var(--cyan)">Öppna appen</a> · <a href="/energybridge/januari-2027/" style="color:var(--cyan)">Januari 2027</a> · <a href="/energybridge/kvartspris/" style="color:var(--cyan)">Kvartspris förklarat</a><br>Prisexempel SE4 472/229 öre från morgondagens priser vid bygget; kontrollera aktuella priser i appen.</p>
+<p class="small" style="margin-top:40px">EnergyBridge · FreeLine · <a href="/energybridge/app/" style="color:var(--cyan)">Öppna appen</a> · <a href="/energybridge/januari-2027/" style="color:var(--cyan)">Januari 2027</a> · <a href="/energybridge/kvartspris/" style="color:var(--cyan)">Kvartspris förklarat</a><br><span id="ebNote">Prisexempel SE4 tis 15 dec: kl 18 214 / kl 23 163 öre/kWh spot exkl. moms, källa elprisetjustnu.se.</span></p>
 </main>
 <script>
 function vote(n){document.getElementById('vtxt').textContent=n===23?'🟢 Lag 23! Du tvättar billigt. Skicka till en Lag 18-tvättare.':'🔴 Lag 18?! Du betalar dubbelt. Byt lag i kväll.';document.getElementById('bx').style.width=n===23?'34%':'42%';document.getElementById('by').style.width=n===23?'66%':'58%'}
 function calc(){var a=+document.getElementById('area').value,k=+document.getElementById('kwh').value||0,s=(+document.getElementById('share').value||0)/100;var diff=a*0.5;var save=k*s*diff/100;document.getElementById('res').textContent='≈ '+Math.round(save).toLocaleString('sv-SE')+' kr/månad i uppskattad skillnad';}
 ['area','kwh','share'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
-</script></body></html>
+</script>
+<script>
+/* EnergyBridge datumetikett: etikett + pris hämtas ihop (SE4, spot exkl. moms,
+   elprisetjustnu.se). Morgondagens priser släppta -> I MORGON med datum,
+   annars I DAG med datum. Kontroll var 60:e sekund, svensk tid.
+   Vid hämtfel står det daterade exemplet kvar — aldrig fel dag. */
+(function(){
+"use strict";
+var WD=["sön","mån","tis","ons","tor","fre","lör"];
+var MO=["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
+function pad(n){return (n<10?"0":"")+n}
+function stockholmToday(){
+  var p=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  var o={};p.forEach(function(x){o[x.type]=+x.value});
+  return {y:o.year,m:o.month,d:o.day};
+}
+function addDays(t,n){var u=new Date(Date.UTC(t.y,t.m-1,t.d+n));return {y:u.getUTCFullYear(),m:u.getUTCMonth()+1,d:u.getUTCDate(),wd:u.getUTCDay()}}
+function label(t){return WD[t.wd]+" "+t.d+" "+MO[t.m-1]}
+function url(t){return "https://www.elprisetjustnu.se/api/v1/prices/"+t.y+"/"+pad(t.m)+"-"+pad(t.d)+"_SE4.json"}
+function hourAvg(rows,h){
+  var r=rows.filter(function(x){return +x.time_start.slice(11,13)===h});
+  if(!r.length)return null;
+  return r.reduce(function(a,x){return a+x.SEK_per_kWh*100},0)/r.length;
+}
+function cheapest(rows){
+  var best=null;
+  for(var h=0;h<24;h++){var a=hourAvg(rows,h);if(a!=null&&(!best||a<best.avg))best={h:h,avg:a}}
+  return best;
+}
+function set(id,txt){var e=document.getElementById(id);if(e)e.textContent=txt}
+function render(rel,t,rows){
+  var p18=Math.round(hourAvg(rows,18)),p23=Math.round(hourAvg(rows,23)),ch=cheapest(rows);
+  if(!isFinite(p18)||!isFinite(p23)||!ch)return;
+  var lab=label(t),upper=lab.toUpperCase();
+  var tick="⚡ TVÄTTA KL 18 = DUBBELT PRIS  •  LAG 18 VS LAG 23  •  SE4 "+rel+" · "+upper+": "+p18+" → "+p23+" ÖRE  •  SKICKA TILL DEN SOM ALLTID TVÄTTAR KL 18  •  ";
+  set("ebTicker",tick+tick);
+  set("ebBadge","🔴 LAG 18 VS LAG 23 · SE4 "+rel+" · "+upper);
+  set("ebPrice18",p18+" öre");
+  set("ebPrice23",p23+" öre");
+  set("ebCard18","SE4 "+lab+" kl 18 · spot exkl. moms.");
+  set("ebCard23","Samma tvätt kl 23. Billigast kl "+pad(ch.h)+": "+Math.round(ch.avg)+" öre.");
+  set("ebNote","Priser SE4 "+lab+": kl 18 "+p18+" / kl 23 "+p23+" öre/kWh spot exkl. moms, källa elprisetjustnu.se. Etiketten rullar själv vid midnatt och när morgondagens priser släpps ca kl 13.");
+}
+function tryDay(rel,t){
+  return fetch(url(t)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(rows){if(!rows||rows.length<24)throw new Error("tom");render(rel,t,rows);return true});
+}
+function update(){
+  var today=addDays(stockholmToday(),0),tomorrow=addDays(today,1);
+  tryDay("I MORGON",tomorrow).catch(function(){return tryDay("I DAG",today)}).catch(function(){/* daterat exempel står kvar */});
+}
+update();setInterval(update,60000);
+})();
+</script>
+</body></html>
