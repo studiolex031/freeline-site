@@ -1,5 +1,5 @@
 /* EnergyBridge service worker: app-shell cache-first, prisdata network-first med cache-fallback. */
-var SHELL = "energybridge-shell-v2";
+var SHELL = "energybridge-shell-v3";
 var DATA = "energybridge-prices-v1";
 var SHELL_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function (e) {

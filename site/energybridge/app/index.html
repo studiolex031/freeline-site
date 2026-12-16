@@ -154,6 +154,7 @@ footer{border-top:1px solid rgba(216,178,106,.25)}
 </section>
 <div class="phone">
 <div class="tabs" id="tabs" style="justify-content:center"></div>
+<p id="priceDate" style="text-align:center;margin:14px auto 4px;max-width:fit-content;padding:10px 20px;border:1.5px solid rgba(216,178,106,.65);border-radius:999px;background:rgba(216,178,106,.12);color:var(--gold2);font-weight:900;font-size:16px">📅 Prisexempel SE4 16 december 2026</p>
 <div class="kpis" style="grid-template-columns:1fr 1fr;margin:10px 0">
 <div class="kpi hot" style="padding:16px"><div class="n" id="peak" style="font-size:34px"></div><div class="l" id="peakl"></div></div>
 <div class="kpi good" style="padding:16px"><div class="n" id="cheap" style="font-size:34px"></div><div class="l" id="cheapl"></div></div>
@@ -240,7 +241,7 @@ render();
 /* Live kvartspriser SE1-SE4, elprisetjustnu.se spot exkl moms. Datumetikett: imorgon endast nar morgondagens priser slapppts, annars idag; fel = daterat exempel kvar. */
 (function(){
 function fmt(d){return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function label(d){var m=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];return d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear()}
+function label(d){var m=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];var w=['söndag','måndag','tisdag','onsdag','torsdag','fredag','lördag'];var rel=d.toDateString()===new Date().toDateString()?'i dag':(d.toDateString()===new Date(Date.now()+864e5).toDateString()?'i morgon':'');return (rel?rel+', ':'')+w[d.getDay()]+' '+d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear()}
 function hourly(rows){var h=Array(24).fill(0),n=Array(24).fill(0);rows.forEach(function(r){var hr=parseInt(r.time_start.slice(11,13),10);h[hr]+=r.SEK_per_kWh*100;n[hr]++});return h.map(function(v,i){return n[i]?Math.round(v/n[i]):0})}
 async function load(area,date){var r=await fetch('https://www.elprisetjustnu.se/api/v1/prices/'+fmt(date)+'_'+area+'.json');if(!r.ok)throw 0;return hourly(await r.json())}
 async function go(){
@@ -249,7 +250,8 @@ async function go(){
  try{for(var i=0;i<4;i++)res[areas[i]]=await load(areas[i],tom)}catch(e){use=today;try{for(var i=0;i<4;i++)res[areas[i]]=await load(areas[i],today)}catch(e2){return}}
  areas.forEach(function(a){if(res[a]&&res[a].some(function(v){return v>0}))AREAS[a]=res[a]});
  if(typeof render==='function')render();
- document.querySelectorAll('footer,.small').forEach(function(el){if(/Prisexempel|daterade exempel/.test(el.textContent))el.textContent=el.textContent.replace(/Prisexempel SE4 16 december 2026: 199 öre kl 18, 112 öre kl 23 \(spot exkl\. moms, elprisetjustnu\.se\)\. Kontrollera aktuella priser i appen\./,'Livepriser '+label(use)+' (spot exkl. moms, elprisetjustnu.se).').replace(/Priserna i förhandsvisningen är daterade exempel \(SE4 16 dec 2026: 199 öre kl 18, 112 öre kl 23, spot exkl\. moms\)\. I appen hämtas dagens och morgondagens kvartspriser live för SE1–SE4\./,'Kvartspriser live för SE1–SE4, '+label(use)+' (spot exkl. moms, elprisetjustnu.se).')});
+ var pd=document.getElementById('priceDate');if(pd)pd.textContent='📅 Priser för '+label(use);
+ document.querySelectorAll('footer,.small').forEach(function(el){if(/Prisexempel|daterade exempel/.test(el.textContent))el.textContent=el.textContent.replace(/Prisexempel SE4 16 december 2026: 199 öre kl 18, 112 öre kl 23 \(spot exkl\. moms, elprisetjustnu\.se\)\. Kontrollera aktuella priser i appen\./,'Priserna ovan gäller '+label(use)+' (spot exkl. moms, elprisetjustnu.se).').replace(/Priserna i förhandsvisningen är daterade exempel \(SE4 16 dec 2026: 199 öre kl 18, 112 öre kl 23, spot exkl\. moms\)\. I appen hämtas dagens och morgondagens kvartspriser live för SE1–SE4\./,'Kvartspriserna högst upp gäller '+label(use)+' för SE1–SE4 (spot exkl. moms, elprisetjustnu.se). Dagens plan nedan räknas på dagens priser.')});
 }
 go();
 })();
@@ -336,6 +338,7 @@ function renderSaved(){
  log.slice(-8).reverse().forEach(function(e){var li=document.createElement("li");
   li.innerHTML="<time>"+esc(String(e.date).slice(5))+"</time><span>"+esc(e.label)+" — <strong>+"+fmtKr(+e.kr||0)+"</strong></span>";list.appendChild(li);});
 }
+function fullDate(offset){var d=new Date();d.setDate(d.getDate()+offset);var m=["januari","februari","mars","april","maj","juni","juli","augusti","september","oktober","november","december"];var w=["söndag","måndag","tisdag","onsdag","torsdag","fredag","lördag"];return w[d.getDay()]+" "+d.getDate()+" "+m[d.getMonth()]+" "+d.getFullYear()}
 function fetchDay(offset){
  var d=new Date();d.setDate(d.getDate()+offset);
  return fetch(apiUrl(d,profile.area)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(hourlyFromRows);
@@ -344,7 +347,7 @@ function loadPlan(){
  fetchDay(0).then(function(h){
   var plan=buildActions(h);currentActions=plan.actions;
   renderActions($("actions"),plan,true);
-  $("planMeta").textContent="Elområde "+profile.area+" · dygnssnitt "+Math.round(total(plan.avg))+" öre/kWh totalpris · live kvartspriser från elprisetjustnu.se. Totalpris = (spot + 36,0 öre energiskatt) × 1,25 moms, elnät ingår inte. Besparing räknas mot dygnssnittet — öppen uppskattning, ingen garanti.";
+  $("planMeta").textContent="Priser för i dag, "+fullDate(0)+" · Elområde "+profile.area+" · dygnssnitt "+Math.round(total(plan.avg))+" öre/kWh totalpris · live kvartspriser från elprisetjustnu.se. Totalpris = (spot + 36,0 öre energiskatt) × 1,25 moms, elnät ingår inte. Besparing räknas mot dygnssnittet — öppen uppskattning, ingen garanti.";
  }).catch(function(){
   var h=(typeof AREAS!=="undefined"&&AREAS[profile.area])||null;
   if(h){var plan=buildActions(h.slice());currentActions=plan.actions;renderActions($("actions"),plan,true);
@@ -352,8 +355,8 @@ function loadPlan(){
   else $("actions").innerHTML='<p class="small">Prisdatan kunde inte hämtas just nu. Kontrollera uppkopplingen och öppna appen igen.</p>';
  });
  fetchDay(1).then(function(h){
-  $("tomorrowLead").textContent="Morgondagens priser är släppta — här är din plan, beräknad på din profil.";
-  $("tomorrowTitle").textContent="Plan för imorgon ("+profile.area+")";
+  $("tomorrowLead").textContent="Priser för i morgon, "+fullDate(1)+" är släppta — här är din plan, beräknad på din profil.";
+  $("tomorrowTitle").textContent="Plan för i morgon, "+fullDate(1)+" ("+profile.area+")";
   renderActions($("tomorrowActions"),buildActions(h),false);$("tomorrowCount").textContent="";
  }).catch(function(){
   $("tomorrowActions").innerHTML='<p class="small">Morgondagens kvartspriser är inte släppta ännu. De publiceras normalt runt kl 13:00 — då räknar appen planen automatiskt. Bevakning skickar den till dig utan att du behöver öppna appen.</p>';
