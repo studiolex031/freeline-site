@@ -1,94 +1,820 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Provperiodsräddaren — gratisperioden tog slut i tisdags. 149 kr drogs i dag.</title><style>
-*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 85% -10%,#3a1f2b,#0b1220 62%);color:#f5f1e8;line-height:1.55;overflow-x:hidden}
-.wrap{max-width:1120px;margin:auto;padding:0 22px;position:relative;z-index:1}
-.lights{display:flex;justify-content:space-between;padding:8px 4px}.lights i{width:9px;height:9px;border-radius:50%;background:#ff6b5e;box-shadow:0 0 14px #ff6b5e;animation:blink 2.2s infinite alternate}
-.lights i:nth-child(3n){background:#3fe0b0;box-shadow:0 0 14px #3fe0b0}.lights i:nth-child(4n){background:#ffd166;box-shadow:0 0 14px #ffd166}.lights i:nth-child(5n){background:#fff;box-shadow:0 0 12px #fff}
-@keyframes blink{from{opacity:.45}to{opacity:1}}
-.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff9,transparent),radial-gradient(2px 2px at 130px 90px,#fff7,transparent),radial-gradient(1.5px 1.5px at 70px 160px,#fff8,transparent);background-size:220px 220px;animation:fall 14s linear infinite;opacity:.55;z-index:2}
-@keyframes fall{to{background-position:0 440px,40px 440px,-30px 440px}}
-.rings{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.rings i{position:absolute;border:3px solid #ff6b5e33;border-radius:50%;animation:ring 7s ease-out infinite}
-.rings i:nth-child(1){width:180px;height:180px;left:4%;top:16%}.rings i:nth-child(2){width:260px;height:260px;right:2%;top:42%;border-color:#3fe0b02e;animation-delay:2.2s}.rings i:nth-child(3){width:130px;height:130px;left:10%;bottom:8%;animation-delay:4.4s}
-@keyframes ring{0%{transform:scale(.55);opacity:.85}70%{opacity:.25}100%{transform:scale(1.5);opacity:0}}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:14px;flex-wrap:wrap}
-.logo{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.1em;font-size:15px}.logo b{color:#ff6b5e}.logo svg{animation:bob 2.8s ease-in-out infinite;transform-origin:50% 60%}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
-nav a{color:#cfd6de;text-decoration:none;font-weight:700;margin-left:18px;font-size:14px}nav a:hover{color:#3fe0b0}
-.btn{background:linear-gradient(135deg,#ff8a6b,#f04e45);color:#fff;border:0;padding:15px 26px;border-radius:999px;font-weight:900;text-decoration:none;display:inline-block;box-shadow:0 12px 36px #f04e4555;transition:transform .2s cubic-bezier(.34,1.8,.64,1)}
-.btn:hover{transform:scale(1.05) rotate(-1deg)}.btn:active{transform:scale(.96)}
-.btn.mint{background:linear-gradient(135deg,#3fe0b0,#14b981);color:#04231a;box-shadow:0 12px 36px #14b98155}
-.btn.ghost{background:#ffffff10;color:#f5f1e8;border:1px solid #ff6b5e66;box-shadow:none}
-.hero{padding:52px 0 26px;text-align:center}.eyebrow{color:#3fe0b0;letter-spacing:.22em;font-weight:800;font-size:12px}
-.jul{color:#ffd166;font-weight:700;margin-top:10px}
-h1{font-size:clamp(38px,7vw,76px);line-height:1.02;letter-spacing:-.03em;margin:18px 0}h1 em{color:#ff6b5e;font-style:normal}h1 .mint{color:#3fe0b0}
-.lead{max-width:740px;margin:auto;color:#cfd6de;font-size:19px}.cta{margin:30px 0 12px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.fine{color:#9fb0bd;font-size:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:44px 0}
-.kpi,.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:28px;padding:26px;backdrop-filter:blur(8px);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
-.kpi:hover,.card:hover{transform:translateY(-4px) rotate(-.4deg)}
-.kpi b{font-size:46px;color:#ff6b5e;display:block;line-height:1;animation:pop .7s cubic-bezier(.34,1.8,.64,1) both}
-.kpi:nth-child(2) b{color:#3fe0b0;animation-delay:.12s}.kpi:nth-child(3) b{color:#ffd166;animation-delay:.24s}.kpi:nth-child(4) b{animation-delay:.36s}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-.kpi span{color:#c7d0da}
-section{padding:42px 0}h2{font-size:clamp(28px,4.5vw,44px);letter-spacing:-.02em;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card h3{color:#ff8a6b;margin-bottom:8px}.card:nth-child(2) h3{color:#3fe0b0}.card p{color:#c7d0da}
-.demo{max-width:460px;margin:26px auto;background:linear-gradient(160deg,#2b1622,#0d1626);border:1px solid #ff6b5e55;border-radius:36px;padding:28px;box-shadow:0 24px 70px #0009;text-align:left}
-.demo h3{text-align:center}.row{display:flex;justify-content:space-between;align-items:center;background:#ffffff0a;border-radius:18px;padding:14px 16px;margin:10px 0}
-.row .d{font-size:30px;font-weight:900;line-height:1}.row small{color:#9fb0bd;display:block}
-.red{color:#ff6b5e}.amber{color:#ffd166}.mint{color:#3fe0b0}
-.saved{text-align:center;color:#3fe0b0;font-weight:800;margin-top:14px}
-.vote{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.vote button{background:#ffffff10;color:#f5f1e8;border:1px solid #ff6b5e66;padding:14px 22px;border-radius:999px;font-weight:800;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.8,.64,1)}
-.vote button:hover{transform:translateY(-3px) rotate(-1deg)}
-.price{text-align:center}.price b{font-size:84px;color:#ff6b5e;line-height:1}
-ul{list-style:none;padding:0;text-align:left;max-width:520px;margin:18px auto}li{padding:7px 0;color:#d8dee6}li:before{content:"🛟 "}
-details{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:20px;padding:18px 22px;margin:10px 0}summary{font-weight:800;cursor:pointer}details p{color:#c7d0da;margin-top:8px}
-footer{padding:40px 0;color:#8fa1b1;font-size:14px;text-align:center}
-.phone{max-width:430px;margin:26px auto;background:linear-gradient(165deg,#2b1622,#0d1626);border:1px solid #ff6b5e55;border-radius:40px;padding:28px;box-shadow:0 24px 70px #0009;position:relative;z-index:1}
-.phone .big{font-size:72px;font-weight:900;color:#ff6b5e;line-height:1;text-align:center;animation:tick 1s steps(1) infinite}
-@keyframes tick{0%,88%{transform:scale(1)}92%{transform:scale(1.06)}100%{transform:scale(1)}}
-input,select{width:100%;padding:13px 15px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff0d;color:#f5f1e8;margin:6px 0 14px;font-size:16px}
-label{font-weight:700;font-size:14px;color:#cfd6de}
-.total{font-size:64px;font-weight:900;color:#ff6b5e;line-height:1;text-align:center}
-.warn{background:#ff6b5e1f;border:1px solid #ff6b5e66;border-radius:20px;padding:18px 22px;color:#ffd9d4}
-.ok{background:#3fe0b01a;border:1px solid #3fe0b055;border-radius:20px;padding:18px 22px;color:#c9f5e6}
-@media(prefers-reduced-motion:reduce){.snow,.lights i,.rings i,.logo svg,.kpi b,.phone .big{animation:none}.rings i{opacity:.15}}
-</style></head><body><div class="rings"><i></i><i></i><i></i></div><div class="snow"></div><div class="wrap"><div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><header><div class="logo"><svg width="46" height="46" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#f5f1e8" stroke-width="17"/><path d="M50 10a40 40 0 0 1 28 12L64 36a24 24 0 0 0-14-6z" fill="#ff6b5e"/><path d="M90 50a40 40 0 0 1-12 28L64 64a24 24 0 0 0 6-14z" fill="#ff6b5e"/><path d="M50 90a40 40 0 0 1-28-12l14-14a24 24 0 0 0 14 6z" fill="#ff6b5e"/><path d="M10 50a40 40 0 0 1 12-28l14 14a24 24 0 0 0-6 14z" fill="#ff6b5e"/><path d="M38 12l10-8 4 12-12 4z" fill="#e4574d"/><circle cx="48" cy="7" r="5" fill="#fff"/></svg><span>PROVPERIODS<b>RÄDDAREN</b></span></div><nav><a href="index.html">Start</a><a href="app/">Appen</a><a href="januari/">Januarikollen</a><a href="spotify-basic/">Spotify Basic-kollen</a></nav></header>
-<div class="hero"><div class="eyebrow">🛟 INGEN BANKKOPPLING · INGA INLOGGNINGAR · VARNING FÖRE DRAGNING</div>
-<p class="jul">God jul från Provperiodsräddaren ✦ Inga dyra provperioder i julklapp — vi påminner innan det kostar.</p>
-<h1>Gratisperioden tog slut i tisdags. <em>149 kr drogs i dag.</em></h1>
-<p class="lead">Du startade den för en serie, en app, ett test. Sedan glömde du den — det gör alla. Provperiodsräddaren varnar <strong>3 dagar före, 1 dag före och samma morgon</strong> som pengarna dras, så du hinner avbryta i tid. Eller behålla medvetet.</p>
-<div class="cta"><a class="btn" href="app/">Starta 14 dagar gratis utan kort</a><a class="btn mint" href="januari/">Gratis januarikollen →</a><a class="btn ghost" href="spotify-basic/">Spotify Basic-kollen</a></div>
-<p class="fine">14 dagar gratis utan kort · sedan 29 kr/mån inkl. moms · ingen bindningstid · saknas kort pausas den bara</p></div>
-<div class="kpis">
-<div class="kpi"><b>3·1·0</b><span>varningar: 3 dagar före, 1 dag före, samma morgon</span></div>
-<div class="kpi"><b>10 sek</b><span>lägg till: namn, belopp, datum — klart</span></div>
-<div class="kpi"><b>1 188 kr</b><span>vad en glömd 99-kronorsprenumeration kostar per år</span></div>
-<div class="kpi"><b>29 kr</b><span>per månad inkl. moms — första räddningen betalar fem månader</span></div></div>
-<section><h2 style="text-align:center">På väg att debiteras</h2>
-<div class="demo"><h3>⚠ StreamPlus debiteras i morgon — 149 kr</h3>
-<div class="row"><div><strong>StreamPlus</strong><small>Gratisperiod · debiteras i morgon</small></div><div style="text-align:right"><span class="d red">1</span><small>dag kvar · 149 kr</small></div></div>
-<div class="row"><div><strong>Musik+</strong><small>Prenumeration · om 3 dagar</small></div><div style="text-align:right"><span class="d amber">3</span><small>dagar kvar · 119 kr</small></div></div>
-<div class="row"><div><strong>Träningsappen</strong><small>Gratisperiod · om 9 dagar</small></div><div style="text-align:right"><span class="d mint">9</span><small>dagar kvar · 99 kr</small></div></div>
-<p class="saved">✓ Räddat hittills: 1 188 kr/år — en avbruten nyhetsapp du aldrig öppnade.</p></div>
-<p style="text-align:center;color:#c7d0da">Grön = lugnt. Gul = snart. Röd = avbryt i dag. Vilken är du?</p>
-<div class="vote"><button>😅 Jag glömmer alltid provperioden</button><button>🛟 Jag avbryter alltid i tid</button></div></section>
-<section><h2>Så funkar räddningen</h2><div class="grid">
-<div class="card"><h3>1 · Lägg till på 10 sekunder</h3><p>Namn, belopp, datum. Snabbval för vanliga tjänster fyller i resten. Startade du gratisperioden i dag? Tryck ”14 dagar” så räknar vi ut debiteringsdatumet.</p></div>
-<div class="card"><h3>2 · Tre varningar, i tid</h3><p>Kortet byter färg grön → gul → röd ju närmare debiteringen kommer. Lägg varningarna i kalendern med ett tryck om du vill ha dem även när appen är stängd.</p></div>
-<div class="card"><h3>3 · Avbryt — eller behåll medvetet</h3><p>Med avbryt-länk sparad är det ett tryck till rätt sida. Avbröt du? Appen loggar vad du räddat per år. Behåller du? Den vaktar vidare.</p></div></div>
-<p style="margin-top:18px;color:#c7d0da">Ja, det är en prenumeration som vaktar dina andra prenumerationer. Den kostar 29 kr och ska rädda dig från den där på 149 kr du glömt. Vi vet hur det låter. Det är hela poängen.</p></section>
-<section class="price"><h2>Ett pris. Inga fällor — det vore ironiskt.</h2><b>29 kr</b><p>per månad inkl. moms</p>
-<ul><li>14 dagar gratis — utan kort</li><li>Saknas kort efter provperioden pausas den, debiterar inte i smyg</li><li>Ingen bindningstid, avbryt när du vill</li><li>Obegränsat antal bevakade provperioder och prenumerationer</li><li>Varningar 3 dagar före, 1 dag före och samma morgon</li><li>Kalender-varningar (.ics) som fungerar med stängd app</li><li>Ingen bankkoppling, inga inloggningar till dina tjänster</li></ul>
-<a class="btn" href="app/">Starta 14 dagar gratis utan kort</a>
-<p class="fine" style="margin-top:12px">Betalning via Stripe. 29 kr/mån inkl. moms efter provperioden.</p></section>
-<section><h2>Frågor du borde ställa</h2>
-<details><summary>Varför ska jag betala för att slippa betala?</summary><p>En glömd prenumeration på 99 kr/mån kostar 1 188 kr om året. Räddar appen dig en gång har den betalat sig i åratal. Gör den inte det ska du avbryta den — med ett tryck. Paradoxen är hela affärsidén, uttalad högt.</p></details>
-<details><summary>Behöver ni bankkoppling?</summary><p>Nej. Aldrig. Du lägger själv in namn, belopp och datum på tio sekunder. Vi läser inte dina transaktioner, din mejl eller dina konton.</p></details>
-<details><summary>Avbryter appen prenumerationen åt mig?</summary><p>Nej, och vi låtsas inte det heller. Appen varnar i tid och kan spara länken till tjänstens avbryt-sida. Själva avbrytandet gör du själv — det tar en minut när du vet om det i förväg.</p></details>
-<details><summary>Var sparas mina uppgifter?</summary><p>Lokalt i din webbläsare på din enhet. Ingen server, ingen synk, inget konto med dina prenumerationer.</p></details>
-<details><summary>Vad händer efter mina 14 gratisdagar hos er?</summary><p>Har du inte lagt in kort pausas prenumerationen bara — ingen debitering, ingen skuld, inget tjat. Och ja: lägg gärna in Provperiodsräddaren i Provperiodsräddaren. Vi varnar för oss själva också.</p></details></section>
-<section style="text-align:center"><h2>Nästa gratisperiod du startar behöver inte bli nästa överraskning på kontoutdraget.</h2>
-<div class="cta"><a class="btn" href="app/">Starta 14 dagar gratis</a><a class="btn mint" href="januari/">Kolla din januari gratis</a></div>
-<p class="fine">14 dagar gratis utan kort. Sedan 29 kr/mån inkl. moms. Ingen bindningstid.</p></section>
-<footer>Provperiodsräddaren · FreeLine · 29 kr/mån inkl. moms · 14 dagar gratis utan kort · ingen bankkoppling</footer></div></body></html>
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Provperiodsräddaren — varning innan debiteringen</title>
+<meta name="description" content="Provperiodsräddaren varnar innan gratisperioder och prenumerationer debiteras. Utan bankkoppling. 29 kr/mån inkl. moms, 14 dagar gratis utan kort.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f19; --bg2:#0e1424; --surface:#121a2e; --surface2:#17223c; --surface3:#1d2a49;
+  --ink:#f4f1ea; --ink2:#c3cbdd; --ink3:#8b96b0;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --coral:#ff6b57; --coral2:#ff8a70; --violet:#8b7cf6; --violet2:#b3a6ff;
+  --gold:#e8c476; --green:#4ade9e;
+  --r-lg:24px; --r-md:16px; --r-sm:10px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Manrope",system-ui,sans-serif;font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--coral);color:#1a0b08}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:2px solid var(--coral2);outline-offset:3px;border-radius:6px}
+
+/* atmosfär */
+.glow{position:fixed;top:0;left:0;width:100vw;max-width:100%;height:100vh;pointer-events:none;z-index:0;overflow:clip;contain:strict}
+.glow::before,.glow::after{content:"";position:absolute;border-radius:50%;filter:blur(90px)}
+.glow::before{width:640px;height:640px;top:-260px;right:-160px;background:radial-gradient(circle,rgba(255,107,87,.20),transparent 65%)}
+.glow::after{width:720px;height:720px;top:34%;left:-320px;background:radial-gradient(circle,rgba(139,124,246,.18),transparent 65%)}
+.grain{position:fixed;top:0;left:0;width:100vw;height:100vh;overflow:clip;pointer-events:none;z-index:1;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.snow{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:1;overflow:hidden}
+.snow i{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-2vh,0);opacity:0}8%{opacity:.5}92%{opacity:.35}100%{transform:translate3d(3vw,104vh,0);opacity:0}}
+
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* topp */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.01em}
+.shield{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(140deg,var(--coral),var(--violet));box-shadow:0 8px 24px rgba(255,107,87,.35)}
+.shield svg{width:21px;height:21px}
+.top nav{display:flex;gap:6px;align-items:center}
+.top nav a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink2);font-size:15px;font-weight:600;transition:background .18s,color .18s}
+.top nav a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.preview-badge{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(232,196,118,.4);padding:6px 11px;border-radius:999px;white-space:nowrap}
+@media(max-width:640px){.top nav a{display:none}.top nav a.cta-mini{display:inline-flex}
+  .wrap{padding:0 18px}.brand{font-size:15px;gap:9px}.shield{width:34px;height:34px;border-radius:10px}
+  .preview-badge{font-size:10px;letter-spacing:.08em;padding:6px 9px}.top{flex-wrap:wrap;gap:10px}.top nav{margin-left:auto}.top nav a.cta-mini{padding:7px 10px}}
+
+/* hero */
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+@media(max-width:920px){.hero{grid-template-columns:1fr;gap:40px;padding-top:40px}}
+.lights{display:flex;gap:14px;margin-bottom:26px}
+.lights i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px 2px rgba(232,196,118,.55);animation:twinkle 2.6s ease-in-out infinite}
+.lights i:nth-child(2n){background:var(--coral2);box-shadow:0 0 12px 2px rgba(255,138,112,.5);animation-delay:.5s}
+.lights i:nth-child(3n){background:var(--violet2);box-shadow:0 0 12px 2px rgba(179,166,255,.5);animation-delay:1s}
+@keyframes twinkle{0%,100%{opacity:.45}50%{opacity:1}}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral2);margin:0 0 18px}
+h1{font-size:clamp(42px,6.4vw,76px);line-height:1.02;letter-spacing:-.032em;font-weight:800;margin:0 0 24px;text-wrap:balance}
+h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em;
+  background:linear-gradient(92deg,var(--coral2),var(--violet2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--ink2);max-width:34em;margin:0 0 32px}
+.lede strong{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 28px;
+  font-weight:800;font-size:16px;text-decoration:none;transition:transform .18s var(--ease),box-shadow .18s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(92deg,var(--coral),#ff7d5c 55%,var(--violet));color:#fff;
+  box-shadow:0 14px 36px rgba(255,107,87,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(255,107,87,.4)}
+.btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero-note{font-size:14px;color:var(--ink3);margin:16px 0 0}
+.hero-note b{color:var(--ink2)}
+
+/* varningskort (hero) */
+.alert-stack{position:relative}
+.alert-card{position:relative;background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:var(--r-lg);padding:28px;
+  box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden}
+.alert-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,var(--coral),var(--violet),var(--gold))}
+.alert-card .pulse{position:absolute;top:26px;right:26px;width:11px;height:11px;border-radius:50%;background:var(--coral)}
+.alert-card .pulse::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--coral);opacity:.6;animation:ping 1.8s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.55);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+.alert-kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral2);margin:0 0 10px}
+.alert-title{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;padding-right:28px}
+.alert-sub{color:var(--ink2);font-size:15px;margin:0 0 22px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.count div{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 6px;text-align:center}
+.count b{display:block;font-family:"IBM Plex Mono",monospace;font-size:clamp(24px,3.4vw,34px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.count span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.alert-row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.alert-row span{color:var(--ink3)}
+.alert-row b{font-variant-numeric:tabular-nums;text-align:right}
+.alert-row .risk{color:var(--coral2)}
+.alert-row .safe{color:var(--green)}
+.stack-shadow{position:absolute;inset:16px -6px -16px 10px;border-radius:var(--r-lg);z-index:-1;
+  background:linear-gradient(150deg,rgba(139,124,246,.22),rgba(255,107,87,.14));border:1px solid var(--line);transform:rotate(1.1deg)}
+
+/* sektioner */
+section{padding:84px 0 8px}
+.sec-head{max-width:44em;margin-bottom:40px}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:0 0 16px;text-wrap:balance}
+h2 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--violet2)}
+.sec-head p{color:var(--ink2);margin:0;font-size:18px}
+.mono-label{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--violet2);margin:0 0 14px}
+
+/* demo */
+.demo{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px;align-items:stretch}
+@media(max-width:920px){.demo{grid-template-columns:1fr}}
+.panel{background:linear-gradient(170deg,var(--surface),var(--bg2));border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:30px;position:relative;overflow:hidden}
+.panel::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,138,112,.09),transparent 65%)}
+.panel:hover::after{opacity:1}
+.panel h3{font-size:21px;letter-spacing:-.015em;margin:0 0 6px}
+.panel .hint{color:var(--ink3);font-size:14.5px;margin:0 0 22px}
+.presets{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+.chip{border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink2);
+  border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;transition:all .18s}
+.chip:hover{border-color:var(--coral);color:var(--ink)}
+.chip[aria-pressed="true"]{background:rgba(255,107,87,.16);border-color:var(--coral);color:#ffd9d1}
+.field{margin-bottom:18px}
+.field label{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.field input,.field select{width:100%;background:rgba(0,0,0,.32);border:1px solid var(--line2);
+  border-radius:var(--r-sm);padding:14px 16px;font-size:17px;font-weight:600;min-height:52px;color-scheme:dark}
+.field input:focus,.field select:focus{outline:2px solid var(--violet);outline-offset:1px;border-color:transparent}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.field-row{grid-template-columns:1fr}}
+.demo-note{font-size:13.5px;color:var(--ink3);margin:4px 0 0}
+
+/* tidslinje */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:9px;top:14px;bottom:14px;width:2px;
+  background:linear-gradient(var(--green),var(--gold),var(--coral));border-radius:2px;opacity:.65}
+.timeline li{position:relative;padding:0 0 26px 40px}
+.timeline li:last-child{padding-bottom:4px}
+.timeline .dot{position:absolute;left:2px;top:5px;width:16px;height:16px;border-radius:50%;
+  border:3px solid var(--bg);background:var(--green);box-shadow:0 0 0 2px rgba(74,222,158,.4)}
+.timeline li.warn .dot{background:var(--gold);box-shadow:0 0 0 2px rgba(232,196,118,.45)}
+.timeline li.charge .dot{background:var(--coral);box-shadow:0 0 0 2px rgba(255,107,87,.5)}
+.timeline .when{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.timeline .what{font-weight:800;font-size:18px;letter-spacing:-.01em;margin:2px 0}
+.timeline .desc{color:var(--ink2);font-size:15px;margin:0}
+.verdict{margin-top:22px;border-radius:var(--r-md);padding:18px 20px;font-size:15.5px;
+  background:rgba(74,222,158,.09);border:1px solid rgba(74,222,158,.35)}
+.verdict.late{background:rgba(255,107,87,.1);border-color:rgba(255,107,87,.45)}
+.verdict b{letter-spacing:-.01em}
+
+/* kalkylator */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+@media(max-width:920px){.calc{grid-template-columns:1fr}}
+.slider-row{margin-bottom:28px}
+.slider-row:last-of-type{margin-bottom:8px}
+.slider-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:10px}
+.slider-top label{font-weight:700;font-size:16px}
+.slider-top output{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;color:var(--coral2);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;
+  background:linear-gradient(90deg,var(--coral) var(--fill,50%),rgba(255,255,255,.14) var(--fill,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--coral);margin-top:-11px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--coral)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--coral)}
+.formula{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink3);line-height:1.7;
+  border-top:1px dashed var(--line2);padding-top:16px;margin-top:20px}
+.calc-result{display:flex;flex-direction:column;justify-content:center;text-align:left}
+.calc-result .big{font-size:clamp(52px,7vw,84px);font-weight:800;letter-spacing:-.04em;line-height:1;
+  font-variant-numeric:tabular-nums;background:linear-gradient(92deg,var(--coral2),var(--violet2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.calc-result .big-label{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink3);margin:0 0 12px}
+.calc-result p{color:var(--ink2);margin:16px 0 0;font-size:16px}
+.calc-result p b{color:var(--ink)}
+
+/* så funkar det */
+.steps{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px}
+@media(max-width:920px){.steps{grid-template-columns:1fr}}
+.step{background:linear-gradient(170deg,var(--surface),var(--bg2));border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:30px;position:relative;overflow:hidden}
+.step .num{font-family:"Instrument Serif",serif;font-style:italic;font-size:56px;line-height:1;color:var(--violet2);opacity:.9}
+.step:nth-child(2) .num{color:var(--gold)}
+.step:nth-child(3) .num{color:var(--coral2)}
+.step h3{font-size:21px;letter-spacing:-.015em;margin:16px 0 8px}
+.step p{color:var(--ink2);margin:0;font-size:15.5px}
+.no-bank{margin-top:22px;display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(74,222,158,.35);
+  background:rgba(74,222,158,.07);border-radius:var(--r-lg);padding:24px 28px}
+.no-bank svg{flex:none;margin-top:3px}
+.no-bank p{margin:0;color:var(--ink2)}
+.no-bank b{color:var(--ink)}
+
+/* räddningskort */
+.rescue{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:920px){.rescue{grid-template-columns:1fr;gap:32px}}
+.share-card{border-radius:var(--r-lg);padding:34px;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#1c1430,#2a1220 55%,#33160f);
+  border:1px solid rgba(255,138,112,.35);box-shadow:0 36px 80px rgba(0,0,0,.5)}
+.share-card::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  top:-170px;right:-110px;background:radial-gradient(circle,rgba(255,107,87,.4),transparent 65%);filter:blur(30px)}
+.share-card>*{position:relative}
+.share-card .sc-kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.share-card .sc-title{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:0 0 10px}
+.share-card .sc-title em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--coral2)}
+.share-card .sc-body{color:#e6d9d2;margin:0 0 24px;font-size:16px}
+.share-card .sc-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,.18);padding-top:18px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#d8c9c2}
+.copy-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.copy-status{font-size:14.5px;color:var(--green);font-weight:700;opacity:0;transition:opacity .25s}
+.copy-status.show{opacity:1}
+
+/* pris */
+.price{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+@media(max-width:920px){.price{grid-template-columns:1fr}}
+.price-main{border-radius:var(--r-lg);padding:38px;position:relative;overflow:hidden;
+  background:linear-gradient(155deg,var(--surface3),var(--surface));border:1px solid var(--line2)}
+.price-main::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,var(--coral),var(--violet),var(--gold))}
+.price-amount{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.price-amount .kr{font-size:clamp(72px,10vw,112px);font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.price-amount .per{font-size:20px;color:var(--ink2);font-weight:700}
+.price-sub{color:var(--ink2);margin:0 0 26px}
+.price-sub b{color:var(--green)}
+.includes{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.includes li{display:flex;gap:12px;align-items:flex-start;color:var(--ink2);font-size:16px}
+.includes svg{flex:none;margin-top:4px}
+.includes b{color:var(--ink)}
+.compare{display:flex;flex-direction:column;gap:22px}
+.compare .panel{flex:1;display:flex;flex-direction:column;justify-content:center}
+.compare .vs{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
+.compare .vs-amount{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.compare p{color:var(--ink2);margin:10px 0 0;font-size:15.5px}
+
+/* faq + footer */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{padding:22px 4px;font-weight:800;font-size:18px;letter-spacing:-.01em;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"IBM Plex Mono",monospace;font-size:24px;color:var(--coral2);transition:transform .25s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink2);margin:0 4px 24px;max-width:62ch}
+footer{margin-top:100px;border-top:1px solid var(--line);padding:36px 0 48px;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--ink3);font-size:14.5px}
+footer b{color:var(--ink2)}
+
+/* reveal */
+.reveal{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.armed{transform:translateY(22px)}
+.reveal.armed.in{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .reveal{opacity:1;transform:none}
+  .snow{display:none}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="shield" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+      </span>
+      Provperiodsräddaren
+    </div>
+    <nav aria-label="Sidnavigering">
+      <a href="#demo">Testa demon</a>
+      <a href="#kalkylator">Kalkylator</a>
+      <a href="#pris">Pris</a>
+      <a class="cta-mini" href="app/">Öppna appen</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="eyebrow">Varning innan debiteringen</p>
+      <h1>Gratisperioden tog slut. <em>Det gjorde inte debiteringen.</em></h1>
+      <p class="lede">Provperiodsräddaren håller koll på dina gratisperioder och prenumerationer — och <strong>varnar dig i tid</strong>, innan pengarna dras. Ingen bankkoppling. Inga kortuppgifter. Bara en varning när det faktiskt spelar roll.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#demo">Testa varningen själv
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://buy.stripe.com/9B64gy7fWb2X1QFfOUg7e0M">29 kr/mån · 14 dagar gratis</a>
+      </div>
+      <p class="hero-note"><b>14 dagar gratis utan kort.</b> Avsluta när du vill — det vore ju ironiskt annars.</p>
+    </div>
+
+    <div class="alert-stack" aria-label="Exempel på varningskort">
+      <div class="stack-shadow" aria-hidden="true"></div>
+      <div class="alert-card">
+        <span class="pulse" aria-hidden="true"></span>
+        <p class="alert-kicker">⚠ Varning · gratisperiod</p>
+        <p class="alert-title" id="heroService">Streamingtjänsten debiteras snart</p>
+        <p class="alert-sub">Du hinner fortfarande avsluta — eller behålla den med flit.</p>
+        <div class="count" role="timer" aria-label="Nedräkning till debitering">
+          <div><b id="cdD">–</b><span>dagar</span></div>
+          <div><b id="cdH">–</b><span>timmar</span></div>
+          <div><b id="cdM">–</b><span>min</span></div>
+          <div><b id="cdS">–</b><span>sek</span></div>
+        </div>
+        <div class="alert-row"><span>Debitering</span><b id="heroCharge">–</b></div>
+        <div class="alert-row"><span>Belopp som dras</span><b class="risk" id="heroAmount">–</b></div>
+        <div class="alert-row"><span>Om du glömmer den ett år</span><b class="risk" id="heroYear">–</b></div>
+        <div class="alert-row"><span>Din varning</span><b class="safe" id="heroWarn">–</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO -->
+  <section id="demo">
+    <div class="sec-head reveal">
+      <p class="mono-label">Interaktiv demo</p>
+      <h2>Lägg in en tjänst. <em>Se varningen.</em></h2>
+      <p>Det här är exakt så det känns: du skriver in tjänsten en gång, räddaren räknar ner och varnar innan debiteringen. Demon körs bara i din webbläsare — ingenting sparas eller skickas.</p>
+    </div>
+
+    <div class="demo">
+      <div class="panel reveal" data-spotlight>
+        <h3>Din gratisperiod</h3>
+        <p class="hint">Välj ett exempel eller skriv in din egen tjänst.</p>
+        <div class="presets" role="group" aria-label="Exempeltjänster">
+          <button type="button" class="chip" data-preset="Streamingtjänst" data-amount="149" aria-pressed="true">Streamingtjänst · 149 kr</button>
+          <button type="button" class="chip" data-preset="Träningsapp" data-amount="99" aria-pressed="false">Träningsapp · 99 kr</button>
+          <button type="button" class="chip" data-preset="Molnlagring" data-amount="129" aria-pressed="false">Molnlagring · 129 kr</button>
+          <button type="button" class="chip" data-preset="Musiktjänst" data-amount="119" aria-pressed="false">Musiktjänst · 119 kr</button>
+        </div>
+        <div class="field">
+          <label for="svcName">Tjänst</label>
+          <input id="svcName" type="text" value="Streamingtjänst" maxlength="40" autocomplete="off">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="svcAmount">Belopp kr/mån</label>
+            <input id="svcAmount" type="number" value="149" min="1" max="100000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="svcWarn">Varna mig</label>
+            <select id="svcWarn">
+              <option value="7">7 dagar före</option>
+              <option value="3" selected>3 dagar före</option>
+              <option value="1">1 dag före</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="svcDate">Gratisperioden slutar</label>
+          <input id="svcDate" type="date">
+        </div>
+        <p class="demo-note">I appen lägger du in hur många tjänster du vill. Här räcker en för att känna effekten.</p>
+      </div>
+
+      <div class="panel reveal" data-spotlight>
+        <h3>Din varningsplan</h3>
+        <p class="hint" id="planHint">Så här ser tidslinjen ut för din tjänst.</p>
+        <ol class="timeline">
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <div class="when" id="tlTodayWhen">I dag</div>
+            <div class="what">Inlagd och bevakad</div>
+            <p class="desc" id="tlTodayDesc">Räddaren har koll. Du kan glömma tjänsten — det är hela poängen.</p>
+          </li>
+          <li class="warn">
+            <span class="dot" aria-hidden="true"></span>
+            <div class="when" id="tlWarnWhen">–</div>
+            <div class="what">Varningen landar</div>
+            <p class="desc" id="tlWarnDesc">–</p>
+          </li>
+          <li class="charge">
+            <span class="dot" aria-hidden="true"></span>
+            <div class="when" id="tlChargeWhen">–</div>
+            <div class="what" id="tlChargeWhat">Debiteringen</div>
+            <p class="desc" id="tlChargeDesc">–</p>
+          </li>
+        </ol>
+        <div class="verdict" id="verdict" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KALKYLATOR -->
+  <section id="kalkylator">
+    <div class="sec-head reveal">
+      <p class="mono-label">Besparingskalkylator</p>
+      <h2>Vad kostar <em>glömskan</em> per år?</h2>
+      <p>Dra i reglagen med dina egna siffror. Inga påhittade snitt — bara din matte, utskriven så du kan kontrollera den.</p>
+    </div>
+
+    <div class="calc">
+      <div class="panel reveal" data-spotlight>
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="calcCount">Abonnemang &amp; gratisperioder per år</label>
+            <output id="calcCountOut" for="calcCount">6 st</output>
+          </div>
+          <input type="range" id="calcCount" min="1" max="24" step="1" value="6">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="calcAmount">Snittbelopp per månad</label>
+            <output id="calcAmountOut" for="calcAmount">129 kr</output>
+          </div>
+          <input type="range" id="calcAmount" min="29" max="499" step="10" value="129">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="calcForgotten">Andel du glömmer att avsluta</label>
+            <output id="calcForgottenOut" for="calcForgotten">1 av 3</output>
+          </div>
+          <input type="range" id="calcForgotten" min="0" max="100" step="5" value="35">
+        </div>
+        <p class="formula" id="calcFormula"></p>
+      </div>
+
+      <div class="panel calc-result reveal" data-spotlight>
+        <p class="big-label">Risk per år med dina siffror</p>
+        <div class="big" id="calcRisk">0 kr</div>
+        <p id="calcText"></p>
+        <p>Provperiodsräddaren kostar <b>29 kr/mån = 348 kr/år</b>. Räddar den dig från en enda glömd debitering på 129 kr i månaden har den betalat sig flera gånger om — men det är din matte ovan som avgör, inte ett löfte från oss.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SÅ FUNKAR DET -->
+  <section id="sa-funkar-det">
+    <div class="sec-head reveal">
+      <p class="mono-label">Så funkar det</p>
+      <h2>Tre steg. <em>Sedan kan du glömma.</em></h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="num" aria-hidden="true">1</div>
+        <h3>Lägg in tjänsten</h3>
+        <p>Namn, belopp och slutdatum. Det tar under en minut — samma minut som du startar gratisperioden, när du ändå har datumet framför dig.</p>
+      </article>
+      <article class="step reveal">
+        <div class="num" aria-hidden="true">2</div>
+        <h3>Få varningen i tid</h3>
+        <p>7, 3 eller 1 dag innan debiteringen landar varningen: tjänsten, beloppet och exakt hur många dagar du har på dig. Ingen panik, ingen överraskning på kontoutdraget.</p>
+      </article>
+      <article class="step reveal">
+        <div class="num" aria-hidden="true">3</div>
+        <h3>Avsluta — eller behåll med flit</h3>
+        <p>Beslutet är ditt, men nu är det ett beslut. Inte en debitering som bara hände för att kalendern var full.</p>
+      </article>
+    </div>
+    <div class="no-bank reveal">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+      <p><b>Utan bankkoppling.</b> Provperiodsräddaren läser aldrig ditt konto, ser aldrig dina kortuppgifter och kan aldrig dra pengar. Den vet bara det du själv skriver in — tjänst, belopp och datum.</p>
+    </div>
+  </section>
+
+  <!-- RÄDDNINGSKORT -->
+  <section id="raddningskort">
+    <div class="rescue">
+      <div class="reveal">
+        <p class="mono-label">Dela räddningen</p>
+        <h2>Ditt <em>räddningskort</em></h2>
+        <p style="color:var(--ink2);font-size:18px;margin:0 0 8px">Kortet uppdateras live från din demo ovan. Kopiera det och skicka till någon som också har en gratisperiod på väg att bli en debitering — det är den sortens julklapp som faktiskt sparar pengar.</p>
+        <div class="copy-row">
+          <button type="button" class="btn btn-primary" id="copyBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Kopiera räddningskortet
+          </button>
+          <span class="copy-status" id="copyStatus" role="status">Kopierat — klistra in var du vill ✓</span>
+        </div>
+      </div>
+      <div class="share-card reveal" aria-label="Delbart räddningskort">
+        <p class="sc-kicker">✦ Räddningskort · Provperiodsräddaren</p>
+        <p class="sc-title" id="scTitle">Jag hann innan debiteringen.</p>
+        <p class="sc-body" id="scBody">–</p>
+        <div class="sc-foot">
+          <span id="scFootLeft">–</span>
+          <span>29 kr/mån · 14 dagar gratis utan kort</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIS -->
+  <section id="pris">
+    <div class="sec-head reveal">
+      <p class="mono-label">Pris</p>
+      <h2>En varning. <em>29 kronor.</em></h2>
+      <p>Ingen gratisperiod som smyger över i en debitering här heller — du testar utan kort, så det finns ingenting att dra.</p>
+    </div>
+    <div class="price">
+      <div class="price-main reveal">
+        <p class="mono-label" style="color:var(--coral2)">Provperiodsräddaren</p>
+        <div class="price-amount"><span class="kr">29 kr</span><span class="per">/ månad inkl. moms</span></div>
+        <p class="price-sub"><b>14 dagar gratis utan kort.</b> Sedan 29 kr/mån. Avsluta när du vill.</p>
+        <ul class="includes">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Obegränsade tjänster</b> — gratisperioder och prenumerationer på samma ställe</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Varning 7, 3 eller 1 dag före</b> — du väljer framförhållningen per tjänst</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Utan bankkoppling</b> — inga kortuppgifter, ingen kontoläsning</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Årskostnaden synlig</b> — varje tjänst visar vad den kostar om du glömmer den</span></li>
+        </ul>
+        <div style="margin-top:30px">
+          <a class="btn btn-primary" href="#demo">Testa demon först</a>
+        </div>
+      </div>
+      <div class="compare">
+        <div class="panel reveal" data-spotlight>
+          <p class="vs">En glömd tjänst · 129 kr/mån</p>
+          <div class="vs-amount" style="color:var(--coral2)">1 548 kr/år</div>
+          <p>Det är vad en enda bortglömd prenumeration kostar på ett år. Räddaren kostar 348 kr på samma år.</p>
+        </div>
+        <div class="panel reveal" data-spotlight>
+          <p class="vs">Provperiodsräddaren · 29 kr/mån</p>
+          <div class="vs-amount" style="color:var(--green)">348 kr/år</div>
+          <p>Mindre än tre månaders glömska på en enda tjänst. Och de första 14 dagarna är gratis — utan kort, så ingen debitering kan smyga sig på.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head reveal">
+      <p class="mono-label">Vanliga frågor</p>
+      <h2>Rakt på sak</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Behöver ni koppling till min bank?</summary>
+        <p>Nej. Provperiodsräddaren fungerar helt utan bankkoppling. Du skriver själv in tjänst, belopp och slutdatum, och varningen bygger bara på det. Vi ser aldrig ditt konto eller dina kortuppgifter.</p>
+      </details>
+      <details>
+        <summary>Vad händer efter de 14 gratisdagarna?</summary>
+        <p>Du testar utan kort, så det finns ingenting att debitera när provperioden tar slut. Vill du fortsätta kostar det 29 kr/mån inkl. moms. Vill du inte, händer ingenting — precis som det borde vara överallt.</p>
+      </details>
+      <details>
+        <summary>Avslutar ni prenumerationen åt mig?</summary>
+        <p>Nej — vi varnar dig i tid, beslutet och avslutet gör du själv hos tjänsten. Det är medvetet: utan bankkoppling kan vi inte röra dina konton, och varningen ger dig dagar på dig i stället för minuter.</p>
+      </details>
+      <details>
+        <summary>Garanterar ni att jag sparar pengar?</summary>
+        <p>Nej, och var skeptisk mot någon som gör det. Kalkylatorn ovan visar din risk med dina egna siffror. Räddar varningen dig från en enda glömd debitering har den betalat sig — men det är din matte, inte vårt löfte.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <span><b>Provperiodsräddaren</b> · en FreeLine-produkt</span>
+    <span>29 kr/mån inkl. moms · 14 dagar gratis utan kort · utan bankkoppling</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var kr = function(n){ return Math.round(n).toLocaleString("sv-SE") + " kr"; };
+  var fmtDate = function(d){
+    return d.toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long"});
+  };
+  var fmtShort = function(d){
+    return d.toLocaleDateString("sv-SE",{day:"numeric",month:"short"});
+  };
+
+  /* snö (subtil jul) */
+  if(!reduced){
+    var snow = document.getElementById("snow");
+    for(var i=0;i<36;i++){
+      var f=document.createElement("i");
+      var s=2+Math.random()*3.5;
+      f.style.width=f.style.height=s+"px";
+      f.style.left=(Math.random()*100)+"%";
+      f.style.animationDuration=(11+Math.random()*14)+"s";
+      f.style.animationDelay=(-Math.random()*20)+"s";
+      snow.appendChild(f);
+    }
+  }
+
+  /* reveal */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+  },{threshold:.12}) : null;
+  document.querySelectorAll(".reveal").forEach(function(el){
+    if(io && !reduced && el.getBoundingClientRect().top > window.innerHeight){
+      el.classList.add("armed"); io.observe(el);
+    } else el.classList.add("in");
+  });
+  setTimeout(function(){
+    document.querySelectorAll(".reveal.armed:not(.in)").forEach(function(el){
+      if(el.getBoundingClientRect().top < window.innerHeight*1.2) el.classList.add("in");
+    });
+  },1500);
+
+  /* spotlight */
+  if(!reduced){
+    document.querySelectorAll("[data-spotlight]").forEach(function(p){
+      p.addEventListener("pointermove",function(ev){
+        var r=p.getBoundingClientRect();
+        p.style.setProperty("--mx",((ev.clientX-r.left)/r.width*100)+"%");
+        p.style.setProperty("--my",((ev.clientY-r.top)/r.height*100)+"%");
+      });
+    });
+  }
+
+  /* ---- demo ---- */
+  var nameEl=document.getElementById("svcName"),
+      amtEl=document.getElementById("svcAmount"),
+      warnEl=document.getElementById("svcWarn"),
+      dateEl=document.getElementById("svcDate");
+
+  var def=new Date(); def.setDate(def.getDate()+6);
+  dateEl.value=def.toISOString().slice(0,10);
+
+  var state={name:"Streamingtjänst",amount:149,warnDays:3,end:null};
+
+  function readState(){
+    state.name=(nameEl.value||"").trim()||"Din tjänst";
+    var a=parseFloat(amtEl.value);
+    state.amount=(isFinite(a)&&a>0)?a:0;
+    state.warnDays=parseInt(warnEl.value,10)||3;
+    var d=dateEl.value?new Date(dateEl.value+"T09:00:00"):null;
+    state.end=(d&&isFinite(d))?d:null;
+  }
+
+  function render(){
+    readState();
+    var now=new Date();
+    var end=state.end;
+    var warnDate=end?new Date(end.getTime()-state.warnDays*864e5):null;
+    var year=state.amount*12;
+
+    document.getElementById("heroService").textContent=state.name+" debiteras snart";
+    document.getElementById("heroCharge").textContent=end?fmtDate(end):"Välj ett datum";
+    document.getElementById("heroAmount").textContent=state.amount?kr(state.amount)+" / mån":"–";
+    document.getElementById("heroYear").textContent=state.amount?kr(year):"–";
+    document.getElementById("heroWarn").textContent=warnDate?(fmtShort(warnDate)+" · "+state.warnDays+" dgr före"):"–";
+
+    document.getElementById("tlTodayWhen").textContent="I dag · "+fmtShort(now);
+    document.getElementById("tlTodayDesc").textContent=
+      state.name+" är inlagd och bevakad. Du kan glömma den — det är hela poängen.";
+    document.getElementById("tlWarnWhen").textContent=warnDate?fmtDate(warnDate):"–";
+    document.getElementById("tlWarnDesc").textContent=warnDate?
+      ("”"+state.name+" debiteras om "+state.warnDays+(state.warnDays===1?" dag":" dagar")+" — "+
+       kr(state.amount)+"/mån. Avsluta eller behåll med flit.”"):"Välj ett slutdatum för att se varningen.";
+    document.getElementById("tlChargeWhen").textContent=end?fmtDate(end):"–";
+    document.getElementById("tlChargeWhat").textContent=state.amount?("Debitering: "+kr(state.amount)):"Debiteringen";
+    document.getElementById("tlChargeDesc").textContent=end?
+      ("Utan varning: "+kr(state.amount)+" dras, och "+kr(year)+" på ett år om den glöms bort. Med varning: ditt beslut, i tid."):"";
+
+    var verdict=document.getElementById("verdict");
+    if(!end){
+      verdict.className="verdict late";
+      verdict.innerHTML="<b>Välj ett slutdatum</b> så räknar räddaren ut din varningsplan.";
+    } else if(end<=now){
+      verdict.className="verdict late";
+      verdict.innerHTML="<b>Det datumet har redan passerat.</b> Precis den känslan varningen finns för att du ska slippa. Välj ett kommande datum och se skillnaden.";
+    } else if(warnDate<=now){
+      verdict.className="verdict late";
+      verdict.innerHTML="<b>Varningen skulle redan ha landat.</b> Med "+state.warnDays+" dagars framförhållning hade du vetat om debiteringen på "+kr(state.amount)+" redan "+fmtShort(warnDate)+".";
+    } else {
+      var days=Math.ceil((end-now)/864e5);
+      verdict.className="verdict";
+      verdict.innerHTML="<b>Du är täckt.</b> Varningen landar "+fmtDate(warnDate)+", "+state.warnDays+
+        (state.warnDays===1?" dag":" dagar")+" innan "+kr(state.amount)+" dras. "+
+        days+(days===1?" dag":" dagar")+" kvar till debitering — och noll överraskningar.";
+    }
+
+    /* räddningskort */
+    var scTitle=document.getElementById("scTitle"),
+        scBody=document.getElementById("scBody"),
+        scFoot=document.getElementById("scFootLeft");
+    if(end&&end>now){
+      var dleft=Math.ceil((end-now)/864e5);
+      scTitle.innerHTML="Jag hann <em>innan</em> debiteringen.";
+      scBody.textContent=state.name+" skulle ha dragit "+kr(state.amount)+"/mån om "+dleft+
+        (dleft===1?" dag":" dagar")+" ("+fmtShort(end)+"). Varningen kom "+state.warnDays+
+        (state.warnDays===1?" dag":" dagar")+" före — beslutet blev mitt, inte kalenderns.";
+      scFoot.textContent="✦ "+kr(year)+"/år i risk, under kontroll";
+    } else {
+      scTitle.innerHTML="Gratisperioden tog slut. <em>Debiteringen gjorde det inte.</em>";
+      scBody.textContent="Lägg in tjänsten, få varningen innan pengarna dras. Utan bankkoppling.";
+      scFoot.textContent="✦ Varning innan debiteringen";
+    }
+    tick();
+  }
+
+  function pad(n){return (n<10?"0":"")+n;}
+  function tick(){
+    var end=state.end, now=new Date();
+    var diff=end?end-now:0;
+    if(diff<0)diff=0;
+    var s=Math.floor(diff/1000);
+    document.getElementById("cdD").textContent=Math.floor(s/86400);
+    document.getElementById("cdH").textContent=pad(Math.floor(s%86400/3600));
+    document.getElementById("cdM").textContent=pad(Math.floor(s%3600/60));
+    document.getElementById("cdS").textContent=pad(s%60);
+  }
+  setInterval(tick,1000);
+
+  [nameEl,amtEl,warnEl,dateEl].forEach(function(el){
+    el.addEventListener("input",function(){
+      document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false");});
+      render();
+    });
+  });
+  document.querySelectorAll(".chip").forEach(function(chip){
+    chip.addEventListener("click",function(){
+      document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false");});
+      chip.setAttribute("aria-pressed","true");
+      nameEl.value=chip.getAttribute("data-preset");
+      amtEl.value=chip.getAttribute("data-amount");
+      render();
+    });
+  });
+
+  /* kopiera räddningskort */
+  var copyBtn=document.getElementById("copyBtn"), copyStatus=document.getElementById("copyStatus");
+  copyBtn.addEventListener("click",function(){
+    readState();
+    var end=state.end, now=new Date(), text;
+    if(end&&end>now){
+      var dleft=Math.ceil((end-now)/864e5);
+      text="✦ Räddningskort — Provperiodsräddaren\n"+
+        "Jag hann innan debiteringen.\n"+
+        state.name+" skulle ha dragit "+kr(state.amount)+"/mån om "+dleft+(dleft===1?" dag":" dagar")+
+        " ("+fmtShort(end)+"). Varningen kom "+state.warnDays+(state.warnDays===1?" dag":" dagar")+
+        " före — beslutet blev mitt, inte kalenderns.\n"+
+        kr(state.amount*12)+"/år i risk, under kontroll.\n"+
+        "Provperiodsräddaren: 29 kr/mån inkl. moms, 14 dagar gratis utan kort. Utan bankkoppling.";
+    } else {
+      text="✦ Räddningskort — Provperiodsräddaren\n"+
+        "Gratisperioden tog slut. Debiteringen gjorde det inte.\n"+
+        "Lägg in tjänsten, få varningen innan pengarna dras. Utan bankkoppling.\n"+
+        "29 kr/mån inkl. moms, 14 dagar gratis utan kort.";
+    }
+    function done(){
+      copyStatus.classList.add("show");
+      setTimeout(function(){copyStatus.classList.remove("show");},3200);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand("copy");}catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  });
+
+  /* ---- kalkylator ---- */
+  var cCount=document.getElementById("calcCount"),
+      cAmt=document.getElementById("calcAmount"),
+      cForg=document.getElementById("calcForgotten");
+
+  function fill(el){
+    var pct=(el.value-el.min)/(el.max-el.min)*100;
+    el.style.setProperty("--fill",pct+"%");
+  }
+  function calc(){
+    [cCount,cAmt,cForg].forEach(fill);
+    var n=+cCount.value, amt=+cAmt.value, pct=+cForg.value;
+    document.getElementById("calcCountOut").textContent=n+" st";
+    document.getElementById("calcAmountOut").textContent=kr(amt);
+    var forgLabel;
+    if(pct===0) forgLabel="inga";
+    else if(pct<=20) forgLabel="1 av 5";
+    else if(pct<=40) forgLabel="1 av 3";
+    else if(pct<=60) forgLabel="hälften";
+    else if(pct<100) forgLabel=pct+" %";
+    else forgLabel="alla";
+    document.getElementById("calcForgottenOut").textContent=forgLabel;
+
+    var forgotten=n*pct/100;
+    var risk=forgotten*amt*12;
+    document.getElementById("calcRisk").textContent=kr(risk);
+    document.getElementById("calcFormula").textContent=
+      "Formel: "+n+" tjänster × "+pct+" % glömda × "+kr(amt)+"/mån × 12 mån = "+kr(risk)+"/år";
+    var txt=document.getElementById("calcText");
+    if(risk===0){
+      txt.innerHTML="Du glömmer ingenting — då behöver du ingen räddare. <b>Ärligt.</b> Dra upp andelen till vad som händer under en stressig månad och se siffran igen.";
+    } else {
+      var months=risk/29;
+      txt.innerHTML="Det motsvarar <b>"+Math.round(months)+" månaders</b> Provperiodsräddare — eller "+
+        (forgotten<1?"en del av en glömd tjänst":("<b>"+(Math.round(forgotten*10)/10).toLocaleString("sv-SE")+" glömda tjänster</b>"))+
+        " som fortsätter dra "+kr(amt)+" varje månad, månad efter månad.";
+    }
+  }
+  [cCount,cAmt,cForg].forEach(function(el){el.addEventListener("input",calc);});
+
+  render();
+  calc();
+})();
+</script>
+<p style="text-align:center;padding:24px;opacity:.75;font-size:14px">Frågor? <a href="mailto:hej@freeline.se" style="color:inherit">hej@freeline.se</a> · <a href="app/" style="color:inherit">Öppna appen</a></p>
+</body>
+</html>
