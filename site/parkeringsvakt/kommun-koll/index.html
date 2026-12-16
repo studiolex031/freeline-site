@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Höjer din kommun p-boten 1 januari 2027? Sök bland 17 verifierade kommuner — beslutade och föreslagna höjningar med källa. ParkeringsVakt: 29 kr/mån inkl. moms, 14 dagar gratis utan kort.">
+<link rel="icon" href="../app/icon.svg" type="image/svg+xml">
+<title>ParkeringsVakt — Höjer din kommun p-boten vid nyår?</title>
+<style>body{margin:0;font-family:system-ui;background:#0d1218;color:#eef2ff}main{max-width:560px;margin:auto;padding:20px}
+h1{font-size:32px;line-height:1.1} .accent{color:#ffd400} input{width:100%;padding:16px;font-size:18px;border-radius:14px;border:2px solid #ffd400;background:#141c25;color:#fff;box-sizing:border-box}
+.card{background:#18222e;border:1px solid #2a3746;border-radius:16px;padding:16px;margin:12px 0}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px}
+.beslutad{background:#16a34a;color:#fff} .foreslagen{background:#f59e0b;color:#111}
+.big{font-size:28px;font-weight:900} a{color:#7dd3fc} .cta{display:block;text-align:center;background:#ffd400;color:#111;font-weight:900;padding:16px;border-radius:14px;text-decoration:none;margin:18px 0}
+small{color:#aab6d3}</style>
+<style id="jul-2026">
+#jul-sno{position:fixed;inset:0;z-index:60;pointer-events:none}
+.jul-slinga{position:fixed;top:0;left:0;right:0;height:26px;z-index:61;pointer-events:none;display:flex;justify-content:space-around}
+.jul-slinga i{width:9px;height:9px;border-radius:50%;margin-top:6px;animation:julpuls 1.6s ease-in-out infinite alternate}
+.jul-slinga i:nth-child(4n+1){background:#ffd98a;box-shadow:0 0 14px 4px rgba(255,205,110,.75)}
+.jul-slinga i:nth-child(4n+2){background:#ff7a7a;box-shadow:0 0 14px 4px rgba(255,90,90,.65);animation-delay:.4s}
+.jul-slinga i:nth-child(4n+3){background:#8fe6a8;box-shadow:0 0 14px 4px rgba(110,230,150,.6);animation-delay:.8s}
+.jul-slinga i:nth-child(4n){background:#fff3d6;box-shadow:0 0 16px 5px rgba(255,240,200,.8);animation-delay:1.2s}
+@keyframes julpuls{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
+.jul-badge{position:relative;z-index:62;display:block;width:fit-content;text-align:center;margin:34px auto 4px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,217,138,.6);background:rgba(60,30,10,.55);color:#ffe9bb;font:600 15px system-ui}
+.jul-halsning{position:relative;z-index:62;text-align:center;color:#ffe9bb;font:15px system-ui;margin:10px auto 0;max-width:640px;width:fit-content;padding:7px 16px;border-radius:999px;background:rgba(60,30,10,.62)}
+@media(prefers-reduced-motion:reduce){.jul-slinga i{animation:none}}
+</style></head><body><main>
+<p>🚗 <a href="../" style="color:#ffd400;text-decoration:none;font-weight:800">ParkeringsVakt</a> · Kommun-kollen 🎄</p>
+<h1>Höjer din kommun <span class="accent">p-boten vid nyår?</span></h1>
+<p>Från 1 januari 2027 höjer flera kommuner felparkeringsavgiften — i Skellefteå föreslås 700 → 1 300 kr. Sök din kommun:</p>
+<input id="q" type="search" placeholder="Sök kommun, t.ex. Göteborg" aria-label="Sök kommun">
+<div id="res"></div>
+<p><small>Endast kommuner med verifierad källa visas. BESLUTAD = klubbat beslut. FÖRESLAGEN = förslag, slutbeslut återstår. Belopp är exempel på enskilda avgifter. Din kommun saknas? Då har vi ingen verifierad höjning — det betyder inte att avgiften är oförändrad. Kolla alltid skylten.</small></p>
+<div class="card"><div class="big">⏰ Nedräkning 42:17</div><p>Varning 15 och 5 minuter före tiden går ut — så boten aldrig hinner bli din.</p>
+<p>📸 Bevisfoto på skylt + p-skiva sparat med tidsstämpel om det blir tvist.</p></div>
+<a class="cta" href="https://freeline.se/parkeringsvakt/?utm_source=kommun-koll&utm_medium=cta&utm_campaign=pbot-nyar-2027">Starta 14 dagar gratis utan kort</a>
+<p style="text-align:center"><b>29 kr/mån inkl. moms</b> · ingen bindningstid · ingen bankkoppling</p>
+<script>
+const rows=[["Alvesta", "BESLUTAD", "400 kr", "600 kr", "+50 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Tierp", "BESLUTAD", "500 kr", "850 kr", "+70 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Tranås", "BESLUTAD", "–", "–", "+25 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Uppsala", "BESLUTAD", "400 kr/30 dagar", "700 kr/30 dagar", "Boendeparkering +75 %; timtaxor höjs", "https://www.uppsala.se/kommun-och-politik/nyheter-och-pressmeddelanden/2026/nya-parkeringsavgifter-infors-i-uppsala-under-2027/", "KF-beslut 16 jun 2025", "Parkeringsavgift"], ["Skellefteå", "FÖRESLAGEN", "700 kr", "1 300 kr", "+86 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Lindesberg", "FÖRESLAGEN", "800 kr", "1 200 kr", "+50 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Hällefors", "FÖRESLAGEN", "800 kr", "1 200 kr", "+50 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Nora", "FÖRESLAGEN", "800 kr", "1 200 kr", "+50 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Ljusnarsberg", "FÖRESLAGEN", "800 kr", "1 200 kr", "+50 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Nynäshamn", "FÖRESLAGEN", "1 000 kr", "1 300 kr", "+30 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Borås", "FÖRESLAGEN", "700 kr", "875 kr", "+25 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Vilhelmina", "FÖRESLAGEN", "800 kr", "1 000 kr", "+25 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Kil", "FÖRESLAGEN", "400 kr", "500 kr", "+25 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Norrtälje", "FÖRESLAGEN", "400 kr", "500 kr", "+25 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Västerås", "FÖRESLAGEN", "500 kr", "600 kr", "+20 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Göteborg", "FÖRESLAGEN", "–", "750 / 1 100 / 1 300 kr", "Nya nivåer från 2027", "https://stage.sr.se/artikel/stockholmspriser-for-felparkering-nu-hojs-boten-i-goteborg", "23 nov 2026", "Felparkeringsavgift"], ["Eksjö", "FÖRESLAGEN", "–", "700 / 900 / 1 100 / 1 300 kr", "Nya nivåer från 1 jan 2027", "https://eksjo.se/download/18.4fff94381a036a8002533be7/1790574935723/Samh%C3%A4llsbyggnadsutskottets%20protokoll%202026-09-23.pdf", "23 sep 2026", "Felparkeringsavgift"]];
+const res=document.getElementById('res'),q=document.getElementById('q');
+function render(list){res.innerHTML=list.length?list.map(r=>`<div class="card"><span class="badge ${r[1]=='BESLUTAD'?'beslutad':'foreslagen'}">${r[1]}</span>
+<h2>${r[0]}</h2><p class="big">${r[2]} → ${r[3]}</p><p>${r[6]} · ${r[4]} · från 1 jan 2027</p>
+<p><small>Källa (${r[7]}): <a href="${r[5]}" target="_blank" rel="noopener">öppna källan</a></small></p></div>`).join('')
+:'<div class="card">Ingen verifierad höjning hittad för den kommunen. Kolla alltid skylten där du parkerar.</div>';}
+render(rows);
+q.addEventListener('input',()=>{const s=q.value.toLowerCase();render(rows.filter(r=>r[0].toLowerCase().includes(s)));});
+</script></main>
+<p style="text-align:center;padding:0 20px 40px"><a href="../" style="color:#a9b8c7">← Tillbaka till ParkeringsVakt</a></p>
+<canvas id="jul-sno" aria-hidden="true"></canvas><div class="jul-slinga" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>(function(){var c=document.getElementById('jul-sno'),x=c.getContext('2d'),W,H,fl=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*1200,r:.8+Math.random()*2.2,s:.3+Math.random()*.9,p:Math.random()*6.28});
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(t){x.clearRect(0,0,W,H);fl.forEach(function(f){f.y+=f.s;f.x+=Math.sin(t/900+f.p)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
+x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fillStyle='rgba(255,246,224,'+(.45+.4*Math.sin(t/500+f.p))+')';x.shadowColor='rgba(255,220,150,.9)';x.shadowBlur=6;x.fill()});
+if(!red&&!document.hidden)requestAnimationFrame(draw)}requestAnimationFrame(draw);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(draw)})})();</script>
+</body></html>
