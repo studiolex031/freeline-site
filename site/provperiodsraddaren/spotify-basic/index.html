@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spotify Basic-kollen — Provperiodsräddaren</title>
+<style>
+:root{--ink:#071426;--ink2:#0c2138;--paper:#fff7ea;--muted:#c9d9ea;--red:#ff4a2d;--orange:#ff7a1a;--yellow:#ffc21c;--mint:#2ee6a8;--line:rgba(255,247,234,.18)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--paper);background:radial-gradient(900px 500px at 85% -10%,rgba(46,230,168,.16),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(255,122,26,.18),transparent 55%),var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+.badge{display:inline-block;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,194,28,.55);background:rgba(255,194,28,.12);color:var(--yellow);font-weight:700;font-size:.85rem}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:18px 0 12px}
+h1 .grad{background:linear-gradient(120deg,var(--orange),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.12rem;line-height:1.55}
+.card{background:rgba(255,247,234,.05);border:1px solid var(--line);border-radius:26px;padding:24px;margin-top:22px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.plan{border-radius:20px;padding:20px;background:var(--ink2);border:1px solid var(--line)}
+.plan.basic{border:2px solid rgba(46,230,168,.6);background:linear-gradient(160deg,rgba(46,230,168,.16),rgba(46,230,168,.04))}
+.plan h3{margin:0 0 6px;font-size:1rem;color:var(--muted)}
+.price{font-size:2.4rem;font-weight:900}.price small{font-size:1rem;color:var(--muted);font-weight:600}
+.plan ul{margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.6}
+.save{margin-top:16px;background:linear-gradient(90deg,rgba(46,230,168,.25),rgba(46,230,168,.08));border:1px solid rgba(46,230,168,.5);border-radius:16px;padding:16px;font-size:1.15rem}
+.warn{border-left:5px solid var(--yellow);background:rgba(255,194,28,.09);border-radius:12px;padding:14px 16px;margin-top:16px;line-height:1.55}
+.q{margin-top:20px}.q p{font-weight:800;font-size:1.05rem}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:800;border-radius:999px;padding:12px 20px;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--paper)}
+button.sel{background:linear-gradient(90deg,var(--red),var(--orange));border-color:transparent;color:#fff}
+#result{display:none;margin-top:22px;border-radius:20px;padding:22px;line-height:1.6;font-size:1.08rem}
+#result.good{display:block;background:rgba(46,230,168,.13);border:1px solid rgba(46,230,168,.55)}
+#result.no{display:block;background:rgba(255,74,45,.12);border:1px solid rgba(255,74,45,.55)}
+ol{line-height:1.7;color:var(--muted)}ol b{color:var(--paper)}
+.small{color:#9db4cc;font-size:.9rem;line-height:1.55;margin-top:18px}
+a{color:var(--mint)}
+@media(max-width:560px){.vs{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<span class="badge">FÖRHANDSVISNING · Provperiodsräddaren · ingen inloggning behövs</span>
+<h1>Betalar du <span class="grad">149 kr</span> för ljudböcker du aldrig öppnar?</h1>
+<p class="lead">Spotify höjde Premium Individual i Sverige till <b>149 kr/mån</b>. Men befintliga prenumeranter kan i många fall nedgradera till <b>Basic Individual för 129 kr/mån</b> — samma reklamfria musik, utan den inkluderade ljudbokstiden. Det är <b>240 kr sparat om året</b>.</p>
+
+<div class="card">
+<div class="vs">
+<div class="plan"><h3>Premium Individual</h3><div class="price">149 <small>kr/mån</small></div>
+<ul><li>Reklamfri musik, offline, valfri ordning</li><li>Inkluderad ljudbokstid varje månad</li></ul></div>
+<div class="plan basic"><h3>Basic Individual — nedgradering</h3><div class="price">129 <small>kr/mån</small></div>
+<ul><li>Samma reklamfria musik, offline, valfri ordning</li><li><b>Ingen</b> inkluderad ljudbokstid (ljudböcker kan köpas styckvis)</li></ul></div>
+</div>
+<div class="save">💰 Skillnad: <b>20 kr/mån = 240 kr/år</b> — om du bara lyssnar på musik betalar du för en funktion du inte använder.</div>
+<div class="warn"><b>Viktigt, rakt ut:</b> Basic är <b>bara en nedgradering för befintliga Premium-prenumeranter</b> — nya kunder kan inte teckna det direkt. Ser du inte Basic som alternativ på din kontosida är du just nu inte berättigad. Och säger du upp Basic kan du inte teckna det igen senare.</div>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Kolla på 10 sekunder — passar Basic dig?</h2>
+<div class="q"><p>1. Har du Spotify Premium Individual i dag?</p>
+<div class="opts"><button data-q="1" data-v="ja">Ja</button><button data-q="1" data-v="nej">Nej / annat abonnemang</button></div></div>
+<div class="q"><p>2. Använder du den inkluderade ljudbokstiden?</p>
+<div class="opts"><button data-q="2" data-v="nej">Nej, bara musik</button><button data-q="2" data-v="ja">Ja, jag lyssnar på ljudböcker</button></div></div>
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Så nedgraderar du (om du är berättigad)</h2>
+<ol>
+<li>Logga in på <b>spotify.com/account</b> (hos Spotify — aldrig här).</li>
+<li>Gå till <b>Hantera ditt abonnemang → Ändra abonnemang</b>.</li>
+<li>Välj <b>Basic</b> om det visas. Nya priset gäller från nästa faktureringsdatum.</li>
+<li>Lägg in 129 kr i Provperiodsräddaren så vaktar vi nästa höjning också.</li>
+</ol>
+<p class="small">Vi ber aldrig om dina Spotify-uppgifter. Priser kontrollerade 2026-12-16 mot Spotifys supportsida om Basic och svensk prisrapportering (Premium Individual 149 kr/mån efter höjningen från 129 kr; Basic behåller gamla prisnivån för berättigade befintliga prenumeranter). Spotify kan ändra priser och berättigande — det pris som visas på din kontosida gäller.</p>
+</div>
+</div>
+<script>
+const ans={};
+document.querySelectorAll('button[data-q]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(`button[data-q="${b.dataset.q}"]`).forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');ans[b.dataset.q]=b.dataset.v;
+  const r=document.getElementById('result');
+  if(ans[1]==='nej'){r.className='no';r.innerHTML='<b>Basic är inte för dig just nu.</b> Det går bara att nedgradera till Basic från ett befintligt Premium-abonnemang — nya kunder kan inte teckna det direkt.';}
+  else if(ans[1]==='ja'&&ans[2]==='ja'){r.className='no';r.innerHTML='<b>Behåll Premium.</b> Du använder ljudbokstiden som Basic tar bort — då är 149 kr rätt pris för dig.';}
+  else if(ans[1]==='ja'&&ans[2]==='nej'){r.className='good';r.innerHTML='<b>✅ Du är precis den Basic finns för.</b> Kolla kontosidan hos Spotify: visas Basic där sparar du <b>240 kr/år</b> utan att förlora någon musik. Visas det inte är du inte berättigad just nu.';}
+});
+</script><p style="text-align:center;padding:24px"><a href="../" style="color:#ffb02e">← Provperiodsräddaren</a> · <a href="../januari/" style="color:#ffb02e">Gratis januarikoll</a> · <a href="../app/" style="color:#ffb02e">Öppna appen</a></p></body></html>
