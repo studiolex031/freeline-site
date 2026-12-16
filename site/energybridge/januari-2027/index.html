@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Januari 2027: elpriser SE3 & SE4 | EnergyBridge</title>
-<meta name="description" content="Terminspriser för januari 2027: 196,8 öre/kWh i SE3 och 234,6 öre/kWh i SE4 inklusive moms. Se elnätsavgiftshöjningarna 1 januari och räkna på flyttad förbrukning.">
+<meta name="description" content="Terminspriser för januari 2027: 175,7 öre/kWh i SE3 och 209,7 öre/kWh i SE4 inklusive moms. Se elnätsavgiftshöjningarna 1 januari och räkna på flyttad förbrukning.">
 <link rel="canonical" href="https://freeline.se/energybridge/januari-2027/">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -35,12 +35,12 @@ footer{border-top:1px solid var(--line);margin-top:90px;padding-top:26px;color:v
 <div class="row"><a class="btn" href="#kalkylator">Räkna på din januari</a><a class="btn ghost" href="#bevakning">Bevakning 14 dagar gratis</a></div></section>
 
 <section><h2>Terminspriset för januari 2027</h2>
-<p class="sub">Terminspriser per den <strong>10 december 2026</strong>, inklusive moms. Det är marknadens prissättning och en prognos — <strong>inte lovade spotpriser</strong>. Det faktiska spotpriset sätts timme för timme i januari och kan bli både lägre och högre.</p>
+<p class="sub">Terminspriser per den <strong>14 december 2026</strong> (Euronext slutkurs), inklusive moms. Det är marknadens prissättning och en prognos — <strong>inte lovade spotpriser</strong>. Det faktiska spotpriset sätts timme för timme i januari och kan bli både lägre och högre.</p>
 <div class="grid c2">
-<div class="card"><p class="label">SE3 · Mellansverige</p><p class="big">196,8 <small>öre/kWh inkl. moms</small></p><p class="note">Terminspris januari 2027, 10 december 2026.</p></div>
-<div class="card featured"><p class="label">SE4 · Södra Sverige</p><p class="big">234,6 <small>öre/kWh inkl. moms</small></p><p class="note">Terminspris januari 2027, 10 december 2026. Cirka 38 öre över SE3.</p></div>
+<div class="card"><p class="label">SE3 · Mellansverige</p><p class="big">175,7 <small>öre/kWh inkl. moms</small></p><p class="note">Terminspris januari 2027, 14 december 2026.</p></div>
+<div class="card featured"><p class="label">SE4 · Södra Sverige</p><p class="big">209,7 <small>öre/kWh inkl. moms</small></p><p class="note">Terminspris januari 2027, 14 december 2026. Cirka 34 öre över SE3.</p></div>
 </div>
-<div class="notice"><strong>Så läser du siffran:</strong> 1 000 kWh i januari motsvarar ungefär 1 968 kr i SE3 och 2 346 kr i SE4 räknat på terminspriset — före elnätsavgift, påslag och fasta avgifter. Din faktura beror på avtal, förbrukning och när på dygnet du använder elen.</div>
+<div class="notice"><strong>Så läser du siffran:</strong> 1 000 kWh i januari motsvarar ungefär 1 757 kr i SE3 och 2 097 kr i SE4 räknat på terminspriset — före elnätsavgift, påslag och fasta avgifter. Din faktura beror på avtal, förbrukning och när på dygnet du använder elen.</div>
 </section>
 
 <section><h2>Elnätsavgifterna höjs 1 januari 2027</h2>
@@ -53,10 +53,30 @@ footer{border-top:1px solid var(--line);margin-top:90px;padding-top:26px;color:v
 </tbody></table><p class="small">Källa: <a href="https://nu.se/sa-mycket-hojs-din-elrakning-2027-bolag-for-bolag/" rel="noopener">Nu.se, sammanställning av elnätsbolagens prisbesked 2027</a>. Elnätsavgiften kan du inte byta bort — men elhandelsdelen kan du påverka genom när du använder elen.</p></div>
 </section>
 
+
+<section id="januarikalkylator"><span class="preview">Prognos — inte lovade spotpriser</span>
+<h2 style="margin-top:14px">Januariräknaren: tre delar. En räkning.</h2>
+<p class="sub">Din januariräkning består av elpris, elnätsavgift och energiskatt. Här ser du varje del för sig — med datum på varje siffra.</p>
+<div class="card"><div class="grid c2"><div>
+<label>Elområde<select id="jr-area"><option value="SE3">SE3 · Mellansverige</option><option value="SE4" selected>SE4 · Södra Sverige</option></select></label>
+<label>Förbrukning i januari (kWh)<input id="jr-kwh" type="number" min="0" step="50" value="1000" inputmode="numeric"></label>
+<label>Nätbolag<select id="jr-grid"><option value="vattenfall" selected>Vattenfall</option><option value="ellevio">Ellevio</option><option value="annat">Annat</option></select></label>
+<label>Din elnätsavgift i dag (kr/mån, exkl. energiskatt)<input id="jr-gridfee" type="number" min="0" step="10" value="450" inputmode="numeric"></label>
+<p class="small">Exempelvärde — byt till beloppet från din senaste nätfaktura (utan energiskatten, den räknas separat).</p>
+</div><div>
+<p class="label">1 · Elpris (prognos)</p><p class="big" id="jr-elAmt">–</p><p class="note" id="jr-elDetail"></p>
+<p class="label" style="margin-top:20px">2 · Elnätsavgift</p><p class="big" id="jr-gridAmt">–</p><p class="note" id="jr-gridDetail"></p>
+<p class="label" style="margin-top:20px">3 · Energiskatt</p><p class="big" id="jr-taxAmt">–</p><p class="note">45,25 öre/kWh inkl. moms från 1 januari 2027 (höjd från 45,0 öre; beslut 5 november 2026, SFS 2026:1859).</p>
+<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:18px"><div id="jr-barEl" style="background:var(--cyan)"></div><div id="jr-barGrid" style="background:#ffc35a"></div><div id="jr-barTax" style="background:var(--lime)"></div></div>
+<p class="label" style="margin-top:20px">Januari totalt · före påslag och fasta avgifter</p><p class="result" id="jr-totalAmt">–</p>
+</div></div>
+<p class="small"><strong>Så läser du prognosen:</strong> elpriset är marknadens terminsprissättning för januari 2027 (Euronext slutkurs 14 december 2026: SE3 175,7 öre/kWh, SE4 209,7 öre/kWh inkl. moms) — det faktiska spotpriset sätts timme för timme och kan bli både lägre och högre. Elnät (Vattenfall +5 % i snitt, Ellevio +4,8 % i snitt) och energiskatt är beslutade höjningar från 1 januari 2027.</p>
+</div></section>
+
 <section id="kalkylator"><h2>Kalkylator: flytta förbrukning</h2>
 <p class="sub">Uppskattning utifrån terminspriset ovan. Du väljer själv hur mycket billigare de flyttade timmarna antas vara — kalkylatorn lovar ingen garanterad besparing.</p>
 <div class="card"><div class="grid c2"><div>
-<label>Elområde<select id="area"><option value="196.8">SE3 — 196,8 öre/kWh</option><option value="234.6" selected>SE4 — 234,6 öre/kWh</option></select></label>
+<label>Elområde<select id="area"><option value="175.7">SE3 — 175,7 öre/kWh</option><option value="209.7" selected>SE4 — 209,7 öre/kWh</option></select></label>
 <label>Förbrukning i januari (kWh)<input id="kwh" type="number" min="0" step="50" value="1500"></label>
 <label>Andel du flyttar till billigare timmar: <span id="shareOut">20</span> %<input id="share" type="range" min="0" max="80" step="5" value="20"></label>
 <label>Antagande: flyttade timmar är så här mycket billigare: <span id="discOut">30</span> %<input id="disc" type="range" min="0" max="70" step="5" value="30"></label>
@@ -76,7 +96,7 @@ footer{border-top:1px solid var(--line);margin-top:90px;padding-top:26px;color:v
 <a class="btn ghost" href="https://freeline.se/energybridge/app/">Öppna EnergyBridge-appen</a></div>
 </div></section>
 
-<footer><p>EnergyBridge av FreeLine. Terminspriser januari 2027 per 10 december 2026 inklusive moms — marknadsprissättning och prognos, inte lovade spotpriser. Kalkylatorn visar en uppskattning, ingen garanterad besparing.</p></footer>
+<footer><p>EnergyBridge av FreeLine. Terminspriser januari 2027 per 14 december 2026 inklusive moms (Euronext slutkurs via boio.se). Energiskatt 45,25 öre/kWh inkl. moms från 1 januari 2027 (SFS 2026:1859) — marknadsprissättning och prognos, inte lovade spotpriser. Kalkylatorn visar en uppskattning, ingen garanterad besparing.</p></footer>
 </div>
 <script>
 const fmt=n=>Math.round(n).toLocaleString('sv-SE')+' kr';
@@ -89,4 +109,26 @@ const area=document.getElementById('area'),shareEl=document.getElementById('shar
 shareOut=document.getElementById('shareOut'),discOut=document.getElementById('discOut'),
 base=document.getElementById('base'),save=document.getElementById('save'),detail=document.getElementById('detail');
 document.querySelectorAll('#area,#kwh,#share,#disc').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+<script>
+(function(){
+const ELPRIS={SE3:175.7,SE4:209.7},SKATT=45.25;
+const GRID={vattenfall:{pct:5,namn:"Vattenfall"},ellevio:{pct:4.8,namn:"Ellevio"},annat:{pct:0,namn:"Annat nätbolag"}};
+const $=id=>document.getElementById(id),kr=n=>Math.round(n).toLocaleString("sv-SE")+" kr";
+function jrCalc(){
+  const area=$("jr-area").value,grid=$("jr-grid").value;
+  const kwh=Math.max(0,+$("jr-kwh").value||0),fee=Math.max(0,+$("jr-gridfee").value||0);
+  const el=kwh*ELPRIS[area]/100,tax=kwh*SKATT/100,g=GRID[grid],gridFee=fee*(1+g.pct/100);
+  $("jr-elDetail").textContent=ELPRIS[area].toLocaleString("sv-SE")+" öre/kWh inkl. moms i "+area+" — Euronext-termin för januari 2027, slutkurs 14 december 2026. Prognos, inte lovat spotpris.";
+  $("jr-gridDetail").textContent=g.pct>0
+    ? g.namn+" höjer i snitt "+g.pct.toLocaleString("sv-SE")+" % från 1 januari 2027: "+kr(fee)+" → "+kr(gridFee)+" (+ "+kr(gridFee-fee)+"). Din exakta höjning beror på säkring och förbrukning."
+    : "Ingen höjning inräknad för annat nätbolag — kontrollera ditt eget bolags prisbesked för 2027.";
+  $("jr-elAmt").textContent=kr(el);$("jr-gridAmt").textContent=kr(gridFee);$("jr-taxAmt").textContent=kr(tax);
+  const tot=el+gridFee+tax;$("jr-totalAmt").textContent=kr(tot);
+  const w=x=>tot>0?(x/tot*100)+"%":"0%";
+  $("jr-barEl").style.width=w(el);$("jr-barGrid").style.width=w(gridFee);$("jr-barTax").style.width=w(tax);
+}
+["jr-area","jr-kwh","jr-grid","jr-gridfee"].forEach(id=>$(id).addEventListener("input",jrCalc));
+jrCalc();
+})();
 </script></body></html>
