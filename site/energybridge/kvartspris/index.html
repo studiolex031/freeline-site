@@ -1,306 +1,178 @@
-<!DOCTYPE html>
-<html lang="sv">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kvartspris förklarat – billigaste timmarna i SE1–SE4 | EnergyBridge</title>
-<meta name="description" content="Kvartspris betyder nytt elpris var 15:e minut. Så hittar du dagens billigaste timmar i ditt elområde och flyttar laddning, tvätt och disk dit. Gratis i EnergyBridge-appen.">
-<link rel="canonical" href="https://freeline.se/energybridge/kvartspris/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="FreeLine">
-<meta property="og:title" content="Kvartspris förklarat: så hittar du dagens billigaste timmar">
-<meta property="og:description" content="Nytt elpris var 15:e minut — så hittar du de billiga kvartarna i SE1–SE4 och flyttar laddning, tvätt och disk dit.">
-<meta property="og:url" content="https://freeline.se/energybridge/kvartspris/">
-<meta name="theme-color" content="#05070d">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Kvartspris förklarat – billigaste timmarna i SE1–SE4">
-<meta name="twitter:description" content="Nytt elpris var 15:e minut. Så hittar du dagens billigaste timmar i ditt elområde.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Vad är kvartspris?","acceptedAnswer":{"@type":"Answer","text":"Spotpriset på el sätts var 15:e minut i stället för varje timme, så varje dygn har 96 priser per elområde."}},
-{"@type":"Question","name":"Vilket elområde bor jag i?","acceptedAnswer":{"@type":"Answer","text":"Sverige har fyra elområden: SE1 (norra Norrland), SE2 (södra Norrland), SE3 (Svealand) och SE4 (Götaland). Ditt område står på elräkningen."}},
-{"@type":"Question","name":"När är elen billigast?","acceptedAnswer":{"@type":"Answer","text":"Oftast på natten och sena kvällen, dyrast vardagar kl 16–20 — men det varierar per dygn, så kolla dagens priser."}},
-{"@type":"Question","name":"Behöver jag timprisavtal för att tjäna på kvartspris?","acceptedAnswer":{"@type":"Answer","text":"Ja, för att priset på din faktura ska följa kvartarna behöver du ett rörligt avtal med tim- eller kvartspris. Med fast pris spelar timvalet ingen roll för elpriset."}},
-{"@type":"Question","name":"Vad kostar EnergyBridge?","acceptedAnswer":{"@type":"Answer","text":"Appen med kvartspriser är gratis. Bevakning, som skickar dagens prisplan till dig, kostar 49 kr/mån inkl. moms med 14 dagar gratis utan kort."}}
-]}
-</script>
+<!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kvartspriser SE1–SE4 förklarade: varför priset ändras var 15:e minut och hur du kör tvätt, disk och elbil i billigaste fönstret."><title>Kvartspris förklarat – så funkar elpriset varje kvart | EnergyBridge</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#05070d;--bg2:#0a0f1c;--panel:rgba(13,20,36,.66);--line:rgba(148,178,230,.12);--line2:rgba(148,178,230,.22);
---text:#eaf1fb;--muted:#8e9cb6;--cyan:#4fe3ff;--violet:#9b7bff;--lime:#b6f35a;--pink:#ff6f8f;
---accent:#3b82f6;--radius:22px;--ease:cubic-bezier(.2,.8,.2,1);
---font:'Inter Tight',Inter,system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
-a{color:var(--cyan)}::selection{background:var(--violet);color:#fff}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
-#field{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
-.grain{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.grad{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 32px));
-display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 16px;border-radius:18px;
-background:rgba(8,12,22,.55);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.12em;font-size:14px;color:var(--text)}
-.logo svg{width:32px;height:32px}.logo b{color:var(--cyan)}
-.nav nav{display:flex;gap:4px}.nav nav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:8px 12px;border-radius:10px}
-.nav nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px}
-.hero{padding:170px 0 40px}
-.eyebrow{font:500 12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 18px;display:flex;align-items:center;gap:10px}
-.pulse{width:8px;height:8px;flex:none;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(182,243,90,.6);animation:pulse 2.2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(182,243,90,0)}100%{box-shadow:0 0 0 0 rgba(182,243,90,0)}}
-h1{font-size:clamp(44px,8.4vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:0 0 28px}
-h1 .hl{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{max-width:680px;font-size:clamp(17px,1.6vw,20px);color:#b7c3d9;margin:0 0 34px}
-h2{font-size:clamp(38px,5.4vw,68px);letter-spacing:-.04em;line-height:1.02;margin:110px 0 14px;font-weight:800}
-h3{font-size:21px;letter-spacing:-.02em;margin:0 0 8px}
-.sub{color:var(--muted);margin:0 0 26px;max-width:720px;font-size:17px}
-.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:16px 0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.grid{display:grid;gap:16px}
-@media(min-width:720px){.grid.cols2{grid-template-columns:1fr 1fr}.grid.cols3{grid-template-columns:repeat(3,1fr)}.grid.cols4{grid-template-columns:repeat(4,1fr)}}
-.stat{background:rgba(7,11,20,.85);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
-.stat .label{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
-.stat .value{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
-.stat .note{color:var(--muted);font-size:14px;margin:0}
-.value.good{color:var(--lime)}.value.bad{color:var(--pink)}.value.now{color:var(--cyan)}
-.controls{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;margin:26px 0 8px}
-.control-group .cg-label{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
-.seg{display:inline-flex;flex-wrap:wrap;gap:8px}
-.seg button{font:500 13px var(--font);padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);cursor:pointer;min-height:40px;transition:all .2s}
-.seg button:hover{color:var(--text);border-color:var(--line2)}
-.seg button[aria-pressed="true"]{color:#05070d;background:var(--text);border-color:var(--text);font-weight:700}
-label.field{display:block;color:var(--muted);font-size:14px;font-weight:600;margin-bottom:16px}
-label.field input,label.field select{display:block;width:100%;margin-top:7px;background:rgba(7,11,20,.85);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:15px var(--font);min-height:48px}
-.markup-input{width:150px;color:var(--muted);font-size:14px;font-weight:600}
-.markup-input input{display:block;width:100%;margin-top:7px;background:rgba(7,11,20,.85);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:15px var(--font);min-height:46px}
-.small{font-size:14px;color:var(--muted)}
-.status{font:500 13px var(--mono);color:var(--muted);margin:16px 0 0}.status .warn{color:#ffc35a}
-.chart-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px 8px;margin-top:16px;backdrop-filter:blur(12px)}
-.chart-box svg{width:100%;height:auto;display:block}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 12px var(--mono);color:var(--muted);padding:10px 6px 12px}
-.legend .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(110deg,#c6ff6a,var(--lime));color:#0b1405;font:600 15px var(--font);font-weight:700;text-decoration:none;padding:13px 20px;border-radius:14px;border:1px solid transparent;cursor:pointer;min-height:50px;transition:transform .25s var(--ease),box-shadow .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px -8px rgba(182,243,90,.55)}
-.btn.ghost{background:rgba(255,255,255,.03);border-color:var(--line2);color:var(--text)}
-.btn.ghost:hover{box-shadow:none;border-color:rgba(255,255,255,.3)}
-.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.plan-card .when{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--cyan);margin:6px 0}
-.plan-card .save{font-size:26px;font-weight:800;color:var(--lime);margin:12px 0 2px}
-ul.check{list-style:none;padding:0;margin:14px 0}
-ul.check li{padding:6px 0 6px 26px;position:relative;color:var(--muted)}
-ul.check li::before{content:'';position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:2px;background:var(--accent)}
-ul.check li strong{color:var(--text)}
-.price-big{font-size:52px;font-weight:800;letter-spacing:-.03em;margin:8px 0}
-.price-big small{font-size:15px;color:var(--muted);font-weight:600}
-.card.featured{border-color:rgba(182,243,90,.45);background:radial-gradient(circle at 85% 0%,rgba(155,123,255,.22),transparent 50%),radial-gradient(circle at 0% 100%,rgba(79,227,255,.14),transparent 50%),var(--panel)}
-.badge{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:#071006;font:800 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 10px;vertical-align:6px;margin-left:10px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-th:first-child,td:first-child{text-align:left}
-th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-tr.hl td{color:var(--lime);font-weight:700}
-details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 26px;margin:12px 0;backdrop-filter:blur(12px)}
-summary{cursor:pointer;font-weight:700;font-size:18px}
-details p{color:var(--muted)}
-.result-save{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.03em;color:var(--lime);margin:6px 0 2px}
-.notice{background:rgba(7,11,20,.85);border:1px solid var(--line);border-left:4px solid #ffc35a;border-radius:14px;padding:16px 20px;color:var(--muted);margin:18px 0}
-.notice strong{color:var(--text)}
-footer{border-top:1px solid var(--line);margin-top:110px;padding:30px 0 10px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:var(--cyan)}
-.hour-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:12px}
-.hour-list .h{background:rgba(7,11,20,.85);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
-.hour-list .h b{display:block}
-.hour-list .h.cheap{border-color:rgba(182,243,90,.45)}.hour-list .h.exp{border-color:rgba(255,111,143,.45)}
-@media(max-width:680px){.wrap{padding:0 16px 60px}.hero{padding-top:130px}h2{margin-top:80px}.nav nav a:not(:last-child){display:none}.card{padding:20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--bg:#0a0e16;--bg2:#0d1322;--panel:rgba(255,255,255,.035);--line:rgba(240,234,220,.13);--ink:#f2eee3;--muted:#a7b0c2;--gold:#d8b26a;--gold2:#f0d49a;--em:#2fd08c;--red:#ff5a6e;--navy:#101a30}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 82% -8%,rgba(216,178,106,.14),transparent 60%),radial-gradient(800px 520px at 8% 4%,rgba(47,208,140,.10),transparent 58%),linear-gradient(180deg,var(--bg2),var(--bg) 42%);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(1.6px 1.6px at 12% 22%,rgba(255,255,255,.8),transparent 60%),radial-gradient(1.3px 1.3px at 34% 8%,rgba(240,212,154,.9),transparent 60%),radial-gradient(1.5px 1.5px at 58% 30%,rgba(255,255,255,.7),transparent 60%),radial-gradient(1.2px 1.2px at 76% 14%,rgba(255,255,255,.75),transparent 60%),radial-gradient(1.4px 1.4px at 90% 40%,rgba(240,212,154,.8),transparent 60%),radial-gradient(1.2px 1.2px at 22% 58%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1.3px 1.3px at 66% 72%,rgba(255,255,255,.5),transparent 60%)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 84px;position:relative;z-index:1}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.emblem{width:44px;height:44px;flex:none}
+.wordmark{font-weight:900;letter-spacing:.14em;font-size:17px}.wordmark small{display:block;font-weight:700;letter-spacing:.34em;font-size:9px;color:var(--gold);margin-top:2px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}nav a.on{color:#14100a;background:linear-gradient(95deg,var(--gold2),var(--gold));border-color:transparent}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(216,178,106,.45);color:var(--gold2);border-radius:999px;padding:7px 15px;font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase;background:rgba(216,178,106,.07)}
+h1{font-size:clamp(42px,8.4vw,92px);line-height:.98;letter-spacing:-.025em;font-weight:900;margin:22px 0 16px}
+h1 .gold{background:linear-gradient(95deg,var(--gold2),var(--gold) 55%,#b98c3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .em{color:var(--em)}
+.lede{font-size:clamp(18px,2.6vw,23px);line-height:1.5;color:var(--muted);max-width:760px;margin:0}
+.lede b{color:var(--ink)}
+.hero{padding:38px 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:36px 0 8px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(6px)}
+.kpi .n{font-size:clamp(38px,5.4vw,56px);font-weight:900;letter-spacing:-.02em;line-height:1}
+.kpi .n small{font-size:.42em;color:var(--muted);font-weight:800}
+.kpi .l{color:var(--muted);font-weight:700;margin-top:8px;font-size:14px;line-height:1.45}
+.kpi.hot{border-color:rgba(255,90,110,.5)}.kpi.hot .n{color:var(--red)}
+.kpi.good{border-color:rgba(47,208,140,.5)}.kpi.good .n{color:var(--em)}
+.kpi.goldk .n{color:var(--gold2)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin:26px 0}
+.team{font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.vsmark{align-self:center;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:1px solid rgba(216,178,106,.55);color:var(--gold2);background:rgba(216,178,106,.08);font-size:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px;backdrop-filter:blur(6px)}
+.card h3{margin:0 0 8px;font-size:21px}.card p{color:var(--muted);line-height:1.55;margin:0}
+h2{font-size:clamp(30px,5vw,50px);letter-spacing:-.02em;font-weight:900;margin:64px 0 8px}
+.sub2{color:var(--muted);font-size:18px;max-width:720px;line-height:1.55;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.vote{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 6px}
+button{font:inherit;font-weight:900;border:0;border-radius:999px;padding:16px 28px;cursor:pointer;font-size:17px;transition:transform .15s}
+button:hover{transform:translateY(-2px)}
+.b18{background:linear-gradient(95deg,#ff5a6e,#e63a50);color:#fff}
+.b23{background:linear-gradient(95deg,#3fe0a0,var(--em));color:#06130c}
+.bar{height:14px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;display:flex;margin-top:16px}
+.bar i{display:block;height:100%;transition:width .5s}.bar .x{background:var(--red)}.bar .y{background:var(--em)}
+label{display:block;font-weight:800;margin:18px 0 7px}
+input,select{width:100%;padding:15px;border-radius:14px;border:1px solid var(--line);background:#0b1120;color:var(--ink);font:inherit;font-size:17px}
+.result{font-size:clamp(28px,4.4vw,42px);font-weight:900;color:var(--em);margin-top:20px;letter-spacing:-.01em}
+.cta{display:block;text-align:center;background:linear-gradient(95deg,var(--gold2),var(--gold));color:#171106;text-decoration:none;font-weight:900;font-size:clamp(19px,3vw,25px);padding:23px;border-radius:999px;margin:40px 0 12px;box-shadow:0 18px 44px rgba(216,178,106,.25)}
+.cta2{display:block;text-align:center;border:1px solid rgba(47,208,140,.55);color:var(--em);text-decoration:none;font-weight:900;font-size:18px;padding:19px;border-radius:999px;margin:14px 0}
+.small{color:var(--muted);font-size:14px;line-height:1.6}.center{text-align:center}
+.pricebox{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}
+.bigprice{font-size:clamp(64px,10vw,104px);font-weight:900;letter-spacing:-.03em;line-height:.95;color:var(--gold2)}
+.bigprice small{font-size:.28em;color:var(--muted);letter-spacing:0}
+ul.tick{list-style:none;padding:0;margin:14px 0 0}ul.tick li{padding:7px 0 7px 30px;position:relative;color:var(--muted);line-height:1.5}ul.tick li b{color:var(--ink)}
+ul.tick li:before{content:"✦";position:absolute;left:2px;color:var(--gold)}
+.share{display:flex;gap:10px;flex-wrap:wrap}.share button{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-size:15px;padding:14px 22px}
+footer{margin-top:70px;border-top:1px solid var(--line);padding-top:26px;color:var(--muted);font-size:14px;line-height:1.7}
+footer a{color:var(--gold2)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:12px 24px;font-size:16px}
+.tabs button.on{background:linear-gradient(95deg,var(--gold2),var(--gold));color:#171106;border-color:transparent}
+.chart{display:flex;align-items:flex-end;gap:3px;height:190px;margin-top:10px}
+.chart i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,rgba(216,178,106,.85),rgba(216,178,106,.25));min-height:4px}
+.chart i.peak{background:linear-gradient(180deg,#ff5a6e,rgba(255,90,110,.3))}
+.chart i.cheap{background:linear-gradient(180deg,#3fe0a0,rgba(47,208,140,.3))}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700;margin-top:8px}
+.rows{display:grid;gap:12px;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;align-items:center}
+.row .t{font-weight:900;font-size:18px}.row .d{color:var(--muted);font-size:14px;line-height:1.5}
+.row .v{font-size:clamp(26px,4vw,38px);font-weight:900;text-align:right}
+.stack{display:flex;height:26px;border-radius:999px;overflow:hidden;margin:20px 0 8px}
+.stack i{display:block;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-weight:700;font-size:14px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+.note{border:1px solid rgba(216,178,106,.45);background:rgba(216,178,106,.06);border-radius:18px;padding:18px 22px;color:var(--gold2);font-weight:700;line-height:1.6;margin:22px 0}
+.phone{max-width:400px;margin:0 auto;border:1px solid var(--line);border-radius:38px;padding:22px 18px 28px;background:linear-gradient(180deg,#0e1626,#0a0e16);box-shadow:0 34px 80px rgba(0,0,0,.5)}
+@media(max-width:700px){.vs{grid-template-columns:1fr}.vsmark{justify-self:center}.pricebox{grid-template-columns:1fr}nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<style>
-.article{max-width:820px}
-.article p{color:#b7c3d9;font-size:17px}
-.article h2{font-size:clamp(30px,4.4vw,48px);margin:80px 0 14px}
-.steps{counter-reset:step;list-style:none;padding:0;margin:20px 0}
-.steps li{counter-increment:step;position:relative;padding:18px 20px 18px 72px;margin:12px 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);color:#b7c3d9}
-.steps li::before{content:counter(step);position:absolute;left:20px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#071006;background:linear-gradient(120deg,var(--cyan),var(--lime))}
-.steps strong{color:var(--text)}
-.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px 18px;margin:18px 0}
+<style id="julversion">
+/* EnergyBridge multimiljon — JULVERSION 2026-12-16 (tas bort 2027-01-07) */
+body{background:
+ radial-gradient(1000px 560px at 50% -12%,rgba(216,178,106,.22),transparent 62%),
+ radial-gradient(820px 520px at 6% 6%,rgba(47,208,140,.12),transparent 58%),
+ radial-gradient(700px 460px at 96% 22%,rgba(196,60,74,.10),transparent 60%),
+ linear-gradient(180deg,#0e1526,#0a0e16 46%)}
+.wrap{padding-top:34px}
+.snow{opacity:.85}
+/* Julbelysning / girlang */
+.girlang{position:fixed;top:0;left:0;right:0;height:44px;z-index:60;pointer-events:none;display:flex;justify-content:space-around}
+.girlang i{position:relative;width:9px;height:9px;border-radius:50%;margin-top:16px;animation:glod 2.6s ease-in-out infinite}
+.girlang i::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:18px;background:rgba(240,234,220,.28)}
+.girlang i:nth-child(4n+1){background:#f0d49a;box-shadow:0 0 14px 4px rgba(240,212,154,.55)}
+.girlang i:nth-child(4n+2){background:#2fd08c;box-shadow:0 0 14px 4px rgba(47,208,140,.45);animation-delay:.65s}
+.girlang i:nth-child(4n+3){background:#e4576b;box-shadow:0 0 14px 4px rgba(228,87,107,.45);animation-delay:1.3s}
+.girlang i:nth-child(4n+4){background:#fff6e0;box-shadow:0 0 14px 4px rgba(255,246,224,.5);animation-delay:1.95s}
+.girlang i:nth-child(odd){transform:translateY(7px)}
+@keyframes glod{0%,100%{opacity:1}50%{opacity:.45}}
+/* Snöfall */
+#sno{position:fixed;inset:0;z-index:55;pointer-events:none}
+/* Guldstjärnor */
+.stjarna{position:fixed;z-index:1;color:#f0d49a;pointer-events:none;animation:blink 3.4s ease-in-out infinite;text-shadow:0 0 12px rgba(240,212,154,.8)}
+@keyframes blink{0%,100%{opacity:.25;transform:scale(.85) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+/* Tomteluva på emblemet */
+.brand{position:relative}
+.luva{position:absolute;left:16px;top:-13px;width:38px;height:30px;transform:rotate(14deg);z-index:2;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+/* God jul-hälsning */
+.godjul{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;margin:6px auto 2px;max-width:860px;
+ padding:13px 22px;border-radius:999px;border:1px solid rgba(216,178,106,.55);
+ background:linear-gradient(95deg,rgba(216,178,106,.16),rgba(47,208,140,.10),rgba(216,178,106,.16));
+ box-shadow:0 10px 34px rgba(216,178,106,.16),inset 0 1px 0 rgba(255,246,224,.25);
+ font-weight:800;letter-spacing:.02em;font-size:clamp(14px,2.4vw,17px);color:#f6ecd4}
+.godjul .st{color:#f0d49a;text-shadow:0 0 10px rgba(240,212,154,.9)}
+.godjul b{color:#f0d49a}
+/* Varm glöd på kort/CTA */
+.card,.kpi{border-color:rgba(216,178,106,.28);box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,246,224,.10)}
+.cta{box-shadow:0 18px 48px rgba(216,178,106,.38),0 0 34px rgba(240,212,154,.22)}
+.eyebrow{box-shadow:0 0 18px rgba(216,178,106,.18)}
+footer{border-top:1px solid rgba(216,178,106,.25)}
+@media (prefers-reduced-motion:reduce){.girlang i,.stjarna{animation:none}}
+@media (max-width:560px){.luva{left:14px;width:32px}.godjul{border-radius:22px;padding:12px 16px}}
 </style>
-</head>
-<body>
-<div class="wrap">
-<canvas id="field" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<header class="nav" id="nav">
-  <a class="logo" href="https://freeline.se/" aria-label="FreeLine — till startsidan">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe3ff"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1120"/><path d="M18 46V18h28M18 32h20" stroke="url(#lg)" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
-    <span>FREE<b>LINE</b></span>
-  </a>
-  <nav aria-label="Sidnavigering">
-    <a href="../">EnergyBridge</a>
-    <a href="#rakneexempel">Räkneexempel</a>
-    <a href="#steg">4 steg</a>
-    <a href="../app/">Appen</a>
-    <a href="#bevakning">Bevakning</a>
-  </nav>
-</header>
-
-<main class="article">
+</head><body><div class="snow"></div><div class="girlang" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="stjarna" style="left:4%;top:16%;font-size:17px;animation-delay:0s">✦</span><span class="stjarna" style="left:93%;top:20%;font-size:20px;animation-delay:0.8s">✦</span><span class="stjarna" style="left:8%;top:52%;font-size:13px;animation-delay:1.6s">✦</span><span class="stjarna" style="left:95%;top:58%;font-size:15px;animation-delay:0.4s">✦</span><span class="stjarna" style="left:88%;top:84%;font-size:12px;animation-delay:2.2s">✦</span><span class="stjarna" style="left:3%;top:86%;font-size:14px;animation-delay:1.1s">✦</span><div class="wrap"><header><a class="brand" href="/energybridge/"><svg class="emblem" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d49a"/><stop offset="1" stop-color="#b98c3e"/></linearGradient></defs><path d="M6 46 Q32 18 58 46" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/><path d="M14 46 V36 M32 46 V27 M50 46 V36" stroke="#2fd08c" stroke-width="3" stroke-linecap="round"/><path d="M35 6 L24 24 h7 L27 38 L42 19 h-7 L39 6 Z" fill="url(#g)"/></svg><svg class="luva" viewBox="0 0 48 38" aria-hidden="true"><path d="M6 30 Q10 8 30 4 Q44 2 42 12 Q40 20 32 22 L34 30 Z" fill="#c93b4e"/><rect x="4" y="27" width="34" height="8" rx="4" fill="#fff6e8"/><circle cx="42" cy="13" r="6" fill="#fff6e8"/></svg><span class="wordmark">ENERGYBRIDGE<small>FREELINE · ELPRISKOLLEN</small></span></a><nav><a href="/energybridge/" class="">Översikt</a><a href="/energybridge/app/" class="">Appen</a><a href="/energybridge/januari-2027/" class="">Januari 2027</a><a href="/energybridge/kvartspris/" class="on">Kvartspris</a></nav></header><div class="godjul"><span class="st">✦</span><span>God jul från EnergyBridge — <b>96 priser om dygnet, även på julafton.</b></span><span class="st">✦</span></div>
 <section class="hero">
-  <p class="eyebrow"><span class="pulse"></span> EnergyBridge · guide</p>
-  <h1>Kvartspris förklarat: <span class="hl">så hittar du dagens billigaste timmar</span></h1>
-  <p class="lead">Sedan oktober 2025 sätts det svenska spotpriset på el var 15:e minut i stället för
-  varje timme. Det kallas kvartspris, och det gör att priset kan svänga kraftigt inom samma dygn —
-  ibland flera hundra öre mellan billigaste och dyraste timmen. Den som flyttar sin förbrukning till
-  de billiga kvartarna betalar mindre för samma el.</p>
-  <div class="btn-row">
-    <a class="btn" href="../?utm_source=seo&amp;utm_medium=organic&amp;utm_campaign=energybridge-kvartspris">Se dagens billiga timmar gratis</a>
-    <a class="btn ghost" href="../app/">Öppna appen</a>
-  </div>
-</section>
-
-<section aria-labelledby="topp-h">
-  <h2 id="topp-h">Varför toppar priset klockan 16?</h2>
-  <p>På vardagar stiger efterfrågan när folk kommer hem, lagar mat och laddar bilen, samtidigt som
-  solproduktionen faller. Måndag 14 december 2026 toppade alla fyra elområden klockan 16:
-  SE1 361 öre/kWh, SE2 367 öre, SE3 402 öre och SE4 453 öre (timsnitt, spotpris exkl. moms,
-  källa <a href="https://www.elprisetjustnu.se" rel="noopener">elprisetjustnu.se</a>).
-  Samma dygn var billigaste timmen 98 öre i SE1 (kl 00) och 174 öre i SE4 (kl 23).
-  Timvalet kan alltså slå elområdet: SE1 klockan 16 var dyrare än SE4 klockan 23.</p>
-  <div class="grid cols4">
-    <div class="stat"><p class="label">SE1 kl 16</p><p class="value bad">361 öre</p><p class="note">Billigast kl 00: 98 öre</p></div>
-    <div class="stat"><p class="label">SE2 kl 16</p><p class="value bad">367 öre</p><p class="note">Billigast kl 00: 113 öre</p></div>
-    <div class="stat"><p class="label">SE3 kl 16</p><p class="value bad">402 öre</p><p class="note">Billigast kl 03: 152 öre</p></div>
-    <div class="stat"><p class="label">SE4 kl 16</p><p class="value bad">453 öre</p><p class="note">Billigast kl 23: 174 öre</p></div>
-  </div>
-  <p class="small">Timsnitt måndag 14 december 2026, spotpris exkl. moms. Dyraste enskilda kvarten
-  i SE4 var 472 öre klockan 16:00.</p>
-</section>
-
-<section id="rakneexempel" aria-labelledby="rakne-h">
-  <h2 id="rakne-h">Räkneexempel: ladda elbilen</h2>
-  <p>40 kWh laddning måndag 14 december 2026, billigaste mot dyraste fyratimmarsfönster
-  (spotpris exkl. moms):</p>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th>Elområde</th><th>Billigaste 4 timmarna</th><th>Dyraste 4 timmarna</th><th>Skillnad</th></tr></thead>
-    <tbody>
-      <tr><td>SE1 Norr</td><td>ca 41 kr</td><td>ca 138 kr</td><td>ca 97 kr</td></tr>
-      <tr><td>SE2 Mitt</td><td>ca 47 kr</td><td>ca 142 kr</td><td>ca 94 kr</td></tr>
-      <tr><td>SE3 Svealand</td><td>ca 62 kr</td><td>ca 154 kr</td><td>ca 91 kr</td></tr>
-      <tr class="hl"><td>SE4 Götaland</td><td>ca 72 kr (kl 02–06)</td><td>ca 170 kr (kl 14–18)</td><td>ca 99 kr</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p>Skillnaden är alltså runt 90–100 kr på en enda laddning den dagen. Det är ett räkneexempel
-  för en extrem dag, ingen garanti — spridningen varierar mellan dygn, och nätavgift, energiskatt
-  och moms tillkommer på elräkningen.</p>
-</section>
-
-<section id="steg" aria-labelledby="steg-h">
-  <h2 id="steg-h">Så flyttar du förbrukningen i 4 steg</h2>
-  <ol class="steps">
-    <li><strong>Kolla morgondagens kvartspriser efter klockan 13,</strong> när de publiceras.</li>
-    <li><strong>Hitta de 3–4 billigaste sammanhängande timmarna,</strong> oftast natt eller sen kväll.</li>
-    <li><strong>Schemalägg elbil, tvätt, disk och varmvatten</strong> till de timmarna.</li>
-    <li><strong>Undvik klockan 16–20 på vardagar</strong> om du kan — det är oftast dygnets topp.</li>
-  </ol>
-  <p>EnergyBridge räknar ut fönstren åt dig: <a href="../">se dagens och morgondagens priser</a>
-  eller <a href="../app/">öppna appen gratis</a> och få en personlig plan med besparingslogg i kronor.</p>
-</section>
-
-<section aria-labelledby="faq-h">
-  <h2 id="faq-h">Vanliga frågor</h2>
-  <details>
-    <summary>Vad är kvartspris?</summary>
-    <p>Spotpriset på el sätts var 15:e minut i stället för varje timme, så varje dygn har 96 priser
-    per elområde.</p>
-  </details>
-  <details>
-    <summary>Vilket elområde bor jag i?</summary>
-    <p>Sverige har fyra: SE1 (norra Norrland), SE2 (södra Norrland), SE3 (Svealand) och
-    SE4 (Götaland). Ditt område står på elräkningen.</p>
-  </details>
-  <details>
-    <summary>När är elen billigast?</summary>
-    <p>Oftast på natten och sena kvällen, dyrast vardagar klockan 16–20 — men det varierar per dygn,
-    så kolla dagens priser.</p>
-  </details>
-  <details>
-    <summary>Behöver jag timprisavtal för att tjäna på det?</summary>
-    <p>Ja, för att priset på din faktura ska följa kvartarna behöver du ett rörligt avtal med tim-
-    eller kvartspris. Med fast pris spelar timvalet ingen roll för elpriset.</p>
-  </details>
-  <details>
-    <summary>Vad kostar EnergyBridge?</summary>
-    <p>Appen med kvartspriser är gratis. Bevakning, som skickar dagens prisplan till dig, kostar
-    49 kr/mån inkl. moms med 14 dagar gratis utan kort.</p>
-  </details>
-</section>
-
-<section id="bevakning" aria-labelledby="bevakning-h">
-  <h2 id="bevakning-h">Slipp tänka själv</h2>
-  <div class="card featured">
-    <h3>EnergyBridge Bevakning <span class="badge">14 dagar gratis</span></h3>
-    <p class="price-big">49 kr<small>/mån inkl. moms</small></p>
-    <ul class="check">
-      <li><strong>Daglig plan efter klockan 13</strong> med morgondagens billigaste timmar</li>
-      <li><strong>Timmar att undvika</strong> och konkreta åtgärder i kronor</li>
-      <li><strong>Larm vid dyra dagar</strong> så topparna inte överraskar</li>
-      <li><strong>14 dagar gratis utan kort</strong>, ingen bindningstid</li>
-    </ul>
-    <div class="btn-row">
-      <a class="btn" href="https://buy.stripe.com/6oU8wO8k0db51QFdGMg7e0I" rel="noopener">Starta 14 dagar gratis</a>
-      <a class="btn ghost" href="../app/">Öppna appen gratis</a>
-    </div>
-    <p class="small">Inget kort krävs för provperioden. Saknas kort när den slutar pausas
-    prenumerationen i stället för att debitera.</p>
-  </div>
-</section>
-</main>
-
-<footer>
-  <p><strong>EnergyBridge</strong> är en produkt från <a href="https://freeline.se/">FreeLine</a>.
-  Frågor: <a href="mailto:hej@freeline.se">hej@freeline.se</a></p>
-  <p>Elpriser tillhandahålls av <a href="https://www.elprisetjustnu.se" rel="noopener">Elpriset just nu.se</a>.
-  Besparingar är räkneexempel, inte garantier.</p>
-</footer>
+<span class="eyebrow">✦ Kvartspris förklarat</span>
+<h1>Elpriset ändras<br><span class="gold">var 15:e minut.</span></h1>
+<p class="lede">Sedan kvartspriserna infördes sätts spotpriset <b>96 gånger om dygnet</b> i SE1–SE4. Det låter krångligt — men för dig betyder det en sak: <b>timmen du väljer är pengar.</b></p>
+<div class="kpis">
+<div class="kpi goldk"><div class="n">96<small> priser/dygn</small></div><div class="l">Ett nytt spotpris varje kvart, per elområde SE1–SE4</div></div>
+<div class="kpi hot"><div class="n">199<small> öre</small></div><div class="l">SE4 kl 18 den 16 dec 2026 — kvällstoppen</div></div>
+<div class="kpi good"><div class="n">112<small> öre</small></div><div class="l">SE4 kl 23 samma dag — Lag 23-fönstret</div></div>
 </div>
+</section>
+
+<h2>Varför kl 18 är dyrast</h2>
+<p class="sub2">Alla kommer hem, lagar mat, tvättar och laddar samtidigt. Efterfrågan toppar — och priset följer. På natten sover efterfrågan, och priset med den.</p>
+<div class="card">
+<div class="chart" id="chart"></div>
+<div class="axis"><span>00</span><span>06</span><span>12</span><span>18 · dyrast</span><span>23 · billigast</span></div>
+<p class="small" style="margin-top:14px">Dagens form i SE4 (daterat exempel 16 dec 2026, spot exkl. moms). I appen ser du dagens och morgondagens verkliga kvartspriser för ditt elområde.</p>
+</div>
+
+<h2>Tre regler som räcker</h2>
+<div class="grid">
+<div class="card"><h3>1 · Undvik 17–20</h3><p>Kvällstoppen är nästan alltid dyraste fönstret. Flytta det du kan — tvätt, disk, laddning.</p></div>
+<div class="card"><h3>2 · Natten är din vän</h3><p>Billigaste timmarna ligger oftast sent på kvällen och natten. Lag 23 vinner de flesta dagar.</p></div>
+<div class="card"><h3>3 · Kolla inte själv</h3><p>96 priser om dygnet är inget du ska bevaka manuellt. Det är exakt vad bevakningen gör åt dig.</p></div>
+</div>
+
+<h2>Frågor, rakt svarat</h2>
+<div class="rows">
+<div class="row"><div><div class="t">Behöver jag timprisavtal?</div><div class="d">För att timmarna ska synas på räkningen: ja, ett avtal som följer spotpriset. Med fast pris betalar du samma oavsett timme.</div></div></div>
+<div class="row"><div><div class="t">Vad kostar bevakningen?</div><div class="d">49 kr/månad inkl. moms, 14 dagar gratis utan kort, ingen bindningstid.</div></div></div>
+<div class="row"><div><div class="t">Garanterar ni besparing?</div><div class="d">Nej — ingen kan lova spotpriser. Vi visar priserna och fönstren; dina timmar avgör vad du sparar.</div></div></div>
+</div>
+<a class="cta" href="https://buy.stripe.com/6oU8wO8k0db51QFdGMg7e0I?utm_source=energybridge&utm_medium=kvartspris-multimiljon">✦ Starta Bevakning — 14 dagar gratis utan kort</a>
+<p class="small center">49 kr/månad inkl. moms · ingen bindningstid · avsluta när du vill</p>
+<a class="cta2" href="/energybridge/januari-2027/">Räkna din januari 2027 i tre delar →</a>
+<footer>EnergyBridge · FreeLine · <a href="/energybridge/app/">Öppna appen</a> · <a href="/energybridge/januari-2027/">Januari 2027</a> · <a href="/energybridge/kvartspris/">Kvartspris förklarat</a><br>
+Prisexempel SE4 16 december 2026: 199 öre kl 18, 112 öre kl 23 (spot exkl. moms, elprisetjustnu.se). Kontrollera aktuella priser i appen. God jul ✦</footer></div>
 <script>
-"use strict";
-/* Ambient aurora-fält, samma som EnergyBridge-sidan. */
-(function () {
-  var c = document.getElementById('field');
-  if (!c || !c.getContext) return;
-  var ctx = c.getContext('2d');
-  var W, H, t = 0;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function resize() { W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
-  resize(); window.addEventListener('resize', resize);
-  var blobs = [
-    { x: .18, y: .12, r: .55, col: '79,227,255', sp: .00016, ph: 0 },
-    { x: .85, y: .2, r: .5, col: '155,123,255', sp: .00012, ph: 2 },
-    { x: .6, y: .95, r: .55, col: '255,111,143', sp: .0001, ph: 4 },
-    { x: .1, y: .8, r: .4, col: '182,243,90', sp: .00014, ph: 1 }
-  ];
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#05070d'; ctx.fillRect(0, 0, W, H);
-    for (var i = 0; i < blobs.length; i++) {
-      var b = blobs[i];
-      var x = (b.x + Math.sin(t * b.sp * 6.28 + b.ph) * .06) * W;
-      var y = (b.y + Math.cos(t * b.sp * 6.28 + b.ph) * .05) * H;
-      var r = b.r * Math.max(W, H);
-      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, 'rgba(' + b.col + ',.16)');
-      g.addColorStop(1, 'rgba(' + b.col + ',0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    }
-    t++;
-    if (!reduce) requestAnimationFrame(draw);
-  }
-  draw();
-})();
+var d=[162, 158, 156, 154, 154, 156, 165, 176, 181, 178, 171, 166, 165, 166, 170, 176, 184, 192, 199, 187, 179, 170, 160, 112],mx=Math.max.apply(null,d),mn=Math.min.apply(null,d),ph=d.indexOf(mx),ch=d.indexOf(mn);
+document.getElementById('chart').innerHTML=d.map(function(v,h){return '<i class="'+(h===ph?'peak':h===ch?'cheap':'')+'" style="height:'+Math.round(v/mx*100)+'%" title="kl '+h+': '+v+' öre"></i>'}).join('');
 </script>
-</body>
-</html>
+<canvas id="sno" aria-hidden="true"></canvas>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.getElementById('sno'),x=c.getContext('2d'),W,H,F=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+var N=Math.min(130,Math.floor(innerWidth/9));
+for(var i=0;i<N;i++)F.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2.1,s:.35+Math.random()*.9,d:Math.random()*6.28});
+(function tick(t){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,250,238,.9)';
+for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s;f.x+=Math.sin(t/1400+f.d)*.35;
+if(f.y>H+4){f.y=-4;f.x=Math.random()*W}if(f.x>W+4)f.x=-4;if(f.x<-4)f.x=W+4;
+x.globalAlpha=.35+.55*Math.abs(Math.sin(t/900+f.d));x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fill()}
+x.globalAlpha=1;requestAnimationFrame(tick)})(0)})();
+</script>
+</body></html>
