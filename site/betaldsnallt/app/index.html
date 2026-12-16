@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<meta name="theme-color" content="#16283f">
+<meta name="theme-color" content="#060f14">
 <style>
 :root{
   --paper:#faf6ee; --paper2:#fffdf7; --ink:#16283f; --ink2:#43536b;
@@ -142,8 +142,55 @@ footer a{color:var(--ink)}
     if (a) gtag('event', 'stripe_click', {product: 'BetaldSnällt', link_url: a.href});
   });
 </script>
+<style id="mm-jul-2026">
+/* BetaldSnällt multimiljon smaragd/navy/guld + jul 2026 — designskal, DOM/JS/localStorage/core.js orörda */
+:root{--paper:#0a1a20;--paper2:rgba(255,251,240,.055);--ink:#fffaf0;--ink2:#b8c4bd;
+--mint:#46e0a0;--mint-soft:rgba(70,224,160,.16);--amber:#f2a93b;--amber-soft:rgba(242,169,59,.16);
+--red:#ef7d63;--red-soft:rgba(239,125,99,.16);--line:rgba(246,212,136,.22);--shadow:0 18px 48px rgba(0,0,0,.45)}
+body{background:radial-gradient(1000px 620px at 88% -10%,rgba(233,188,87,.20),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(70,224,160,.13),transparent 60%),linear-gradient(180deg,#081820,#060f14 50%,#07130f);color:var(--ink)}
+body::before{background-image:radial-gradient(rgba(255,243,207,.5) 1.6px,transparent 2.2px),radial-gradient(rgba(255,255,255,.75) 1.2px,transparent 1.8px);background-size:340px 340px,260px 260px;-webkit-mask-image:none;mask-image:none;opacity:.35;animation:mmsnow 16s linear infinite}
+@keyframes mmsnow{to{background-position:50px 680px,-30px 520px}}
+h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.015em}
+.logo{box-shadow:0 14px 34px rgba(233,188,87,.35)}
+.card,.receipt{background:linear-gradient(180deg,rgba(255,251,240,.07),rgba(255,251,240,.03));border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.receipt::after{background:linear-gradient(-45deg,transparent 8px,#0d2129 0) 0 0/16px 16px repeat-x,linear-gradient(45deg,transparent 8px,#0d2129 0) 8px 0/16px 16px repeat-x}
+.stat{background:rgba(255,251,240,.04);border:1px solid rgba(255,255,255,.11);border-top:4px solid var(--mint)}
+.stat b{font-size:24px}
+.demo-banner{background:rgba(242,169,59,.12);border:1.5px dashed var(--amber);color:#ffe9bb}
+button{background:rgba(255,251,240,.06);color:var(--ink);border-color:var(--line)}
+button:hover{box-shadow:0 10px 24px rgba(233,188,87,.22)}
+.btn-primary,a.btn{background:linear-gradient(135deg,#f7dc9a,#e9bc57 55%,#b98a2e);color:#0a241c;border-color:#e9bc57;box-shadow:0 12px 30px rgba(233,188,87,.35)}
+.btn-mint{background:linear-gradient(135deg,#46e0a0,#1ea377);border-color:#46e0a0;color:#06231d;box-shadow:0 12px 30px rgba(70,224,160,.3)}
+a.btn.sms{background:rgba(255,251,240,.06);color:var(--ink);border:1px solid var(--line)}
+.tone-btn[aria-pressed="true"]{background:linear-gradient(135deg,#f7dc9a,#e9bc57);color:#0a241c;border-color:#e9bc57}
+.msg{background:rgba(6,15,20,.55);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.pill.skickad{background:rgba(255,251,240,.12);color:var(--ink)}
+.pill.forfaller-snart{background:var(--amber-soft);color:#ffd98a}
+.pill.forsenad{background:var(--red-soft);color:#ffb4a2}
+.pill.betald{background:var(--mint-soft);color:#8ff0c4}
+.stamp{background:rgba(70,224,160,.12)}
+form input,form textarea{background:rgba(6,15,20,.55);border:1.5px solid var(--line);color:var(--ink)}
+form input:focus,form textarea:focus{border-color:#e9bc57;box-shadow:0 0 0 4px rgba(233,188,87,.18)}
+.toast{background:#fffaf0;color:#0a241c}
+.toast button{color:#14714f}
+footer a{color:#f7dc9a}
+.price-card{border:2px solid #e9bc57;box-shadow:0 22px 52px rgba(233,188,87,.25)}
+.mm-garland{height:28px;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none;position:relative;z-index:2}
+.mm-garland i{width:7px;height:7px;border-radius:50%;margin-top:8px;animation:mmpuls 2.6s ease-in-out infinite alternate}
+.mm-garland i:nth-child(4n+1){background:#f7dc9a;box-shadow:0 0 12px 3px rgba(247,220,154,.65)}
+.mm-garland i:nth-child(4n+2){background:#46e0a0;box-shadow:0 0 12px 3px rgba(70,224,160,.5);animation-delay:.65s}
+.mm-garland i:nth-child(4n+3){background:#ef7d63;box-shadow:0 0 12px 3px rgba(239,125,99,.5);animation-delay:1.3s}
+.mm-garland i:nth-child(4n){background:#fff3cf;box-shadow:0 0 12px 3px rgba(255,243,207,.55);animation-delay:1.95s}
+@keyframes mmpuls{from{opacity:.5;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
+.mm-julrad{max-width:760px;margin:6px auto 0;padding:0 16px;position:relative;z-index:2}
+.mm-julrad .in{border:1px solid rgba(246,212,136,.4);background:rgba(233,188,87,.09);border-radius:14px;padding:.65rem 1rem;text-align:center;font-weight:700;color:#f7dc9a;font-size:.95rem}
+.mm-julrad .in b{color:#fff}
+@media(prefers-reduced-motion:reduce){.mm-garland i,body::before{animation:none}}
+</style>
 </head>
 <body>
+<div class="mm-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mm-julrad"><div class="in">✦ God jul från BetaldSnällt ✦ Få betalt i tid — relationen kvar. · <b>49 kr/mån inkl. moms</b> · 14 dagar gratis utan kort</div></div>
 <div class="wrap">
   <header>
     <img class="logo" src="icon.svg" alt="">
