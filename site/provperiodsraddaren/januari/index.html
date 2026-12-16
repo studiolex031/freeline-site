@@ -53,8 +53,18 @@ li.item.cancelled{opacity:.75;border-color:rgba(46,230,168,.4)}
 .fine{color:var(--muted);font-size:.85rem;line-height:1.55}
 @media(max-width:560px){form{grid-template-columns:1fr}.stat{min-width:100px}}
 </style>
-</head>
-<body>
+<style>
+/* multimiljon jul skal 2026-12-16 */
+.mm-julbar{position:relative;z-index:50;text-align:center;padding:26px 12px 10px;font-weight:800;color:#f5f1e8;background:linear-gradient(180deg,rgba(255,107,94,.16),transparent);font-family:system-ui,sans-serif}
+.mm-julbar .lights{display:flex;justify-content:center;gap:14px;margin-bottom:8px}
+.mm-julbar .lights i{width:9px;height:9px;border-radius:50%;background:#ff6b5e;box-shadow:0 0 12px #ff6b5e;animation:mmblink 1.6s infinite alternate}
+.mm-julbar .lights i:nth-child(2n){background:#7dffd4;box-shadow:0 0 12px #7dffd4;animation-delay:.4s}
+.mm-julbar .lights i:nth-child(3n){background:#ffd166;box-shadow:0 0 12px #ffd166;animation-delay:.8s}
+.mm-julbar a{color:#7dffd4}
+@keyframes mmblink{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.mm-julbar .lights i{animation:none}}
+</style></head>
+<body><div class="mm-julbar"><div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>🎄 God jul från Provperiodsräddaren — 29 kr/mån inkl. moms, 14 dagar gratis utan kort </div>
 <div class="wrap">
 <header>
   <div class="logo" aria-hidden="true">🛟</div>
@@ -188,5 +198,5 @@ $("demo-btn").addEventListener("click",()=>{
 $("clear-btn").addEventListener("click",()=>{items=[];save();render();});
 render();
 </script>
-<p style="text-align:center;padding:24px"><a href="../" style="color:#ffb02e">← Provperiodsräddaren</a> · <a href="../spotify-basic/" style="color:#ffb02e">Spotify Basic-kollen: spara 240 kr/år</a> · <a href="../app/" style="color:#ffb02e">Öppna appen</a></p></body>
+</body>
 </html>

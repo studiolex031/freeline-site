@@ -145,21 +145,18 @@ footer{margin-top:38px;color:var(--muted);font-weight:600;line-height:1.6;font-s
   *{transition:none!important;animation:none!important}
 }
 </style>
-<!-- Google Analytics (FreeLine) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VQTP8RP0QZ');
-  gtag('event', 'app_open', {product: 'Provperiodsräddaren'});
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
-    if (a) gtag('event', 'stripe_click', {product: 'Provperiodsräddaren', link_url: a.href});
-  });
-</script>
-</head>
-<body>
+<style>
+/* multimiljon jul skal 2026-12-16 */
+.mm-julbar{position:relative;z-index:50;text-align:center;padding:26px 12px 10px;font-weight:800;color:#f5f1e8;background:linear-gradient(180deg,rgba(255,107,94,.16),transparent);font-family:system-ui,sans-serif}
+.mm-julbar .lights{display:flex;justify-content:center;gap:14px;margin-bottom:8px}
+.mm-julbar .lights i{width:9px;height:9px;border-radius:50%;background:#ff6b5e;box-shadow:0 0 12px #ff6b5e;animation:mmblink 1.6s infinite alternate}
+.mm-julbar .lights i:nth-child(2n){background:#7dffd4;box-shadow:0 0 12px #7dffd4;animation-delay:.4s}
+.mm-julbar .lights i:nth-child(3n){background:#ffd166;box-shadow:0 0 12px #ffd166;animation-delay:.8s}
+.mm-julbar a{color:#7dffd4}
+@keyframes mmblink{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.mm-julbar .lights i{animation:none}}
+</style></head>
+<body><div class="mm-julbar"><div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>🎄 God jul från Provperiodsräddaren — 29 kr/mån inkl. moms, 14 dagar gratis utan kort · <a href="../januari/">Gratis januarikollen</a> · <a href="../spotify-basic/">Spotify Basic-kollen</a></div>
 <div class="wrap">
   <header class="top">
     <img class="logo" src="icon.svg" alt="">
@@ -609,6 +606,5 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(function () {});
 }
 </script>
-<nav style="text-align:center;padding:20px 16px 32px;font-size:15px"><a href="../januari/" style="color:#ffb02e">🛟 Gratis januarikoll</a> · <a href="../spotify-basic/" style="color:#ffb02e">Spotify Basic-kollen</a> · <a href="../" style="color:#ffb02e">Om Provperiodsräddaren</a></nav>
 </body>
 </html>
