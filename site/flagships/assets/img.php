@@ -9,7 +9,6 @@ $files = [
   'apple-touch-icon.png' => 'image/png',
   'flagships-logo.webp' => 'image/webp',
   'flagships-logo-900.webp' => 'image/webp',
-  'kapten-svartvit.webp' => 'image/webp',
 ];
 $f = $_GET['f'] ?? '';
 if (!isset($files[$f])) { http_response_code(404); exit; }
