@@ -80,22 +80,22 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding-top:20px;color:v
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#0d1424;border:1px solid rgba(182,243,90,.5);color:var(--text);border-radius:14px;padding:12px 18px;font-weight:600;transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:50;max-width:calc(100% - 32px);text-align:center}
 .toast.show{transform:translate(-50%,0)}
 </style>
-<!-- Google Analytics (FreeLine) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VQTP8RP0QZ');
-  gtag('event', 'app_open', {product: 'OffertPuls'});
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
-    if (a) gtag('event', 'stripe_click', {product: 'OffertPuls', link_url: a.href});
-  });
-</script>
-</head>
+<style>
+/* Multimiljon + jul (godkand 2026-12-16): sakerhetsorange/amber + stalblagra */
+:root{--bg:#0a0e16;--bg2:#0d1322;--panel:rgba(255,255,255,.035);--line:rgba(240,234,220,.13);--line2:rgba(255,138,30,.45);--text:#f2eee3;--muted:#a7b0c2;--cyan:#ff8a1e;--violet:#ffb347;--lime:#ff8a1e;--pink:#ff5a3c;--amber:#ffb347}
+body{background:radial-gradient(800px 520px at 90% -10%,rgba(255,138,30,.16),transparent 60%),radial-gradient(700px 500px at -10% 25%,rgba(110,140,170,.14),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg))}
+.btn{background:linear-gradient(95deg,#ffb347,#ff8a1e);color:#1a0e02}
+.girlang{position:fixed;top:0;left:0;right:0;height:26px;display:flex;justify-content:space-around;pointer-events:none;z-index:60}
+.girlang i{width:9px;height:9px;border-radius:50%;background:#ffb347;box-shadow:0 0 12px 3px rgba(255,179,71,.75);animation:blink 2.6s infinite}
+.girlang i:nth-child(3n){background:#ff5a3c;box-shadow:0 0 12px 3px rgba(255,90,60,.7)}
+.girlang i:nth-child(4n){background:#cfe0f2;box-shadow:0 0 12px 3px rgba(160,190,220,.7)}
+.girlang i:nth-child(odd){transform:translateY(7px)}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.girlang i{animation:none}}
+.julhalsning{margin:14px 0 0;color:#ffb347;font-weight:800}
+</style></head>
 <body>
-<div class="wrap">
+<div class="girlang" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wrap">
   <header class="top">
     <a class="logo" href="../" aria-label="OffertPuls — till produktsidan">
       <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe3ff"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1120"/><path d="M18 46V18h28M18 32h20" stroke="url(#lg)" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
@@ -108,6 +108,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding-top:20px;color:v
   </header>
 
   <h1>Vilka offerter ska <span class="hl">följas upp idag?</span></h1>
+  <p class="julhalsning">✦ God jul från OffertPuls — fler offerter, mindre admin, även mellan julbord och nyår.</p>
   <p class="lead">OffertPuls pingar dig dag 3, 7 och 14 efter varje skickad offert, med färdig
   svensk text. Du trycker skicka — appen skickar aldrig själv.</p>
 
@@ -180,7 +181,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding-top:20px;color:v
     <p><strong style="color:var(--text)">Local-first:</strong> dina offerter sparas bara på den
     här enheten, i webbläsarens lagring. Inget skickas till någon server. Använd samma enhet
     och webbläsare, och tänk på att data försvinner om du rensar webbläsardata.</p>
-    <p>OffertPuls är en del av <a href="https://freeline.se/">FreeLine</a> ·
+    <p>49 kr/mån inkl. moms, 14 dagar gratis utan kort. OffertPuls är en del av <a href="https://freeline.se/">FreeLine</a> ·
     <a href="../">Produktsidan</a> · Kontakt <a href="mailto:hej@freeline.se">hej@freeline.se</a></p>
   </footer>
 </div>
