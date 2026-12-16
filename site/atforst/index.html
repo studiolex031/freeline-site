@@ -1,586 +1,143 @@
-<!DOCTYPE html>
-<html lang="sv">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ÄtFörst – ät maten innan den går ut | FreeLine</title>
-<meta name="description" content="ÄtFörst sorterar kylen efter vad som måste ätas först och varnar i tid. Matsvinn kostar en familj ca 5 624 kr/år. 29 kr/mån inkl. moms, 14 dagar gratis utan kort.">
-<meta name="theme-color" content="#0b3d2e">
-<link rel="icon" href="app/icon.svg" type="image/svg+xml">
-<style>
-:root{
-  --deep:#0b3d2e; --deep2:#072a1f; --lime:#b8e62e; --lime2:#7ac74f; --tomato:#e6392b;
-  --amber:#f5a623; --cream:#fff8ec; --cream2:#fdf1d7; --ink:#12312a; --muted:#5a6f66;
-  --card:#ffffff; --radius:22px; --shadow:0 18px 44px rgba(11,61,46,.18);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
-h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--tomato);color:#fff;font-weight:800;
-  padding:16px 28px;border-radius:999px;text-decoration:none;font-size:1.05rem;border:none;cursor:pointer;
-  box-shadow:0 10px 26px rgba(230,57,43,.35);transition:transform .18s ease,box-shadow .18s ease}
-.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 34px rgba(230,57,43,.45)}
-.btn:active{transform:scale(.97)}
-.btn.lime{background:var(--lime);color:var(--deep2);box-shadow:0 10px 26px rgba(184,230,46,.45)}
-.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
-.micro{font-size:.9rem;opacity:.85;margin-top:12px}
-/* ---------- tack-banner ---------- */
-#tack{display:none;background:var(--lime);color:var(--deep2);font-weight:800;text-align:center;padding:16px 20px;font-size:1.05rem}
-#tack.show{display:block;animation:drop .6s cubic-bezier(.2,1.4,.4,1)}
-@keyframes drop{from{transform:translateY(-100%)}to{transform:none}}
-/* ---------- nav ---------- */
-nav{position:absolute;top:0;left:0;right:0;z-index:20}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
-.logo{font-size:1.6rem;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-.03em}
-.logo span{color:var(--lime)}
-.nav-cta{background:rgba(255,255,255,.14);color:#fff;font-weight:800;padding:10px 20px;border-radius:999px;
-  text-decoration:none;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);transition:transform .15s}
-.nav-cta:hover{transform:scale(1.05)}
-/* ---------- hero ---------- */
-.hero{position:relative;background:radial-gradient(1100px 600px at 85% -10%,#14624a 0%,var(--deep) 45%,var(--deep2) 100%);
-  color:#fff;padding:120px 0 90px;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto -10% -140px -10%;height:220px;background:var(--cream);
-  border-radius:50% 50% 0 0/100% 100% 0 0}
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(184,230,46,.16);color:var(--lime);
-  font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px;border-radius:999px;
-  border:1px solid rgba(184,230,46,.4)}
-.hero h1{font-size:clamp(2.5rem,6vw,4.4rem);font-weight:900;margin:22px 0 18px}
-.hero h1 .strike{position:relative;color:#ffb3ab;white-space:nowrap}
-.hero h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.12em;background:var(--tomato);
-  border-radius:99px;transform:rotate(-3deg);animation:strike .7s .9s cubic-bezier(.2,1,.3,1) both;transform-origin:left}
-@keyframes strike{from{transform:rotate(-3deg) scaleX(0)}to{transform:rotate(-3deg) scaleX(1)}}
-.hero h1 .hl{color:var(--lime)}
-.hero p.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:#d7ecdf;max-width:34em;margin-bottom:30px}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.float-emoji{position:absolute;font-size:2.6rem;z-index:1;opacity:.9;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3));
-  animation:floaty 6s ease-in-out infinite;pointer-events:none}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(8deg)}}
-/* kylhylla i hero */
-.fridge{background:linear-gradient(180deg,#eaf7ff,#cfeaf7);border-radius:30px;padding:22px 22px 8px;
-  box-shadow:0 30px 70px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.7);color:var(--ink);
-  transform:rotate(1.5deg);animation:fridgeIn 1s cubic-bezier(.2,1.3,.3,1) both}
-@keyframes fridgeIn{from{opacity:0;transform:rotate(5deg) translateY(50px)}to{opacity:1;transform:rotate(1.5deg)}}
-.fridge-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--deep);margin-bottom:14px}
-.fridge-head .live{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;color:var(--tomato);letter-spacing:.1em}
-.fridge-head .live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tomato);animation:pulse 1.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(230,57,43,.5)}100%{box-shadow:0 0 0 12px rgba(230,57,43,0)}}
-.shelf{position:relative;margin-bottom:20px}
-.shelf::after{content:"";position:absolute;left:-8px;right:-8px;bottom:-11px;height:9px;border-radius:99px;
-  background:linear-gradient(180deg,#ffffff,#a9cfe0);box-shadow:0 6px 10px rgba(11,61,46,.18)}
-.shelf-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.food-card{background:#fff;border-radius:16px;padding:12px 10px;text-align:center;box-shadow:0 8px 18px rgba(11,61,46,.13);
-  border-top:6px solid var(--lime2);transition:border-color .5s,transform .3s;position:relative}
-.food-card .em{font-size:2.3rem;display:block;animation:bob 3.4s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.food-card .nm{font-weight:800;font-size:.92rem}
-.food-card .days{font-weight:900;font-size:1.25rem;line-height:1.1}
-.food-card .st{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.food-card.green{border-top-color:var(--lime2)} .food-card.green .days{color:#3d8b1e}
-.food-card.yellow{border-top-color:var(--amber)} .food-card.yellow .days{color:#b97a08}
-.food-card.red{border-top-color:var(--tomato);animation:shake .5s ease infinite alternate}
-.food-card.red .days{color:var(--tomato)}
-@keyframes shake{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
-.fridge-foot{text-align:center;font-weight:800;color:var(--deep);padding:6px 0 14px;font-size:.95rem}
-/* ---------- sektioner ---------- */
-section{padding:84px 0}
-.kicker{color:var(--tomato);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
-h2{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:900;margin:10px 0 14px}
-.sub{color:var(--muted);font-size:1.12rem;max-width:42em}
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,1,.3,1)}
+<!doctype html><html lang=sv><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ÄtFörst — multimiljon jul</title><style>
+:root{--bg:#0a111e;--navy:#101c30;--off:#f6f3ec;--mut:#aeb9ca;--frost:#7ef0d4;--ice:#a5e8ff;--tomato:#ff5a3c;--amber:#ffb020;--green:#3ddc84}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(1000px 560px at 85% -10%,#0e4d3f66,transparent),radial-gradient(800px 500px at -10% 30%,#5a1d1066,transparent),var(--bg);color:var(--off);overflow-x:hidden}
+.garland{display:flex;justify-content:space-between;padding:10px 14px;position:relative;z-index:3}.garland i{width:7px;height:7px;border-radius:50%;animation:twinkle 1.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25;transform:scale(.8)}to{opacity:1;transform:scale(1.25);box-shadow:0 0 16px currentColor}}
+.snow,.foodbg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.snow i{position:absolute;top:-12px;color:#dff4ff;opacity:.35;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(320deg)}}
+.foodbg span{position:absolute;font-size:34px;opacity:.16;animation:floaty ease-in-out infinite alternate;filter:drop-shadow(0 8px 14px #0008)}
+@keyframes floaty{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-46px) rotate(10deg)}}
+.frost{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(600px 300px at 50% 0%,#7ef0d414,transparent);animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.4}to{opacity:1}}
+.wrap{max-width:1080px;margin:auto;padding:22px 20px 110px;position:relative;z-index:2}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.14em}
+.emblem{width:56px;height:56px;border-radius:16px;background:linear-gradient(160deg,#123a34,#0c2233);border:1px solid #7ef0d455;display:grid;place-items:center;font-size:32px;position:relative;animation:bob 2.6s ease-in-out infinite alternate;box-shadow:0 10px 30px #0007,inset 0 0 24px #7ef0d422}
+.emblem:after{content:"🎅";position:absolute;top:-18px;right:-12px;font-size:22px;transform:rotate(18deg)}
+@keyframes bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
+.jul{color:var(--amber);font-weight:800;text-shadow:0 0 18px #ffb02066}
+h1{font-size:clamp(42px,7.4vw,80px);line-height:.97;letter-spacing:-.03em;margin:38px 0 16px}
+h1 .tomato{color:var(--tomato);text-shadow:0 0 34px #ff5a3c55}h1 .frost{color:var(--frost);text-shadow:0 0 34px #7ef0d455}
+.lead{font-size:20px;color:#cfd8e6;max-width:700px;line-height:1.55}.lead b{color:#fff}
+.priceplate{display:inline-flex;flex-wrap:wrap;align-items:center;gap:14px;margin:26px 0 8px;padding:18px 24px;border-radius:18px;background:linear-gradient(120deg,#ffb020,#ff5a3c);color:#1a0e04;box-shadow:0 16px 44px #ff5a3c44;animation:platepulse 2.8s ease-in-out infinite alternate}
+@keyframes platepulse{from{transform:scale(1)}to{transform:scale(1.025);box-shadow:0 20px 56px #ff5a3c66}}
+.priceplate .big{font-size:clamp(38px,6vw,56px);font-weight:950;letter-spacing:-.03em;line-height:1}
+.priceplate .sub{font-weight:900;font-size:17px;line-height:1.3}
+.cta{display:inline-block;background:linear-gradient(120deg,var(--frost),var(--green));color:#05231a;font-weight:950;font-size:18px;padding:17px 30px;border-radius:14px;text-decoration:none;position:relative;overflow:hidden;transition:transform .18s;box-shadow:0 12px 34px #3ddc8433}
+.cta:hover{transform:translateY(-3px) scale(1.02)}.cta:active{transform:scale(.97)}
+.cta:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff88 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.ghost{display:inline-block;margin-left:10px;color:var(--frost);font-weight:800;text-decoration:none;padding:17px 8px}
+.ticker{margin:44px -20px 0;border-block:1px solid #ffffff1c;padding:12px 0;overflow:hidden;white-space:nowrap;font-weight:950;letter-spacing:.18em;color:#ffffffcc}
+.ticker div{display:inline-block;animation:tick 22s linear infinite}.ticker b{color:var(--frost)}.ticker em{color:var(--amber);font-style:normal}
+@keyframes tick{to{transform:translateX(-50%)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:34px 0}
+.kpi{background:linear-gradient(160deg,#16263f,#0d1728);border:1px solid #ffffff1f;border-radius:16px;padding:22px;transition:transform .2s,border-color .2s}
+.kpi:hover{transform:translateY(-5px);border-color:#7ef0d488}.kpi b{font-size:46px;display:block;letter-spacing:-.03em}.kpi span{color:var(--mut);font-weight:600}
+.kpi.hot{border-color:#ffb02088;background:linear-gradient(160deg,#3a2a10,#1c1408);box-shadow:0 0 34px #ffb02033}.kpi.hot b{color:var(--amber);text-shadow:0 0 24px #ffb02066}
+.frostc{color:var(--frost)}.tomatoc{color:var(--tomato)}.amberc{color:var(--amber)}.greenc{color:var(--green)}
+.card{background:linear-gradient(160deg,#16263f,#0d1626);border:1px solid #ffffff1f;border-radius:18px;padding:28px;margin:18px 0;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#7ef0d455}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+h2{font-size:clamp(30px,4.6vw,46px);letter-spacing:-.025em;margin:8px 0 12px}.eyebrow{letter-spacing:.22em;font-weight:950;color:var(--frost);text-transform:uppercase;font-size:13px}
+p{color:#cfd8e6;line-height:1.6;font-size:17px}.small{font-size:14px;color:var(--mut)}
+.item{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:#0b1526;border:1px solid #ffffff14;margin:10px 0;transition:transform .18s}
+.item:hover{transform:translateX(6px)}.item .emo{font-size:30px;animation:wiggle 3s ease-in-out infinite alternate}
+@keyframes wiggle{from{transform:rotate(-6deg)}to{transform:rotate(6deg) scale(1.08)}}
+.item b{font-size:18px}.item .days{margin-left:auto;font-weight:950;font-size:20px;text-align:right}
+.bar{height:10px;background:#ffffff14;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:99px;animation:barfill 1.6s ease-out both}
+@keyframes barfill{from{width:0}}
+.pill{padding:5px 12px;border-radius:99px;font-size:12px;font-weight:950;letter-spacing:.06em}
+.r{background:#ff5a3c26;color:#ff8a70}.y{background:#ffb02026;color:var(--amber)}.g{background:#3ddc8426;color:var(--green)}
+.vote{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.vote button{flex:1;min-height:56px;font-size:17px;font-weight:900;border-radius:14px;border:1px solid #ffffff2a;background:#0c1526;color:var(--off);cursor:pointer;transition:transform .15s,background .15s}
+.vote button:hover{transform:translateY(-3px);background:#14263f}.vote button:active{transform:scale(.97)}
+details{border-bottom:1px solid #ffffff14;padding:16px 0}summary{font-weight:900;font-size:18px;cursor:pointer;min-height:48px;display:flex;align-items:center}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.25,1.2)}
 .reveal.in{opacity:1;transform:none}
-/* demo */
-.demo-grid{display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:center;margin-top:36px}
-.quick{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
-.chip{font-size:1rem;font-weight:800;background:#fff;border:2px solid #e3d9bd;border-radius:999px;
-  padding:11px 18px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;font-family:inherit}
-.chip:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--lime2)}
-.chip:active{transform:scale(.93)}
-.chip.added{background:var(--deep);color:#fff;border-color:var(--deep)}
-.demo-note{color:var(--muted);font-size:.95rem}
-.phone{background:var(--deep2);border-radius:44px;padding:14px;box-shadow:var(--shadow);transform:rotate(-1.2deg)}
-.phone-screen{background:var(--cream);border-radius:34px;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
-.phone-head{background:var(--deep);color:#fff;padding:20px 20px 16px}
-.phone-head .t{font-weight:900;font-size:1.25rem}
-.phone-head .ex{display:inline-block;background:var(--amber);color:#4a2f00;font-size:.7rem;font-weight:900;
-  letter-spacing:.1em;padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
-.phone-head .saved{color:var(--lime);font-weight:800;font-size:.95rem;margin-top:4px}
-.phone-body{padding:16px;flex:1}
-.phone-empty{text-align:center;color:var(--muted);padding:60px 16px;font-size:1.05rem}
-.phone-empty .big{font-size:3.4rem;display:block;margin-bottom:10px;animation:bob 3s ease-in-out infinite}
-.demo-item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;
-  box-shadow:0 5px 14px rgba(11,61,46,.09);border-left:7px solid var(--lime2);animation:pop .45s cubic-bezier(.2,1.5,.4,1) both}
-@keyframes pop{from{opacity:0;transform:translateX(40px) scale(.92)}to{opacity:1;transform:none}}
-.demo-item .em{font-size:1.9rem}
-.demo-item .nm{font-weight:800}
-.demo-item .meta{font-size:.82rem;color:var(--muted)}
-.demo-item .cnt{margin-left:auto;text-align:right;font-weight:900;font-size:1.3rem;line-height:1}
-.demo-item .cnt small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.demo-item.red{border-left-color:var(--tomato)} .demo-item.red .cnt{color:var(--tomato)}
-.demo-item.yellow{border-left-color:var(--amber)} .demo-item.yellow .cnt{color:#b97a08}
-.demo-item.green .cnt{color:#3d8b1e}
-.demo-item .eat{background:var(--lime);border:none;font-weight:900;border-radius:99px;padding:9px 14px;cursor:pointer;
-  font-family:inherit;transition:transform .15s}
-.demo-item .eat:hover{transform:scale(1.1) rotate(-2deg)}
-.warn-banner{display:none;background:#ffe3df;color:#8f1d12;font-weight:800;border-radius:14px;padding:12px 14px;margin-bottom:12px}
-.warn-banner.show{display:block;animation:warnPulse 1.4s ease-in-out infinite}
-@keyframes warnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
-.fly{position:fixed;z-index:99;font-weight:900;color:#3d8b1e;font-size:1.5rem;pointer-events:none;
-  animation:flyUp 1.1s ease-out both;text-shadow:0 2px 0 #fff}
-@keyframes flyUp{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-90px) scale(1.35) rotate(-6deg)}}
-/* steg */
-.steps{background:var(--deep);color:#fff;border-radius:44px;padding:64px 48px;position:relative;overflow:hidden}
-.steps h2{color:#fff}.steps .sub{color:#c4e2d2}
-.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
-.step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:30px 26px;
-  transition:transform .25s,background .25s}
-.step:hover{transform:translateY(-8px) rotate(-.6deg);background:rgba(255,255,255,.12)}
-.step .num{font-size:4.2rem;font-weight:900;color:transparent;-webkit-text-stroke:2.5px var(--lime);line-height:1}
-.step .em{font-size:2.4rem;display:block;margin:12px 0 6px}
-.step h3{font-size:1.35rem;margin-bottom:8px}
-.step p{color:#c4e2d2}
-/* kalkyl */
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:30px}
-.big-num{font-size:clamp(3.4rem,8vw,5.6rem);font-weight:900;line-height:1;letter-spacing:-.03em}
-.big-num.red{color:var(--tomato)} .big-num.green{color:#3d8b1e}
-.calc-card{background:#fff;border-radius:28px;padding:34px;box-shadow:var(--shadow)}
-.calc-card label{font-weight:900;font-size:1.1rem;display:block;margin-bottom:6px}
-input[type=range]{width:100%;height:14px;-webkit-appearance:none;appearance:none;border-radius:99px;margin:18px 0 8px;
-  background:linear-gradient(90deg,var(--lime2),var(--lime));outline:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;
-  background:var(--tomato);border:5px solid #fff;box-shadow:0 6px 16px rgba(230,57,43,.5);cursor:grab;transition:transform .15s}
-input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
-input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--tomato);border:5px solid #fff;cursor:grab}
-.calc-rows{margin-top:22px;display:grid;gap:12px;font-size:1.08rem}
-.calc-rows .row{display:flex;justify-content:space-between;gap:16px;border-bottom:2px dashed #eadfc2;padding-bottom:10px}
-.calc-rows .row b{font-size:1.25rem}
-.calc-rows .net{border:none;background:#eef9dc;border-radius:16px;padding:16px}
-.calc-rows .net b{color:#3d8b1e;font-size:1.6rem}
-.source{font-size:.88rem;color:var(--muted);margin-top:14px}
-/* pris */
-.price-wrap{display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center}
-.price-card{background:linear-gradient(160deg,var(--deep),var(--deep2));color:#fff;border-radius:34px;padding:42px 38px;
-  box-shadow:var(--shadow);position:relative;overflow:hidden;transform:rotate(1deg);transition:transform .3s}
-.price-card:hover{transform:rotate(0) scale(1.02)}
-.price-card::before{content:"🍋🥑🍅";position:absolute;top:14px;right:18px;font-size:1.7rem;opacity:.85;letter-spacing:.2em}
-.price-card .amount{font-size:5rem;font-weight:900;line-height:1;color:var(--lime)}
-.price-card .amount small{font-size:1.3rem;color:#fff}
-.price-card ul{list-style:none;margin:24px 0 30px;display:grid;gap:12px;font-size:1.08rem}
-.price-card li::before{content:"✓ ";color:var(--lime);font-weight:900}
-.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-.feat{background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 26px rgba(11,61,46,.1);transition:transform .2s}
-.feat:hover{transform:translateY(-5px) rotate(-.5deg)}
-.feat .em{font-size:2.2rem;display:block;margin-bottom:8px}
-.feat h3{margin-bottom:6px}.feat p{color:var(--muted)}
-/* faq */
-.faq details{background:#fff;border-radius:18px;padding:6px 24px;margin-bottom:14px;box-shadow:0 8px 20px rgba(11,61,46,.08)}
-.faq summary{font-weight:900;font-size:1.12rem;padding:18px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
-.faq summary::after{content:"＋";color:var(--tomato);font-size:1.4rem;transition:transform .25s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 0 20px;color:var(--muted)}
-.honesty{background:var(--cream2);border:2px dashed #d9c48a;border-radius:22px;padding:26px 30px;margin-top:36px}
-.honesty b{color:var(--deep)}
-.final{background:radial-gradient(900px 500px at 50% -20%,#14624a,var(--deep) 60%,var(--deep2));color:#fff;
-  text-align:center;border-radius:44px;padding:76px 30px;position:relative;overflow:hidden}
-.final h2{color:#fff;font-size:clamp(2.2rem,5vw,3.6rem)}
-.final p{color:#c4e2d2;font-size:1.15rem;margin-bottom:32px}
-footer{padding:44px 0 60px;color:var(--muted);font-size:.95rem}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:900px){
-  .hero-grid,.demo-grid,.calc-grid,.price-wrap{grid-template-columns:1fr}
-  .step-grid{grid-template-columns:1fr}
-  .steps{padding:44px 24px}
-  .phone{max-width:420px;margin:0 auto;width:100%}
-  section{padding:60px 0}
-  .hero{padding:104px 0 80px}
-}
-@media(max-width:520px){.feat-grid{grid-template-columns:1fr}.shelf-row{gap:8px}.food-card .em{font-size:1.8rem}}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
-  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
-}
-</style>
-<!-- Google Analytics (FreeLine) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+.stickybar{display:none}
+@media(max-width:640px){.wrap{padding:18px 16px 120px}.lead{font-size:18px}.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:36px}.cta{display:block;text-align:center}.ghost{display:block;text-align:center;margin:6px 0 0}
+.stickybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;gap:12px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#0b1526f2;border-top:2px solid var(--amber);backdrop-filter:blur(10px)}
+.stickybar .p{font-weight:950;line-height:1.15}.stickybar .p b{font-size:24px;color:var(--amber)}.stickybar a{margin-left:auto;background:linear-gradient(120deg,var(--frost),var(--green));color:#05231a;font-weight:950;padding:15px 18px;border-radius:12px;text-decoration:none;white-space:nowrap}
+.foodbg span{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VQTP8RP0QZ');</script></head><body>
+<div class=snow id=snow></div><div class=foodbg id=foodbg></div><div class=frost></div>
+<div class=garland id=garland></div>
+<div class=wrap>
+<nav><div class=logo><div class=emblem>🥦</div><div>ÄTFÖRST<br><span class=jul>God jul! 🎄</span></div></div><a class=ghost href="app/">Öppna appen →</a></nav>
+
+<h1>Grädden går ut i morgon.<br><span class=frostc>Appen visste redan.</span></h1>
+<p class=lead>ÄtFörst håller koll på <b>kyl, frys och skafferi</b> och säger vad som ska ätas först — innan det blir matsvinn. <b>Grönt är lugnt. Gult är snart. Rött är i dag.</b></p>
+<div class=priceplate><span class=big>29 kr/mån</span><span class=sub>inkl. moms<br>14 dagar gratis utan kort</span></div>
+<p><a class=cta href="app/">Starta 14 dagar gratis →</a><a class=ghost href="#sa-funkar-det">Så funkar det ↓</a></p>
+<p class=small>Ingen bindningstid. Saknas betalmetod när provperioden slutar pausas prenumerationen — aldrig en smygdebitering.</p>
+
+<div class=ticker><div><b>ÄT FÖRST</b> · NOLL BORTGLÖMD GRÄDDE · <em>5 624 KR/ÅR I MATSVINN</em> · RÖTT ÄR I DAG · <b>KVÄLLSLISTAN RÄDDAR MIDDAGEN</b> · 29 KR/MÅN · <b>ÄT FÖRST</b> · NOLL BORTGLÖMD GRÄDDE · <em>5 624 KR/ÅR I MATSVINN</em> · RÖTT ÄR I DAG · <b>KVÄLLSLISTAN RÄDDAR MIDDAGEN</b> · 29 KR/MÅN ·&nbsp;</div></div>
+
+<div class=kpis>
+<div class="kpi reveal"><b class=tomatoc>5 624 kr</b><span>matsvinn per familj och år (Livsmedelsverket)</span></div>
+<div class="kpi reveal"><b class=frostc>3 färger</b><span>röd, gul, grön — du ser direkt vad som brådskar</span></div>
+<div class="kpi reveal"><b class=amberc>2 dagar</b><span>kvar? Då hamnar varan på kvällslistan</span></div>
+<div class="kpi hot reveal"><b>29 kr</b><span>per månad inkl. moms · 14 dagar gratis utan kort</span></div>
+</div>
+
+<section class="card reveal"><div class=eyebrow>Ät först-listan · exempel</div><h2>Öppna kylen. Vad ska ätas först?</h2>
+<div class=item><span class=emo>🥛</span><div style="flex:1"><b>Grädde</b> <span class="pill r">I DAG</span><div class=bar><i style="width:8%;background:var(--tomato)"></i></div></div><span class="days tomatoc">0 dagar</span></div>
+<div class=item><span class=emo>🧀</span><div style="flex:1"><b>Ost</b> <span class="pill y">SNART</span><div class=bar><i style="width:34%;background:var(--amber)"></i></div></div><span class="days amberc">2 dagar</span></div>
+<div class=item><span class=emo>🥕</span><div style="flex:1"><b>Morötter</b> <span class="pill g">LUGNT</span><div class=bar><i style="width:82%;background:var(--green)"></i></div></div><span class="days greenc">9 dagar</span></div>
+<p class=small>Demodata. I riktiga appen lägger du in dina egna varor på sekunder — data sparas lokalt på din enhet.</p>
+<div class=vote><button>😬 Jag slänger mat varje vecka</button><button>🧊 Min kyl är under kontroll</button></div></section>
+
+<section id=sa-funkar-det class=reveal><div class=eyebrow>Så funkar det</div><h2>Tre steg. Noll bortglömd grädde.</h2>
+<div class=grid>
+<div class=card><h2>🛒 1. Lägg in på sekunder</h2><p>Snabbval för mjölk, grädde, ost, skinka och rester — eller skriv egen vara. Plats (kyl, frys, skafferi) och datum med ett tryck: i dag, +3, +7 eller +14 dagar.</p></div>
+<div class=card><h2>⏰ 2. Se vad som tickar</h2><p>”Ät först”-listan sorterar allt efter dagar kvar. Stor färgstatus, omöjlig att missa — rött först, det är hela poängen.</p></div>
+<div class=card><h2>🍽️ 3. Ät i kväll</h2><p>Varor som går ut inom två dagar samlas på kvällslistan. Bocka av ”uppäten” och se räddade kronor växa.</p></div>
+</div></section>
+
+<section class="card reveal"><div class=eyebrow>Matematiken</div><h2>Matsvinnet är dyrare än appen. Mycket dyrare.</h2>
+<p>Ca <b>5 624 kr per familj och år</b> slängs — mat som köps, glöms längst in i kylen och ersätts med ny. Källa: Livsmedelsverket. Räkneexempel, ingen garanti.</p>
+<div class=kpis>
+<div class=kpi><b class=greenc>1 687 kr</b><span>mat du hinner äta upp om 30 % räddas, per år</span></div>
+<div class=kpi><b class=tomatoc>−348 kr</b><span>ÄtFörst 29 kr/mån inkl. moms, per år</span></div>
+<div class="kpi hot"><b>1 339 kr</b><span>kvar i plånboken per år i exemplet</span></div>
+</div></section>
+
+<section class=reveal><div class=eyebrow>Allt ingår</div><h2>En app som håller koll, så du slipper.</h2>
+<div class=grid>
+<div class=card><h2>🚦 Färgstatus</h2><p>Röd, gul, grön — på en sekund vet du vad som brådskar.</p></div>
+<div class=card><h2>🌙 Ät i kväll</h2><p>Det som går ut inom två dagar blir kvällens middagsförslag.</p></div>
+<div class=card><h2>🛒 Inköpslista</h2><p>Det som tagit slut åker direkt på listan. Bocka av, kopiera, dela.</p></div>
+<div class=card><h2>📊 Räddat-statistik</h2><p>Räddade kronor totalt och denna månad — och vad som ändå slängdes.</p></div>
+<div class=card><h2>🔍 Sök &amp; filter</h2><p>Hitta osten direkt. Filtrera på kyl, frys eller skafferi.</p></div>
+<div class=card><h2>📱 Installeras som app</h2><p>På hemskärmen, fungerar offline efter första laddningen.</p></div>
+</div></section>
+
+<section class="card reveal" style="text-align:center"><div class=eyebrow>ÄtFörst Plus</div>
+<div class=priceplate><span class=big>29 kr/mån</span><span class=sub>inkl. moms<br>14 dagar gratis utan kort</span></div>
+<p>Obegränsat antal varor i kyl, frys &amp; skafferi · varningar, kvällslista och räddat-statistik · inköpslista med kopiering · ingen bindningstid.</p>
+<p><a class=cta href="app/">Starta 14 dagar gratis →</a></p>
+<p class=small>Betalning via Stripe. Saknas betalmetod när provperioden slutar pausas prenumerationen.</p></section>
+
+<section class="card reveal"><div class=eyebrow>Frågor</div><h2>Ärliga svar, inga finstilta trick.</h2>
+<details><summary>Bäst före eller sista förbrukningsdag?</summary><p><b>Bäst före</b> är kvalitet: ofta fullt ätbar efteråt — titta, lukta, smaka. <b>Sista förbrukningsdag</b> är säkerhet för kött och fisk — respektera datumet. I appen väljer du datumtyp per vara. 🎄 Julmaten: sill och risgrynsgröt med bäst före — lukta och smaka. Julskinka, gravlax och prinskorv med sista förbrukningsdag — använd före eller släng.</p></details>
+<details><summary>Var sparas min data?</summary><p>Lokalt i webbläsaren på din egen enhet (localStorage), inte på någon server. Ingen synk mellan telefon och dator än, och datan försvinner om du rensar webbläsardatan. Demodata är märkt och hålls separat.</p></details>
+<details><summary>Får jag riktiga pushnotiser?</summary><p>Varningar visas i appen, och med ditt tillstånd via webbläsarens notiser. Ärligt: en webbapp (PWA) kan inte garantera schemalagda pushnotiser i bakgrunden på alla telefoner, särskilt iPhone. Därför fångar färgstatusen och kvällslistan dig när du ändå tittar i kylen.</p></details>
+<details><summary>Vad kostar det efter provperioden?</summary><p>29 kr/mån inkl. moms. 14 dagar gratis utan kort, ingen bindningstid. Saknas betalmetod pausas prenumerationen i stället för att debitera dig.</p></details>
+<p class=small><b>Ärlighetsnotis:</b> ÄtFörst är en påminnelseapp, inte en livsmedelsinspektör. Appen vet bara de datum du själv lägger in. Besparingskalkylen bygger på Livsmedelsverkets ca 5 624 kr/år och är ett räkneexempel — ingen garanti.</p></section>
+
+<section class="card reveal" style="text-align:center"><h2>🥕 Nästa grädde ska ätas.<br><span class=frostc>Inte slängas.</span></h2>
+<p>14 dagar gratis, inget kort, ingen bindningstid. Sedan <b>29 kr/mån inkl. moms</b> — mindre än en enda bortglömd ost.</p>
+<p><a class=cta href="app/">Starta 14 dagar gratis →</a></p>
+<p class=jul>God jul från ÄtFörst — julmaten äts först i år 🎄</p>
+<p class=small>Förhandsvisning multimiljon + jul 2026-12-16 · freeline.se/atforst/</p></section>
+</div>
+<div class=stickybar><div class=p><b>29 kr/mån</b> inkl. moms<br>14 dagar gratis utan kort</div><a href="app/">Starta gratis →</a></div>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VQTP8RP0QZ');
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
-    if (a) gtag('event', 'stripe_click', {product: 'ÄtFörst', link_url: a.href});
-  });
-</script>
-<style id="jul-2026">
-#jul-sno{position:fixed;inset:0;z-index:60;pointer-events:none}
-.jul-slinga{position:fixed;top:0;left:0;right:0;height:26px;z-index:61;pointer-events:none;display:flex;justify-content:space-around}
-.jul-slinga i{width:9px;height:9px;border-radius:50%;margin-top:6px;animation:julpuls 1.6s ease-in-out infinite alternate}
-.jul-slinga i:nth-child(4n+1){background:#ffd98a;box-shadow:0 0 14px 4px rgba(255,205,110,.75)}
-.jul-slinga i:nth-child(4n+2){background:#ff7a7a;box-shadow:0 0 14px 4px rgba(255,90,90,.65);animation-delay:.4s}
-.jul-slinga i:nth-child(4n+3){background:#8fe6a8;box-shadow:0 0 14px 4px rgba(110,230,150,.6);animation-delay:.8s}
-.jul-slinga i:nth-child(4n){background:#fff3d6;box-shadow:0 0 16px 5px rgba(255,240,200,.8);animation-delay:1.2s}
-@keyframes julpuls{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
-.jul-badge{position:relative;z-index:62;display:block;width:fit-content;text-align:center;margin:34px auto 4px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,217,138,.6);background:rgba(60,30,10,.55);color:#ffe9bb;font:600 15px system-ui}
-.jul-halsning{position:relative;z-index:62;text-align:center;color:#ffe9bb;font:15px system-ui;margin:10px auto 0;max-width:640px;width:fit-content;padding:7px 16px;border-radius:999px;background:rgba(60,30,10,.62)}
-@media(prefers-reduced-motion:reduce){.jul-slinga i{animation:none}}
-</style></head>
-<body>
-<div id="tack">🎉 Tack! Din provperiod är igång – öppna appen och lägg in första varan på sekunder. <a href="app/">Öppna ÄtFörst →</a></div>
-
-<header class="hero">
-  <nav><div class="wrap">
-    <a class="logo" href="./">Ät<span>Först</span> 🥦</a>
-    <a class="nav-cta" href="app/">Öppna appen</a>
-  </div></nav>
-  <span class="float-emoji" style="top:16%;left:4%">🍅</span>
-  <span class="float-emoji" style="top:64%;left:2%;animation-delay:-2s">🧀</span>
-  <span class="float-emoji" style="top:12%;right:5%;animation-delay:-4s">🥑</span>
-  <span class="float-emoji" style="bottom:16%;right:3%;animation-delay:-1s">🍋</span>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">🧊 Kylens nedräkning</span>
-      <h1>Grädden gick ut <span class="strike">i tisdags</span>. Du köpte ny i går. <span class="hl">ÄtFörst hade varnat dig.</span></h1><div class="jul-badge">God jul från ÄtFörst ✦</div><p class="jul-halsning">Julmat utan svinn — ät det som går ut först.</p>
-      <p class="lead">Lägg in varorna på sekunder. ÄtFörst sorterar kylen efter vad som måste ätas först, varnar i tid och ger dig en ”ät detta i kväll”-lista – innan maten blir sopor och du köper samma sak igen.</p>
-      <div class="hero-ctas">
-        <a class="btn" href="https://buy.stripe.com/28E14m2ZG9YT0MBeKQg7e0R">Starta 14 dagar gratis →</a>
-        <a class="btn ghost" href="#demo">Prova demon ↓</a>
-      </div>
-      <p class="micro">29 kr/mån inkl. moms efter provperioden · Inget kort krävs · Ingen bindningstid</p>
-    </div>
-    <div class="fridge" aria-label="Exempel på kylhylla med nedräkning">
-      <div class="fridge-head"><span>🧊 Din kyl just nu</span><span class="live">TICKAR</span></div>
-      <div class="shelf"><div class="shelf-row" id="shelf1"></div></div>
-      <div class="shelf"><div class="shelf-row" id="shelf2"></div></div>
-      <p class="fridge-foot">⏰ Se hur dagarna tickar ned – och färgen skiftar mot rött.</p>
-    </div>
-  </div>
-</header>
-
-<section id="demo"><div class="wrap">
-  <div class="reveal">
-    <span class="kicker">Prova själv</span>
-    <h2>Öppna kylen. Vad ska ätas först?</h2>
-    <p class="sub">Tryck på varorna du brukar glömma längst in i kylen. Listan byggs live, sorterad efter utgångsdatum – precis som i appen. Markera ”Ätit” och se kronorna du räddar.</p>
-  </div>
-  <div class="demo-grid">
-    <div class="reveal">
-      <div class="quick" id="demoQuick"></div>
-      <p class="demo-note">👆 Varje tryck lägger in varan med ett typiskt datum. I riktiga appen väljer du själv datum med snabbval: i dag, +3, +7 eller +14 dagar – det tar sekunder per vara.</p>
-      <p style="margin-top:26px"><a class="btn lime" href="app/">Öppna riktiga appen →</a></p>
-      <p class="micro" style="color:var(--muted)">Appen har demodata påslagen så du ser direkt hur den fungerar. Dina egna varor sparas separat, lokalt på din enhet.</p>
-    </div>
-    <div class="phone reveal"><div class="phone-screen">
-      <div class="phone-head">
-        <span class="t">🥦 ÄtFörst</span><span class="ex">EXEMPEL</span>
-        <div class="saved" id="demoSaved">💰 Räddat i demon: 0 kr</div>
-      </div>
-      <div class="phone-body">
-        <div class="warn-banner" id="demoWarn"></div>
-        <div id="demoList"><div class="phone-empty"><span class="big">🧊</span>Kylen är tom.<br>Tryck på en vara till vänster!</div></div>
-      </div>
-    </div></div>
-  </div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
-  <div class="steps reveal">
-    <span class="kicker" style="color:var(--lime)">Så funkar det</span>
-    <h2>Tre steg. Noll bortglömd grädde.</h2>
-    <p class="sub">Ingen skanning av kvitton, ingen bankkoppling, inget krångel. Bara kylen, datumen och en lista som alltid vet vad som brådskar.</p>
-    <div class="step-grid">
-      <div class="step"><span class="num">1</span><span class="em">🛒</span>
-        <h3>Lägg in på sekunder</h3>
-        <p>Snabbval för mjölk, grädde, ost, skinka och rester – eller skriv egen vara. Välj plats (kyl, frys, skafferi) och datum med ett tryck.</p></div>
-      <div class="step"><span class="num">2</span><span class="em">⏰</span>
-        <h3>Se vad som tickar</h3>
-        <p>”Ät först”-listan sorterar allt efter dagar kvar. Grönt är lugnt, gult är snart, rött är i dag. Stor nedräkning, omöjlig att missa.</p></div>
-      <div class="step"><span class="num">3</span><span class="em">🍽️</span>
-        <h3>Ät i kväll – spara pengar</h3>
-        <p>Varor som går ut inom två dagar hamnar på kvällslistan. Bocka av ”uppäten” och se räddade kronor växa i statistiken.</p></div>
-    </div>
-  </div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
-  <div class="reveal">
-    <span class="kicker">Matematiken</span>
-    <h2>Matsvinnet är dyrare än appen. Mycket dyrare.</h2>
-  </div>
-  <div class="calc-grid">
-    <div class="reveal">
-      <div class="big-num red" id="wasteNum">0 kr</div>
-      <p class="sub" style="margin-top:12px">Så mycket kostar matsvinnet en familj varje år – mat som köps, glöms bort längst in i kylen och slängs. Sedan köper man nytt. Dra i reglaget och se vad som händer om ÄtFörst bara räddar en del av det.</p>
-      <p class="source">Källa: Livsmedelsverket, ca 5 624 kr per familj och år. Kalkylen är ett räkneexempel, ingen garanti – din besparing beror på hur mycket du faktiskt hinner äta upp.</p>
-    </div>
-    <div class="calc-card reveal">
-      <label for="share">Om ÄtFörst räddar <span id="shareLabel">30 %</span> av matsvinnet…</label>
-      <input type="range" id="share" min="5" max="80" step="5" value="30" aria-label="Andel av matsvinnet som räddas">
-      <div class="calc-rows">
-        <div class="row"><span>🍽️ Mat du hinner äta upp</span><b id="calcSaved">1 687 kr/år</b></div>
-        <div class="row"><span>🥦 ÄtFörst (29 kr/mån inkl. moms)</span><b>−348 kr/år</b></div>
-        <div class="row net"><span><b style="font-size:1.08rem;color:var(--ink)">💰 Kvar i plånboken</b></span><b id="calcNet">1 339 kr/år</b></div>
-      </div>
-      <p style="margin-top:24px"><a class="btn" href="https://buy.stripe.com/28E14m2ZG9YT0MBeKQg7e0R">Starta 14 dagar gratis →</a></p>
-      <p class="micro" style="color:var(--muted)">Inget kort krävs för provperioden. Ingen bindningstid.</p>
-    </div>
-  </div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
-  <div class="price-wrap">
-    <div class="reveal">
-      <span class="kicker">Allt ingår</span>
-      <h2>En app som håller koll, så du slipper.</h2>
-      <div class="feat-grid">
-        <div class="feat"><span class="em">🚦</span><h3>Färgstatus</h3><p>Röd, gul, grön – du ser på en sekund vad som brådskar och vad som kan vänta.</p></div>
-        <div class="feat"><span class="em">🌙</span><h3>Ät i kväll</h3><p>Varor som går ut inom två dagar samlas till kvällens middagsförslag.</p></div>
-        <div class="feat"><span class="em">🛒</span><h3>Inköpslista</h3><p>Det som tagit slut åker direkt på listan. Bocka av i affären, kopiera och dela.</p></div>
-        <div class="feat"><span class="em">📊</span><h3>Räddat-statistik</h3><p>Se räddade kronor totalt och denna månad – och vad som ändå slängdes.</p></div>
-        <div class="feat"><span class="em">🔍</span><h3>Sök &amp; filter</h3><p>Hitta osten direkt. Filtrera på kyl, frys eller skafferi.</p></div>
-        <div class="feat"><span class="em">📱</span><h3>Installeras som app</h3><p>Lägg ÄtFörst på hemskärmen. Fungerar offline efter första laddningen.</p></div>
-      </div>
-    </div>
-    <div class="price-card reveal">
-      <p style="font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)">ÄtFörst Plus</p>
-      <div class="amount">29 kr<small>/mån inkl. moms</small></div>
-      <ul>
-        <li>14 dagar gratis – inget kort krävs</li>
-        <li>Ingen bindningstid, säg upp när du vill</li>
-        <li>Obegränsat antal varor i kyl, frys &amp; skafferi</li>
-        <li>Varningar, kvällslista och räddat-statistik</li>
-        <li>Inköpslista med kopiering</li>
-      </ul>
-      <a class="btn lime" href="https://buy.stripe.com/28E14m2ZG9YT0MBeKQg7e0R" style="width:100%;justify-content:center">Starta 14 dagar gratis →</a>
-      <p class="micro">Betalning via Stripe. Saknas betalmetod när provperioden slutar pausas prenumerationen – du debiteras aldrig i smyg.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="faq" style="padding-top:0"><div class="wrap">
-  <div class="reveal"><span class="kicker">Frågor</span><h2>Ärliga svar, inga finstilta trick.</h2></div>
-  <div class="reveal" style="margin-top:30px">
-    <details><summary>Bäst före eller sista förbrukningsdag – vad gäller?</summary>
-      <p>ÄtFörst påminner dig om båda, men de betyder olika saker. <b>Bäst före</b> är en kvalitetsmärkning: maten är ofta fullt ätbar efteråt – lita på lukt, smak och utseende innan du slänger. <b>Sista förbrukningsdag</b> är en säkerhetsmärkning för känsliga varor som kött och fisk – den ska respekteras, ät inte efter det datumet. I appen väljer du datumtyp per vara, så varningen blir rätt.</p></details>
-    <details><summary>Var sparas min data?</summary>
-      <p>Lokalt i MVP:n – dina varor, statistik och inköpslista sparas i webbläsaren på din egen enhet (localStorage), inte på någon server. Det betyder också att datan inte synkas mellan telefon och dator än, och att den försvinner om du rensar webbläsardatan. Demodata är tydligt märkt och hålls separat från dina egna varor.</p></details>
-    <details><summary>Får jag riktiga pushnotiser?</summary>
-      <p>ÄtFörst visar varningar direkt i appen varje gång du öppnar den. Om du ger tillstånd kan appen även visa en notis via webbläsarens Notification API. Ärligt: en webbapp (PWA) kan inte garantera schemalagda pushnotiser i bakgrunden på alla telefoner, särskilt inte på iPhone. Därför är kvällslistan och färgstatusen byggda för att fånga dig när du ändå tittar i kylen.</p></details>
-    <details><summary>Hur lång tid tar det att lägga in varor?</summary>
-      <p>Sekunder per vara. Snabbvalen för mjölk, grädde, ost, skinka, grönsaker och rester har emoji, typiskt värde och datum förifyllda – tryck, justera om du vill, klart. Egna varor skriver du själv.</p></details>
-    <details><summary>Vad kostar det efter provperioden?</summary>
-      <p>29 kr/mån inkl. moms. Provperioden är 14 dagar gratis och kräver inget kort. Ingen bindningstid – säg upp när du vill. Saknas betalmetod när provperioden tar slut pausas prenumerationen i stället för att debitera dig.</p></details>
-    <details><summary>Fungerar appen offline?</summary>
-      <p>Ja, efter första laddningen fungerar ÄtFörst offline – perfekt i affären eller vid kylen utan täckning. Du kan också installera den på hemskärmen som en vanlig app.</p></details>
-  </div>
-  <div class="honesty reveal">
-    <b>Ärlighetsnotis:</b> ÄtFörst är en påminnelseapp, inte en livsmedelsinspektör. Appen vet bara de datum du själv lägger in och kan inte avgöra om mat är säker att äta. Vid bäst före: lukta och smaka. Vid sista förbrukningsdag: respektera datumet. Besparingskalkylen bygger på Livsmedelsverkets siffra ca 5 624 kr/år för en familj och är ett räkneexempel – ingen garanti för din besparing. I MVP:n sparas data lokalt på din enhet och Plus aktiveras på köpenheten.
-  </div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
-  <div class="final reveal">
-    <span class="float-emoji" style="top:14%;left:6%">🥕</span>
-    <span class="float-emoji" style="bottom:16%;right:6%;animation-delay:-3s">🍓</span>
-    <h2>Nästa grädde ska ätas.<br>Inte slängas.</h2>
-    <p>14 dagar gratis, inget kort, ingen bindningstid.<br>Sedan 29 kr/mån inkl. moms – mindre än en enda bortglömd ost.</p>
-    <a class="btn lime" href="https://buy.stripe.com/28E14m2ZG9YT0MBeKQg7e0R" style="font-size:1.2rem;padding:20px 38px">Starta 14 dagar gratis →</a>
-    <p class="micro">Eller <a href="app/" style="color:var(--lime);font-weight:800">öppna appen direkt</a> och testa med demodata först.</p>
-  </div>
-</div></section>
-
-<footer><div class="wrap">
-  <span>🥦 <b>ÄtFörst</b> – en FreeLine-produkt · <a href="mailto:hej@freeline.se">hej@freeline.se</a></span>
-  <span>29 kr/mån inkl. moms · 14 dagar gratis utan kort · Ingen bindningstid</span>
-</div></footer>
-
-<script>
-(function(){
-  'use strict';
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (new URLSearchParams(location.search).get('tack') === '1') {
-    document.getElementById('tack').classList.add('show');
-  }
-  function fmt(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
-  function countUp(el, target, suffix, dur){
-    if (reduced) { el.textContent = fmt(target) + suffix; return; }
-    var start = null;
-    function step(ts){
-      if (!start) start = ts;
-      var p = Math.min(1, (ts - start) / (dur || 1400));
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  /* --- Hero-kylhyllor som tickar ned --- */
-  var shelfItems = [
-    {name:'Grädde', emoji:'🍶', days:6}, {name:'Kyckling', emoji:'🍗', days:4}, {name:'Ost', emoji:'🧀', days:9},
-    {name:'Skinka', emoji:'🍖', days:5}, {name:'Sallad', emoji:'🥬', days:7}, {name:'Mjölk', emoji:'🥛', days:8}
-  ];
-  function statusKey(d){ return d <= 1 ? 'red' : (d <= 3 ? 'yellow' : 'green'); }
-  function statusLabel(d){
-    if (d < 0) return 'Utgången!';
-    if (d === 0) return 'Går ut i dag';
-    if (d === 1) return 'I morgon!';
-    return d + ' dagar kvar';
-  }
-  function renderShelves(){
-    [0,1].forEach(function(row){
-      var el = document.getElementById('shelf' + (row + 1));
-      el.innerHTML = shelfItems.slice(row * 3, row * 3 + 3).map(function(it){
-        return '<div class="food-card ' + statusKey(it.days) + '"><span class="em">' + it.emoji + '</span>' +
-          '<div class="nm">' + it.name + '</div><div class="days">' + (it.days < 0 ? '✕' : it.days) + '</div>' +
-          '<div class="st">' + statusLabel(it.days) + '</div></div>';
-      }).join('');
-    });
-  }
-  renderShelves();
-  if (!reduced) {
-    var tick = 0;
-    setInterval(function(){
-      tick++;
-      shelfItems.forEach(function(it){ it.days--; });
-      if (shelfItems.every(function(it){ return it.days < -1; })) {
-        shelfItems = [
-          {name:'Grädde', emoji:'🍶', days:6}, {name:'Kyckling', emoji:'🍗', days:4}, {name:'Ost', emoji:'🧀', days:9},
-          {name:'Skinka', emoji:'🍖', days:5}, {name:'Sallad', emoji:'🥬', days:7}, {name:'Mjölk', emoji:'🥛', days:8}
-        ];
-      }
-      renderShelves();
-    }, 1600);
-  }
-
-  /* --- Interaktiv demo --- */
-  var QUICK = [
-    {name:'Mjölk', emoji:'🥛', days:5, value:18}, {name:'Grädde', emoji:'🍶', days:1, value:22},
-    {name:'Ost', emoji:'🧀', days:14, value:65}, {name:'Skinka', emoji:'🍖', days:2, value:45},
-    {name:'Kyckling', emoji:'🍗', days:0, value:79}, {name:'Grönsaker', emoji:'🥦', days:3, value:35},
-    {name:'Rester', emoji:'🍲', days:1, value:40}, {name:'Ägg', emoji:'🥚', days:10, value:42},
-    {name:'Sallad', emoji:'🥬', days:2, value:25}, {name:'Yoghurt', emoji:'🍦', days:7, value:24}
-  ];
-  var demoItems = [], demoSaved = 0, demoSeq = 0;
-  var quickEl = document.getElementById('demoQuick');
-  quickEl.innerHTML = QUICK.map(function(q, i){
-    return '<button class="chip" data-i="' + i + '">' + q.emoji + ' ' + q.name + '</button>';
-  }).join('');
-  function renderDemo(){
-    var list = document.getElementById('demoList');
-    var warn = document.getElementById('demoWarn');
-    document.getElementById('demoSaved').textContent = '💰 Räddat i demon: ' + fmt(demoSaved) + ' kr';
-    if (!demoItems.length) {
-      warn.className = 'warn-banner';
-      list.innerHTML = '<div class="phone-empty"><span class="big">🧊</span>Kylen är tom.<br>Tryck på en vara till vänster!</div>';
-      return;
-    }
-    var sorted = demoItems.slice().sort(function(a,b){ return a.days - b.days || b.value - a.value; });
-    var urgent = sorted.filter(function(it){ return it.days <= 1; });
-    if (urgent.length) {
-      warn.className = 'warn-banner show';
-      warn.textContent = '⚠️ Ät i kväll: ' + urgent.map(function(it){ return it.emoji + ' ' + it.name; }).join(', ') + ' – annars åker det i soporna!';
-    } else { warn.className = 'warn-banner'; }
-    list.innerHTML = sorted.map(function(it){
-      var cnt = it.days === 0 ? 'I DAG' : (it.days === 1 ? '1' : it.days);
-      var small = it.days === 0 ? 'går ut' : (it.days === 1 ? 'dag kvar' : 'dagar kvar');
-      return '<div class="demo-item ' + statusKey(it.days) + '"><span class="em">' + it.emoji + '</span>' +
-        '<div><div class="nm">' + it.name + '</div><div class="meta">' + statusLabel(it.days) + ' · värde ' + it.value + ' kr</div></div>' +
-        '<div class="cnt">' + cnt + '<small>' + small + '</small></div>' +
-        '<button class="eat" data-eat="' + it.id + '" aria-label="Markera ' + it.name + ' som uppäten">Ätit ✓</button></div>';
-    }).join('');
-    list.querySelectorAll('[data-eat]').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var id = Number(btn.getAttribute('data-eat'));
-        var it = demoItems.filter(function(x){ return x.id === id; })[0];
-        if (!it) return;
-        demoItems = demoItems.filter(function(x){ return x.id !== id; });
-        demoSaved += it.value;
-        var r = btn.getBoundingClientRect();
-        var fly = document.createElement('div');
-        fly.className = 'fly'; fly.textContent = '+' + it.value + ' kr 🎉';
-        fly.style.left = (r.left - 30) + 'px'; fly.style.top = (r.top - 10) + 'px';
-        document.body.appendChild(fly);
-        setTimeout(function(){ fly.remove(); }, 1200);
-        renderDemo();
-      });
-    });
-  }
-  quickEl.querySelectorAll('.chip').forEach(function(chip){
-    chip.addEventListener('click', function(){
-      var q = QUICK[Number(chip.getAttribute('data-i'))];
-      demoItems.push({id: ++demoSeq, name: q.name, emoji: q.emoji, days: q.days, value: q.value});
-      chip.classList.add('added');
-      setTimeout(function(){ chip.classList.remove('added'); }, 500);
-      renderDemo();
-    });
-  });
-
-  /* --- Kalkyl --- */
-  var WASTE = 5624, APP_YEAR = 348;
-  var share = document.getElementById('share');
-  function renderCalc(animate){
-    var pct = Number(share.value);
-    var saved = Math.round(WASTE * pct / 100);
-    document.getElementById('shareLabel').textContent = pct + ' %';
-    if (animate) {
-      countUp(document.getElementById('calcSaved'), saved, ' kr/år', 700);
-      countUp(document.getElementById('calcNet'), saved - APP_YEAR, ' kr/år', 700);
-    } else {
-      document.getElementById('calcSaved').textContent = fmt(saved) + ' kr/år';
-      document.getElementById('calcNet').textContent = fmt(saved - APP_YEAR) + ' kr/år';
-    }
-  }
-  share.addEventListener('input', function(){ renderCalc(false); });
-  renderCalc(false);
-
-  /* --- Scroll-animationer + stora siffror --- */
-  var wasteSeen = false;
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      if (e.target.querySelector && e.target.querySelector('#wasteNum') && !wasteSeen) {
-        wasteSeen = true;
-        countUp(document.getElementById('wasteNum'), WASTE, ' kr/år', 1600);
-        renderCalc(true);
-      }
-      io.unobserve(e.target);
-    });
-  }, {threshold: .18});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-})();
-</script>
-
-<section id="ofta-bra-efter" style="max-width:880px;margin:28px auto;padding:0 18px">
- <div style="background:#fff;border-radius:26px;box-shadow:0 16px 40px rgba(11,61,46,.14);padding:28px">
-  <h2>👃 Bäst före eller sista förbrukningsdag?</h2>
-  <p><strong>Bäst före = ofta bra efter.</strong> Det är en kvalitetsmärkning. Titta, lukta och smaka en liten bit. Ser, luktar och smakar det bra kan maten ofta användas efter datumet. Vid minsta tveksamhet: släng.</p>
-  <p><strong>⛔ Sista förbrukningsdag = säkerhetsgräns.</strong> Ät aldrig efter det datumet, även om maten ser och luktar bra ut.</p>
-  <p>🎄 Julmaten då? Sill och risgrynsgröt med bäst före: titta, lukta, smaka. Julskinka, gravlax och prinskorv med sista förbrukningsdag: använd före datumet eller släng.</p>
-  <button id="shareOfta" style="background:#123a5e;color:#fff;border:none;border-radius:99px;padding:13px 22px;font-weight:900;cursor:pointer">Dela förklaringen</button>
-  <span id="shareMsg" role="status" style="margin-left:10px;font-weight:700"></span>
- </div>
-</section>
-<script>
-document.getElementById('shareOfta').addEventListener('click', async function(){
-  var text='Bäst före = ofta bra efter: titta, lukta, smaka. Vid tveksamhet: släng. Sista förbrukningsdag = säkerhetsgräns: ät aldrig efter. ÄtFörst hjälper dig hålla koll: https://freeline.se/atforst/';
-  var msg=document.getElementById('shareMsg');
-  try{ if(navigator.share){ await navigator.share({title:'Bäst före eller sista förbrukningsdag?', text:text, url:'https://freeline.se/atforst/#ofta-bra-efter'}); msg.textContent='Delat ✓'; }
-  else { await navigator.clipboard.writeText(text); msg.textContent='Kopierat ✓ Klistra in var du vill.'; } }
-  catch(e){ if(e && e.name==='AbortError'){ msg.textContent=''; } else { try{ await navigator.clipboard.writeText(text); msg.textContent='Kopierat ✓'; }catch(_){ msg.textContent=text; } } }
-});
-</script>
-<canvas id="jul-sno" aria-hidden="true"></canvas><div class="jul-slinga" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<script>(function(){var c=document.getElementById('jul-sno'),x=c.getContext('2d'),W,H,fl=[];
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
-for(var i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*1200,r:.8+Math.random()*2.2,s:.3+Math.random()*.9,p:Math.random()*6.28});
-var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function draw(t){x.clearRect(0,0,W,H);fl.forEach(function(f){f.y+=f.s;f.x+=Math.sin(t/900+f.p)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
-x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fillStyle='rgba(255,246,224,'+(.45+.4*Math.sin(t/500+f.p))+')';x.shadowColor='rgba(255,220,150,.9)';x.shadowBlur=6;x.fill()});
-if(!red&&!document.hidden)requestAnimationFrame(draw)}requestAnimationFrame(draw);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(draw)})})();</script></body>
-</html>
+const cols=['#7ef0d4','#ffb020','#ff5a3c','#a5e8ff','#3ddc84','#ffd76a'];
+document.getElementById('garland').innerHTML=Array.from({length:36},(_,i)=>`<i style="background:${cols[i%6]};color:${cols[i%6]};animation-delay:${i*0.09}s"></i>`).join('');
+document.getElementById('snow').innerHTML=Array.from({length:42},()=>`<i style="left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*10}s">✦</i>`).join('');
+const foods=['🥕','🍅','🥦','🧀','🥛','🍓','🥚','🍞','🥒','🍋','🧈','🥩'];
+document.getElementById('foodbg').innerHTML=foods.map((f,i)=>`<span style="left:${(i*8.3)%96}%;top:${6+(i*13)%82}%;animation-duration:${3.4+(i%5)*0.7}s;animation-delay:-${i*0.5}s">${f}</span>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:0});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));setTimeout(()=>document.querySelectorAll(".reveal").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add("in")}),600);
+</script></body></html>
