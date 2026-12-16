@@ -230,10 +230,56 @@ footer{color:var(--muted);font-weight:900;display:flex;justify-content:space-bet
     if (a) gtag('event', 'stripe_click', {product: 'Valpklocka', link_url: a.href});
   });
 </script>
+<style>
+/* Valpklocka multimiljon jul lekfullt skal 2026-12-16 (godkant) - design ovanpa, funktioner/lagring ororda */
+:root{--ink:#f5f1e8;--cream:#0b1220;--paper:#12202e;--yellow:#f2b263;--orange:#e07f2e;--turq:#2fb3a6;--muted:#a9b8c4;--shadow:0 24px 70px rgba(0,0,0,.55);--shadow-sm:0 10px 34px rgba(224,127,46,.25)}
+body{background:radial-gradient(900px 560px at 50% -10%,#16424e,#0b1220 65%);color:#f5f1e8}
+.dots{display:none}
+.topbar{background:#ffffff0d;border:1px solid #ffffff24;backdrop-filter:blur(8px)}
+.logo{color:#f5f1e8}.logo b{color:#f2b263}.logo svg{animation:milo-bob 2.6s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes milo-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2.5deg)}}
+.card{background:linear-gradient(160deg,#12303b,#0d1626);border:1px solid #2fb3a655;border-radius:32px;color:#f5f1e8}
+.card .hint,.cd-label,.cd-reason,.last-log,.stat .note,.bar-day,.timeline .when,.timeline .by{color:#a9b8c4}
+.btn{border:1px solid #f2b26366;background:linear-gradient(135deg,#f2b263,#e07f2e);color:#201304;transition:transform .2s cubic-bezier(.34,1.8,.64,1)}
+.btn:hover{transform:scale(1.05) rotate(-1deg)}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#ffffff14;color:#f5f1e8}.btn.turq{background:#2fb3a6;color:#06231f}.btn.pink{background:#e4574d;color:#fff}
+.badge{border:1px solid #f2b26366;color:#201304}
+.cd-big{color:#f2b263}.cd-meta .who{background:#f2b263;border:1px solid #f2b263;color:#201304}
+.person,.stat,.timeline li,.empty,.notice,input[type=text],input[type=number],input[type=time],select{color:#191932}
+.person{border:2px solid #f2b26355}.person.turn{background:#f2b263}
+.stat{border:1px solid #ffffff24;background:#ffffff0d;color:#f5f1e8}.stat .label{color:#2fb3a6}
+.timeline li{background:#ffffff0d;border:1px solid #ffffff24;color:#f5f1e8}
+.empty{background:#ffffff08;color:#a9b8c4;border:2px dashed #2fb3a666}
+.notice{background:#ffffff0d;color:#cfd6de;border:1px solid #ffffff24;border-left:12px solid #e07f2e}.notice strong{color:#f2b263}
+.log-btn{border:2px solid #ffffff33;color:#191932;transition:transform .18s cubic-bezier(.34,1.8,.64,1)}
+.log-btn:hover{transform:translateY(-3px) rotate(-1deg)}.log-btn:active{transform:scale(.94)}
+.reminder{color:#191932;border:2px solid #f2b26366}
+footer{color:#a9b8c4}footer a{color:#2fb3a6}
+.demo-banner{background:#2a2113;color:#f5f1e8;border:2px dashed #f2b263}
+.lights{display:flex;justify-content:space-between;padding:8px 14px;position:relative;z-index:2}
+.lights i{width:8px;height:8px;border-radius:50%;background:#f2b263;box-shadow:0 0 12px #f2b263;animation:blink 2.2s infinite alternate}
+.lights i:nth-child(3n){background:#2fb3a6;box-shadow:0 0 12px #2fb3a6}
+.lights i:nth-child(4n){background:#e4574d;box-shadow:0 0 12px #e4574d}
+@keyframes blink{from{opacity:.45}to{opacity:1}}
+.jul{text-align:center;color:#f2b263;font-weight:800;margin:4px 0 14px;position:relative;z-index:1}
+.paws{position:fixed;inset:-10% 0;pointer-events:none;z-index:0;overflow:hidden}
+.paws i{position:absolute;width:42px;height:42px;opacity:0;animation:pawstep 9s ease-in-out infinite;filter:drop-shadow(0 2px 6px #0006)}
+.paws i svg{width:100%;height:100%}
+@keyframes pawstep{0%{opacity:0;transform:translateY(14px) rotate(var(--r)) scale(.8)}12%{opacity:.55;transform:translateY(0) rotate(var(--r)) scale(1)}55%{opacity:.38}80%,100%{opacity:0;transform:translateY(-10px) rotate(var(--r)) scale(.95)}}
+.wrap{position:relative;z-index:1}
+.pawline{display:flex;justify-content:center;gap:26px;padding:2px 0 14px;opacity:.55;font-size:20px}
+.pawline span{display:inline-block;animation:pawline-bounce 1.8s ease-in-out infinite}
+.pawline span:nth-child(2){animation-delay:.18s}.pawline span:nth-child(3){animation-delay:.36s}
+.pawline span:nth-child(4){animation-delay:.54s}.pawline span:nth-child(5){animation-delay:.72s}
+@keyframes pawline-bounce{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media(prefers-reduced-motion:reduce){.paws i,.logo svg,.lights i,.pawline span{animation:none}.paws i{opacity:.14}}
+</style>
 </head>
 <body>
 <div class="dots" aria-hidden="true"></div>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
+<p class="jul">✦ God jul från Milo ✦ · 49 kr/mån inkl. moms · 14 dagar gratis utan kort</p>
   <header class="topbar">
     <a class="logo" href="../" aria-label="Valpklocka — till startsidan">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="18" fill="#ffd23f" stroke="#191932" stroke-width="4"/><ellipse cx="32" cy="40" rx="11" ry="9" fill="#191932"/><circle cx="18" cy="28" r="5.5" fill="#191932"/><circle cx="27" cy="21" r="5.5" fill="#191932"/><circle cx="37" cy="21" r="5.5" fill="#191932"/><circle cx="46" cy="28" r="5.5" fill="#191932"/></svg>
@@ -882,6 +928,33 @@ setInterval(render, 20000);
 document.addEventListener("visibilitychange", function () {
   if (!document.hidden) render();
 });
+</script>
+
+<script>
+/* Lekfullt tasslager 2026-12-16 */
+(function(){
+ var paw='<svg viewBox="0 0 100 100" fill="FILL"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="20" cy="42" rx="10" ry="14" transform="rotate(-18 20 42)"/><ellipse cx="40" cy="28" rx="10" ry="15" transform="rotate(-6 40 28)"/><ellipse cx="62" cy="28" rx="10" ry="15" transform="rotate(6 62 28)"/><ellipse cx="82" cy="42" rx="10" ry="14" transform="rotate(18 82 42)"/></svg>';
+ var layer=document.createElement('div');layer.className='paws';layer.setAttribute('aria-hidden','true');
+ var trails=[{x:1.5,c:'#f2b263'},{x:89,c:'#2fb3a6'}];
+ trails.forEach(function(t,ti){
+   for(var s=0;s<9;s++){
+     var i=document.createElement('i');
+     var side=(s%2?2.6:-2.6);
+     i.style.left=(t.x+side+Math.sin(s*1.1+ti)*2)+'%';
+     i.style.top=(4+s*11)+'%';
+     i.style.setProperty('--r',(s%2?18:-18)+'deg');
+     i.style.animationDelay=(s*0.4+ti*1.8)+'s';
+     i.innerHTML=paw.replace('FILL',t.c);
+     layer.appendChild(i);
+   }
+ });
+ document.body.prepend(layer);
+ var ticking=false;
+ addEventListener('scroll',function(){
+   if(ticking)return;ticking=true;
+   requestAnimationFrame(function(){layer.style.transform='translateY('+(scrollY*-0.06)+'px)';ticking=false;});
+ },{passive:true});
+})();
 </script>
 </body>
 </html>

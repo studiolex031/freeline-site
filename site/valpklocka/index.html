@@ -1,784 +1,138 @@
-<!DOCTYPE html>
-<html lang="sv">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valpklocka – Klockan 03:12 piper valpen. Appen visste redan. | FreeLine</title>
-<meta name="description" content="Valpklocka räknar ut nästa rastning efter ålder, sömn, mat och lek — och håller reda på vem i hushållet som tar den. Ett tryck för att logga. 14 dagar gratis utan kort, sedan 49 kr/mån inkl. moms.">
-<link rel="canonical" href="https://freeline.se/valpklocka/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="FreeLine">
-<meta property="og:title" content="Valpklocka – Klockan 03:12 piper valpen. Appen visste redan.">
-<meta property="og:description" content="Nästa rastning, nedräkning och vem som tar den — med ett tryck. 14 dagar gratis utan kort, sedan 49 kr/mån inkl. moms.">
-<meta property="og:url" content="https://freeline.se/valpklocka/">
-<meta name="theme-color" content="#ffd23f">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="app/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valpklocka – Klockan 03:12 piper valpen. Appen visste redan.</title>
 <style>
-:root{
---ink:#191932;--cream:#fff6e5;--paper:#fffdf7;--yellow:#ffd23f;--orange:#ff8a3d;
---pink:#ff6fa5;--turq:#2ec4b6;--lime:#8fe388;--sky:#7ed6ff;--purple:#9b7bff;
---brown:#b5651d;--muted:#4c4c68;--radius:28px;
---font:'Baloo 2','Nunito',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;
---shadow:6px 6px 0 var(--ink);--shadow-sm:4px 4px 0 var(--ink);
-}
-*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 var(--body);font-weight:700;-webkit-font-smoothing:antialiased}
-a{color:#0b6e63}::selection{background:var(--yellow)}
-:focus-visible{outline:4px solid var(--turq);outline-offset:3px;border-radius:10px}
-h1,h2,h3{font-family:var(--font);line-height:1.02;letter-spacing:-.01em}
-h1{font-size:clamp(42px,7.4vw,86px);font-weight:800;margin:0 0 22px}
-h1 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 94%,transparent 94%);padding:0 .08em;border-radius:8px}
-h1 .hl2{color:#e04f83}
-h2{font-size:clamp(34px,5vw,58px);font-weight:800;margin:0 0 14px}
-h3{font-size:24px;font-weight:800;margin:0 0 8px}
-p{margin:0 0 14px}.sub{font-size:19px;color:var(--muted);max-width:720px;margin-bottom:30px}
-section{padding:64px 0 8px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px 70px}
-/* bakgrund: prickar + tassavtryck */
-.dots{position:fixed;inset:0;z-index:-1;background:
-radial-gradient(circle at 12% 18%,rgba(255,210,63,.5) 0 90px,transparent 91px),
-radial-gradient(circle at 92% 8%,rgba(126,214,255,.45) 0 110px,transparent 111px),
-radial-gradient(circle at 88% 78%,rgba(255,111,165,.28) 0 120px,transparent 121px),
-radial-gradient(circle at 4% 88%,rgba(46,196,182,.25) 0 100px,transparent 101px),var(--cream)}
-/* nav */
-.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1180px,calc(100% - 28px));
-display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px 10px 18px;
-background:var(--paper);border:3px solid var(--ink);border-radius:999px;box-shadow:var(--shadow-sm)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--font);font-weight:800;font-size:22px;letter-spacing:.02em}
-.logo svg{width:40px;height:40px}
-.logo b{color:#e04f83}
-.nav nav{display:flex;gap:2px;align-items:center}
-.nav nav a{text-decoration:none;color:var(--ink);font-weight:900;font-size:15px;padding:8px 12px;border-radius:999px}
-.nav nav a:hover{background:var(--yellow)}
-.nav .nav-cta{background:var(--pink);color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
-.nav .nav-cta:hover{background:#ff558f}
-.nav .nav-cta:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
-/* knappar: squishy */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--yellow);color:var(--ink);
-font-family:var(--font);font-weight:800;font-size:19px;text-decoration:none;padding:15px 26px;border-radius:999px;
-border:3px solid var(--ink);box-shadow:var(--shadow);cursor:pointer;min-height:58px;
-transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translate(-1px,-2px) rotate(-.5deg);box-shadow:8px 8px 0 var(--ink)}
-.btn:active{transform:translate(5px,5px) scale(.97);box-shadow:1px 1px 0 var(--ink)}
-.btn.pink{background:var(--pink);color:#fff}
-.btn.turq{background:var(--turq);color:#fff}
-.btn.ghost{background:var(--paper)}
-.btn-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
-.btn-note{font-weight:900;color:var(--muted);margin-top:16px;font-size:15px}
-/* kort */
-.card{background:var(--paper);border:3px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
-.card.y{background:#fff3c4}.card.p{background:#ffe3ee}.card.t{background:#d9f6f2}.card.l{background:#e6f9df}.card.o{background:#ffe8d6}.card.s{background:#e1f4ff}
-.grid{display:grid;gap:22px}
-@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(4,1fr)}}
-.split{display:grid;gap:36px;align-items:center}
-@media(min-width:920px){.split{grid-template-columns:1.05fr .95fr}}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-family:var(--font);
-font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:14px;padding:8px 16px;border-radius:999px;transform:rotate(-1.5deg);margin-bottom:22px}
-.eyebrow .dot{width:10px;height:10px;border-radius:50%;background:var(--lime);animation:blinkdot 1.6s infinite}
-@keyframes blinkdot{50%{transform:scale(1.5)}}
-.hero{padding:150px 0 10px}
-.stat{background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:var(--shadow-sm);padding:20px 22px}
-.stat .label{font-family:var(--font);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--muted);margin:0}
-.stat .value{font-family:var(--font);font-size:clamp(30px,3.4vw,42px);font-weight:800;margin:4px 0 2px;line-height:1}
-.stat .note{color:var(--muted);font-size:15px;margin:0}
-ul.check{list-style:none;padding:0;margin:12px 0}
-ul.check li{padding:7px 0 7px 38px;position:relative}
-ul.check li::before{content:"";position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;
-background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13l4 4L19 7' fill='none' stroke='%23191932' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border:2.5px solid var(--ink)}
-/* pratbubbla */
-.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:var(--shadow-sm);
-padding:16px 20px;font-family:var(--font);font-weight:800;font-size:19px;line-height:1.3}
-.bubble::after{content:"";position:absolute;left:44px;bottom:-16px;width:24px;height:24px;background:#fff;
-border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);border-bottom-right-radius:6px}
-.bubble.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
-@keyframes pop{0%{transform:scale(.85) rotate(-2deg)}60%{transform:scale(1.06) rotate(1deg)}100%{transform:scale(1)}}
-/* scen med maskot */
-.scene{position:relative;border:4px solid var(--ink);border-radius:36px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;
-background:linear-gradient(180deg,#aee7ff 0 58%,#b9f0a4 58% 100%);min-height:430px}
-.scene .sun{position:absolute;top:26px;right:30px;width:84px;height:84px;border-radius:50%;background:var(--yellow);
-border:4px solid var(--ink);box-shadow:0 0 0 14px rgba(255,210,63,.35);animation:sunspin 14s linear infinite}
-.scene .sun::before,.scene .sun::after{content:"";position:absolute;inset:-26px;border-radius:50%;
-background:repeating-conic-gradient(from 0deg,rgba(255,138,61,.9) 0 7deg,transparent 7deg 30deg);
--webkit-mask:radial-gradient(circle,transparent 58px,#000 59px);mask:radial-gradient(circle,transparent 58px,#000 59px)}
-@keyframes sunspin{to{transform:rotate(360deg)}}
-.cloud{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:999px;width:130px;height:44px;animation:drift 9s ease-in-out infinite alternate}
-.cloud::before{content:"";position:absolute;left:22px;top:-26px;width:56px;height:56px;background:#fff;border:3px solid var(--ink);border-bottom:none;border-radius:50%}
-.cloud.c1{top:52px;left:34px}.cloud.c2{top:120px;right:130px;transform:scale(.7);animation-delay:-4s}
-@keyframes drift{from{margin-left:0}to{margin-left:34px}}
-.grass{position:absolute;left:0;right:0;bottom:0;height:110px;background:
-radial-gradient(ellipse 60% 100% at 18% 115%,#8fe388 62%,transparent 63%),
-radial-gradient(ellipse 70% 110% at 82% 118%,#6fd968 62%,transparent 63%)}
-.mascot-wrap{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:min(330px,72%);cursor:pointer;background:none;border:none;padding:0}
-.mascot-wrap:focus-visible{outline:4px solid var(--pink)}
-.scene .bubble{position:absolute;top:24px;left:24px;max-width:300px;z-index:3}
-.paw-trail{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:space-around;z-index:2}
-.paw-btn{background:none;border:none;cursor:pointer;padding:6px;transition:transform .15s}
-.paw-btn svg{width:38px;height:38px;display:block}
-.paw-btn:nth-child(odd){transform:rotate(-18deg) translateY(8px)}
-.paw-btn:nth-child(even){transform:rotate(16deg)}
-.paw-btn:hover{transform:scale(1.3) rotate(0)}
-.paw-btn:active{transform:scale(.85)}
-/* maskot-animationer */
-.mascot{width:100%;height:auto;display:block;overflow:visible}
-.mascot .tail{transform-origin:238px 232px;animation:wag .45s ease-in-out infinite alternate}
-@keyframes wag{from{transform:rotate(-16deg)}to{transform:rotate(22deg)}}
-.mascot .ear-l{transform-origin:92px 78px;animation:earb 1.8s ease-in-out infinite}
-.mascot .ear-r{transform-origin:228px 78px;animation:earb 1.8s ease-in-out infinite reverse}
-@keyframes earb{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg) translateY(-4px)}}
-.mascot .eyes{transform-origin:160px 118px;animation:blink 4.2s infinite}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-.mascot .body-bob{animation:bob 2.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.mascot .tongue{transform-origin:160px 182px;animation:tongue 2.2s ease-in-out infinite}
-@keyframes tongue{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.18)}}
-.mascot .zzz{opacity:0;font-family:var(--font);font-weight:800;fill:var(--purple)}
-.react-happy .mascot{animation:jump .7s cubic-bezier(.2,1.8,.4,1)}
-.react-happy .mascot .tail{animation-duration:.14s}
-@keyframes jump{0%{transform:translateY(0)}35%{transform:translateY(-46px) rotate(-4deg)}60%{transform:translateY(0) scaleY(.92)}80%{transform:translateY(-18px)}100%{transform:translateY(0)}}
-.react-oops .mascot{animation:oops .9s ease-in-out}
-.react-oops .mascot .ear-l,.react-oops .mascot .ear-r{animation:none;transform:rotate(14deg) translateY(10px)}
-@keyframes oops{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) translateY(8px)}55%{transform:rotate(5deg) translateY(8px)}}
-.react-yum .mascot .muzzle{transform-origin:160px 165px;animation:yum .38s ease-in-out 4}
-@keyframes yum{0%,100%{transform:scale(1)}50%{transform:scale(1.1,.86)}}
-.react-spin .mascot{animation:spin .8s cubic-bezier(.3,1.4,.5,1)}
-@keyframes spin{0%{transform:rotate(0) translateY(0)}50%{transform:rotate(180deg) translateY(-30px)}100%{transform:rotate(360deg) translateY(0)}}
-.react-sleep .mascot .eyes{animation:none;transform:scaleY(.08)}
-.react-sleep .mascot .tail{animation:none}
-.react-sleep .mascot .zzz{opacity:1;animation:zfloat 2s ease-in-out infinite}
-.react-sleep .mascot{transform:rotate(-3deg) translateY(6px)}
-@keyframes zfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.react-wake .mascot{animation:wake .8s cubic-bezier(.2,1.8,.4,1)}
-@keyframes wake{0%{transform:scaleY(.9)}45%{transform:scaleY(1.08) translateY(-14px)}100%{transform:scaleY(1)}}
-/* ben-mätare */
-.bone-meter{margin-top:18px}
-.bone-meter .track{position:relative;height:34px;background:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:var(--shadow-sm)}
-.bone-meter .fill{height:100%;width:78%;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--turq) 0 18px,#25a99b 18px 36px);transition:width .6s cubic-bezier(.2,1.4,.4,1)}
-.bone-meter .knob{position:absolute;top:50%;left:78%;transform:translate(-50%,-50%) rotate(-18deg);width:52px;height:52px}
-.bone-meter .labels{display:flex;justify-content:space-between;font-family:var(--font);font-weight:800;margin-top:10px;font-size:16px}
-/* demo-knappar */
-.demo-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
-.log-btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font);font-weight:800;font-size:18px;
-padding:14px 20px;border-radius:20px;border:3px solid var(--ink);box-shadow:var(--shadow-sm);cursor:pointer;color:var(--ink);
-transition:transform .1s,box-shadow .1s;min-height:58px}
-.log-btn svg{width:28px;height:28px;flex:none}
-.log-btn:hover{transform:translateY(-3px) rotate(-1deg)}
-.log-btn:active{transform:translate(4px,4px) scale(.94);box-shadow:0 0 0 var(--ink)}
-.lb-kiss{background:var(--sky)}.lb-bajs{background:#e8b07d}.lb-olycka{background:#ffc2d6}
-.lb-mat{background:var(--orange);color:#fff}.lb-somn{background:var(--purple);color:#fff}.lb-lek{background:var(--lime)}
-/* steg / stjärnsmäll */
-.step-num{width:64px;height:64px;display:grid;place-items:center;font-family:var(--font);font-size:30px;font-weight:800;color:#fff;
-background:var(--pink);border:3px solid var(--ink);box-shadow:var(--shadow-sm);
-clip-path:polygon(50% 0,63% 12%,79% 6%,82% 22%,98% 25%,92% 40%,100% 53%,88% 63%,93% 79%,77% 80%,72% 96%,58% 87%,44% 98%,37% 84%,20% 90%,18% 74%,2% 70%,9% 55%,0 42%,14% 33%,12% 16%,28% 18%,35% 3%)}
-.step-card:nth-child(2) .step-num{background:var(--turq)}
-.step-card:nth-child(3) .step-num{background:var(--orange)}
-.step-card p{color:var(--muted)}
-/* åldersschema */
-.age-card{text-align:center;position:relative}
-.age-card .big{font-family:var(--font);font-size:52px;font-weight:800;line-height:1;margin:8px 0}
-.age-card .who{font-family:var(--font);font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.age-card p{color:var(--muted);margin:0}
-/* rotation */
-.people{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
-.person{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:999px;
-padding:8px 20px 8px 8px;box-shadow:var(--shadow-sm);font-family:var(--font);font-weight:800;font-size:19px}
-.avatar{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;
-font-family:var(--font);font-weight:800;font-size:22px;color:#fff}
-.av-a{background:var(--pink)}.av-e{background:var(--turq)}
-.person.turn{background:var(--yellow);transform:rotate(-2deg) scale(1.05)}
-.turn-tag{background:var(--ink);color:var(--yellow);font-size:13px;padding:3px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
-.swap-arrow{font-family:var(--font);font-size:34px;font-weight:800;color:#e04f83;animation:swap 1.6s ease-in-out infinite}
-@keyframes swap{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(6px) rotate(8deg)}}
-/* telefonmock */
-.phone{max-width:390px;margin:0 auto;background:#fffdf7;border:4px solid var(--ink);border-radius:44px;
-box-shadow:10px 10px 0 var(--ink);padding:20px 18px 24px;transform:rotate(1.5deg)}
-.phone .p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.phone .p-logo{font-family:var(--font);font-weight:800;font-size:20px}
-.phone .p-logo b{color:#e04f83}
-.p-demo{background:var(--yellow);border:2.5px solid var(--ink);border-radius:999px;padding:3px 12px;
-font-family:var(--font);font-weight:800;font-size:13px;transform:rotate(3deg)}
-.ring-wrap{display:flex;align-items:center;gap:16px;background:#d9f6f2;border:3px solid var(--ink);border-radius:26px;padding:16px;box-shadow:var(--shadow-sm)}
-.ring{position:relative;width:118px;height:118px;flex:none}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:var(--font);font-weight:800;line-height:1.05}
-.ring .ring-txt .n{font-size:30px}.ring .ring-txt .u{font-size:13px;color:var(--muted);text-transform:uppercase}
-.p-next{font-family:var(--font);font-weight:800;font-size:21px;line-height:1.25}
-.p-next .who{color:#0b6e63}
-.p-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border:3px solid var(--ink);
-border-radius:18px;padding:12px 16px;margin-top:12px;font-weight:900;box-shadow:3px 3px 0 var(--ink)}
-.p-row .t{color:var(--muted);font-family:var(--font)}
-.p-chip{border:2.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-family:var(--font);font-weight:800;font-size:14px}
-.chip-lime{background:var(--lime)}.chip-pink{background:#ffc2d6}.chip-yellow{background:var(--yellow)}
-/* natt */
-.night-scene{position:relative;border:4px solid var(--ink);border-radius:36px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;
-background:linear-gradient(180deg,#1b1b4d 0 62%,#2c2c6e 62% 100%);min-height:380px;color:#fff}
-.moon{position:absolute;top:34px;right:44px;width:78px;height:78px;border-radius:50%;background:#fff3c4;border:4px solid var(--ink);
-box-shadow:inset -18px 6px 0 rgba(255,210,63,.7)}
-.star{position:absolute;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.8s ease-in-out infinite alternate}
-@keyframes twinkle{from{transform:scale(.7);opacity:.6}to{transform:scale(1.15);opacity:1}}
-.night-scene .mascot-wrap{bottom:20px;width:min(280px,64%)}
-.night-scene .bubble{color:var(--ink)}
-/* pris */
-.price-card{position:relative;max-width:600px;background:#fff3c4}
-.price-big{font-family:var(--font);font-size:72px;font-weight:800;line-height:1;margin:10px 0}
-.price-big small{font-size:20px;color:var(--muted);font-weight:800}
-.starburst{position:absolute;top:-34px;right:-14px;width:128px;height:128px;display:grid;place-items:center;text-align:center;
-background:var(--pink);color:#fff;font-family:var(--font);font-weight:800;font-size:17px;line-height:1.15;padding:22px;
-transform:rotate(12deg);animation:wobble 2.4s ease-in-out infinite;
-clip-path:polygon(50% 0,60% 12%,74% 5%,78% 19%,93% 16%,91% 31%,100% 40%,92% 50%,100% 61%,90% 68%,94% 83%,80% 82%,76% 96%,64% 88%,52% 100%,43% 88%,29% 95%,26% 81%,11% 84%,13% 69%,0 60%,9% 50%,1% 38%,14% 32%,11% 17%,26% 19%,31% 4%,42% 13%)}
-@keyframes wobble{0%,100%{transform:rotate(9deg) scale(1)}50%{transform:rotate(15deg) scale(1.07)}}
-details{background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:var(--shadow-sm);padding:20px 26px;margin:16px 0}
-summary{cursor:pointer;font-family:var(--font);font-weight:800;font-size:21px}
-details p{color:var(--muted);margin-top:10px}
-.notice{background:#fff;border:3px solid var(--ink);border-left:12px solid var(--orange);border-radius:20px;
-box-shadow:var(--shadow-sm);padding:20px 24px;color:var(--muted);margin:22px 0}
-.notice strong{color:var(--ink)}
-.tack{display:none;background:#e6f9df;border:4px solid var(--ink);border-radius:32px;box-shadow:8px 8px 0 var(--ink);
-padding:30px;margin:130px 0 -70px;position:relative;z-index:2}
-.tack.show{display:block;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
-.tack h2{font-size:38px;margin-bottom:8px}
-footer{border-top:4px dashed rgba(25,25,50,.35);margin-top:90px;padding:30px 0 6px;color:var(--muted);
-display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-weight:900}
-.confetti{position:fixed;z-index:200;pointer-events:none;width:34px;height:34px}
-.reveal{opacity:0;transform:translateY(34px) rotate(-1deg);transition:opacity .6s,transform .6s cubic-bezier(.2,1.4,.4,1)}
-.reveal.in{opacity:1;transform:none}
-@media(max-width:700px){
-.wrap{padding:0 16px 56px}.hero{padding-top:126px}section{padding-top:48px}
-.nav nav a:not(:last-child){display:none}
-.scene{min-height:470px}.scene .bubble{max-width:240px;font-size:17px}
-.starburst{width:108px;height:108px;font-size:15px;right:-4px}
-.price-big{font-size:58px}.card{padding:22px}
-}
-@media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-.reveal{opacity:1;transform:none}
-}
-</style>
-<style id="jul-2026">
-#jul-sno{position:fixed;inset:0;z-index:60;pointer-events:none}
-.jul-slinga{position:fixed;top:0;left:0;right:0;height:26px;z-index:61;pointer-events:none;display:flex;justify-content:space-around}
-.jul-slinga i{width:9px;height:9px;border-radius:50%;margin-top:6px;animation:julpuls 1.6s ease-in-out infinite alternate}
-.jul-slinga i:nth-child(4n+1){background:#ffd98a;box-shadow:0 0 14px 4px rgba(255,205,110,.75)}
-.jul-slinga i:nth-child(4n+2){background:#ff7a7a;box-shadow:0 0 14px 4px rgba(255,90,90,.65);animation-delay:.4s}
-.jul-slinga i:nth-child(4n+3){background:#8fe6a8;box-shadow:0 0 14px 4px rgba(110,230,150,.6);animation-delay:.8s}
-.jul-slinga i:nth-child(4n){background:#fff3d6;box-shadow:0 0 16px 5px rgba(255,240,200,.8);animation-delay:1.2s}
-@keyframes julpuls{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
-.jul-badge{position:relative;z-index:62;display:block;width:fit-content;text-align:center;margin:34px auto 4px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,217,138,.6);background:rgba(60,30,10,.55);color:#ffe9bb;font:600 15px system-ui}
-.jul-halsning{position:relative;z-index:62;text-align:center;color:#ffe9bb;font:15px system-ui;margin:10px auto 0;max-width:640px;width:fit-content;padding:7px 16px;border-radius:999px;background:rgba(60,30,10,.62)}
-@media(prefers-reduced-motion:reduce){.jul-slinga i{animation:none}}
-</style></head>
-<body>
-<div class="dots" aria-hidden="true"></div>
-<header class="nav">
-  <a class="logo" href="./" aria-label="Valpklocka — till toppen">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="18" fill="#ffd23f" stroke="#191932" stroke-width="4"/><ellipse cx="32" cy="40" rx="11" ry="9" fill="#191932"/><circle cx="18" cy="28" r="5.5" fill="#191932"/><circle cx="27" cy="21" r="5.5" fill="#191932"/><circle cx="37" cy="21" r="5.5" fill="#191932"/><circle cx="46" cy="28" r="5.5" fill="#191932"/></svg>
-    <span>VALP<b>KLOCKA</b></span>
-  </a>
-  <nav aria-label="Sidnavigering">
-    <a href="#sa-funkar-det">Så funkar det</a>
-    <a href="#schema">Åldersschema</a>
-    <a href="app/">Appen</a>
-    <a href="#pris">Pris</a>
-    <a class="nav-cta" href="https://buy.stripe.com/bJe7sK8k0b2X1QF1Y4g7e0L">14 dagar gratis</a>
-  </nav>
-</header>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#16424e,#0b1220 60%);color:#f5f1e8;line-height:1.55;overflow-x:hidden}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}.lights{display:flex;justify-content:space-between;padding:8px 4px}.lights i{width:9px;height:9px;border-radius:50%;background:#f2b263;box-shadow:0 0 14px #f2b263;animation:blink 2.2s infinite alternate}.lights i:nth-child(3n){background:#2fb3a6;box-shadow:0 0 14px #2fb3a6}.lights i:nth-child(4n){background:#e4574d;box-shadow:0 0 14px #e4574d}.lights i:nth-child(5n){background:#fff;box-shadow:0 0 12px #fff}
+@keyframes blink{from{opacity:.45}to{opacity:1}}.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff9,transparent),radial-gradient(2px 2px at 130px 90px,#fff7,transparent),radial-gradient(1.5px 1.5px at 70px 160px,#fff8,transparent);background-size:220px 220px;animation:fall 14s linear infinite;opacity:.55}
+@keyframes fall{to{background-position:0 440px,40px 440px,-30px 440px}}@media(prefers-reduced-motion:reduce){.snow,.lights i{animation:none}}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}.logo{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.14em}.logo b{color:#f2b263}
+.btn{background:linear-gradient(135deg,#f2b263,#e07f2e);color:#201304;border:0;padding:14px 24px;border-radius:999px;font-weight:900;text-decoration:none;display:inline-block;box-shadow:0 10px 34px #e07f2e55}
+.hero{padding:56px 0 30px;text-align:center}.eyebrow{color:#2fb3a6;letter-spacing:.22em;font-weight:800;font-size:12px}.jul{color:#f2b263;font-weight:700;margin-top:10px}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.02;letter-spacing:-.03em;margin:18px 0}h1 em{color:#f2b263;font-style:normal}h1 .teal{color:#2fb3a6}
+.lead{max-width:720px;margin:auto;color:#cfd6de;font-size:19px}.cta{margin:30px 0 12px}.fine{color:#9fb0bd;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:44px 0}.kpi,.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:22px;padding:26px;backdrop-filter:blur(8px)}
+.kpi b{font-size:46px;color:#f2b263;display:block;line-height:1}.kpi:nth-child(2) b{color:#2fb3a6}.kpi span{color:#c7d0da}
+section{padding:44px 0}h2{font-size:clamp(28px,4.5vw,44px);letter-spacing:-.02em;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card h3{color:#f2b263;margin-bottom:8px}.card p{color:#c7d0da}
+.demo{max-width:430px;margin:26px auto;background:linear-gradient(160deg,#12303b,#0d1626);border:1px solid #2fb3a655;border-radius:30px;padding:28px;text-align:center;box-shadow:0 24px 70px #0009}
+.demo .big{font-size:64px;font-weight:900;color:#f2b263;line-height:1}.demo .who{color:#2fb3a6;font-weight:800;font-size:20px}
+.vote{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}.vote button{background:#ffffff10;color:#f5f1e8;border:1px solid #f2b26366;padding:14px 22px;border-radius:999px;font-weight:800;cursor:pointer}
+.price{text-align:center}.price b{font-size:84px;color:#f2b263}ul{list-style:none;padding:0}li{padding:7px 0;color:#d8dee6}li:before{content:"🐾 "}
+footer{padding:40px 0;color:#8fa1b1;font-size:14px;text-align:center}
 
-<main class="wrap">
-  <div class="tack" id="tack" role="status">
-    <h2>Tack! Din provperiod är igång. 🐾</h2>
-    <p>Öppna appen, lägg in valpens namn och ålder och låt Valpklocka räkna ut nästa rastning.
-    Inget kort drogs nu — provperioden är 14 dagar, och saknas betalmetod efteråt pausas
-    prenumerationen i stället för att debitera dig.</p>
-    <div class="btn-row"><a class="btn pink" href="app/">Öppna Valpklocka-appen</a></div>
-  </div>
+/* Lekfullt lager 2026-12-16: tassavtryck i bakgrunden */
+.paws{position:fixed;inset:-10% 0;pointer-events:none;z-index:0;overflow:hidden}
+.paws i{position:absolute;width:42px;height:42px;opacity:0;animation:pawstep 9s ease-in-out infinite;filter:drop-shadow(0 2px 6px #0006)}
+.paws i svg{width:100%;height:100%}
+@keyframes pawstep{0%{opacity:0;transform:translateY(14px) rotate(var(--r)) scale(.8)}12%{opacity:.55;transform:translateY(0) rotate(var(--r)) scale(1)}55%{opacity:.38}80%,100%{opacity:0;transform:translateY(-10px) rotate(var(--r)) scale(.95)}}
+.wrap,.phone{position:relative;z-index:1}
+.logo svg{animation:milo-bob 2.6s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes milo-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2.5deg)}}
+.kpi,.card{border-radius:28px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.kpi:hover,.card:hover{transform:translateY(-4px) rotate(-.4deg)}
+.kpi b{animation:kpi-pop .7s cubic-bezier(.34,1.8,.64,1) both}
+.kpi:nth-child(2) b{animation-delay:.12s}.kpi:nth-child(3) b{animation-delay:.24s}.kpi:nth-child(4) b{animation-delay:.36s}
+@keyframes kpi-pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.btn{transition:transform .2s cubic-bezier(.34,1.8,.64,1)}
+.btn:hover{transform:scale(1.05) rotate(-1deg)}
+.btn:active{transform:scale(.96)}
+.demo,.main{border-radius:36px}
+.pawline{display:flex;justify-content:center;gap:26px;padding:6px 0 2px;opacity:.5;font-size:20px}
+.pawline span{display:inline-block;animation:pawline-bounce 1.8s ease-in-out infinite}
+.pawline span:nth-child(2){animation-delay:.18s;transform:rotate(14deg)}
+.pawline span:nth-child(3){animation-delay:.36s}
+.pawline span:nth-child(4){animation-delay:.54s;transform:rotate(-14deg)}
+.pawline span:nth-child(5){animation-delay:.72s}
+@keyframes pawline-bounce{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.vote button,.btns button{transition:transform .18s cubic-bezier(.34,1.8,.64,1)}
+.vote button:hover,.btns button:hover{transform:translateY(-3px) rotate(-1deg)}
+.vote button:active,.btns button:active{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){.paws i,.logo svg,.kpi b,.pawline span{animation:none}.paws i{opacity:.14}}
+</style></head><body><div class="snow"></div><div class="wrap">
+<div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header><div class="logo">
+<svg width="52" height="52" viewBox="0 0 100 100"><circle cx="50" cy="56" r="34" fill="#f2b263"/><ellipse cx="22" cy="48" rx="11" ry="20" fill="#b96a24" transform="rotate(18 22 48)"/><ellipse cx="78" cy="48" rx="11" ry="20" fill="#b96a24" transform="rotate(-18 78 48)"/><circle cx="38" cy="54" r="4.5" fill="#201304"/><circle cx="62" cy="54" r="4.5" fill="#201304"/><ellipse cx="50" cy="66" rx="7" ry="5.5" fill="#201304"/><path d="M42 76q8 6 16 0" stroke="#201304" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 34Q50 2 82 16Q62 22 72 36Q50 26 28 34Z" fill="#c93a32"/><rect x="26" y="30" width="48" height="10" rx="5" fill="#fff"/><circle cx="82" cy="17" r="7" fill="#fff"/></svg>
+<span>VALP<b>KLOCKA</b></span></div><a class="btn" href="app/">Öppna appen</a></header>
 
-  <section class="hero">
-    <div class="split">
-      <div>
-        <p class="eyebrow"><span class="dot"></span> Valpklocka · för nyblivna valpägare</p>
-        <h1>Klockan 03:12 piper valpen. <span class="hl">Appen visste redan.</span></h1><div class="jul-badge">God jul från Valpklocka ✦</div><p class="jul-halsning">Trygg valp i jul — rutiner som håller även under helgerna.</p>
-        <p class="sub">En valp kissar 10–15 gånger om dagen — efter sömn, mat och lek, och
-        däremellan på ett schema ingen trött människa håller i huvudet. Valpklocka räknar ut
-        nästa rastning, visar nedräkningen stort och håller reda på <strong>vem i hushållet
-        som tar den</strong>. Du trycker bara en gång när det hänt.</p>
-        <div class="btn-row">
-          <a class="btn pink" href="https://buy.stripe.com/bJe7sK8k0b2X1QF1Y4g7e0L">Starta 14 dagar gratis</a>
-          <a class="btn ghost" href="app/">Testa appen med demodata</a>
-        </div>
-        <p class="btn-note">Inget kort krävs under provperioden · Sedan 49 kr/mån inkl. moms · Ingen bindningstid</p>
-      </div>
-      <div>
-        <div class="scene" id="hero-scene">
-          <div class="sun" aria-hidden="true"></div>
-          <div class="cloud c1" aria-hidden="true"></div>
-          <div class="cloud c2" aria-hidden="true"></div>
-          <div class="bubble" id="hero-bubble">Voff! Jag heter Milo. Tryck på mig — eller på tassarna!</div>
-          <div class="grass" aria-hidden="true"></div>
-          <button class="mascot-wrap" id="hero-mascot" type="button" aria-label="Milo, valpmaskoten. Tryck för en reaktion."></button>
-          <div class="paw-trail" id="paw-trail" aria-label="Klickbara tassavtryck"></div>
-        </div>
-        <div class="bone-meter" aria-label="Exempel: nedräkning till nästa rastning">
-          <div class="track"><div class="fill" id="bone-fill"></div>
-            <svg class="knob" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 14a8 8 0 1 1 8 8l12 12a8 8 0 1 1 8 8 8 8 0 1 1-8-8L26 22a8 8 0 1 1-8-8z" fill="#fff" stroke="#191932" stroke-width="4" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="labels"><span>Senaste kiss 14:02</span><span id="bone-label">Nästa rastning om 12 min · Erik tar den</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="grid c4" style="margin-top:44px">
-      <div class="stat"><p class="label">Kissningar per dag</p><p class="value" style="color:#e04f83">10–15</p><p class="note">Valpblåsan väntar inte</p></div>
-      <div class="stat"><p class="label">Logga</p><p class="value" style="color:#0b6e63">1 tryck</p><p class="note">Kiss, bajs, mat, sömn, lek</p></div>
-      <div class="stat"><p class="label">Efter sömn/mat/lek</p><p class="value" style="color:#e06a00">~15 min</p><p class="note">Triggermomenten räknas in</p></div>
-      <div class="stat"><p class="label">Pris</p><p class="value">49 kr</p><p class="note">Per månad inkl. moms</p></div>
-    </div>
-  </section>
+<div class="hero"><div class="eyebrow">VALPKLOCKA · FÖR NYBLIVNA VALPÄGARE</div>
+<div class="jul">✦ God jul från Valpklocka — trygg valp i jul, rutiner som håller även under helgerna ✦</div>
+<h1>Klockan 03:12 piper valpen.<br><em>Appen visste</em> <span class="teal">redan.</span></h1>
+<p class="lead">En valp kissar 10–15 gånger om dagen — efter sömn, mat och lek, och däremellan på ett schema ingen trött människa håller i huvudet. Valpklocka räknar ut nästa rastning, visar nedräkningen stort och håller reda på vem i hushållet som tar den. Du trycker bara en gång när det hänt.</p>
+<div class="cta"><a class="btn" href="#pris">Starta 14 dagar gratis</a></div>
+<p class="fine">Inget kort krävs under provperioden · Sedan 49 kr/mån inkl. moms · Ingen bindningstid</p>
+<div class="kpis">
+<div class="kpi"><b>10–15</b><span>kissningar per dag — valpblåsan väntar inte</span></div>
+<div class="kpi"><b>1 tryck</b><span>logga kiss, bajs, mat, sömn, lek</span></div>
+<div class="kpi"><b>~15 min</b><span>efter sömn/mat/lek räknas triggern in</span></div>
+<div class="kpi"><b>49 kr</b><span>per månad inkl. moms, hela hushållet</span></div></div></div>
 
-  <section id="prova" aria-labelledby="prova-h">
-    <h2 id="prova-h" class="reveal">Prova knapparna. <span style="color:#e04f83">Milo reagerar direkt.</span></h2>
-    <p class="sub reveal">Så här känns appen: ett tryck, en reaktion, och nästa rastning räknas om.
-    Inga straff, ingen skuld — bara belöning när det blir rätt och ett lugnt ”oops” när det inte blir det.</p>
-    <div class="card y reveal">
-      <div class="bubble" id="demo-bubble" style="max-width:520px">Tryck på en knapp här nedanför!</div>
-      <div class="demo-btns" id="demo-btns"></div>
-      <p style="color:var(--muted);margin:18px 0 0">I riktiga appen sparas varje tryck i loggen,
-      nedräkningen räknas om och turen går vidare till nästa person i hushållet.</p>
-    </div>
-  </section>
+<section><h2>Valpen har ett mönster. Ni är för trötta för att se det.</h2>
+<div class="grid">
+<div class="card"><h3>10–15 gånger om dagen</h3><p>Så ofta behöver en ung valp kissa. Missar ni ett tillfälle hamnar det på mattan — oftast precis när ni satt er ner.</p></div>
+<div class="card"><h3>Efter sömn, mat och lek</h3><p>Triggermomenten är nästan alltid desamma: valpen vaknar, äter eller leker — och inom en kvart behöver den ut. Valpklocka räknar med det.</p></div>
+<div class="card"><h3>”Tog du ut henne?”</h3><p>I ett hushåll med flera personer faller rastningen mellan stolarna. Här står det svart på vitt vems tur det är — och turen roterar automatiskt.</p></div>
+</div>
+<div class="demo"><div class="eyebrow">NÄSTA RASTNING · DEMODATA</div><div class="big">14:14</div>
+<p>Milo, 10 veckor · intervall ca 60 min</p><p class="who">Erik tar den</p>
+<p class="fine">Senaste kiss 14:02 · Anna · Olyckor i dag 0 · 3 torra dagar</p>
+<div class="vote"><button onclick="this.textContent='Du är inte ensam 🐾'">Jag gissar mig fram</button><button onclick="this.textContent='Då vet du värdet ✦'">Jag har redan schema</button></div></div></section>
 
-  <section aria-labelledby="problem-h">
-    <h2 id="problem-h" class="reveal">Valpen har ett mönster. <span style="color:#0b6e63">Ni är för trötta för att se det.</span></h2>
-    <p class="sub reveal">Det är inte valpen som är ”trotsig” och inte ni som är dåliga hundägare.
-    En liten blåsa + sömn, mat och lek i rotation = en olycka som går att förutse, om någon
-    bara höll koll på klockan åt er.</p>
-    <div class="grid c3">
-      <div class="card p reveal"><h3>10–15 gånger om dagen</h3>
-        <p style="color:var(--muted)">Så ofta behöver en ung valp kissa. Missar ni ett tillfälle
-        hamnar det på mattan — oftast precis när ni satt er ner.</p></div>
-      <div class="card t reveal"><h3>Efter sömn, mat och lek</h3>
-        <p style="color:var(--muted)">Triggermomenten är nästan alltid desamma: valpen vaknar,
-        äter eller leker — och inom en kvart behöver den ut. Valpklocka räknar med det.</p></div>
-      <div class="card o reveal"><h3>”Tog du ut henne?”</h3>
-        <p style="color:var(--muted)">I ett hushåll med flera personer faller rastningen mellan
-        stolarna. Här står det svart på vitt vems tur det är — och turen roterar automatiskt.</p></div>
-    </div>
-  </section>
+<section><h2>Ett tryck. Sen vet appen resten.</h2><div class="grid">
+<div class="card"><h3>Logga med ett tryck</h3><p>Kiss, bajs, olycka inne, mat, sömn start, sömn slut eller lek. Stora knappar — går att träffa klockan tre på natten med ett öga öppet.</p></div>
+<div class="card"><h3>Se nästa rastning stort</h3><p>Nedräkning, klockslag och vem som tar den. Räknat från senaste kiss/bajs plus åldersintervallet — eller triggermomentet, om det kommer först.</p></div>
+<div class="card"><h3>Turen går vidare</h3><p>Efter varje genomförd rastning roterar ansvaret till nästa person i hushållet. Behöver ni byta? Ett tryck på namnet, klart.</p></div>
+<div class="card"><h3>Nattläge för 03:12-pipet</h3><p>Inställbar nattperiod (standard 23–06), glesare intervall och tystare påminnelser. Måne, stjärnor och en sovande valp i appen.</p></div>
+<div class="card"><h3>Åldersschemat, utan gissningar</h3><p>8–10 veckor: 60 min · 11–14 veckor: 90 min · 15–20 veckor: 2 timmar. Allmänna riktlinjer, ingen garanti och ingen diagnos.</p></div>
+<div class="card"><h3>Data lokalt på din enhet</h3><p>Inget konto, ingen server i den här versionen. Installerbar app på hemskärmen, fungerar offline.</p></div>
+</div>
+<p class="fine" style="margin-top:18px"><b>Ärligt om påminnelser:</b> Valpklocka är en webbapp (PWA). Påminnelser visas i appen och som notis om du ger tillstånd — men appen behöver vara öppen eller installerad, och iOS begränsar notiser från webbappar.</p></section>
 
-  <section id="sa-funkar-det" aria-labelledby="funkar-h">
-    <div class="split">
-      <div>
-        <h2 id="funkar-h" class="reveal">Ett tryck. <span style="color:#e04f83">Sen vet appen resten.</span></h2>
-        <div class="grid" style="gap:18px">
-          <div class="card step-card reveal"><div class="step-num" aria-hidden="true">1</div>
-            <h3 style="margin-top:14px">Logga med ett tryck</h3>
-            <p>Kiss, bajs, olycka inne, mat, sömn start, sömn slut eller lek. Stora knappar,
-            tydliga etiketter — går att träffa klockan tre på natten med ett öga öppet.</p></div>
-          <div class="card step-card reveal"><div class="step-num" aria-hidden="true">2</div>
-            <h3 style="margin-top:14px">Se nästa rastning stort</h3>
-            <p>Nedräkning, klockslag och vem som tar den. Räknat från senaste kiss/bajs plus
-            åldersintervallet — eller från triggermomentet, om det kommer först.</p></div>
-          <div class="card step-card reveal"><div class="step-num" aria-hidden="true">3</div>
-            <h3 style="margin-top:14px">Turen går vidare</h3>
-            <p>Efter varje genomförd rastning roterar ansvaret till nästa person i hushållet.
-            Behöver ni byta? Ett tryck på namnet, klart.</p></div>
-        </div>
-      </div>
-      <div class="reveal">
-        <div class="phone" aria-label="Förhandsvisning av Valpklocka-appen med demodata">
-          <div class="p-head"><span class="p-logo">VALP<b>KLOCKA</b></span><span class="p-demo">DEMODATA</span></div>
-          <div class="ring-wrap">
-            <div class="ring" aria-hidden="true">
-              <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#191932" stroke-width="5"/>
-              <circle cx="60" cy="60" r="50" fill="none" stroke="#2ec4b6" stroke-width="13" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="70"/></svg>
-              <div class="ring-txt"><span class="n">12</span><span class="u">min kvar</span></div>
-            </div>
-            <div>
-              <p class="p-next">Nästa rastning<br>kl 14:14<br><span class="who">Erik tar den</span></p>
-              <p style="color:var(--muted);margin:6px 0 0">Milo, 10 veckor · intervall ca 60 min</p>
-            </div>
-          </div>
-          <div class="p-row"><span>Kiss ute</span><span class="t">14:02 · Anna</span><span class="p-chip chip-lime">KLART</span></div>
-          <div class="p-row"><span>Mat</span><span class="t">13:19</span><span class="p-chip chip-yellow">TRIGGER</span></div>
-          <div class="p-row"><span>Olyckor i dag</span><span class="t">0 st</span><span class="p-chip chip-pink">3 TORRA DAGAR</span></div>
-          <p style="text-align:center;color:var(--muted);margin:14px 0 0">Exempel med demodata</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="pawline" aria-hidden="true"><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span></div>
+<section class="price" id="pris"><h2>Ett pris. Mindre mattvätt.</h2>
+<b>49 kr</b><p>/mån inkl. moms · hela hushållet</p>
+<ul><li>14 dagar gratis — inget kort krävs för att starta</li>
+<li>Saknas betalmetod efter provperioden pausas prenumerationen, du debiteras inte</li>
+<li>Ingen bindningstid och inga startavgifter</li></ul>
+<div class="cta"><a class="btn" href="app/">Starta provperioden</a></div>
+<p class="fine">Betalning via Stripe. Priset är inklusive moms.</p></section>
 
-  <section id="schema" aria-labelledby="schema-h">
-    <h2 id="schema-h" class="reveal">Åldersschemat, <span style="color:#e06a00">utan gissningar.</span></h2>
-    <p class="sub reveal">Riktlinjer för hur ofta en valp brukar behöva ut dagtid. Valpklocka utgår
-    från valpens ålder i veckor — och triggermomenten (sömn slut, mat, lek) kan alltid dra
-    rastningen tidigare, till inom ca 15 minuter.</p>
-    <div class="grid c4">
-      <div class="card y age-card reveal"><p class="who">8–10 veckor</p><p class="big">60<span style="font-size:26px"> min</span></p><p>Nyhemkommen och liten blåsa. Ut ofta, belöna stort.</p></div>
-      <div class="card t age-card reveal"><p class="who">11–14 veckor</p><p class="big">90<span style="font-size:26px"> min</span></p><p>Rutinen börjar sitta. Olyckorna blir färre.</p></div>
-      <div class="card p age-card reveal"><p class="who">15–20 veckor</p><p class="big">2<span style="font-size:26px"> timmar</span></p><p>Blåsan växer ikapp. Längre torra perioder.</p></div>
-      <div class="card l age-card reveal"><p class="who">Äldre valp</p><p class="big">Längre</p><p>Intervallet förlängs stegvis med åldern.</p></div>
-    </div>
-    <p style="color:var(--muted);margin-top:18px">Det här är allmänna riktlinjer för träning, inte
-    en garanti och ingen diagnos. Varje valp är olika — lär känna just er valps signaler.</p>
-  </section>
+<section><h2>Vanliga frågor</h2><div class="grid">
+<div class="card"><h3>Hur vet appen när valpen behöver ut?</h3><p>Åldersintervallet från senaste kiss/bajs ute, plus triggermomenten sömn slut, mat och lek (~15 min). Den tidigaste tiden vinner.</p></div>
+<div class="card"><h3>Flera personer i hushållet?</h3><p>Ja — turen roterar automatiskt och kan bytas med ett tryck. Data sparas lokalt, så använd helst samma telefon eller surfplatta.</p></div>
+<div class="card"><h3>Vad händer efter 14 dagar gratis?</h3><p>Med betalmetod fortsätter det för 49 kr/mån inkl. moms. Utan pausas det automatiskt — du debiteras ingenting.</p></div>
+</div>
+<p class="fine" style="margin-top:18px">Valpklocka är ett stöd för allmän rumsrenhetsträning — ingen diagnos och ingen ersättning för veterinär. Olyckor inne är en normal del av att vara valp: belöna rätt beteende ute, torka upp lugnt inne.</p></section>
 
-  <section aria-labelledby="hushall-h">
-    <div class="card s reveal">
-      <h2 id="hushall-h" style="font-size:clamp(30px,4vw,44px)">Hela hushållet, <span style="color:#e04f83">samma klocka.</span></h2>
-      <p class="sub" style="margin-bottom:6px">Lägg in alla som rastar. Efter varje kiss eller bajs
-      ute går turen vidare automatiskt, så ingen behöver fråga ”tog du ut henne?” klockan tre på natten.</p>
-      <div class="people" aria-label="Exempel på rotation mellan Anna och Erik">
-        <span class="person"><span class="avatar av-a">A</span>Anna</span>
-        <span class="swap-arrow" aria-hidden="true">⇄</span>
-        <span class="person turn"><span class="avatar av-e">E</span>Erik <span class="turn-tag">Din tur</span></span>
-      </div>
-      <ul class="check" style="margin-top:22px">
-        <li><strong>Rotation efter varje rastning</strong> — kiss + bajs på samma utevistelse räknas som en</li>
-        <li><strong>Byt ansvarig med ett tryck</strong> på namnet, när livet kommer emellan</li>
-        <li><strong>Mönstervy</strong> med olyckor per dag, längsta torra period och streak torra dagar</li>
-      </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="natt-h">
-    <div class="split">
-      <div>
-        <h2 id="natt-h" class="reveal">Nattläge för <span style="color:#6a4fd8">03:12-pipet.</span></h2>
-        <p class="sub reveal">Ställ in er nattperiod (standard 23–06). På natten räknar Valpklocka
-        med glesare intervall — dubbelt så långt, minst två timmar — och påminnelserna blir
-        tystare. Scenen i appen byter till måne, stjärnor och en sovande valp, så ni ser
-        direkt vilket läge som gäller.</p>
-        <ul class="check reveal">
-          <li><strong>Inställbar nattperiod</strong>, även över midnatt</li>
-          <li><strong>Tystare påminnelser</strong> på natten — visuella, utan ljud</li>
-          <li><strong>Stor typografi</strong> som går att läsa med sömniga ögon</li>
-        </ul>
-      </div>
-      <div class="night-scene reveal" id="night-scene" aria-label="Nattläge: sovande valp under månen">
-        <div class="moon" aria-hidden="true"></div>
-        <span class="star" aria-hidden="true" style="left:8%;top:40px;width:22px;height:22px;animation-delay:0s"></span><span class="star" aria-hidden="true" style="left:20%;top:110px;width:16px;height:16px;animation-delay:0.4s"></span><span class="star" aria-hidden="true" style="left:34%;top:54px;width:26px;height:26px;animation-delay:0.8s"></span><span class="star" aria-hidden="true" style="left:52%;top:130px;width:15px;height:15px;animation-delay:0.2s"></span><span class="star" aria-hidden="true" style="left:64%;top:44px;width:20px;height:20px;animation-delay:1.1s"></span><span class="star" aria-hidden="true" style="left:78%;top:150px;width:16px;height:16px;animation-delay:0.6s"></span><span class="star" aria-hidden="true" style="left:14%;top:190px;width:18px;height:18px;animation-delay:0.9s"></span><span class="star" aria-hidden="true" style="left:88%;top:210px;width:20px;height:20px;animation-delay:0.3s"></span>
-        <div class="bubble" style="position:absolute;top:24px;left:24px;max-width:270px;z-index:3">Zzz… nästa rastning om 1 h 40 min. Erik tar den.</div>
-        <button class="mascot-wrap react-sleep" id="night-mascot" type="button" aria-label="Sovande Milo. Tryck för att väcka honom."></button>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="ingaar-h">
-    <h2 id="ingaar-h" class="reveal">Det här <span style="color:#0b6e63">ingår.</span></h2>
-    <div class="grid c2">
-      <div class="card reveal"><ul class="check">
-        <li><strong>Nästa rastning med nedräkning</strong> efter ålder och triggermoment</li>
-        <li><strong>Etttryckslogg</strong> för kiss, bajs, olycka, mat, sömn och lek</li>
-        <li><strong>Hushållsrotation</strong> — vem som tar nästa, utan diskussion</li>
-        <li><strong>Nattläge</strong> med glesare intervall och tystare påminnelser</li>
-      </ul></div>
-      <div class="card reveal"><ul class="check">
-        <li><strong>Mönstervy:</strong> olyckor per dag, längsta torra period, streak</li>
-        <li><strong>Installerbar app</strong> på hemskärmen, fungerar offline</li>
-        <li><strong>Data lokalt på din enhet</strong> i den här versionen — inget konto, ingen server</li>
-        <li><strong>Ingen bindningstid</strong>, avsluta när du vill</li>
-      </ul></div>
-    </div>
-    <div class="notice reveal"><strong>Ärligt om påminnelser:</strong> Valpklocka är en webbapp (PWA).
-    Påminnelser visas i appen när tiden är inne, och som notis om du ger tillstånd — men appen
-    behöver vara öppen eller installerad för att kunna påminna, och iOS begränsar notiser från
-    webbappar. Den ersätter inte att ni själva håller ett öga på valpen.</div>
-  </section>
-
-  <section id="pris" aria-labelledby="pris-h">
-    <h2 id="pris-h" class="reveal">Ett pris. <span style="color:#e04f83">Mindre mattvätt.</span></h2>
-    <p class="sub reveal">Börja gratis i två veckor — det är ungefär så lång tid det tar att se
-    mönstret och få ner olyckorna.</p>
-    <div class="card price-card reveal">
-      <div class="starburst" aria-hidden="true">14 dagar<br>gratis!<br>utan kort</div>
-      <h3>Valpklocka</h3>
-      <p class="price-big">49 kr<small> /mån inkl. moms</small></p>
-      <ul class="check">
-        <li><strong>14 dagar gratis</strong> — inget kort krävs för att starta</li>
-        <li>Saknas betalmetod efter provperioden <strong>pausas</strong> prenumerationen, du debiteras inte</li>
-        <li><strong>Ingen bindningstid</strong> och inga startavgifter</li>
-        <li>Alla funktioner ingår för hela hushållet</li>
-      </ul>
-      <div class="btn-row">
-        <a class="btn pink" href="https://buy.stripe.com/bJe7sK8k0b2X1QF1Y4g7e0L">Starta 14 dagar gratis</a>
-        <a class="btn ghost" href="app/">Öppna appen först</a>
-      </div>
-      <p class="btn-note">Betalning via Stripe. Priset är inklusive moms.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="faq-h">
-    <h2 id="faq-h" class="reveal">Vanliga frågor</h2>
-    <details class="reveal"><summary>Hur vet appen när valpen behöver ut?</summary>
-      <p>Den kombinerar två saker: åldersintervallet (till exempel ca 60 minuter vid 8–10 veckor)
-      räknat från senaste kiss eller bajs ute, och triggermomenten — efter sömn slut, mat och lek
-      räknar den med rastning inom ca 15 minuter. Den tidigaste tiden vinner och visas som
-      nedräkning med klockslag.</p></details>
-    <details class="reveal"><summary>Fungerar det för flera personer i hushållet?</summary>
-      <p>Ja. Lägg in alla som rastar vid start. Efter varje genomförd rastning går turen vidare
-      till nästa person, och ni kan byta ansvarig med ett tryck. I den här versionen sparas data
-      lokalt på enheten, så använd helst samma telefon eller surfplatta i hushållet — server-synk
-      mellan enheter finns inte ännu.</p></details>
-    <details class="reveal"><summary>Var sparas vår data?</summary>
-      <p>Lokalt på din egen enhet, i webbläsarens lagring. Inget skickas till någon server i den
-      här versionen. Det betyder också att data försvinner om du rensar webbläsardata, så tänk på
-      det innan du städar telefonen.</p></details>
-    <details class="reveal"><summary>Kan appen väcka mig på natten?</summary>
-      <p>Den visar en tydlig påminnelse i appen när tiden är inne eller överskriden, och kan skicka
-      en notis om du ger tillstånd. Men som webbapp måste den vara öppen eller installerad för att
-      påminna, och iOS har begränsningar för notiser från webbappar. I nattläge är påminnelserna
-      medvetet tystare.</p></details>
-    <details class="reveal"><summary>Vad händer efter 14 dagar gratis?</summary>
-      <p>Har du lagt in en betalmetod fortsätter prenumerationen för 49 kr/mån inkl. moms. Har du
-      inte det pausas den automatiskt — du debiteras ingenting och behöver inte säga upp något.</p></details>
-    <details class="reveal"><summary>Hur avslutar jag?</summary>
-      <p>Ingen bindningstid. Avsluta via Stripe-kvittot eller mejla
-      <a href="mailto:hej@freeline.se">hej@freeline.se</a> så hjälper vi dig direkt.</p></details>
-  </section>
-
-  <section aria-labelledby="halsa-h">
-    <div class="notice reveal" style="border-left-color:var(--pink)">
-      <h3 id="halsa-h">Viktigt, på riktigt</h3>
-      <p style="margin:0">Valpklocka är ett stöd för allmän rumsrenhetsträning — ingen diagnos och
-      ingen ersättning för veterinär. Kontakta veterinär om valpen plötsligt ändrar beteende,
-      dricker märkbart mer än vanligt, kissar ofta i små mängder, har ont eller verkar sjuk.
-      Och kom ihåg: olyckor inne är en normal del av att vara valp. Belöna rätt beteende ute,
-      torka upp lugnt inne — straffbaserade råd hör inte hemma i valpträning.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="cta-h">
-    <h2 id="cta-h" class="reveal">Nästa pip ska <span style="color:#e04f83">inte överraska er.</span></h2>
-    <p class="sub reveal">Starta provperioden, lägg in valpens namn och ålder, och låt klockan
-    hålla koll medan ni håller valpen.</p>
-    <div class="btn-row reveal">
-      <a class="btn pink" href="https://buy.stripe.com/bJe7sK8k0b2X1QF1Y4g7e0L">Starta 14 dagar gratis utan kort</a>
-      <a class="btn ghost" href="app/">Testa appen med demodata</a>
-    </div>
-  </section>
-
-  <footer>
-    <span>Valpklocka är en del av <a href="https://freeline.se/">FreeLine</a>.</span>
-    <span>Kontakt: <a href="mailto:hej@freeline.se">hej@freeline.se</a></span>
-    <span>Pris inkl. moms · Betalning via Stripe</span>
-  </footer>
-</main>
+<footer>✦ God jul från Milo och Valpklocka ✦<br>Nästa pip ska inte överraska er. · hej@freeline.se</footer>
+</div>
 <script>
-"use strict";
-var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* ---------- Maskot (SVG) ---------- */
-function mascotSVG() {
-  return '<svg class="mascot" viewBox="0 0 320 300" role="img" aria-label="Milo, en glad valp">' +
-  '<g class="tail"><path d="M232 238 Q292 226 288 168" fill="none" stroke="#191932" stroke-width="30" stroke-linecap="round"/>' +
-  '<path d="M232 238 Q292 226 288 168" fill="none" stroke="#f2a65a" stroke-width="19" stroke-linecap="round"/>' +
-  '<circle cx="288" cy="164" r="17" fill="#fff" stroke="#191932" stroke-width="5"/></g>' +
-  '<g class="body-bob">' +
-  '<ellipse cx="160" cy="242" rx="88" ry="52" fill="#f7c873" stroke="#191932" stroke-width="6"/>' +
-  '<ellipse cx="160" cy="254" rx="50" ry="34" fill="#fff3d6"/>' +
-  '<ellipse cx="98" cy="286" rx="30" ry="14" fill="#fff" stroke="#191932" stroke-width="5"/>' +
-  '<ellipse cx="222" cy="286" rx="30" ry="14" fill="#fff" stroke="#191932" stroke-width="5"/>' +
-  '<path d="M104 208 Q160 232 216 208 L212 226 Q160 248 108 226 Z" fill="#2ec4b6" stroke="#191932" stroke-width="5" stroke-linejoin="round"/>' +
-  '<g transform="translate(160 238) rotate(-18)"><path d="M-16 -8 a7 7 0 1 1 7 7 l9 9 a7 7 0 1 1 7 7 7 7 0 1 1-7-7 l-9-9 a7 7 0 1 1-7-7z" fill="#ffd23f" stroke="#191932" stroke-width="4" stroke-linejoin="round"/></g>' +
-  '<ellipse class="ear-l" cx="80" cy="122" rx="34" ry="64" fill="#b5651d" stroke="#191932" stroke-width="6" transform="rotate(14 80 122)"/>' +
-  '<ellipse class="ear-r" cx="240" cy="122" rx="34" ry="64" fill="#b5651d" stroke="#191932" stroke-width="6" transform="rotate(-14 240 122)"/>' +
-  '<circle cx="160" cy="128" r="84" fill="#ffd9a0" stroke="#191932" stroke-width="6"/>' +
-  '<circle cx="208" cy="100" r="36" fill="#f2a65a" opacity=".85"/>' +
-  '<circle cx="102" cy="158" r="15" fill="#ff6fa5" opacity=".55"/>' +
-  '<circle cx="218" cy="158" r="15" fill="#ff6fa5" opacity=".55"/>' +
-  '<g class="eyes"><circle cx="122" cy="118" r="12" fill="#191932"/><circle cx="198" cy="118" r="12" fill="#191932"/>' +
-  '<circle cx="126" cy="113" r="4" fill="#fff"/><circle cx="202" cy="113" r="4" fill="#fff"/></g>' +
-  '<path d="M104 92 Q122 82 140 92" fill="none" stroke="#191932" stroke-width="6" stroke-linecap="round"/>' +
-  '<path d="M180 92 Q198 82 216 92" fill="none" stroke="#191932" stroke-width="6" stroke-linecap="round"/>' +
-  '<g class="muzzle"><ellipse cx="160" cy="168" rx="48" ry="36" fill="#fff3d6" stroke="#191932" stroke-width="5"/>' +
-  '<ellipse cx="160" cy="152" rx="17" ry="12" fill="#191932"/>' +
-  '<ellipse cx="154" cy="148" rx="5" ry="3.5" fill="#fff" opacity=".8"/>' +
-  '<path d="M160 164 Q160 178 142 180 M160 164 Q160 178 178 180" fill="none" stroke="#191932" stroke-width="5" stroke-linecap="round"/>' +
-  '<path class="tongue" d="M146 182 h28 v16 a14 14 0 0 1 -28 0 Z" fill="#ff6fa5" stroke="#191932" stroke-width="4"/></g>' +
-  '<text class="zzz" x="238" y="58" font-size="34">Z</text>' +
-  '<text class="zzz" x="262" y="34" font-size="24">z</text>' +
-  '</g></svg>';
-}
-function pawSVG(color) {
-  return '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="' + color + '" stroke="#191932" stroke-width="3.5">' +
-  '<ellipse cx="32" cy="42" rx="13" ry="10.5"/><circle cx="14" cy="29" r="6.5"/><circle cx="24" cy="19" r="6.5"/>' +
-  '<circle cx="37" cy="19" r="6.5"/><circle cx="48" cy="29" r="6.5"/></g></svg>';
-}
-var heroMascot = document.getElementById("hero-mascot");
-heroMascot.innerHTML = mascotSVG();
-document.getElementById("night-mascot").innerHTML = mascotSVG();
-
-/* ---------- Konfetti: ben, tassar, stjärnor ---------- */
-var CONFETTI = [
-  '<svg viewBox="0 0 64 64"><path d="M18 14a8 8 0 1 1 8 8l12 12a8 8 0 1 1 8 8 8 8 0 1 1-8-8L26 22a8 8 0 1 1-8-8z" fill="#fff" stroke="#191932" stroke-width="4" stroke-linejoin="round"/></svg>',
-  '<svg viewBox="0 0 64 64"><g fill="#ff6fa5" stroke="#191932" stroke-width="3.5"><ellipse cx="32" cy="42" rx="13" ry="10.5"/><circle cx="14" cy="29" r="6.5"/><circle cx="24" cy="19" r="6.5"/><circle cx="37" cy="19" r="6.5"/><circle cx="48" cy="29" r="6.5"/></g></svg>',
-  '<svg viewBox="0 0 64 64"><path d="M32 4l7 18 19 2-14 13 4 19-16-10-16 10 4-19L6 24l19-2z" fill="#ffd23f" stroke="#191932" stroke-width="4" stroke-linejoin="round"/></svg>',
-  '<svg viewBox="0 0 64 64"><path d="M32 4l7 18 19 2-14 13 4 19-16-10-16 10 4-19L6 24l19-2z" fill="#2ec4b6" stroke="#191932" stroke-width="4" stroke-linejoin="round"/></svg>'
-];
-function confetti(x, y, count) {
-  if (REDUCED) return;
-  for (var i = 0; i < (count || 16); i++) {
-    var el = document.createElement("div");
-    el.className = "confetti";
-    el.innerHTML = CONFETTI[i % CONFETTI.length];
-    el.style.left = x + "px"; el.style.top = y + "px";
-    document.body.appendChild(el);
-    var dx = (Math.random() - 0.5) * 380, up = -(90 + Math.random() * 190);
-    var rot = (Math.random() - 0.5) * 540;
-    el.animate([
-      { transform: "translate(-50%,-50%) rotate(0deg) scale(1)", opacity: 1 },
-      { transform: "translate(calc(-50% + " + dx * 0.6 + "px), calc(-50% + " + up + "px)) rotate(" + rot * 0.6 + "deg) scale(1.1)", opacity: 1, offset: 0.45 },
-      { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + 190px)) rotate(" + rot + "deg) scale(.8)", opacity: 0 }
-    ], { duration: 1150 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.4,1)" })
-    .onfinish = (function (node) { return function () { node.remove(); }; })(el);
-  }
-}
-function centerOf(el) {
-  var r = el.getBoundingClientRect();
-  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-}
-
-/* ---------- Reaktioner ---------- */
-var reactTimer = null;
-function react(sceneEl, bubbleEl, cls, text, withConfetti) {
-  sceneEl.classList.remove("react-happy", "react-oops", "react-yum", "react-spin", "react-sleep", "react-wake");
-  void sceneEl.offsetWidth;
-  sceneEl.classList.add(cls);
-  if (bubbleEl && text) {
-    bubbleEl.textContent = text;
-    bubbleEl.classList.remove("pop"); void bubbleEl.offsetWidth; bubbleEl.classList.add("pop");
-  }
-  if (withConfetti) { var c = centerOf(sceneEl); confetti(c.x, c.y - 40, 18); }
-  clearTimeout(reactTimer);
-  reactTimer = setTimeout(function () {
-    if (cls !== "react-sleep") sceneEl.classList.remove(cls);
-  }, 1600);
-}
-var heroScene = document.getElementById("hero-scene");
-var heroBubble = document.getElementById("hero-bubble");
-var phrases = [
-  "Voff! Jag heter Milo. Tryck på mig — eller på tassarna!",
-  "Jag kissade 14:02. Nästa gång? Appen vet. 14:14!",
-  "Efter mat och lek behöver jag ut inom en kvart. Alltid.",
-  "Erik tar nästa rastning. Det står i appen, så ingen tjafsar.",
-  "Olycka inne? Ingen skuld. Bara torka och ta ut mig oftare.",
-  "Belöna mig ute så lär jag mig fortast. Och gärna en godis."
-];
-var phraseIdx = 0;
-heroMascot.addEventListener("click", function () {
-  phraseIdx = (phraseIdx + 1) % phrases.length;
-  react(heroScene, heroBubble, "react-happy", phrases[phraseIdx], phraseIdx % 2 === 0);
-});
-heroMascot.addEventListener("mouseenter", function () {
-  if (!REDUCED) react(heroScene, null, "react-wake", null, false);
-});
-
-/* Klickbara tassavtryck */
-var pawColors = ["#ff6fa5", "#2ec4b6", "#ff8a3d", "#9b7bff", "#ffd23f"];
-var pawTexts = [
-  "Tass 1: senaste kiss 14:02. Bra jobbat, Anna!",
-  "Tass 2: nedräkningen tickar. 12 minuter kvar.",
-  "Tass 3: Erik, det är din tur snart. Ta kopplet!",
-  "Tass 4: tre torra dagar i rad. Milo är stolt.",
-  "Tass 5: vill du ha samma koll? Starta gratis i 14 dagar."
-];
-var trail = document.getElementById("paw-trail");
-pawColors.forEach(function (color, i) {
-  var b = document.createElement("button");
-  b.type = "button"; b.className = "paw-btn";
-  b.setAttribute("aria-label", "Tassavtryck " + (i + 1));
-  b.innerHTML = pawSVG(color);
-  b.addEventListener("click", function () {
-    react(heroScene, heroBubble, i === 4 ? "react-spin" : "react-happy", pawTexts[i], true);
-    var fill = document.getElementById("bone-fill");
-    var pct = 30 + i * 16;
-    fill.style.width = pct + "%";
-    fill.parentElement.querySelector(".knob").style.left = pct + "%";
-    document.getElementById("bone-label").textContent =
-      i === 4 ? "Nästa rastning om 12 min · Erik tar den" : pawTexts[i].split(": ")[1];
-  });
-  trail.appendChild(b);
-});
-
-/* Demo-knappar med loggreaktioner */
-var ICONS = {
-  kiss: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C24 5 10 22 10 31a14 14 0 0 0 28 0C38 22 24 5 24 5z" fill="#2ec4b6" stroke="#191932" stroke-width="3.5" stroke-linejoin="round"/><circle cx="18" cy="30" r="3.5" fill="#fff"/></svg>',
-  bajs: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 40c-4-6 2-10 6-11-3-4 1-9 5-9 1-5 8-6 9-1 5 0 7 6 3 9 5 2 6 8 1 12z" fill="#b5651d" stroke="#191932" stroke-width="3.5" stroke-linejoin="round"/></svg>',
-  olycka: '<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="36" rx="17" ry="7" fill="#7ed6ff" stroke="#191932" stroke-width="3.5"/><path d="M24 8c0 0-7 9-7 13a7 7 0 0 0 14 0c0-4-7-13-7-13z" fill="#ff6fa5" stroke="#191932" stroke-width="3.5" stroke-linejoin="round"/></svg>',
-  mat: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h36l-4 14a6 6 0 0 1-6 4H16a6 6 0 0 1-6-4z" fill="#ff6fa5" stroke="#191932" stroke-width="3.5" stroke-linejoin="round"/><circle cx="17" cy="19" r="6" fill="#b5651d" stroke="#191932" stroke-width="3"/><circle cx="29" cy="17" r="7" fill="#e8a04c" stroke="#191932" stroke-width="3"/></svg>',
-  somn: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M34 6a18 18 0 1 0 8 26A20 20 0 0 1 34 6z" fill="#ffd23f" stroke="#191932" stroke-width="3.5" stroke-linejoin="round"/></svg>',
-  lek: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#ff6fa5" stroke="#191932" stroke-width="3.5"/><path d="M10 16q14 10 28 0M10 34q14-10 28 0" fill="none" stroke="#fff" stroke-width="4"/></svg>'
-};
-var DEMO = [
-  { key: "kiss", label: "Kiss ute", cls: "lb-kiss", react: "react-happy", confetti: true,
-    text: "YES! Kiss ute! Benkonfetti! Nästa rastning om ca 60 min — och turen går till Erik." },
-  { key: "bajs", label: "Bajs ute", cls: "lb-bajs", react: "react-happy", confetti: true,
-    text: "Bajs ute också! Dubbelvinst. Milo gör glädjeskutt och klockan nollställs." },
-  { key: "olycka", label: "Olycka inne", cls: "lb-olycka", react: "react-oops", confetti: false,
-    text: "Oops… ingen skuld, Milo. Torka lugnt, ta ut oftare ett tag. Appen loggar mönstret." },
-  { key: "mat", label: "Mat", cls: "lb-mat", react: "react-yum", confetti: false,
-    text: "Mums mums! Efter mat behöver Milo ut inom ca 15 minuter. Klockan räknar." },
-  { key: "somn", label: "Sömn", cls: "lb-somn", react: "react-sleep", confetti: false,
-    text: "Gäsp… Zzz. När Milo vaknar är det rastning inom en kvart som gäller." },
-  { key: "lek", label: "Lek", cls: "lb-lek", react: "react-spin", confetti: true,
-    text: "LEK! Snurr, studs, voff! Och efter lek: ut inom ca 15 minuter." }
-];
-var demoBtns = document.getElementById("demo-btns");
-var demoBubble = document.getElementById("demo-bubble");
-DEMO.forEach(function (d) {
-  var b = document.createElement("button");
-  b.type = "button"; b.className = "log-btn " + d.cls;
-  b.innerHTML = ICONS[d.key] + "<span>" + d.label + "</span>";
-  b.addEventListener("click", function () {
-    react(heroScene, demoBubble, d.react, d.text, d.confetti);
-    heroBubble.textContent = d.text;
-    heroBubble.classList.remove("pop"); void heroBubble.offsetWidth; heroBubble.classList.add("pop");
-    heroScene.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
-  });
-  demoBtns.appendChild(b);
-});
-
-/* Nattmaskot: väck honom */
-var nightScene = document.getElementById("night-scene");
-var nightMascot = document.getElementById("night-mascot");
-nightMascot.addEventListener("click", function () {
-  var sleeping = nightMascot.classList.contains("react-sleep");
-  if (sleeping) {
-    nightMascot.classList.remove("react-sleep");
-    react(nightScene, nightScene.querySelector(".bubble"), "react-wake",
-      "Voff? Är det redan dags? Okej — kopplet, snabbt och tyst.", false);
-  } else {
-    nightMascot.classList.add("react-sleep");
-    nightScene.querySelector(".bubble").textContent = "Zzz… nästa rastning om 1 h 40 min. Erik tar den.";
-  }
-});
-
-/* Scroll: avslöja kort + maskoten vinkar när hero syns igen */
-if ("IntersectionObserver" in window && !REDUCED) {
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-} else {
-  document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
-}
-
-if (new URLSearchParams(location.search).get("tack") === "1") {
-  document.getElementById("tack").classList.add("show");
-  var c = centerOf(document.getElementById("tack"));
-  setTimeout(function () { confetti(c.x, c.y, 26); }, 350);
-}
+(function(){
+ var paw='<svg viewBox="0 0 100 100" fill="FILL"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="20" cy="42" rx="10" ry="14" transform="rotate(-18 20 42)"/><ellipse cx="40" cy="28" rx="10" ry="15" transform="rotate(-6 40 28)"/><ellipse cx="62" cy="28" rx="10" ry="15" transform="rotate(6 62 28)"/><ellipse cx="82" cy="42" rx="10" ry="14" transform="rotate(18 82 42)"/></svg>';
+ var layer=document.createElement('div');layer.className='paws';layer.setAttribute('aria-hidden','true');
+ // Två slingrande tasspår: vänster honung, höger teal, steg för steg
+ var trails=[{x:1.5,c:'#f2b263'},{x:89,c:'#2fb3a6'}];
+ trails.forEach(function(t,ti){
+   for(var s=0;s<9;s++){
+     var i=document.createElement('i');
+     var side=(s%2?2.6:-2.6);
+     i.style.left=(t.x+side+Math.sin(s*1.1+ti)*2)+'%';
+     i.style.top=(4+s*11)+'%';
+     i.style.setProperty('--r',(s%2?18:-18)+'deg');
+     i.style.animationDelay=(s*0.4+ti*1.8)+'s';
+     i.innerHTML=paw.replace('FILL',t.c);
+     layer.appendChild(i);
+   }
+ });
+ document.body.prepend(layer);
+ // Mjuk parallax: tasspåren driver långsamt mot scrollen
+ var ticking=false;
+ addEventListener('scroll',function(){
+   if(ticking)return;ticking=true;
+   requestAnimationFrame(function(){
+     layer.style.transform='translateY('+(scrollY*-0.06)+'px)';
+     ticking=false;
+   });
+ },{passive:true});
+})();
 </script>
-<canvas id="jul-sno" aria-hidden="true"></canvas><div class="jul-slinga" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<script>(function(){var c=document.getElementById('jul-sno'),x=c.getContext('2d'),W,H,fl=[];
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
-for(var i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*1200,r:.8+Math.random()*2.2,s:.3+Math.random()*.9,p:Math.random()*6.28});
-var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function draw(t){x.clearRect(0,0,W,H);fl.forEach(function(f){f.y+=f.s;f.x+=Math.sin(t/900+f.p)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
-x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fillStyle='rgba(255,246,224,'+(.45+.4*Math.sin(t/500+f.p))+')';x.shadowColor='rgba(255,220,150,.9)';x.shadowBlur=6;x.fill()});
-if(!red&&!document.hidden)requestAnimationFrame(draw)}requestAnimationFrame(draw);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(draw)})})();</script></body>
-</html>
+</body></html>
