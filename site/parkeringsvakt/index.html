@@ -1,397 +1,128 @@
-<!DOCTYPE html>
-<html lang="sv">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ParkeringsVakt — nedräkning, varningar och bevisfoto mot p-böter</title>
-<meta name="description" content="P-skivan sa 14:00. Böterna sa 800 kr. ParkeringsVakt startar på 5 sekunder, varnar 15 och 5 minuter före och sparar bevisfoto på skylt och p-skiva. 29 kr/mån inkl. moms, 14 dagar gratis utan kort.">
-<link rel="icon" href="app/icon.svg" type="image/svg+xml">
-<style>
-:root{
-  --asphalt:#0d1218; --asphalt2:#141c25; --panel:#18222e; --line:#2a3746;
-  --blue:#0057b8; --blue2:#0b76e1; --yellow:#ffd400; --white:#f5f8fc; --muted:#a9b8c7;
-  --green:#2fd66f; --amber:#ffb020; --red:#ff4545; --radius:20px;
+<!doctype html><html lang=sv><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1,viewport-fit=cover'><title>ParkeringsVakt — varning före p-boten</title><meta name=description content='Nedräkning, varningar 15 och 5 minuter före och bevisfoto. 29 kr/mån inkl. moms, 14 dagar gratis utan kort.'><style>:root{--bg:#0a101d;--navy:#101b30;--off:#f4f1ea;--mut:#a9b4c6;--pblue:#1b6fe0;--amber:#d99a2b;--red:#c94f4f;--mint:#7fb8a4}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#173a6e55,transparent),var(--bg);color:var(--off)}
+.garland{display:flex;justify-content:space-between;padding:10px 14px}.garland i{width:5px;height:5px;border-radius:50%;opacity:.55}
+to{opacity:1;box-shadow:0 0 14px currentColor}}
+.wrap{max-width:1080px;margin:auto;padding:24px 20px 70px}
+nav{display:flex;justify-content:space-between;align-items:center}.logo{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.12em}
+.psign{width:52px;height:52px;border-radius:8px;background:var(--pblue);display:grid;place-items:center;font-size:32px;font-weight:800;position:relative;box-shadow:0 6px 18px #1b6fe033}
+
+50%{transform:rotate(3deg)}}
+.jul{color:var(--amber);font-weight:700}
+h1{font-size:clamp(40px,7vw,76px);line-height:.98;letter-spacing:-.03em;margin:36px 0 16px}
+h1 .amber{color:var(--amber)}h1 .red{color:var(--red)}
+.lead{font-size:20px;color:var(--mut);max-width:680px;line-height:1.5}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:34px 0}
+.kpi{background:linear-gradient(160deg,#16263f,#0e1728);border:1px solid #ffffff1a;border-radius:12px;padding:20px}
+.kpi b{font-size:44px;display:block}.kpi span{color:var(--mut)}
+.blue{color:#5aa2ff}.amber{color:var(--amber)}.mint{color:var(--mint)}.red{color:var(--red)}
+.card{background:linear-gradient(160deg,#16263f,#0d1626);border:1px solid #ffffff1a;border-radius:14px;padding:26px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cta{display:inline-block;background:var(--pblue);color:#fff;font-weight:700;padding:15px 26px;border-radius:10px;text-decoration:none}
+.price{font-size:64px;font-weight:900}
+.count{font-size:clamp(64px,14vw,120px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bar{height:14px;background:#ffffff14;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:70%;background:linear-gradient(90deg,var(--mint),var(--amber));border-radius:99px;transition:width 1s linear}
+input{width:100%;padding:16px;border-radius:14px;border:1px solid #ffffff2a;background:#0c1526;color:var(--off);font-size:17px}
+table{width:100%;border-collapse:collapse}td,th{padding:12px 8px;border-bottom:1px solid #ffffff14;text-align:left}
+.badge{padding:4px 10px;border-radius:99px;font-size:12px;font-weight:900}.bes{background:#2ee6a822;color:var(--mint)}.for{background:#ffb02022;color:var(--amber)}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}.snow i{position:absolute;top:-10px;color:#cfe0f5;opacity:.28;font-size:10px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+small{color:var(--mut)}
+/* Mobiloptimering 2026-12-16 */
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;font-size:17px;line-height:1.55}
+img,table{max-width:100%}
+.cta,button.cta{min-height:52px;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.stickybar{display:none}
+@media(max-width:640px){
+ body{font-size:16.5px}
+ .wrap{padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+ nav{gap:10px}.logo{font-size:13px;letter-spacing:.08em}.psign{width:44px;height:44px;font-size:26px;flex:none}
+ h1{font-size:clamp(34px,10.5vw,44px)!important;line-height:1.04;margin:24px 0 12px}
+ .lead{font-size:17.5px;line-height:1.55}
+ .kpis{grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}.kpi{padding:16px}.kpi b{font-size:31px}
+ .card{padding:20px 18px;margin:14px 0;border-radius:12px}
+ .grid{grid-template-columns:1fr;gap:12px}
+ .cta{width:100%;min-height:56px;font-size:17px;padding:15px 18px;text-align:center}
+ .price{font-size:52px}
+ .count{font-size:clamp(76px,24vw,104px);line-height:1}
+ .snow i:nth-child(n+11){display:none}
+ .garland{padding:8px 10px}.garland i:nth-child(even){display:none}
+ input{min-height:56px;font-size:16px}
+ .stickybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:12px;align-items:center;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(10,16,29,.94);backdrop-filter:blur(10px);border-top:1px solid #ffffff22}
+ .stickybar .sb-txt{font-size:13px;color:var(--mut);line-height:1.3;flex:none}
+ .stickybar .sb-txt b{display:block;color:var(--off);font-size:17px}
+ .stickybar .cta{width:auto;flex:1}
+ .stickybar .sb-count{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;flex:none}
+ /* Startknappar 2x2 tumvänligt */
+ .startbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .startbtns .cta{min-height:56px;font-size:18px}
+ /* Kommun-tabell som kort, ingen horisontell scroll */
+ .card.tbl{overflow:visible;padding:8px 14px}
+ table,tbody,tr,td{display:block;width:100%}
+ tr:first-child{display:none}
+ tr[data-n]{padding:14px 4px;border-bottom:1px solid #ffffff14}
+ td{border:none;padding:3px 0;display:flex;justify-content:space-between;gap:16px;text-align:right}
+ td:first-child{font-size:19px;text-align:left;padding-bottom:6px;justify-content:flex-start}
+ td::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:left;padding-top:3px}
+ td:first-child::before{content:""}
+ .badge{font-size:11px;white-space:nowrap}
+ .searchwrap{position:sticky;top:0;z-index:40;padding:10px 0;background:linear-gradient(var(--bg) 85%,transparent)}
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--asphalt);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-/* vägmarkering */
-.roadline{height:8px;background:repeating-linear-gradient(90deg,#fff 0 56px,transparent 56px 96px);opacity:.9}
-.roadline.yellow{background:repeating-linear-gradient(90deg,var(--yellow) 0 56px,transparent 56px 96px)}
-header{position:sticky;top:0;z-index:20;background:rgba(13,18,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:14px;padding:14px 0}
-.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none}
-.psign{width:44px;height:44px;background:var(--blue);border:3px solid #fff;border-radius:9px;display:grid;place-items:center;font-size:1.7rem;font-weight:900;color:#fff;box-shadow:0 6px 20px rgba(0,87,184,.5);flex:none}
-.nav .spacer{flex:1}
-.nav a.link{color:var(--muted);text-decoration:none;font-weight:600;margin-right:18px}
-.nav a.link:hover{color:#fff}
-.btn{display:inline-block;background:var(--yellow);color:#141414;font-weight:900;text-decoration:none;padding:15px 26px;border-radius:14px;font-size:1.05rem;border:0;cursor:pointer;box-shadow:0 10px 28px rgba(255,212,0,.25);transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.blue{background:var(--blue2);color:#fff;box-shadow:0 10px 28px rgba(11,118,225,.35)}
-.btn.ghost{background:transparent;color:#fff;border:2px solid var(--line);box-shadow:none}
-.btn.small{padding:10px 18px;font-size:.95rem}
-#tack{display:none;background:var(--green);color:#06280f;font-weight:800;text-align:center;padding:16px 20px;font-size:1.05rem}
-.hero{padding:64px 0 40px;background:
-  radial-gradient(700px 380px at 85% -5%,rgba(0,87,184,.45),transparent 60%),
-  radial-gradient(600px 340px at 5% 10%,rgba(255,212,0,.13),transparent 60%),var(--asphalt)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.eyebrow{display:inline-block;background:rgba(255,212,0,.14);color:var(--yellow);border:1px solid rgba(255,212,0,.4);padding:6px 14px;border-radius:999px;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
-h1{font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.02;letter-spacing:-.03em;font-weight:900}
-h1 .fine{color:var(--yellow)}
-h1 .strike{position:relative;white-space:nowrap}
-.lead{font-size:1.22rem;color:var(--muted);margin:22px 0 30px;max-width:34em}
-.lead strong{color:#fff}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.micro{color:var(--muted);font-size:.92rem;margin-top:16px}
-.micro b{color:#fff}
-/* telefonmock */
-.phone{background:#05080c;border:2px solid #33445a;border-radius:42px;padding:14px;max-width:340px;margin:0 auto;box-shadow:0 34px 80px rgba(0,0,0,.6);position:relative}
-.phone .notch{width:110px;height:22px;background:#05080c;border-radius:0 0 14px 14px;margin:-14px auto 8px;position:relative;z-index:2}
-.screen{background:linear-gradient(180deg,#101922,#0b1119);border-radius:30px;padding:22px 18px 20px;overflow:hidden}
-.exempel{position:absolute;top:26px;right:-8px;background:var(--yellow);color:#141414;font-weight:900;font-size:.78rem;padding:6px 14px;border-radius:8px;transform:rotate(6deg);z-index:3;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.screen .place{color:var(--muted);font-size:.9rem;font-weight:700}
-.screen .place b{color:#fff;display:block;font-size:1.05rem}
-.count{font-size:4.6rem;font-weight:900;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;margin:14px 0 2px;color:var(--green)}
-.count small{font-size:1.1rem;color:var(--muted);font-weight:700;display:block;letter-spacing:.08em;text-transform:uppercase}
-.bar{height:12px;background:#22303f;border-radius:99px;overflow:hidden;margin:16px 0}
-.bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,var(--green),#8bf0ae);border-radius:99px}
-.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.meta div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.meta span{display:block;color:var(--muted);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-.meta b{font-size:1.25rem;font-variant-numeric:tabular-nums}
-.warn-chip{display:flex;gap:10px;align-items:center;background:rgba(255,176,32,.13);border:1px solid rgba(255,176,32,.5);color:#ffd27a;border-radius:14px;padding:11px 13px;font-weight:700;font-size:.92rem;margin-top:12px}
-section{padding:70px 0}
-h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.025em;line-height:1.1;font-weight:900;margin-bottom:14px}
-.sub{color:var(--muted);font-size:1.12rem;max-width:42em;margin-bottom:38px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative;overflow:hidden}
-.step::before{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 58px);opacity:.55}
-.step .num{width:52px;height:52px;border-radius:14px;background:var(--blue);border:2px solid #fff;display:grid;place-items:center;font-weight:900;font-size:1.4rem;margin-bottom:18px}
-.step:nth-child(2) .num{background:var(--yellow);color:#141414}
-.step:nth-child(3) .num{background:#fff;color:var(--blue)}
-.step h3{font-size:1.3rem;margin-bottom:8px}
-.step p{color:var(--muted)}
-/* demo */
-.demo{background:linear-gradient(180deg,var(--asphalt2),var(--asphalt));border-block:1px solid var(--line)}
-.demo-card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:34px;max-width:760px;margin:0 auto;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.demo-card .place{color:var(--muted);font-weight:700}
-.demo-count{font-size:clamp(4.2rem,13vw,7.5rem);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:10px 0;color:var(--green);transition:color .3s}
-.demo-count.yellow{color:var(--amber)} .demo-count.red,.demo-count.expired{color:var(--red)}
-.demo-status{font-weight:800;font-size:1.1rem;min-height:1.6em}
-.demo-bar{height:14px;background:#22303f;border-radius:99px;overflow:hidden;margin:20px 0 26px}
-.demo-bar i{display:block;height:100%;width:100%;background:var(--green);transition:width .5s linear,background .3s}
-.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.chip{background:#0d141d;border:2px solid var(--line);color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;cursor:pointer;font-size:1rem}
-.chip:hover,.chip.on{border-color:var(--yellow);color:var(--yellow)}
-.demo-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.demo-msg{min-height:1.7em;margin-top:18px;font-weight:800;color:var(--yellow)}
-/* kalkyl + pris */
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
-.big-fine{background:linear-gradient(150deg,#3a0d0d,#1c1014);border:1px solid #6b2222;border-radius:var(--radius);padding:34px}
-.big-fine .amount{font-size:4.6rem;font-weight:900;color:var(--red);line-height:1}
-.price-card{background:linear-gradient(160deg,var(--blue),#003a78);border:2px solid #fff;border-radius:var(--radius);padding:34px;position:relative;overflow:hidden}
-.price-card .amount{font-size:4.2rem;font-weight:900;line-height:1}
-.price-card .amount small{font-size:1.2rem;font-weight:700}
-.price-card ul{list-style:none;margin:20px 0 26px;display:grid;gap:10px;font-weight:700}
-.price-card li::before{content:"✓ ";color:var(--yellow);font-weight:900}
-.calc p{color:#d7e2ee;margin-top:12px;font-size:1.08rem}
-/* faq */
-.faq{max-width:820px}
-details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}
-summary{font-weight:900;font-size:1.12rem;cursor:pointer}
-details p{color:var(--muted);margin-top:12px}
-details p strong{color:#fff}
-.honest{background:rgba(255,212,0,.08);border:1px solid rgba(255,212,0,.45);border-radius:var(--radius);padding:28px;max-width:820px}
-.honest h3{color:var(--yellow);margin-bottom:10px}
-.honest p{color:#e8eef5}
-footer{border-top:1px solid var(--line);padding:44px 0 54px;color:var(--muted)}
-.foot{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
-.foot .spacer{flex:1}
-footer a{color:#fff;font-weight:700}
-@media(max-width:860px){
-  .hero-grid,.steps,.calc{grid-template-columns:1fr}
-  .nav a.link{display:none}
-  .hero{padding-top:42px}
-  section{padding:52px 0}
-  .demo-card{padding:26px 18px}
+@media(max-width:380px){.kpi b{font-size:27px}.stickybar .sb-txt{display:none}}
+
+/* Pris + text sticker ut mer 2026-12-16 (Alexander) */
+:root{--mut:#c3cede}
+body{color:#fbf8f1}
+h1{font-weight:900;text-shadow:0 2px 24px #0009}
+h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.02em;margin:4px 0 12px}
+h3{font-size:21px;margin:4px 0 8px}
+.lead{color:#dbe4f2;font-size:21px}
+.lead b,.card p b{color:#fff}
+.card p{color:#d5deec;font-size:17.5px;line-height:1.6}
+.card small,small{color:#b9c6da;font-size:13.5px;letter-spacing:.04em}
+.kpi{border-color:#ffffff2e}
+.kpi b{font-size:50px;letter-spacing:-.02em}
+.kpi span{color:#c3cede;font-weight:600}
+.kpi:last-child{background:linear-gradient(160deg,#3a2c10,#1d1a0e);border:1.5px solid var(--amber);box-shadow:0 0 0 1px #d99a2b55,0 10px 34px #d99a2b33}
+.kpi:last-child b{color:#ffc95e;font-size:56px}
+.priceplate{display:inline-flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:6px 0 4px;padding:16px 22px;border-radius:14px;background:linear-gradient(160deg,#3a2c10,#211c0d);border:1.5px solid var(--amber);box-shadow:0 0 0 1px #d99a2b44,0 14px 40px #d99a2b2e}
+.priceplate .pp-big{font-size:46px;font-weight:900;color:#ffc95e;letter-spacing:-.02em;line-height:1}
+.priceplate .pp-sub{font-size:17px;font-weight:800;color:#fff}
+.price{display:inline-block;font-size:84px;letter-spacing:-.03em;color:#ffc95e;padding:14px 26px;border-radius:16px;background:linear-gradient(160deg,#3a2c10,#211c0d);border:1.5px solid var(--amber);box-shadow:0 0 0 1px #d99a2b44,0 16px 44px #d99a2b33;margin:8px 0}
+.cta{font-weight:900;font-size:18px;box-shadow:0 10px 30px #1b6fe055;border:1px solid #5aa2ff88}
+.count{text-shadow:0 4px 30px #000a}
+td{font-size:17px}td b{color:#fff}
+.badge{font-size:12.5px;padding:5px 12px}
+@media(max-width:640px){
+ .lead{font-size:18.5px}
+ .kpi b{font-size:36px}.kpi:last-child b{font-size:40px}
+ .price{font-size:64px;padding:12px 20px}
+ .priceplate{width:100%;padding:14px 18px}.priceplate .pp-big{font-size:40px}
+ .stickybar{border-top:2px solid var(--amber);background:rgba(16,20,32,.97)}
+ .stickybar .sb-txt{font-size:13.5px;color:#e8eef8}
+ .stickybar .sb-txt b{color:#ffc95e;font-size:23px;letter-spacing:-.01em}
+ .stickybar .cta{font-size:16.5px}
+ h2{font-size:26px}
+ td:first-child{font-weight:900}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-}
-</style>
-<style id="jul-2026">
-#jul-sno{position:fixed;inset:0;z-index:60;pointer-events:none}
-.jul-slinga{position:fixed;top:0;left:0;right:0;height:26px;z-index:61;pointer-events:none;display:flex;justify-content:space-around}
-.jul-slinga i{width:9px;height:9px;border-radius:50%;margin-top:6px;animation:julpuls 1.6s ease-in-out infinite alternate}
-.jul-slinga i:nth-child(4n+1){background:#ffd98a;box-shadow:0 0 14px 4px rgba(255,205,110,.75)}
-.jul-slinga i:nth-child(4n+2){background:#ff7a7a;box-shadow:0 0 14px 4px rgba(255,90,90,.65);animation-delay:.4s}
-.jul-slinga i:nth-child(4n+3){background:#8fe6a8;box-shadow:0 0 14px 4px rgba(110,230,150,.6);animation-delay:.8s}
-.jul-slinga i:nth-child(4n){background:#fff3d6;box-shadow:0 0 16px 5px rgba(255,240,200,.8);animation-delay:1.2s}
-@keyframes julpuls{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
-.jul-badge{position:relative;z-index:62;display:block;width:fit-content;text-align:center;margin:34px auto 4px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,217,138,.6);background:rgba(60,30,10,.55);color:#ffe9bb;font:600 15px system-ui}
-.jul-halsning{position:relative;z-index:62;text-align:center;color:#ffe9bb;font:15px system-ui;margin:10px auto 0;max-width:640px;width:fit-content;padding:7px 16px;border-radius:999px;background:rgba(60,30,10,.62)}
-@media(prefers-reduced-motion:reduce){.jul-slinga i{animation:none}}
-</style></head>
-<body>
-<div id="tack" role="status">Tack! Din provperiod är igång — 14 dagar gratis utan kort. Öppna appen och starta din första parkering. 🚗</div>
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="./"><span class="psign" aria-hidden="true">P</span> ParkeringsVakt</a>
-    <span class="spacer"></span>
-    <a class="link" href="#demo">Prova demon</a>
-    <a class="link" href="#pris">Pris</a>
-    <a class="link" href="#faq">Vanliga frågor</a>
-    <a class="btn small" href="app/">Öppna appen</a>
-  </div>
-  <div class="roadline" aria-hidden="true"></div>
-</header>
-
-<main>
-<div class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">För p-skiva &amp; tidsbegränsad gratisparkering</span>
-      <h1>P-skivan sa 14:00.<br>Böterna sa <span class="fine">800 kr.</span></h1><div class="jul-badge">God jul från ParkeringsVakt ✦</div><p class="jul-halsning">Parkera lugnt i julhandeln — vi vaktar tiden åt dig.</p>
-      <p class="lead">Du glömde inte bilen. Du glömde <strong>klockan</strong>. ParkeringsVakt startar parkeringen på 5 sekunder, visar en <strong>enorm nedräkning</strong>, varnar <strong>15 och 5 minuter före</strong> tiden går ut — och sparar <strong>bevisfoto</strong> på skylten och p-skivan om det ändå blir tvist.</p>
-      <div class="cta-row">
-        <a class="btn" href="https://buy.stripe.com/eVq4gy6bS4Ez3YNeKQg7e0O">Starta 14 dagar gratis</a>
-        <a class="btn ghost" href="#demo">Prova demon först ↓</a>
-      </div>
-      <p class="micro"><b>29 kr/mån inkl. moms</b> · 14 dagar gratis <b>utan kort</b> · ingen bindningstid · ingen bankkoppling</p>
-    </div>
-    <div class="phone" aria-label="Exempel på ParkeringsVakt i telefonen">
-      <span class="exempel">Exempel</span>
-      <div class="notch" aria-hidden="true"></div>
-      <div class="screen">
-        <p class="place"><b>Storgatan, p-skiva 2 h</b>ABC 123 · start 12:00</p>
-        <p class="count"><small>Kvar av parkeringen</small>42:17</p>
-        <div class="bar" aria-hidden="true"><i></i></div>
-        <div class="meta">
-          <div><span>Flytta bilen senast</span><b>14:00</b></div>
-          <div><span>Parkerad</span><b>1 h 18 min</b></div>
-        </div>
-        <p class="warn-chip">⏰ Varning 13:45 och 13:55 — i tid för att hinna tillbaka.</p>
-        <p class="warn-chip" style="background:rgba(0,87,184,.18);border-color:rgba(11,118,225,.6);color:#bcd9ff">📸 Bevisfoto på skylt + p-skiva sparat 12:01.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section id="kommun-koll" style="padding:28px 0 6px">
-  <div class="wrap">
-    <div style="background:linear-gradient(135deg,rgba(255,212,0,.16),rgba(0,87,184,.22));border:1px solid rgba(255,212,0,.5);border-radius:20px;padding:26px 24px;text-align:center">
-      <p style="font-weight:900;font-size:1.35rem;margin-bottom:8px">🚗💸 Höjer din kommun p-boten vid nyår?</p>
-      <p style="color:var(--muted);max-width:36em;margin:0 auto 18px">Från 1 januari 2027 höjer flera kommuner felparkeringsavgiften — i Skellefteå föreslås 700 → 1 300 kr. Sök din kommun bland 17 verifierade, beslutade och föreslagna höjningar med källa.</p>
-      <a class="btn" href="kommun-koll/?utm_source=landing&amp;utm_medium=banner&amp;utm_campaign=pbot-nyar-2027">Kolla din kommun →</a>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Tre steg. Sedan vaktar appen klockan åt dig.</h2>
-    <p class="sub">Ingen betalapp, inget konto hos parkeringbolaget, ingen bankkoppling. Bara tiden — den enda sak som avgör om det blir böter.</p>
-    <div class="steps">
-      <article class="step">
-        <div class="num">1</div>
-        <h3>Starta på 5 sekunder</h3>
-        <p>Tryck 30 min, 1 h, 2 h, 3 h — eller ange sluttid direkt från skylten. Lägg till platsanteckning (“plan 2, plats 14”) så hittar du bilen igen.</p>
-      </article>
-      <article class="step">
-        <div class="num">2</div>
-        <h3>Varning 15 och 5 minuter före</h3>
-        <p>Stor nedräkning som syns i solljus, färgstatus grön → gul → röd, vibration och notiser där telefonen tillåter. Förläng med ett tryck om skylten tillåter det.</p>
-      </article>
-      <article class="step">
-        <div class="num">3</div>
-        <h3>Bevisfoto om det blir tvist</h3>
-        <p>Fotografera skylten, p-skivan och bilen vid start. Fotona sparas med tidsstämpel i historiken — ditt underlag om du behöver bestrida en bot.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="demo" id="demo">
-  <div class="wrap">
-    <h2 style="text-align:center">Prova vakten — låtsasparkering, riktig känsla</h2>
-    <p class="sub" style="margin-inline:auto;text-align:center">Starta en parkering här nedan. Snabbspola för att se varningarna, och avsluta i tid för att undvika böterna.</p>
-    <div class="demo-card">
-      <p class="place" id="demoPlace">Ingen aktiv parkering — välj tid:</p>
-      <p class="demo-count" id="demoCount" aria-live="off">--:--</p>
-      <p class="demo-status" id="demoStatus">Välj hur länge du får stå.</p>
-      <div class="demo-bar" aria-hidden="true"><i id="demoBar"></i></div>
-      <div class="chips" role="group" aria-label="Snabbval parkeringstid">
-        <button class="chip" data-min="30">30 min</button>
-        <button class="chip" data-min="60">1 h</button>
-        <button class="chip" data-min="120">2 h</button>
-        <button class="chip" data-min="180">3 h</button>
-      </div>
-      <div class="demo-actions">
-        <button class="btn blue" id="demoFfwd" disabled>⏩ Snabbspola 10 min</button>
-        <button class="btn" id="demoFinish" disabled>✓ Jag är tillbaka — avsluta</button>
-      </div>
-      <p class="demo-msg" id="demoMsg" aria-live="polite"></p>
-      <p class="micro">Böter undvikna i demon: <b id="demoAvoided">0</b> · I appen sparas räknaren i din historik.</p>
-    </div>
-  </div>
-</section>
-
-<section id="pris">
-  <div class="wrap">
-    <h2>En enda bot kostar mer än två års vakt.</h2>
-    <p class="sub">Räkna själv: kontrollavgiften för en utgången p-skiva ligger ofta på 500–1 000 kr. ParkeringsVakt kostar mindre än en kaffe i månaden.</p>
-    <div class="calc">
-      <div class="big-fine">
-        <p style="font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#ff9a9a">En bot, en gång</p>
-        <p class="amount">800 kr</p>
-        <p>Det är <strong style="color:#fff">över två års abonnemang</strong> — 27,6 månader av ParkeringsVakt. En enda glömd p-skiva, en enda otydlig skylt, en enda kö som tog för lång tid.</p>
-      </div>
-      <div class="price-card">
-        <p style="font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#bcd9ff">ParkeringsVakt</p>
-        <p class="amount">29 kr<small>/mån inkl. moms</small></p>
-        <ul>
-          <li>14 dagar gratis — utan kort</li>
-          <li>Ingen bindningstid, avsluta när du vill</li>
-          <li>Nedräkning, varningar 15 + 5 min, bevisfoto</li>
-          <li>Platsanteckning + GPS för att hitta bilen</li>
-          <li>Historik med “böter undvikna”-räknare</li>
-          <li>Fungerar offline, installeras på hemskärmen</li>
-        </ul>
-        <a class="btn" href="https://buy.stripe.com/eVq4gy6bS4Ez3YNeKQg7e0O">Starta 14 dagar gratis utan kort</a>
-        <p style="margin-top:14px;font-size:.92rem;color:#d7e2ee">Saknas betalmetod när provperioden slutar pausas abonnemanget — du debiteras aldrig överraskande.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="faq" style="padding-top:10px">
-  <div class="wrap">
-    <h2>Vanliga frågor — raka svar</h2>
-    <p class="sub">Inklusive den viktigaste: när du <em>inte</em> behöver oss.</p>
-    <div class="faq">
-      <details>
-        <summary>EasyPark och Parkster har ju gratis påminnelser?</summary>
-        <p><strong>Ja — för betald parkering, och då ska du använda dem.</strong> ParkeringsVakt är för den andra sorten: <strong>gratisparkering med p-skiva eller tidsbegränsning</strong>, där ingen betalapp vaktar klockan åt dig. Plus bevisfoto på skylt och p-skiva, platsanteckning och historik — och det fungerar överallt, oavsett vilken betalapp platsen annars använder.</p>
-      </details>
-      <details>
-        <summary>Betalar appen parkeringen?</summary>
-        <p><strong>Nej, den vaktar tiden.</strong> ParkeringsVakt betalar ingenting och förlänger ingen betald parkering. Den ser till att du flyttar bilen i tid — eller hinner förlänga i rätt app.</p>
-      </details>
-      <details>
-        <summary>Behöver jag koppla mitt bankkonto eller kort?</summary>
-        <p>Nej. <strong>Ingen bankkoppling behövs</strong> och provperioden på 14 dagar kräver inget kort. Vill du fortsätta efteråt betalar du 29 kr/mån inkl. moms via Stripe, utan bindningstid.</p>
-      </details>
-      <details>
-        <summary>Fungerar varningarna om appen är stängd?</summary>
-        <p>Ärligt svar: en webbapp (PWA) kan inte garantera notiser i bakgrunden på alla telefoner, särskilt iPhone. Därför varnar ParkeringsVakt med stor visuell banner och vibration när appen är öppen, ber om notistillstånd där det stöds — och erbjuder <strong>kalenderexport (.ics)</strong> per parkering som pålitlig fallback. Lägg till appen på hemskärmen för bästa resultat.</p>
-      </details>
-      <details>
-        <summary>Var sparas mina foton och platser?</summary>
-        <p>I den här versionen sparas allt <strong>lokalt i din telefon</strong> (webbläsarens lagring), inklusive bevisfoton nedskalade för att rymmas. Inget laddas upp till någon server. Rensar du webbläsardata försvinner historiken — spara viktiga bevisfoton även i ditt fotoalbum.</p>
-      </details>
-      <details>
-        <summary>Garanterar appen att jag slipper böter?</summary>
-        <p>Nej, och det ska ingen app påstå. ParkeringsVakt hjälper dig hålla tiden och dokumentera skylten, men <strong>du som förare ansvarar alltid för skyltarna</strong> på platsen. Kontrollera alltid vad som gäller där du parkerar.</p>
-      </details>
-      <details>
-        <summary>Hur avslutar jag?</summary>
-        <p>När som helst, utan bindningstid. Saknas betalmetod efter provperioden pausas abonnemanget automatiskt i stället för att debitera dig.</p>
-      </details>
-    </div>
-    <div class="honest" style="margin-top:26px">
-      <h3>Ärlighetsnotis</h3>
-      <p>Data och foton sparas lokalt i din enhet i den här MVP-versionen. Appen garanterar inte att böter uteblir, och föraren ansvarar alltid för att läsa och följa skyltarna på platsen. Bevisfoto är ett underlag vid tvist — inte ett löfte om att en bot ogiltigförklaras.</p>
-    </div>
-    <div class="cta-row" style="margin-top:34px">
-      <a class="btn" href="https://buy.stripe.com/eVq4gy6bS4Ez3YNeKQg7e0O">Starta 14 dagar gratis</a>
-      <a class="btn ghost" href="app/">Öppna appen och se demodata</a>
-    </div>
-  </div>
-</section>
-</main>
-
-<div class="roadline yellow" aria-hidden="true"></div>
-<footer>
-  <div class="wrap foot">
-    <a class="logo" href="./" style="font-size:1.05rem"><span class="psign" style="width:34px;height:34px;font-size:1.3rem">P</span> ParkeringsVakt</a>
-    <span>29 kr/mån inkl. moms · 14 dagar gratis utan kort</span>
-    <span class="spacer"></span>
-    <span>Frågor? <a href="mailto:hej@freeline.se">hej@freeline.se</a></span>
-  </div>
-</footer>
-
-<script>
-(function(){
-  if(new URLSearchParams(location.search).get('tack')==='1'){
-    document.getElementById('tack').style.display='block';
-  }
-  var MIN=60000, endAt=null, total=0, timer=null, avoided=0, warned={};
-  var count=document.getElementById('demoCount'), status=document.getElementById('demoStatus'),
-      bar=document.getElementById('demoBar'), place=document.getElementById('demoPlace'),
-      msg=document.getElementById('demoMsg'), ffwd=document.getElementById('demoFfwd'),
-      finish=document.getElementById('demoFinish'), avoidedEl=document.getElementById('demoAvoided');
-  function pad(n){return String(n).padStart(2,'0');}
-  function fmt(ms){
-    var neg=ms<0, s=Math.floor(Math.abs(ms)/1000), h=Math.floor(s/3600),
-        m=Math.floor(s%3600/60), sec=s%60;
-    return (neg?'-':'')+(h>0?h+':'+pad(m)+':'+pad(sec):pad(m)+':'+pad(sec));
-  }
-  function clock(ms){var d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes());}
-  function render(){
-    if(!endAt) return;
-    var left=endAt-Date.now();
-    count.textContent=fmt(left);
-    var cls=left<=0?'expired':left<5*MIN?'red':left<=15*MIN?'yellow':'green';
-    count.className='demo-count '+cls;
-    bar.style.width=Math.max(0,Math.min(100,left/total*100))+'%';
-    bar.style.background=cls==='green'?'var(--green)':cls==='yellow'?'var(--amber)':'var(--red)';
-    status.textContent=cls==='green'?'🟢 Lugnt — gott om tid. Flytta bilen senast '+clock(endAt)+'.'
-      :cls==='yellow'?'🟡 Dags att röra på sig snart — under 15 minuter kvar!'
-      :cls==='red'?'🔴 Skynda dig tillbaka — under 5 minuter kvar!'
-      :'⛔ Tiden har gått ut. Det är nu böterna brukar skrivas.';
-    [[15,'⏰ Varning: 15 minuter kvar av parkeringen!'],[5,'🚨 Varning: 5 minuter kvar — gå nu!'],[0,'⛔ Parkeringstiden har gått ut!']].forEach(function(w){
-      if(left<=w[0]*MIN && !warned[w[0]]){ warned[w[0]]=true; msg.textContent=w[1];
-        if(navigator.vibrate) navigator.vibrate(w[0]===0?[200,100,200]:120); }
-    });
-  }
-  document.querySelectorAll('.chip').forEach(function(chip){
-    chip.addEventListener('click',function(){
-      document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
-      chip.classList.add('on');
-      total=+chip.dataset.min*MIN; endAt=Date.now()+total; warned={};
-      place.textContent='🚗 Låtsasparkering: Storgatan, p-skiva — flytta bilen senast '+clock(endAt);
-      msg.textContent='Vakten är igång. Snabbspola för att se varningarna, eller avsluta i tid.';
-      ffwd.disabled=false; finish.disabled=false;
-      clearInterval(timer); timer=setInterval(render,250); render();
-    });
-  });
-  ffwd.addEventListener('click',function(){ if(endAt){ endAt-=10*MIN; render(); } });
-  finish.addEventListener('click',function(){
-    if(!endAt) return;
-    var left=endAt-Date.now();
-    clearInterval(timer);
-    if(left>0){ avoided++; avoidedEl.textContent=avoided;
-      msg.textContent='🎉 Tillbaka i tid med '+fmt(left)+' till godo — böter undvikna! Så känns varje parkering med vakten.';
-      status.textContent='✅ Avslutad i tid.';
-    } else {
-      msg.textContent='😬 För sent den här gången — i verkligheten hade det kunnat bli 800 kr. Varningarna i appen är till för att det inte ska hända.';
-      status.textContent='⛔ Avslutad efter utgången tid.';
-    }
-    endAt=null; ffwd.disabled=true; finish.disabled=true;
-    document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
-  });
-})();
-</script>
-<canvas id="jul-sno" aria-hidden="true"></canvas><div class="jul-slinga" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<script>(function(){var c=document.getElementById('jul-sno'),x=c.getContext('2d'),W,H,fl=[];
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
-for(var i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*1200,r:.8+Math.random()*2.2,s:.3+Math.random()*.9,p:Math.random()*6.28});
-var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function draw(t){x.clearRect(0,0,W,H);fl.forEach(function(f){f.y+=f.s;f.x+=Math.sin(t/900+f.p)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
-x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fillStyle='rgba(255,246,224,'+(.45+.4*Math.sin(t/500+f.p))+')';x.shadowColor='rgba(255,220,150,.9)';x.shadowBlur=6;x.fill()});
-if(!red&&!document.hidden)requestAnimationFrame(draw)}requestAnimationFrame(draw);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(draw)})})();</script></body>
-</html>
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VQTP8RP0QZ');</script></head><body><div class=snow><i style="left:0.0%;animation-duration:7s;animation-delay:-0s">✦</i><i style="left:3.7%;animation-duration:8s;animation-delay:-1s">✦</i><i style="left:7.4%;animation-duration:9s;animation-delay:-2s">✦</i><i style="left:11.100000000000001%;animation-duration:10s;animation-delay:-3s">✦</i><i style="left:14.8%;animation-duration:11s;animation-delay:-4s">✦</i><i style="left:18.5%;animation-duration:12s;animation-delay:-5s">✦</i><i style="left:22.200000000000003%;animation-duration:7s;animation-delay:-6s">✦</i><i style="left:25.900000000000002%;animation-duration:8s;animation-delay:-0s">✦</i><i style="left:29.6%;animation-duration:9s;animation-delay:-1s">✦</i><i style="left:33.300000000000004%;animation-duration:10s;animation-delay:-2s">✦</i><i style="left:37.0%;animation-duration:11s;animation-delay:-3s">✦</i><i style="left:40.7%;animation-duration:12s;animation-delay:-4s">✦</i><i style="left:44.400000000000006%;animation-duration:7s;animation-delay:-5s">✦</i><i style="left:48.1%;animation-duration:8s;animation-delay:-6s">✦</i><i style="left:51.800000000000004%;animation-duration:9s;animation-delay:-0s">✦</i><i style="left:55.5%;animation-duration:10s;animation-delay:-1s">✦</i><i style="left:59.2%;animation-duration:11s;animation-delay:-2s">✦</i><i style="left:62.900000000000006%;animation-duration:12s;animation-delay:-3s">✦</i><i style="left:66.60000000000001%;animation-duration:7s;animation-delay:-4s">✦</i><i style="left:70.3%;animation-duration:8s;animation-delay:-5s">✦</i><i style="left:74.0%;animation-duration:9s;animation-delay:-6s">✦</i><i style="left:77.7%;animation-duration:10s;animation-delay:-0s">✦</i><i style="left:81.4%;animation-duration:11s;animation-delay:-1s">✦</i><i style="left:85.10000000000001%;animation-duration:12s;animation-delay:-2s">✦</i><i style="left:88.80000000000001%;animation-duration:7s;animation-delay:-3s">✦</i><i style="left:92.5%;animation-duration:8s;animation-delay:-4s">✦</i><i style="left:96.2%;animation-duration:9s;animation-delay:-5s">✦</i><i style="left:99.9%;animation-duration:10s;animation-delay:-6s">✦</i></div><div class=garland><i style="background:#c9a35c;color:#c9a35c;animation-delay:0.0s"></i><i style="background:#8fa8c8;color:#8fa8c8;animation-delay:0.13s"></i><i style="background:#c9a35c;color:#c9a35c;animation-delay:0.26s"></i><i style="background:#7fa8d8;color:#7fa8d8;animation-delay:0.39s"></i><i style="background:#fff;color:#fff;animation-delay:0.52s"></i><i style="background:#c9a35c;color:#c9a35c;animation-delay:0.65s"></i><i style="background:#8fa8c8;color:#8fa8c8;animation-delay:0.78s"></i><i style="background:#c9a35c;color:#c9a35c;animation-delay:0.91s"></i><i style="background:#7fa8d8;color:#7fa8d8;animation-delay:1.04s"></i><i style="background:#fff;color:#fff;animation-delay:1.17s"></i><i style="background:#c9a35c;color:#c9a35c;animation-delay:1.3s"></i><i style="background:#8fa8c8;color:#8fa8c8;animation-delay:1.4300000000000002s"></i><i style="background:#c9a35c;color:#c9a35c;animation-delay:1.56s"></i><i style="background:#7fa8d8;color:#7fa8d8;animation-delay:1.69s"></i><i style="background:#fff;color:#fff;animation-delay:1.82s"></i><i style="background:#c9a35c;color:#c9a35c;animation-delay:1.9500000000000002s"></i><i style="background:#8fa8c8;color:#8fa8c8;animation-delay:2.08s"></i><i style="background:#c9a35c;color:#c9a35c;animation-delay:2.21s"></i><i style="background:#7fa8d8;color:#7fa8d8;animation-delay:2.34s"></i><i style="background:#fff;color:#fff;animation-delay:2.47s"></i><i style="background:#c9a35c;color:#c9a35c;animation-delay:2.6s"></i><i style="background:#8fa8c8;color:#8fa8c8;animation-delay:2.73s"></i><i style="background:#c9a35c;color:#c9a35c;animation-delay:2.8600000000000003s"></i><i style="background:#7fa8d8;color:#7fa8d8;animation-delay:2.99s"></i><i style="background:#fff;color:#fff;animation-delay:3.12s"></i><i style="background:#c9a35c;color:#c9a35c;animation-delay:3.25s"></i><i style="background:#8fa8c8;color:#8fa8c8;animation-delay:3.38s"></i><i style="background:#c9a35c;color:#c9a35c;animation-delay:3.5100000000000002s"></i><i style="background:#7fa8d8;color:#7fa8d8;animation-delay:3.64s"></i><i style="background:#fff;color:#fff;animation-delay:3.77s"></i></div><div class=wrap><nav><div class=logo><div class=psign>P</div>PARKERINGSVAKT</div><span class=jul>God jul</span></nav>
+<p class=jul>God jul från ParkeringsVakt. Vi vaktar parkeringstiden — med varningar i god tid och bevisfoto som underlag.</p>
+<h1>P-skivan sa 14:00.<br><span>Böterna sa 800 kr.</span></h1>
+<p class=lead>Du glömde inte bilen. Du glömde <b>klockan</b>. ParkeringsVakt startar på 5 sekunder, visar en enorm nedräkning, varnar <b>15 och 5 minuter före</b> — och sparar <b>bevisfoto</b> på skylten och p-skivan.</p><div class=priceplate><span class=pp-big>29 kr/mån</span><span class=pp-sub>inkl. moms · 14 dagar gratis utan kort</span></div>
+<div class=kpis><div class=kpi><b class=blue>5 sek</b><span>att starta</span></div><div class=kpi><b class=amber>15+5</b><span>min varning före</span></div><div class=kpi><b class=mint>Bevis</b><span>bevisfoto med tidsstämpel</span></div><div class=kpi><b>29 kr</b><span>/mån inkl. moms</span></div></div>
+<div class=card><small>EXEMPEL · STORGATAN, P-SKIVA 2 H · ABC 123 · START 12:00</small><div class=count id=c>42:17</div><div class=bar><i id=b></i></div><p>Varning 13:45 och 13:55 — i tid att hinna tillbaka. Bevisfoto sparat 12:01.</p></div>
+<div class=card><h2>Höjer din kommun p-boten vid nyår?</h2><p>Skellefteå föreslår 700 → 1 300 kr. Sök bland 17 verifierade kommuner.</p><a class=cta href=kommun-koll/>Kolla din kommun →</a></div>
+<div class=grid><div class=card><h3>1 · Starta på 5 sekunder</h3><p>30 min, 1 h, 2 h, 3 h — eller sluttid direkt från skylten. Platsanteckning så hittar du bilen.</p></div>
+<div class=card><h3>2 · Varning 15 + 5 min</h3><p>Stor nedräkning, grön → gul → röd, vibration och notiser där telefonen tillåter.</p></div>
+<div class=card><h3>3 · Bevisfoto</h3><p>Skylt, p-skiva och bil med tidsstämpel — underlag om det blir tvist.</p></div></div>
+<div class=card><h2>En enda bot kostar mer än två års vakt.</h2><p><b class=red style="font-size:40px">800 kr</b> en bot, en gång — mot</p><div class=price>29 kr<span style="font-size:20px">/mån inkl. moms</span></div>
+<p>14 dagar gratis utan kort · ingen bindningstid · ingen bankkoppling · offline · historik med böter-undvikna-räknare. Saknas betalmetod pausas abonnemanget.</p>
+<a class=cta href=app/>Starta 14 dagar gratis utan kort</a></div>
+<div class=card><h2>Raka svar</h2><p><b>EasyPark har ju gratis påminnelser?</b> Ja — för betald parkering, använd dem då. ParkeringsVakt är för gratisparkering med p-skiva/tidsbegränsning, plus bevisfoto.</p>
+<p><b>Betalar appen parkeringen?</b> Nej, den vaktar tiden.</p>
+<p><b>Garanterar den att jag slipper böter?</b> Nej — du som förare ansvarar alltid för skyltarna.</p></div>
+<small>Ärlighetsnotis: data och foton sparas lokalt i din enhet. Bevisfoto är underlag vid tvist, inte löfte om ogiltigförklarad bot.</small>
+<script>let s=42*60+17;setInterval(()=>{s=Math.max(0,s-1);c.textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');b.style.width=(s/(42*60+17)*70)+'%'},1000)</script></div><div class=stickybar><div class=sb-txt><b>29 kr/mån</b>inkl. moms · 14 dagar gratis</div><a class=cta href=app/>Starta gratis utan kort</a></div></body></html>

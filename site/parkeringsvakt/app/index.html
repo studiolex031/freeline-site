@@ -81,6 +81,25 @@ input:focus{outline:2px solid var(--yellow);border-color:var(--yellow)}
 footer{color:var(--muted);text-align:center;padding:26px 16px;font-size:.92rem}
 footer a{color:#fff;font-weight:700}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ParkeringsVakt multimiljon jul seriös + pris/text sticker ut 2026-12-16 */
+.pv-julrad{max-width:1080px;margin:0 auto;padding:14px 20px 0;color:#ffc95e;font-weight:800;letter-spacing:.02em}
+.pv-priceplate{display:inline-flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:10px 0;padding:16px 22px;border-radius:14px;background:linear-gradient(160deg,#3a2c10,#211c0d);border:1.5px solid #d99a2b;box-shadow:0 0 0 1px #d99a2b44,0 14px 40px #d99a2b2e}
+.pv-priceplate .pp-big{font-size:44px;font-weight:900;color:#ffc95e;letter-spacing:-.02em;line-height:1}
+.pv-priceplate .pp-sub{font-size:17px;font-weight:800;color:#fff}
+.pv-sticky{display:none}
+h1,h2{letter-spacing:-.02em}
+.amount{font-size:64px!important;font-weight:900!important;color:#ffc95e!important;display:inline-block;padding:12px 24px;border-radius:16px;background:linear-gradient(160deg,#3a2c10,#211c0d);border:1.5px solid #d99a2b;box-shadow:0 14px 40px #d99a2b2e}
+@media(max-width:640px){
+ body{padding-bottom:96px}
+ .pv-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:12px;align-items:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:2px solid #d99a2b;background:rgba(16,20,32,.97)}
+ .pv-sticky .sb-txt{font-size:13.5px;color:#e8eef8;line-height:1.3;flex:none}
+ .pv-sticky .sb-txt b{display:block;color:#ffc95e;font-size:23px}
+ .pv-sticky a{flex:1;text-align:center;background:#1b6fe0;color:#fff;font-weight:900;font-size:16.5px;padding:16px;border-radius:10px;text-decoration:none;min-height:56px}
+ .pv-priceplate{width:100%}.pv-priceplate .pp-big{font-size:38px}
+ .amount{font-size:52px!important}
+ input[type=search]{min-height:56px;font-size:17px}
+}
 </style>
 <!-- Google Analytics (FreeLine) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
@@ -96,7 +115,7 @@ footer a{color:#fff;font-weight:700}
   });
 </script>
 </head>
-<body>
+<body><div class="pv-julrad">God jul från ParkeringsVakt — vi vaktar parkeringstiden, med varningar i god tid och bevisfoto som underlag.</div>
 <div class="roadline" aria-hidden="true"></div>
 <div class="wrap">
 <header>
@@ -444,5 +463,5 @@ if('serviceWorker' in navigator){
 }
 })();
 </script>
-</body>
+<div class="pv-sticky"><div class="sb-txt"><b>29 kr/mån</b>inkl. moms · 14 dagar gratis</div><a href="https://buy.stripe.com/eVq4gy6bS4Ez3YNeKQg7e0O">Starta gratis utan kort</a></div></body>
 </html>

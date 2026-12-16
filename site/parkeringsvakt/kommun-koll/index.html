@@ -8,7 +8,26 @@ h1{font-size:32px;line-height:1.1} .accent{color:#ffd400} input{width:100%;paddi
 .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px}
 .beslutad{background:#16a34a;color:#fff} .foreslagen{background:#f59e0b;color:#111}
 .big{font-size:28px;font-weight:900} a{color:#7dd3fc} .cta{display:block;text-align:center;background:#ffd400;color:#111;font-weight:900;padding:16px;border-radius:14px;text-decoration:none;margin:18px 0}
-small{color:#aab6d3}</style>
+small{color:#aab6d3}
+/* ParkeringsVakt multimiljon jul seriös + pris/text sticker ut 2026-12-16 */
+.pv-julrad{max-width:1080px;margin:0 auto;padding:14px 20px 0;color:#ffc95e;font-weight:800;letter-spacing:.02em}
+.pv-priceplate{display:inline-flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:10px 0;padding:16px 22px;border-radius:14px;background:linear-gradient(160deg,#3a2c10,#211c0d);border:1.5px solid #d99a2b;box-shadow:0 0 0 1px #d99a2b44,0 14px 40px #d99a2b2e}
+.pv-priceplate .pp-big{font-size:44px;font-weight:900;color:#ffc95e;letter-spacing:-.02em;line-height:1}
+.pv-priceplate .pp-sub{font-size:17px;font-weight:800;color:#fff}
+.pv-sticky{display:none}
+h1,h2{letter-spacing:-.02em}
+.amount{font-size:64px!important;font-weight:900!important;color:#ffc95e!important;display:inline-block;padding:12px 24px;border-radius:16px;background:linear-gradient(160deg,#3a2c10,#211c0d);border:1.5px solid #d99a2b;box-shadow:0 14px 40px #d99a2b2e}
+@media(max-width:640px){
+ body{padding-bottom:96px}
+ .pv-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:12px;align-items:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:2px solid #d99a2b;background:rgba(16,20,32,.97)}
+ .pv-sticky .sb-txt{font-size:13.5px;color:#e8eef8;line-height:1.3;flex:none}
+ .pv-sticky .sb-txt b{display:block;color:#ffc95e;font-size:23px}
+ .pv-sticky a{flex:1;text-align:center;background:#1b6fe0;color:#fff;font-weight:900;font-size:16.5px;padding:16px;border-radius:10px;text-decoration:none;min-height:56px}
+ .pv-priceplate{width:100%}.pv-priceplate .pp-big{font-size:38px}
+ .amount{font-size:52px!important}
+ input[type=search]{min-height:56px;font-size:17px}
+}
+</style>
 <style id="jul-2026">
 #jul-sno{position:fixed;inset:0;z-index:60;pointer-events:none}
 .jul-slinga{position:fixed;top:0;left:0;right:0;height:26px;z-index:61;pointer-events:none;display:flex;justify-content:space-around}
@@ -21,7 +40,7 @@ small{color:#aab6d3}</style>
 .jul-badge{position:relative;z-index:62;display:block;width:fit-content;text-align:center;margin:34px auto 4px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,217,138,.6);background:rgba(60,30,10,.55);color:#ffe9bb;font:600 15px system-ui}
 .jul-halsning{position:relative;z-index:62;text-align:center;color:#ffe9bb;font:15px system-ui;margin:10px auto 0;max-width:640px;width:fit-content;padding:7px 16px;border-radius:999px;background:rgba(60,30,10,.62)}
 @media(prefers-reduced-motion:reduce){.jul-slinga i{animation:none}}
-</style></head><body><main>
+</style></head><body><div class="pv-julrad">God jul från ParkeringsVakt — vi vaktar parkeringstiden, med varningar i god tid och bevisfoto som underlag.</div><main>
 <p>🚗 <a href="../" style="color:#ffd400;text-decoration:none;font-weight:800">ParkeringsVakt</a> · Kommun-kollen 🎄</p>
 <h1>Höjer din kommun <span class="accent">p-boten vid nyår?</span></h1>
 <p>Från 1 januari 2027 höjer flera kommuner felparkeringsavgiften — i Skellefteå föreslås 700 → 1 300 kr. Sök din kommun:</p>
@@ -31,7 +50,7 @@ small{color:#aab6d3}</style>
 <div class="card"><div class="big">⏰ Nedräkning 42:17</div><p>Varning 15 och 5 minuter före tiden går ut — så boten aldrig hinner bli din.</p>
 <p>📸 Bevisfoto på skylt + p-skiva sparat med tidsstämpel om det blir tvist.</p></div>
 <a class="cta" href="https://freeline.se/parkeringsvakt/?utm_source=kommun-koll&utm_medium=cta&utm_campaign=pbot-nyar-2027">Starta 14 dagar gratis utan kort</a>
-<p style="text-align:center"><b>29 kr/mån inkl. moms</b> · ingen bindningstid · ingen bankkoppling</p>
+<div style="text-align:center"><span class="pv-priceplate"><span class="pp-big">29 kr/mån</span><span class="pp-sub">inkl. moms · 14 dagar gratis utan kort</span></span><p>Ingen bindningstid · ingen bankkoppling</p></div>
 <script>
 const rows=[["Alvesta", "BESLUTAD", "400 kr", "600 kr", "+50 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Tierp", "BESLUTAD", "500 kr", "850 kr", "+70 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Tranås", "BESLUTAD", "–", "–", "+25 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Uppsala", "BESLUTAD", "400 kr/30 dagar", "700 kr/30 dagar", "Boendeparkering +75 %; timtaxor höjs", "https://www.uppsala.se/kommun-och-politik/nyheter-och-pressmeddelanden/2026/nya-parkeringsavgifter-infors-i-uppsala-under-2027/", "KF-beslut 16 jun 2025", "Parkeringsavgift"], ["Skellefteå", "FÖRESLAGEN", "700 kr", "1 300 kr", "+86 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Lindesberg", "FÖRESLAGEN", "800 kr", "1 200 kr", "+50 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Hällefors", "FÖRESLAGEN", "800 kr", "1 200 kr", "+50 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Nora", "FÖRESLAGEN", "800 kr", "1 200 kr", "+50 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Ljusnarsberg", "FÖRESLAGEN", "800 kr", "1 200 kr", "+50 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Nynäshamn", "FÖRESLAGEN", "1 000 kr", "1 300 kr", "+30 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Borås", "FÖRESLAGEN", "700 kr", "875 kr", "+25 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Vilhelmina", "FÖRESLAGEN", "800 kr", "1 000 kr", "+25 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Kil", "FÖRESLAGEN", "400 kr", "500 kr", "+25 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Norrtälje", "FÖRESLAGEN", "400 kr", "500 kr", "+25 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Västerås", "FÖRESLAGEN", "500 kr", "600 kr", "+20 %", "https://carup.se/trader-i-kraft-vid-nyar-chockhojda-p-boter/", "9 dec 2026", "Felparkeringsavgift"], ["Göteborg", "FÖRESLAGEN", "–", "750 / 1 100 / 1 300 kr", "Nya nivåer från 2027", "https://stage.sr.se/artikel/stockholmspriser-for-felparkering-nu-hojs-boten-i-goteborg", "23 nov 2026", "Felparkeringsavgift"], ["Eksjö", "FÖRESLAGEN", "–", "700 / 900 / 1 100 / 1 300 kr", "Nya nivåer från 1 jan 2027", "https://eksjo.se/download/18.4fff94381a036a8002533be7/1790574935723/Samh%C3%A4llsbyggnadsutskottets%20protokoll%202026-09-23.pdf", "23 sep 2026", "Felparkeringsavgift"]];
 const res=document.getElementById('res'),q=document.getElementById('q');
@@ -52,4 +71,4 @@ function draw(t){x.clearRect(0,0,W,H);fl.forEach(function(f){f.y+=f.s;f.x+=Math.
 x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fillStyle='rgba(255,246,224,'+(.45+.4*Math.sin(t/500+f.p))+')';x.shadowColor='rgba(255,220,150,.9)';x.shadowBlur=6;x.fill()});
 if(!red&&!document.hidden)requestAnimationFrame(draw)}requestAnimationFrame(draw);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(draw)})})();</script>
-</body></html>
+<div class="pv-sticky"><div class="sb-txt"><b>29 kr/mån</b>inkl. moms · 14 dagar gratis</div><a href="https://buy.stripe.com/eVq4gy6bS4Ez3YNeKQg7e0O">Starta gratis utan kort</a></div></body></html>
