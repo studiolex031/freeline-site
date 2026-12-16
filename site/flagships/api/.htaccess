@@ -1,0 +1,6 @@
+# FlagShips API: skydda config + entitlement-data från webbläsning.
+<FilesMatch "^\.config\.php$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/flagships/api/data(/.*)?$
+Options -Indexes
