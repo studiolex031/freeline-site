@@ -22,8 +22,8 @@ for (const p of projects) {
   if (p.livePayments && !/^https:\/\//.test(p.live || '')) errors.push(`${p.id}: livePayments requires an https live URL`);
   if (!p.noShot) for (const s of ['d', 'm']) {
     const shot = `${p.id}-${s}.webp`;
-    // A shot committed as <shot>.b64 is decoded to the real file by the deploy
-    // workflow before the FTPS mirror (snapshot pushes carry UTF-8 only).
+    // A shot committed as <shot>.b64 is served decoded by shots/img.php via
+    // .htaccess rewrite (snapshot pushes carry UTF-8 only).
     if (!fs.existsSync(path.join(site, 'assets', 'shots', shot)) && !fs.existsSync(path.join(site, 'assets', 'shots', shot + '.b64')) && !serverShots.has(shot)) {
       errors.push(`${p.id}: missing shots/${shot}`);
     }
