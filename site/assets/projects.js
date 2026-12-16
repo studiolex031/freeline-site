@@ -566,18 +566,18 @@ window.FREELINE_PROJECTS = [
   },
   {
     "id": "pal-kungen",
-    "name": "Pål: Kungen av galaxen",
-    "tagline": "Sätt in dig själv. Styr kriget. Bli avsnittet.",
+    "name": "Pål: King of the Galaxy",
+    "tagline": "Put yourself in. Command the war. Become the episode.",
     "category": "ai",
     "status": "live",
     "year": 2026,
     "accent": "#f59e0b",
-    "description": "Interaktiv TikTok-serie där publiken sätter in sig själv, väljer sida — Anfall eller Förhandla — och röstar fram nästa avsnitt. Nya avsnitt 11:30 och 17:30, mest röstade fortsättningen blir nästa officiella avsnitt.",
+    "description": "Interactive TikTok series where the audience puts itself in, chooses a side — Attack or Negotiate — and votes for the next episode. New episodes 11:30 & 17:30; the most-voted continuation becomes the next official episode. Episodes 2–4 in Swedish, English from Episode 5.",
     "features": [
-      "Sätt in dig själv och välj roll",
-      "Lagkrig: Anfall mot Förhandla",
-      "Rösta fram nästa avsnitt",
-      "Dela scenposter och utmana 3 vänner"
+      "Put yourself in and choose your role",
+      "Team war: Attack vs Negotiate",
+      "Vote for the next episode",
+      "Share your scene poster and challenge 3 friends"
     ],
     "stack": [
       "TikTok",
