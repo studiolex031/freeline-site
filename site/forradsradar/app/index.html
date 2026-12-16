@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Förrådsradar — appen</title>
 <meta name="description" content="Fota lådans innehåll, märk den med nummer/QR och sök saken. Förrådsradar säger exakt vilken låda och var den står.">
-<meta name="theme-color" content="#0e3b2e">
+<meta name="theme-color" content="#070b12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -167,8 +167,64 @@ footer{margin-top:26px;font-size:.92rem;opacity:.85}
     if (a) gtag('event', 'stripe_click', {product: 'Förrådsradar', link_url: a.href});
   });
 </script>
+<style id="mm-jul-2026">
+/* Förrådsradar multimiljon seriös + jul 2026 — designskal, funktioner orörda */
+:root{--kraft:#070b12;--paper:#0d1420;--ink:#f4f1ea;--forest:#d99a3d;--forest2:#b97e28;
+--radar:#3fae9c;--radar-d:#3fae9c;--tape:rgba(217,154,61,.25);--line:rgba(255,255,255,.14);--danger:#e07a7a}
+body{background:radial-gradient(1000px 480px at 85% -10%,rgba(63,174,156,.10),transparent 60%),
+radial-gradient(820px 440px at -10% 0%,rgba(217,154,61,.08),transparent 55%),
+linear-gradient(180deg,#0b111c,#070b12 420px);color:var(--ink)}
+a{color:#e8b25e}
+.logo{color:var(--ink)} .logo .mark{background:#101a2a;border:1px solid var(--line)}
+.demo-toggle{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink)}
+#demoBanner{background:#3a2a10;color:#ffe9bb;border:1px solid rgba(217,154,61,.5);transform:none}
+#demoBanner button{background:#d99a3d;color:#1a1206}
+.searchbar input{background:rgba(255,255,255,.05);border:1.5px solid rgba(217,154,61,.55);color:var(--ink);box-shadow:none}
+.searchbar input::placeholder{color:#8b96a5}
+.searchbar input:focus{outline:3px solid rgba(63,174,156,.45)}
+.filter{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink)}
+.filter.active{background:#d99a3d;color:#1a1206;border-color:#d99a3d}
+.tab{border:1.5px solid rgba(217,154,61,.6);color:#e8b25e}
+.tab.active{background:#d99a3d;color:#1a1206}
+.card,.empty,form.boxform,.detail,.stat-card,.panel{background:rgba(255,255,255,.035);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.card::before{display:none}
+.card .place,.label-card .place{color:#3fae9c}
+.card .nophoto{background:linear-gradient(150deg,#16202f,#101a2a)}
+.card mark,.detail mark{background:rgba(63,174,156,.45);color:#fff}
+.tag{background:rgba(255,255,255,.07)}
+.btn{background:#d99a3d;border-color:#d99a3d;color:#1a1206}
+.btn.ghost{background:transparent;color:#e8b25e}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+form.boxform input[type=text],form.boxform select,form.boxform textarea,
+.move-row select,.move-row input{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink)}
+form.boxform select option{color:#14201a}
+.detail .close{background:#d99a3d;color:#1a1206}
+.item-row button{border-color:rgba(217,154,61,.6);color:#e8b25e}
+.item-row.out button{background:#3fae9c;border-color:#3fae9c;color:#06231d}
+.qr-box{background:#fff;color:#14201a}
+.label-card{background:#fff;color:#14201a}
+.plus{background:linear-gradient(160deg,#141e2e,#0d1420);border:1px solid rgba(217,154,61,.45);color:var(--ink)}
+.plus .btn{background:#d99a3d;border-color:#d99a3d;color:#1a1206}
+#toast{background:#f4f1ea;color:#14201a}
+.mm-garland{height:14px;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none}
+.mm-garland i{width:6px;height:6px;border-radius:50%;margin-top:4px;animation:mmpuls 1.8s ease-in-out infinite alternate}
+.mm-garland i:nth-child(4n+1){background:#ffd98a;box-shadow:0 0 10px 2px rgba(255,205,110,.6)}
+.mm-garland i:nth-child(4n+2){background:#e07a7a;box-shadow:0 0 10px 2px rgba(224,122,122,.5);animation-delay:.45s}
+.mm-garland i:nth-child(4n+3){background:#8fe6a8;box-shadow:0 0 10px 2px rgba(110,230,150,.45);animation-delay:.9s}
+.mm-garland i:nth-child(4n){background:#fff3d6;box-shadow:0 0 10px 2px rgba(255,240,200,.55);animation-delay:1.35s}
+@keyframes mmpuls{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
+.mm-julrad{max-width:1080px;margin:10px auto 0;padding:0 16px}
+.mm-julrad .in{border:1px solid rgba(217,154,61,.4);background:rgba(217,154,61,.08);border-radius:14px;
+padding:.65rem 1rem;text-align:center;font-weight:700;color:#ffe9bb;font-size:.95rem}
+.mm-julrad .in b{color:#fff}
+#mm-sno{position:fixed;inset:0;z-index:55;pointer-events:none}
+@media print{.mm-garland,.mm-julrad,#mm-sno{display:none!important}body{background:#fff;color:#14201a}}
+@media(prefers-reduced-motion:reduce){.mm-garland i{animation:none}}
+</style>
 </head>
 <body>
+<div class="mm-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mm-julrad"><div class="in">✦ God jul från Förrådsradar ✦ Sök saken. Gå rakt dit. · <b>39 kr/mån inkl. moms</b> · 14 dagar gratis utan kort</div></div>
 <div class="wrap">
   <header>
     <a class="logo" href="../">
@@ -773,6 +829,17 @@ footer{margin-top:26px;font-size:.92rem;opacity:.85}
     }
   }
 })();
+</script>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.createElement('canvas');c.id='mm-sno';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+var x=c.getContext('2d'),W,H,fl=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<70;i++)fl.push({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*1.8+.6,s:Math.random()*.5+.25,o:Math.random()*.5+.2});
+(function loop(){x.clearRect(0,0,W,H);x.fillStyle='#fff';
+fl.forEach(function(f){f.y+=f.s;f.x+=Math.sin(f.y/40)*.3;if(f.y>H){f.y=-4;f.x=Math.random()*W}
+x.globalAlpha=f.o;x.beginPath();x.arc(f.x%W,f.y,f.r,0,7);x.fill()});
+x.globalAlpha=1;requestAnimationFrame(loop)})();})();
 </script>
 </body>
 </html>
