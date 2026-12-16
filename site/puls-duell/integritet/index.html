@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Integritet — PULS DUELL</title>
+<meta name="description" content="Så hanterar PULS DUELL dina uppgifter: Google-inloggning med openid och profile, ingen e-post, kort lagring, inga annonser.">
+<style>
+:root{--bg:#0b1020;--bg2:#111830;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.13);
+--text:#f4f1e8;--muted:#a9b2cc;--cyan:#22d3ee;--coral:#fb7185;--gold:#f5c451}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);overflow-x:hidden;
+font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{background:radial-gradient(900px 520px at 15% -10%,rgba(34,211,238,.16),transparent 60%),
+radial-gradient(900px 520px at 88% 0%,rgba(251,113,133,.15),transparent 60%),
+radial-gradient(700px 500px at 50% 115%,rgba(245,196,81,.10),transparent 60%),
+linear-gradient(180deg,var(--bg2),var(--bg) 55%);min-height:100dvh}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.7}
+.garland{position:fixed;top:0;left:0;right:0;height:26px;z-index:3;pointer-events:none;display:flex;justify-content:space-around}
+.garland i{width:9px;height:9px;border-radius:50%;margin-top:7px;position:relative;animation:tw 1.6s ease-in-out infinite alternate}
+.garland i::before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:8px;background:rgba(255,255,255,.35)}
+@keyframes tw{from{filter:brightness(.65);transform:scale(.85)}to{filter:brightness(1.5);transform:scale(1.15)}}
+.wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:44px 20px 56px}
+.emblem{width:72px;height:72px;display:block;margin:0 auto;filter:drop-shadow(0 10px 28px rgba(245,196,81,.25));animation:floaty 3.4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+.jul{color:var(--gold);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px;margin-top:12px;text-align:center}
+h1{margin:8px 0 6px;font-size:clamp(34px,7vw,52px);line-height:1.02;font-weight:900;text-align:center}
+h1 .puls{background:linear-gradient(90deg,var(--cyan),#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .duell{background:linear-gradient(90deg,var(--coral),#fda4af);-webkit-background-clip:text;background-clip:text;color:transparent}
+.updated{text-align:center;color:var(--muted);font-size:14px;margin:0 0 30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+.card h2{font-size:20px;margin:26px 0 8px;font-weight:900}
+.card h2:first-child{margin-top:0}
+.card p,.card li{color:#dbe2f5;line-height:1.65;font-size:16px}
+.card p{margin:0 0 12px}
+.card ul{margin:0 0 12px;padding-left:22px}
+.card li{margin-bottom:6px}
+.card a{color:var(--gold);font-weight:700}
+.back{display:inline-block;margin-top:28px;padding:15px 28px;border-radius:999px;font-weight:900;color:#231a02;
+background:linear-gradient(180deg,#ffd97a,var(--gold));box-shadow:0 16px 40px rgba(245,196,81,.32);text-decoration:none}
+.center{text-align:center}
+footer{margin-top:44px;color:var(--muted);font-size:13.5px;text-align:center;line-height:1.7}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="garland" id="garland" aria-hidden="true"></div>
+<div class="wrap">
+  <svg class="emblem" viewBox="0 0 120 120" role="img" aria-label="PULS DUELL-emblem">
+    <defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#f5c451"/><stop offset="1" stop-color="#fb7185"/>
+    </linearGradient></defs>
+    <circle cx="60" cy="64" r="44" fill="none" stroke="url(#eg)" stroke-width="5"/>
+    <polyline points="30,64 48,64 56,44 66,84 73,64 90,64" fill="none" stroke="#f5c451" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="rotate(18 88 26)">
+      <path d="M70 34 Q88 2 104 22 Q92 26 88 34 Z" fill="#e11d48"/>
+      <rect x="68" y="32" width="38" height="9" rx="4.5" fill="#fff7ed"/>
+      <circle cx="104" cy="22" r="7" fill="#fff7ed"/>
+    </g>
+  </svg>
+  <div class="jul">✦ God jul ✦</div>
+  <h1><span class="puls">PULS</span> <span class="duell">DUELL</span> — Integritet</h1>
+  <p class="updated">Senast uppdaterad 16 december 2026</p>
+
+  <div class="card">
+    <h2>Kort version</h2>
+    <p>PULS DUELL är ett gratis reaktionsspel för två personer. Vi samlar in så lite som möjligt: ingen e-post, inga annonser och ingen försäljning av data. Spelar du på samma mobil eller mot bot behövs ingen inloggning alls.</p>
+
+    <h2>Google-inloggning (online på distans)</h2>
+    <p>För att spela online på distans loggar du in med Google. Vi begär bara behörigheterna <b>openid</b> och <b>profile</b> — alltså vem du är och din offentliga profil, <b>inte</b> din e-postadress. Ditt namn och din profilbild visas för dig och din motståndare i lobbyn och under matchen, så ni ser vem ni duellerar mot.</p>
+    <p>På servern lagrar vi bara en <b>hash</b> (en envägsomvandling) av ditt Google-ID, så att samma konto känns igen vid återinträde och inte kan ta båda platserna i samma rum. Din e-post lagras aldrig. Efter inloggning skapas en egen session som gäller i <b>24 timmar</b> och sedan löper ut.</p>
+
+    <h2>Rum och matcher</h2>
+    <p>När du skapar eller går med i ett rum lagras rumskod, spelarnas namn och profilbildslänkar, poäng, reaktionstider och matchställning på servern så länge matchen pågår. Rum- och matchdata städas bort automatiskt efter <b>cirka 2 timmar</b>. Det finns ingen permanent spelarhistorik eller topplista kopplad till ditt konto.</p>
+
+    <h2>Lagring i din webbläsare</h2>
+    <p>Spelet använder webbläsarens localStorage för att komma ihåg din session och ditt rum (så du kan återinträda om fliken laddas om) samt inställningar som ljud av/på. Det är inga spårningscookies och används inte för annonsering. Du kan radera det när som helst genom att rensa webbplatsdata för freeline.se i din webbläsare.</p>
+
+    <h2>Inga annonser, ingen försäljning</h2>
+    <p>PULS DUELL visar inga annonser, använder inga annons- eller spårningsnätverk och säljer eller hyr aldrig ut dina uppgifter till någon.</p>
+
+    <h2>Leverantörer</h2>
+    <ul>
+      <li><b>Google</b> — inloggning (Google Identity Services) och profilbild. Googles egen hantering styrs av <a href="https://policies.google.com/privacy" rel="noopener">Googles integritetspolicy</a>.</li>
+      <li><b>Simply.com</b> — webbhotell där spelet och dess tillfälliga rum-/sessionsdata lagras.</li>
+    </ul>
+
+    <h2>Dina rättigheter och kontakt</h2>
+    <p>Du kan när som helst begära att uppgifter om dig raderas, eller ställa frågor om den här sidan, genom att mejla <a href="mailto:hej@freeline.se">hej@freeline.se</a>. Eftersom rum- och matchdata raderas automatiskt efter cirka 2 timmar och sessioner löper ut efter 24 timmar finns det normalt inget kvar att radera efter det. Du kan också återkalla PULS DUELLs åtkomst till ditt Google-konto i dina <a href="https://myaccount.google.com/permissions" rel="noopener">Google-kontoinställningar</a>.</p>
+
+    <h2>Ändringar</h2>
+    <p>Om spelet börjar hantera uppgifter på ett nytt sätt uppdaterar vi den här sidan och datumet högst upp innan ändringen tas i bruk.</p>
+  </div>
+
+  <div class="center"><a class="back" href="../app/">⚡ Tillbaka till spelet</a></div>
+  <footer>PULS DUELL · en del av FreeLine<br>God jul ✦ Spela snällt, tryck snabbt.</footer>
+</div>
+<script>
+(function(){
+  const colors=['#f5c451','#fb7185','#22d3ee','#34d399','#a78bfa'], g=document.getElementById('garland');
+  const n=Math.max(12,Math.floor(innerWidth/52));
+  for(let i=0;i<n;i++){const d=document.createElement('i');
+    d.style.background=colors[i%colors.length];
+    d.style.boxShadow='0 0 12px 3px '+colors[i%colors.length];
+    d.style.animationDelay=(i*.17)+'s'; g.appendChild(d);}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv=document.getElementById('snow'),ctx=cv.getContext('2d');let W,H;const flakes=[];
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;} size();addEventListener('resize',size);
+  for(let i=0;i<70;i++)flakes.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,s:.0006+Math.random()*.0016,ph:Math.random()*6.28});
+  (function loop(t){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.85)';
+    for(const f of flakes){f.y+=f.s;if(f.y>1.02){f.y=-.02;f.x=Math.random();}
+      const x=(f.x+Math.sin(t/1600+f.ph)*.012)*W;
+      ctx.beginPath();ctx.arc(x,f.y*H,f.r,0,6.29);ctx.fill();}
+    requestAnimationFrame(loop);})(0);
+})();
+</script>
+</body>
+</html>
