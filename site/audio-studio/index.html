@@ -103,7 +103,21 @@ h1{text-shadow:0 8px 60px rgba(255,190,110,.22)}
 .btn-gold{box-shadow:0 16px 48px rgba(255,205,120,.45)}
 .vipwrap{background:linear-gradient(160deg,rgba(255,205,120,.20),rgba(42,30,20,.78) 45%,rgba(120,70,140,.18));border-color:rgba(255,220,160,.6)}
 .kicker{color:#ffe1a8;border-color:rgba(255,220,160,.5);background:rgba(255,205,120,.10)}
-</style></head><body>
+</style>
+<style id="jul-2026">
+#jul-sno{position:fixed;inset:0;z-index:60;pointer-events:none}
+.jul-slinga{position:fixed;top:0;left:0;right:0;height:26px;z-index:61;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start}
+.jul-slinga i{width:9px;height:9px;border-radius:50%;margin-top:6px;animation:julpuls 1.6s ease-in-out infinite alternate}
+.jul-slinga i:nth-child(4n+1){background:#ffd98a;box-shadow:0 0 14px 4px rgba(255,205,110,.75)}
+.jul-slinga i:nth-child(4n+2){background:#ff7a7a;box-shadow:0 0 14px 4px rgba(255,90,90,.65);animation-delay:.4s}
+.jul-slinga i:nth-child(4n+3){background:#8fe6a8;box-shadow:0 0 14px 4px rgba(110,230,150,.6);animation-delay:.8s}
+.jul-slinga i:nth-child(4n){background:#fff3d6;box-shadow:0 0 16px 5px rgba(255,240,200,.8);animation-delay:1.2s}
+@keyframes julpuls{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
+.jul-badge{display:block;width:fit-content;text-align:center;margin:14px auto 4px;padding:8px 18px;border-radius:999px;border:1px solid rgba(242,198,109,.65);background:linear-gradient(90deg,rgba(140,30,40,.35),rgba(242,198,109,.18),rgba(30,110,60,.35));color:#ffe9bb;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.jul-halsning{text-align:center;color:#ffe9bb;font-size:15px;margin:10px auto 0;max-width:640px}
+@media(prefers-reduced-motion:reduce){.jul-slinga i{animation:none}}
+</style>
+</head><body>
 <div class="glow"></div>
 <nav><div class="nav-in">
 <a class="brand" href="#">FreeLine<small>AUDIO STUDIO</small></a>
@@ -115,7 +129,7 @@ h1{text-shadow:0 8px 60px rgba(255,190,110,.22)}
 
 <header class="hero">
 <span class="kicker">Välkommen in · Premium ljudproduktion · Sverige</span>
-<h1>Din röst är varumärket. <span class="grad">Låt den låta så.</span></h1>
+<h1>Din röst är varumärket. <span class="grad">Låt den låta så.</span></h1><div class="jul-badge">✦ God jul från FreeLine Audio Studio ✦</div><p class="jul-halsning">Ge din podcast den finaste julklappen: ljud som värmer hela vintern. Första avsnittet gratis för 3 utvalda poddar — välkommen in i julvärmen.</p>
 <p class="lead">Tänk dig din röst så nära, varm och självklar att lyssnaren stannar kvar av ren njutning. Vi tar hand om hela efterarbetet — städning, redigering, mix och mastering med premiumverktyg — så du kan fokusera på det du älskar: att skapa. <strong>Första hela avsnittet gratis för 3 utvalda poddar</strong>, upp till 45 minuter.</p>
 <div class="cta-row">
 <a class="btn btn-primary" href="mailto:hej@freeline.se?subject=Ans%C3%B6kan%20gratis%20f%C3%B6rsta%20avsnitt">Ja — ge mig gratis första avsnittet</a>
@@ -200,4 +214,21 @@ const code=document.getElementById('inviteCode').value.trim();
 document.getElementById('inviteMsg').textContent=code
 ?'Koden kontrolleras mot inbjudningslistan. Giltig kod öppnar din privata intagssida — i förhandsvisningen är formuläret inte kopplat till något system ännu.'
 :'Skriv din inbjudningskod, eller begär en privat ljudaudit nedan.'});
-</script></body></html>
+</script>
+<canvas id="jul-sno" aria-hidden="true"></canvas>
+<div class="jul-slinga" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.getElementById('jul-sno'),x=c.getContext('2d'),W,H,fl=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+var N=Math.min(140,Math.floor(innerWidth/9));
+for(var i=0;i<N;i++)fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2.4,s:.35+Math.random()*1.1,ph:Math.random()*6.28,tw:Math.random()*6.28});
+var run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)loop()});
+function loop(){if(!run)return;x.clearRect(0,0,W,H);
+for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s;f.ph+=.012;f.tw+=.05;f.x+=Math.sin(f.ph)*.45;
+if(f.y>H+6){f.y=-6;f.x=Math.random()*W}if(f.x>W+6)f.x=-6;if(f.x<-6)f.x=W+6;
+var a=.35+.65*Math.abs(Math.sin(f.tw));
+x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fillStyle='rgba(255,248,230,'+a+')';x.shadowColor='rgba(255,220,150,.9)';x.shadowBlur=f.r>2.4?10:3;x.fill()}
+requestAnimationFrame(loop)}loop()})();
+</script>
+</body></html>
