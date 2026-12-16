@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>PULS DUELL — spela på distans eller samma mobil</title>
+<meta name="description" content="PULS DUELL: vänta på guld, tryck först, tryck inte på fejken. Spela online på distans med rumskod, på samma mobil eller mot bot. Gratis att spela.">
+<style>
+:root{
+  --bg:#0b1020; --bg2:#111830; --panel:rgba(255,255,255,.055); --line:rgba(255,255,255,.13);
+  --text:#f4f1e8; --muted:#a9b2cc; --cyan:#22d3ee; --coral:#fb7185; --gold:#f5c451;
+  --green:#34d399; --violet:#a78bfa; --radius:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  overscroll-behavior:none}
+body{min-height:100dvh;background:
+  radial-gradient(900px 520px at 15% -10%,rgba(34,211,238,.16),transparent 60%),
+  radial-gradient(900px 520px at 88% 0%,rgba(251,113,133,.15),transparent 60%),
+  radial-gradient(700px 500px at 50% 115%,rgba(245,196,81,.10),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg) 55%)}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input{font:inherit}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.75}
+.garland{position:fixed;top:0;left:0;right:0;height:26px;z-index:3;pointer-events:none;
+  display:flex;justify-content:space-around;align-items:flex-start}
+.garland i{width:9px;height:9px;border-radius:50%;margin-top:7px;position:relative;
+  animation:twinkle 1.6s ease-in-out infinite alternate}
+.garland i::before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:8px;background:rgba(255,255,255,.35)}
+@keyframes twinkle{from{filter:brightness(.65);transform:scale(.85)}to{filter:brightness(1.5);transform:scale(1.15)}}
+.wrap{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:34px 18px 40px}
+.hidden{display:none!important}
+/* Emblem + titel */
+.hero{text-align:center;margin:6px 0 18px}
+.emblem{width:92px;height:92px;margin:0 auto;filter:drop-shadow(0 10px 28px rgba(245,196,81,.25));
+  animation:floaty 3.4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+h1{margin:10px 0 2px;font-size:clamp(38px,11vw,56px);letter-spacing:.04em;font-weight:900;line-height:1}
+h1 .puls{background:linear-gradient(90deg,var(--cyan),#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .duell{background:linear-gradient(90deg,var(--coral),#fda4af);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{color:var(--muted);margin:6px 0 0;font-size:16px}
+.jul{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-top:10px}
+/* Lägesval */
+.modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:20px 0 14px}
+.mode{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 6px 12px;text-align:center;transition:transform .15s,border-color .15s,background .15s}
+.mode:active{transform:scale(.96)}
+.mode .ic{font-size:26px;display:block;margin-bottom:4px}
+.mode b{display:block;font-size:14px}
+.mode span{color:var(--muted);font-size:11.5px;line-height:1.25;display:block;margin-top:2px}
+.mode.sel{border-color:var(--gold);background:rgba(245,196,81,.10);box-shadow:0 0 0 1px var(--gold),0 12px 30px rgba(0,0,0,.35)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;backdrop-filter:blur(8px);animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel h2{margin:0 0 6px;font-size:20px}
+.panel p{color:var(--muted);margin:0 0 14px;line-height:1.45;font-size:14.5px}
+label.f{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+input[type=text]{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(0,0,0,.28);color:var(--text);font-size:16px;outline:none}
+input[type=text]:focus{border-color:var(--cyan)}
+input.code{text-transform:uppercase;letter-spacing:.45em;text-align:center;font-size:24px;font-weight:800}
+.chips{display:flex;gap:8px;margin:6px 0 4px}
+.chip{flex:1;padding:11px 0;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.22);
+  font-weight:800;transition:all .15s}
+.chip.sel{background:var(--gold);color:#231a02;border-color:var(--gold)}
+.cta{display:block;width:100%;margin-top:16px;padding:17px;border-radius:999px;font-size:19px;font-weight:900;
+  letter-spacing:.03em;color:#231a02;background:linear-gradient(180deg,#ffd97a,var(--gold));
+  box-shadow:0 14px 34px rgba(245,196,81,.30);transition:transform .12s}
+.cta:active{transform:scale(.97)}
+.cta:disabled{opacity:.45;box-shadow:none}
+.cta.cyan{background:linear-gradient(180deg,#67e8f9,var(--cyan));color:#04222b;box-shadow:0 14px 34px rgba(34,211,238,.28)}
+.ghost{display:block;width:100%;margin-top:10px;padding:13px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);font-weight:700}
+.ghost:active{transform:scale(.98)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.rules{display:flex;gap:10px;margin:18px 0 4px}
+.rule{flex:1;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 6px}
+.rule .ic{font-size:22px;display:block}
+.rule b{font-size:12.5px;display:block;margin-top:4px;line-height:1.3}
+.rule span{color:var(--muted);font-size:11.5px;line-height:1.3;display:block}
+.me{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.25);border:1px solid var(--line);
+  border-radius:16px;padding:10px 14px;margin-bottom:6px}
+.me img,.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#1c2547}
+.avatar-fallback{display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:var(--gold);font-size:18px}
+.me b{font-size:16px}.me span{display:block;color:var(--muted);font-size:12px}
+.me button{margin-left:auto;color:var(--muted);font-size:13px;text-decoration:underline}
+.note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:12px}
+.err{background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.5);color:#fecdd3;
+  border-radius:14px;padding:11px 14px;font-size:14px;margin-top:12px;line-height:1.4}
+#gbtn{display:flex;justify-content:center;margin:8px 0 2px;min-height:44px}
+.topbar{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:4;
+  max-width:560px;margin:0 auto;padding:30px 18px 0}
+.iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:18px}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="garland" id="garland" aria-hidden="true"></div>
+
+<!-- ============ STARTSKÄRM ============ -->
+<main id="screen-home" class="wrap">
+  <div class="hero">
+    <svg class="emblem" viewBox="0 0 120 120" role="img" aria-label="PULS DUELL-emblem">
+      <defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#f5c451"/><stop offset="1" stop-color="#fb7185"/>
+      </linearGradient></defs>
+      <circle cx="60" cy="64" r="44" fill="none" stroke="url(#eg)" stroke-width="5"/>
+      <polyline points="30,64 48,64 56,44 66,84 73,64 90,64" fill="none" stroke="#f5c451" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="rotate(18 88 26)">
+        <path d="M70 34 Q88 2 104 22 Q92 26 88 34 Z" fill="#e11d48"/>
+        <rect x="68" y="32" width="38" height="9" rx="4.5" fill="#fff7ed"/>
+        <circle cx="104" cy="22" r="7" fill="#fff7ed"/>
+      </g>
+    </svg>
+    <h1><span class="puls">PULS</span> <span class="duell">DUELL</span></h1>
+    <p class="tagline">Vänta på guld. Tryck först. Tryck inte på fejken.</p>
+    <div class="jul">✦ God jul ✦</div>
+  </div>
+
+  <div class="modes" role="tablist">
+    <button class="mode sel" data-mode="online"><span class="ic">🌍</span><b>Online</b><span>på distans, varsin mobil</span></button>
+    <button class="mode" data-mode="local"><span class="ic">📱</span><b>Samma mobil</b><span>mittemot varandra</span></button>
+    <button class="mode" data-mode="bot"><span class="ic">🤖</span><b>Mot bot</b><span>träna ensam</span></button>
+  </div>
+
+  <!-- ONLINE -->
+  <section class="panel" id="panel-online">
+    <h2>Spela på distans</h2>
+    <p>Logga in med Google, skapa ett rum och skicka länken — eller gå med i ett rum du blivit inbjuden till.</p>
+    <div id="online-signedout">
+      <div id="gbtn"></div>
+      <div id="google-note" class="note" style="text-align:center"></div>
+      <div id="mock-box" class="hidden">
+        <label class="f" for="mock-name">Testinloggning (endast lokal miljö)</label>
+        <input type="text" id="mock-name" maxlength="24" placeholder="Ditt testnamn">
+        <button class="cta cyan" id="mock-login">Logga in som testare</button>
+      </div>
+    </div>
+    <div id="online-signedin" class="hidden">
+      <div class="me"><span id="me-avatar"></span>
+        <div><b id="me-name"></b><span>Inloggad med Google</span></div>
+        <button id="logout">Logga ut</button>
+      </div>
+      <label class="f">Matchlängd — först till</label>
+      <div class="chips" id="online-target">
+        <button class="chip" data-v="10">10</button>
+        <button class="chip sel" data-v="15">15</button>
+        <button class="chip" data-v="21">21</button>
+      </div>
+      <button class="cta" id="create-room">Skapa rum &amp; bjud in</button>
+      <label class="f" for="join-code">Eller gå med via rumskod</label>
+      <input type="text" id="join-code" class="code" maxlength="4" placeholder="ABCD" autocomplete="off">
+      <button class="ghost" id="join-room">Gå med i rummet</button>
+    </div>
+    <div id="online-err"></div>
+  </section>
+
+  <!-- SAMMA MOBIL / BOT -->
+  <section class="panel hidden" id="panel-local">
+    <h2 id="local-title">Samma mobil</h2>
+    <p id="local-desc">Lägg mobilen mellan er. Spelare 2 sitter mittemot med sin halva upp och ner.</p>
+    <label class="f" for="name1">Spelare 1 (cyan)</label>
+    <input type="text" id="name1" maxlength="24" placeholder="Spelare 1">
+    <div id="name2-box">
+      <label class="f" for="name2">Spelare 2 (korall)</label>
+      <input type="text" id="name2" maxlength="24" placeholder="Spelare 2">
+    </div>
+    <label class="f">Matchlängd — först till</label>
+    <div class="chips" id="local-target">
+      <button class="chip" data-v="10">10</button>
+      <button class="chip sel" data-v="15">15</button>
+      <button class="chip" data-v="21">21</button>
+    </div>
+    <button class="cta" id="start-local">STARTA DUELL</button>
+  </section>
+
+  <div class="rules">
+    <div class="rule"><span class="ic">⏳</span><b>Vänta…</b><span>Orben pulserar. Håll nerverna.</span></div>
+    <div class="rule"><span class="ic">⚡</span><b>Guld = NU!</b><span>Tryck först på din halva.</span></div>
+    <div class="rule"><span class="ic">🪤</span><b>Akta fejken</b><span>För tidigt ger motståndaren poäng.</span></div>
+  </div>
+  <p class="note" style="text-align:center">Streak ger bonuspoäng · specialrundor kan dubbla eller stjäla · gratis att spela, inget konto behövs för samma mobil.</p>
+</main>
+
+<style>
+/* Lobby */
+.roomcode{font-size:52px;font-weight:900;letter-spacing:.28em;text-align:center;color:var(--gold);
+  text-shadow:0 6px 30px rgba(245,196,81,.35);margin:8px 0 2px}
+.lobby-players{display:flex;gap:12px;margin:16px 0}
+.lp{flex:1;text-align:center;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:18px;padding:16px 8px}
+.lp img,.lp .avatar{width:56px;height:56px;font-size:24px}
+.lp b{display:block;margin-top:8px;font-size:16px;word-break:break-word}
+.lp .st{font-size:12.5px;color:var(--muted);margin-top:3px}
+.lp .st.ready{color:var(--green);font-weight:800}
+.lp.waiting{opacity:.65;border-style:dashed}
+.vs{align-self:center;font-weight:900;color:var(--muted)}
+/* Spelplan */
+#screen-game{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;background:var(--bg)}
+.half{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;transition:background .18s}
+.half .pname{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.92;
+  display:flex;align-items:center;gap:8px}
+.half .pname img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.half .score{font-size:clamp(64px,17vw,104px);font-weight:900;line-height:1;text-shadow:0 8px 34px rgba(0,0,0,.45)}
+.half .meta{font-size:13px;color:rgba(255,255,255,.78);min-height:18px;font-weight:700}
+.half.p0{background:radial-gradient(600px 340px at 50% 115%,rgba(34,211,238,.38),transparent 65%),linear-gradient(0deg,#0a2432,#0b1020)}
+.half.p1{background:radial-gradient(600px 340px at 50% -15%,rgba(251,113,133,.38),transparent 65%),linear-gradient(180deg,#2b1220,#0b1020)}
+.half.flip .inner{transform:rotate(180deg)}
+.half .inner{display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
+.half.win{filter:brightness(1.55)}
+.half.lose{filter:brightness(.55) saturate(.6)}
+.score.pop{animation:pop .45s cubic-bezier(.2,2.2,.4,1)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+.streak{color:var(--gold)}
+#orb-zone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;
+  display:flex;flex-direction:column;align-items:center;pointer-events:none;width:min(92vw,430px)}
+#orb{width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:30px;letter-spacing:.06em;color:#fff;text-align:center;
+  background:radial-gradient(circle at 35% 30%,#3b4a7d,#141c38 70%);
+  border:2px solid rgba(255,255,255,.22);box-shadow:0 18px 50px rgba(0,0,0,.55);
+  transition:transform .12s,background .12s,box-shadow .12s}
+#orb.waiting{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#orb.fake{background:radial-gradient(circle at 35% 30%,#c4b5fd,#6d28d9 72%);transform:scale(1.12) rotate(-3deg)}
+#orb.go{background:radial-gradient(circle at 35% 30%,#ffe9a8,#f5c451 55%,#d97706);
+  color:#2a1c00;transform:scale(1.34);box-shadow:0 0 90px rgba(245,196,81,.85),0 18px 50px rgba(0,0,0,.5)}
+#orb.result{transform:scale(1.05)}
+#banner{margin-top:14px;font-weight:900;font-size:clamp(19px,5.4vw,27px);text-align:center;
+  text-shadow:0 4px 22px rgba(0,0,0,.7);line-height:1.25;min-height:34px}
+#subbanner{color:var(--muted);font-weight:700;font-size:14.5px;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+#special-tag{position:absolute;left:50%;top:calc(50% - 128px);transform:translateX(-50%);z-index:7;
+  background:linear-gradient(180deg,#ffd97a,var(--gold));color:#231a02;font-weight:900;letter-spacing:.08em;
+  padding:8px 18px;border-radius:999px;font-size:15px;box-shadow:0 12px 34px rgba(245,196,81,.45);
+  animation:pop .4s cubic-bezier(.2,2.2,.4,1);white-space:nowrap}
+#presence{position:absolute;left:50%;top:38px;transform:translateX(-50%);z-index:8;
+  background:rgba(20,16,4,.88);border:1px solid var(--gold);color:#ffe9a8;font-weight:700;font-size:13.5px;
+  padding:9px 16px;border-radius:999px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.game-tools{position:absolute;right:12px;top:34px;z-index:9;display:flex;gap:8px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-7px,2px)}45%{transform:translate(6px,-2px)}70%{transform:translate(-4px,-1px)}}
+@media (min-aspect-ratio:1/1){
+  #screen-game{flex-direction:row}
+  .half.flip .inner{transform:none}
+  .half.p1{background:radial-gradient(500px 500px at -10% 50%,rgba(251,113,133,.38),transparent 65%),linear-gradient(90deg,#2b1220,#0b1020)}
+  .half.p0{background:radial-gradient(500px 500px at 110% 50%,rgba(34,211,238,.38),transparent 65%),linear-gradient(270deg,#0a2432,#0b1020)}
+}
+/* Slutskärm */
+#overlay{position:fixed;inset:0;z-index:20;background:rgba(5,8,18,.86);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.sheet{width:min(480px,100%);background:linear-gradient(180deg,#182142,#10172f);border:1px solid var(--line);
+  border-radius:28px;padding:26px 22px;text-align:center;animation:rise .35s ease both;
+  max-height:92dvh;overflow:auto}
+.sheet .trophy{font-size:56px;animation:floaty 2.6s ease-in-out infinite}
+.sheet h2{margin:6px 0 2px;font-size:32px}
+.sheet .final{font-size:54px;font-weight:900;margin:6px 0}
+.stats{display:flex;gap:10px;margin:16px 0}
+.stat{flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;padding:12px 6px}
+.stat b{display:block;font-size:19px}.stat span{color:var(--muted);font-size:11.5px;line-height:1.3;display:block}
+.series{color:var(--gold);font-weight:900;letter-spacing:.08em}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:15}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  #snow{display:none}
+}
+</style>
+
+<!-- ============ ONLINE-LOBBY ============ -->
+<main id="screen-lobby" class="wrap hidden">
+  <div class="hero" style="margin-bottom:8px">
+    <h1 style="font-size:34px"><span class="puls">PULS</span> <span class="duell">DUELL</span></h1>
+    <p class="tagline" id="lobby-sub">Rummet är öppet — skicka länken till din motståndare.</p>
+  </div>
+  <section class="panel">
+    <label class="f" style="text-align:center">Rumskod</label>
+    <div class="roomcode" id="lobby-code">····</div>
+    <div class="row">
+      <button class="ghost" id="share-link">📤 Dela inbjudan</button>
+      <button class="ghost" id="copy-link">🔗 Kopiera länk</button>
+    </div>
+    <div class="lobby-players" id="lobby-players"></div>
+    <p class="note" id="lobby-status" style="text-align:center"></p>
+    <button class="cta" id="ready-btn">JAG ÄR REDO</button>
+    <button class="ghost" id="leave-lobby">Lämna rummet</button>
+    <div id="lobby-err"></div>
+  </section>
+</main>
+
+<!-- ============ SPELPLAN (delad för online/lokal/bot) ============ -->
+<div id="screen-game" class="hidden">
+  <div class="half p1" id="half1"><div class="inner">
+    <div class="pname" id="name-p1"></div>
+    <div class="score" id="score-p1">0</div>
+    <div class="meta" id="meta-p1"></div>
+  </div></div>
+  <div class="half p0" id="half0"><div class="inner">
+    <div class="pname" id="name-p0"></div>
+    <div class="score" id="score-p0">0</div>
+    <div class="meta" id="meta-p0"></div>
+  </div></div>
+  <div id="special-tag" class="hidden"></div>
+  <div id="presence" class="hidden"></div>
+  <div id="orb-zone">
+    <div id="orb">…</div>
+    <div id="banner"></div>
+    <div id="subbanner"></div>
+  </div>
+  <div class="game-tools">
+    <button class="iconbtn" id="sound-btn" aria-label="Ljud av/på">🔊</button>
+    <button class="iconbtn" id="pause-btn" aria-label="Paus / meny">⏸</button>
+  </div>
+</div>
+<canvas id="particles"></canvas>
+
+<!-- ============ OVERLAY: paus / slut ============ -->
+<div id="overlay" class="hidden"><div class="sheet" id="sheet"></div></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Julgarland + snö */
+(function garland(){
+  const colors = ['#f5c451','#fb7185','#22d3ee','#34d399','#a78bfa'];
+  const g = $('garland'); const n = Math.max(10, Math.floor(innerWidth / 46));
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('i');
+    d.style.background = colors[i % colors.length];
+    d.style.boxShadow = `0 0 12px 3px ${colors[i % colors.length]}`;
+    d.style.animationDelay = (i * 0.17) + 's';
+    g.appendChild(d);
+  }
+})();
+(function snow(){
+  if (reducedMotion) return;
+  const cv = $('snow'), ctx = cv.getContext('2d'); let W, H, flakes = [];
+  function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 70; i++) flakes.push({x:Math.random(), y:Math.random(), r:.8+Math.random()*2.2, s:.0006+Math.random()*.0016, ph:Math.random()*6.28});
+  (function loop(t){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes) {
+      f.y += f.s; if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+      const x = (f.x + Math.sin(t/1600 + f.ph) * .012) * W;
+      ctx.beginPath(); ctx.arc(x, f.y * H, f.r, 0, 6.29); ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  })(0);
+})();
+
+/* Ljud (WebAudio, startas efter interaktion) */
+const Sound = {
+  ctx: null, on: localStorage.getItem('puls-sound') !== 'off',
+  ensure(){ if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
+  tone(freq, dur, type='sine', gain=.16, when=0){
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + when, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(this.ctx.destination); o.start(t); o.stop(t + dur);
+  },
+  heartbeat(fast){ this.tone(fast ? 68 : 55, .14, 'sine', .30); this.tone(fast ? 62 : 50, .12, 'sine', .20, .16); },
+  go(){ this.tone(880, .28, 'triangle', .22); this.tone(1320, .34, 'sine', .14, .02); },
+  fake(){ this.tone(330, .16, 'square', .07); },
+  win(){ [660,880,1108].forEach((f,i)=>this.tone(f,.22,'triangle',.16,i*.07)); },
+  early(){ this.tone(150, .32, 'sawtooth', .13); this.tone(110, .36, 'sawtooth', .11, .05); },
+  fanfare(){ [523,659,784,1046,784,1046].forEach((f,i)=>this.tone(f,.34,'triangle',.18,i*.13)); }
+};
+function vibrate(p){ try { navigator.vibrate && navigator.vibrate(p); } catch(e){} }
+$('sound-btn').textContent = Sound.on ? '🔊' : '🔇';
+$('sound-btn').onclick = e => { e.stopPropagation(); Sound.on = !Sound.on;
+  localStorage.setItem('puls-sound', Sound.on ? 'on' : 'off');
+  $('sound-btn').textContent = Sound.on ? '🔊' : '🔇'; if (Sound.on) { Sound.ensure(); Sound.go(); } };
+
+/* Partiklar */
+const Particles = {
+  cv: $('particles'), parts: [], raf: 0,
+  burst(x, y, color, n=42){
+    if (reducedMotion) return;
+    this.cv.width = innerWidth; this.cv.height = innerHeight;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.28, v = 2 + Math.random() * 6;
+      this.parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 2.4, life:1, color, r:2+Math.random()*3.5});
+    }
+    if (!this.raf) this.loop();
+  },
+  loop(){
+    const ctx = this.cv.getContext('2d');
+    ctx.clearRect(0,0,this.cv.width,this.cv.height);
+    this.parts = this.parts.filter(p => p.life > 0);
+    for (const p of this.parts) {
+      p.x += p.vx; p.y += p.vy; p.vy += .22; p.life -= .022;
+      ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.29); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    this.raf = this.parts.length ? requestAnimationFrame(()=>this.loop()) : 0;
+  }
+};
+
+/* Lägesval + chips */
+let mode = 'online';
+document.querySelectorAll('.mode').forEach(btn => btn.onclick = () => {
+  Sound.ensure(); mode = btn.dataset.mode;
+  document.querySelectorAll('.mode').forEach(b => b.classList.toggle('sel', b === btn));
+  $('panel-online').classList.toggle('hidden', mode !== 'online');
+  $('panel-local').classList.toggle('hidden', mode === 'online');
+  if (mode !== 'online') {
+    $('local-title').textContent = mode === 'bot' ? 'Träna mot bot' : 'Samma mobil';
+    $('local-desc').textContent = mode === 'bot'
+      ? 'Boten reagerar på 240–430 ms. Slå den, bygg streak, bli snabbare.'
+      : 'Lägg mobilen mellan er. Spelare 2 sitter mittemot med sin halva upp och ner.';
+    $('name2-box').classList.toggle('hidden', mode === 'bot');
+  }
+});
+function chipGroup(id){
+  const el = $(id); let value = 15;
+  el.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    el.querySelectorAll('.chip').forEach(x => x.classList.toggle('sel', x === c));
+    value = +c.dataset.v;
+  });
+  return () => value;
+}
+const onlineTarget = chipGroup('online-target');
+const localTarget = chipGroup('local-target');
+
+function showScreen(name){
+  $('screen-home').classList.toggle('hidden', name !== 'home');
+  $('screen-lobby').classList.toggle('hidden', name !== 'lobby');
+  $('screen-game').classList.toggle('hidden', name !== 'game');
+  if (name !== 'game') $('overlay').classList.add('hidden');
+}
+function avatarHtml(p, cls='avatar'){
+  if (p && p.picture) return `<img class="${cls}" src="${esc(p.picture)}" alt="" referrerpolicy="no-referrer">`;
+  const initial = esc((p && p.name ? p.name.trim()[0] : '?').toUpperCase());
+  return `<span class="${cls} avatar-fallback">${initial}</span>`;
+}
+function verdict(ms){
+  if (ms === null || ms === undefined) return '';
+  if (ms < 220) return 'OMÄNSKLIGT! 🔥';
+  if (ms < 280) return 'BLIXT! ⚡';
+  if (ms < 360) return 'SNABBT!';
+  return 'DU HAN FÖRST!';
+}
+</script>
+
+<script>
+'use strict';
+/* ============ Delad spelplan-rendering ============ */
+let gameKind = null; // 'local' | 'bot' | 'online'
+function setHalf(displaySeat, p, opts={}){
+  $('name-p'+displaySeat).innerHTML =
+    (p.picture ? `<img src="${esc(p.picture)}" alt="" referrerpolicy="no-referrer">` : '') + esc(p.name);
+  const scoreEl = $('score-p'+displaySeat);
+  if (scoreEl.textContent !== String(p.score)) {
+    scoreEl.textContent = p.score;
+    if (opts.pop) { scoreEl.classList.remove('pop'); void scoreEl.offsetWidth; scoreEl.classList.add('pop'); }
+  }
+  let meta = '';
+  if (p.streak >= 2) meta += `<span class="streak">🔥 streak ${p.streak}</span>`;
+  if (p.best_ms !== null && p.best_ms !== undefined) meta += (meta ? ' · ' : '') + `bäst ${p.best_ms} ms`;
+  if (opts.extra) meta += (meta ? ' · ' : '') + opts.extra;
+  $('meta-p'+displaySeat).innerHTML = meta;
+}
+function setOrb(state, text){
+  const orb = $('orb'); orb.className = state || ''; orb.textContent = text;
+}
+function setBanner(main, sub=''){ $('banner').innerHTML = main; $('subbanner').innerHTML = sub; }
+function setSpecialTag(text){
+  const t = $('special-tag');
+  if (!text) { t.classList.add('hidden'); return; }
+  t.textContent = text; t.classList.remove('hidden');
+}
+function flashHalves(winnerDisplay){
+  [0,1].forEach(s => {
+    $('half'+s).classList.toggle('win', s === winnerDisplay);
+    $('half'+s).classList.toggle('lose', winnerDisplay !== null && s !== winnerDisplay);
+  });
+  setTimeout(() => [0,1].forEach(s => $('half'+s).classList.remove('win','lose')), 1300);
+}
+function specialText(special, underdogName){
+  if (special === 'double') return '✦ DUBBELPOÄNG ✦';
+  if (special === 'steal') return '✦ STJÄL 2 ✦';
+  if (underdogName) return `✦ UNDERDOG +1: ${underdogName} ✦`;
+  return null;
+}
+
+/* ============ Lokalt / bot ============ */
+const L = { timers: [], series: [0,0] };
+function clearTimers(){ L.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); L.timers = []; }
+function later(fn, ms){ const t = setTimeout(fn, ms); L.timers.push(t); return t; }
+
+$('start-local').onclick = () => {
+  Sound.ensure();
+  const bot = mode === 'bot';
+  L.bot = bot;
+  L.players = [
+    {name: $('name1').value.trim() || 'Spelare 1', score:0, streak:0, best_ms:null, longest:0},
+    {name: bot ? 'BOT' : ($('name2').value.trim() || 'Spelare 2'), score:0, streak:0, best_ms:null, longest:0}
+  ];
+  L.target = localTarget(); L.round = 0;
+  gameKind = bot ? 'bot' : 'local';
+  $('half1').classList.toggle('flip', !bot);
+  showScreen('game'); renderLocal(); countdownLocal();
+};
+function renderLocal(popSeat=-1){
+  setHalf(0, L.players[0], {pop: popSeat === 0});
+  setHalf(1, L.players[1], {pop: popSeat === 1});
+}
+function countdownLocal(){
+  clearTimers(); L.phase = 'countdown'; setSpecialTag(null);
+  let n = 3; setOrb('waiting', n); setBanner('Gör er redo…', `Först till ${L.target}`);
+  const iv = setInterval(() => {
+    n--; if (n > 0) { setOrb('waiting', n); Sound.tone(520, .12, 'triangle', .12); }
+    else { clearInterval(iv); nextRoundLocal(); }
+  }, 750);
+  L.timers.push(iv);
+}
+function nextRoundLocal(){
+  clearTimers();
+  L.round++; L.phase = 'announce'; L.tapped = false;
+  L.special = (L.round >= 5 && Math.random() < .25) ? (Math.random() < .5 ? 'double' : 'steal') : null;
+  const [a,b] = [L.players[0].score, L.players[1].score];
+  L.underdog = Math.abs(a-b) >= 5 ? (a < b ? 0 : 1) : null;
+  const matchBall = Math.max(a,b) >= L.target - 1 && a !== b;
+  setSpecialTag(specialText(L.special, L.underdog !== null && !L.special ? L.players[L.underdog].name : null)
+    || (matchBall ? '✦ MATCHBOLL ✦' : null));
+  const announceMs = L.special ? 950 : 250;
+  setOrb('waiting', '…');
+  setBanner(L.special === 'double' ? 'Dubbelpoäng den här rundan!'
+    : L.special === 'steal' ? 'Vinnaren stjäl 2 poäng!'
+    : matchBall ? 'Matchboll!' : 'Vänta…',
+    `Runda ${L.round} · först till ${L.target}`);
+  later(() => {
+    L.phase = 'waiting';
+    const wait = 1200 + Math.random() * 2600;
+    L.goAt = performance.now() + wait;
+    setOrb('waiting', 'VÄNTA'); setBanner('Vänta…', 'Tryck när det blir guld');
+    const hb = setInterval(() => Sound.heartbeat(matchBall), matchBall ? 520 : 820);
+    L.timers.push(hb);
+    if (Math.random() < .35 && wait > 1100) {
+      const fakeIn = 450 + Math.random() * (wait - 1000);
+      later(() => { if (L.phase === 'waiting') { setOrb('fake','FAKE!'); Sound.fake();
+        later(() => { if (L.phase === 'waiting' && performance.now() < L.goAt) setOrb('waiting','VÄNTA'); }, 190); } }, fakeIn);
+    }
+    later(() => {
+      if (L.phase !== 'waiting') return;
+      L.phase = 'go'; setOrb('go','NU!'); setBanner('NU!', ''); Sound.go(); vibrate(35);
+      if (L.bot) later(() => localTap(1), 240 + Math.random() * 190);
+      later(() => { if (L.phase === 'go') resolveLocal(null, 'no_tap', null); }, 2500);
+    }, wait);
+    if (L.bot && Math.random() < .04) later(() => { if (L.phase === 'waiting') localTap(1); }, wait * (0.55 + Math.random() * .3));
+  }, announceMs);
+}
+function localTap(seat){
+  if (gameKind !== 'local' && gameKind !== 'bot') return;
+  if (L.phase === 'waiting') { resolveLocal(1 - seat, 'early', null, seat); }
+  else if (L.phase === 'go') { resolveLocal(seat, 'fastest', Math.round(performance.now() - L.goAt)); }
+}
+function resolveLocal(winner, reason, reaction, earlySeat=null){
+  if (L.phase === 'result' || L.phase === 'finished') return;
+  clearTimers(); L.phase = 'result'; setSpecialTag(null);
+  let points = 0, stolen = 0;
+  if (winner !== null) {
+    const loser = 1 - winner, w = L.players[winner];
+    w.streak++; w.longest = Math.max(w.longest, w.streak);
+    L.players[loser].streak = 0;
+    if (reaction !== null) w.best_ms = w.best_ms === null ? reaction : Math.min(w.best_ms, reaction);
+    if (L.special === 'steal') { points = 1; stolen = Math.min(2, L.players[loser].score); L.players[loser].score -= stolen; }
+    else {
+      points = w.streak >= 5 ? 3 : w.streak >= 3 ? 2 : 1;
+      if (L.underdog === winner) points += 1;
+      if (L.special === 'double') points *= 2;
+    }
+    w.score += points;
+  }
+  renderLocal(winner === null ? -1 : winner);
+  flashHalves(winner);
+  if (winner === null) {
+    setOrb('result','💤'); setBanner('Ingen hann!', 'Ny runda…');
+  } else if (reason === 'early') {
+    setOrb('result','🪤'); Sound.early(); vibrate([60,40,60]);
+    $('screen-game').classList.remove('shake'); void $('screen-game').offsetWidth; $('screen-game').classList.add('shake');
+    setBanner(`FÖR TIDIGT, ${esc(L.players[earlySeat].name)}!`,
+      `${esc(L.players[winner].name)} får +${points}${stolen ? ` och stjäl ${stolen}` : ''}`);
+  } else {
+    setOrb('result', reaction + ' ms'); Sound.win(); vibrate(45);
+    Particles.burst(innerWidth/2, innerHeight/2, winner === 0 ? '#22d3ee' : '#fb7185');
+    setBanner(`${esc(L.players[winner].name)} — ${verdict(reaction)}`,
+      `+${points} poäng${stolen ? ` · stal ${stolen}` : ''}${L.players[winner].streak >= 3 ? ` · streak ${L.players[winner].streak} 🔥` : ''}`);
+  }
+  const [a,b] = [L.players[0].score, L.players[1].score];
+  const over = winner !== null && Math.max(a,b) >= L.target && a !== b;
+  later(() => over ? finishLocal(a > b ? 0 : 1) : nextRoundLocal(), 1550);
+}
+function finishLocal(winner){
+  L.phase = 'finished'; L.series[winner]++;
+  Sound.fanfare(); vibrate([70,50,70,50,140]);
+  Particles.burst(innerWidth/2, innerHeight/3, '#f5c451', 90);
+  Particles.burst(innerWidth/4, innerHeight/2, '#22d3ee', 50);
+  Particles.burst(innerWidth*3/4, innerHeight/2, '#fb7185', 50);
+  const [p0,p1] = L.players;
+  $('sheet').innerHTML = `
+    <div class="trophy">🏆</div>
+    <h2>${esc(L.players[winner].name)} vinner!</h2>
+    <div class="final">${p0.score} – ${p1.score}</div>
+    <div class="series">SERIE ${L.series[0]} – ${L.series[1]}</div>
+    <div class="stats">
+      <div class="stat"><b>${p0.best_ms ?? '–'}${p0.best_ms ? ' ms' : ''}</b><span>${esc(p0.name)} bästa reaktion</span></div>
+      <div class="stat"><b>${p1.best_ms ?? '–'}${p1.best_ms ? ' ms' : ''}</b><span>${esc(p1.name)} bästa reaktion</span></div>
+      <div class="stat"><b>${Math.max(p0.longest,p1.longest)} 🔥</b><span>längsta streak</span></div>
+    </div>
+    <button class="cta" id="rematch-local">REVANSCH</button>
+    <button class="ghost" id="menu-local">Till menyn</button>`;
+  $('overlay').classList.remove('hidden');
+  $('rematch-local').onclick = () => {
+    $('overlay').classList.add('hidden');
+    L.players.forEach(p => { p.score=0; p.streak=0; p.best_ms=null; p.longest=0; });
+    L.round = 0; renderLocal(); countdownLocal();
+  };
+  $('menu-local').onclick = () => { gameKind = null; showScreen('home'); };
+}
+
+/* Tryckytor + tangentbord */
+$('half0').addEventListener('pointerdown', e => { e.preventDefault(); Sound.ensure();
+  if (gameKind === 'online') onlineTap(); else localTap(0); });
+$('half1').addEventListener('pointerdown', e => { e.preventDefault(); Sound.ensure();
+  if (gameKind === 'online') onlineTap(); else if (gameKind === 'local') localTap(1); });
+addEventListener('keydown', e => {
+  if (e.repeat) return;
+  const k = e.key.toLowerCase();
+  if (gameKind === 'online' && (k === ' ' || k === 'enter')) { e.preventDefault(); onlineTap(); }
+  else if (gameKind === 'local' && k === 'a') localTap(0);
+  else if (gameKind === 'local' && k === 'l') localTap(1);
+  else if (gameKind === 'bot' && (k === 'a' || k === ' ')) localTap(0);
+  if (k === 'escape' && gameKind) $('pause-btn').click();
+});
+$('pause-btn').onclick = e => {
+  e.stopPropagation();
+  if (gameKind === 'online') { showOnlineMenu(); return; }
+  if (!gameKind) return;
+  clearTimers(); const wasPhase = L.phase; L.phase = 'paused';
+  $('sheet').innerHTML = `
+    <div class="trophy">⏸</div><h2>Paus</h2>
+    <div class="final" style="font-size:38px">${L.players[0].score} – ${L.players[1].score}</div>
+    <button class="cta" id="resume-local">FORTSÄTT</button>
+    <button class="ghost" id="restart-local">Starta om matchen</button>
+    <button class="ghost" id="quit-local">Till menyn</button>`;
+  $('overlay').classList.remove('hidden');
+  $('resume-local').onclick = () => { $('overlay').classList.add('hidden');
+    if (wasPhase === 'finished') { L.phase = 'finished'; $('overlay').classList.remove('hidden'); return; }
+    L.round = Math.max(0, L.round - 1); nextRoundLocal(); };
+  $('restart-local').onclick = () => { $('overlay').classList.add('hidden');
+    L.players.forEach(p => { p.score=0; p.streak=0; p.best_ms=null; p.longest=0; });
+    L.round = 0; renderLocal(); countdownLocal(); };
+  $('quit-local').onclick = () => { gameKind = null; showScreen('home'); };
+};
+</script>
+
+<script>
+'use strict';
+/* ============ Online ============ */
+const O = {
+  session: localStorage.getItem('puls-session') || null,
+  me: null, code: null, playerToken: null, seat: null, state: null,
+  offset: 0, pollTimer: 0, raf: 0, tappedRound: -1, shownResult: -1,
+  prevOppConnected: true, finishedShown: false, config: null, syncing: false
+};
+async function api(action, data={}){
+  const res = await fetch('api.php', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({action, ...data})
+  });
+  let json = null;
+  try { json = await res.json(); } catch(e){}
+  if (!res.ok || !json || json.ok !== true) {
+    const err = new Error((json && json.message) || 'Något gick fel. Kontrollera uppkopplingen.');
+    err.code = json && json.error; err.status = res.status;
+    throw err;
+  }
+  return json;
+}
+function onlineErr(msg){
+  $('online-err').innerHTML = msg ? `<div class="err">${esc(msg)}</div>` : '';
+}
+function inviteLink(){
+  const base = location.href.split('?')[0].split('#')[0];
+  return base + '?rum=' + O.code;
+}
+
+/* Klocksynk: flera ping, välj offset från lägsta RTT */
+async function syncClock(){
+  if (O.syncing) return; O.syncing = true;
+  const samples = [];
+  for (let i = 0; i < 5; i++) {
+    try {
+      const t0 = Date.now();
+      const r = await api('ping');
+      const t1 = Date.now();
+      samples.push({rtt: t1 - t0, offset: r.server_now - (t0 + t1) / 2});
+    } catch(e){ break; }
+  }
+  O.syncing = false;
+  if (samples.length) {
+    samples.sort((a,b) => a.rtt - b.rtt);
+    const best = samples.slice(0, 3).map(s => s.offset).sort((a,b) => a - b);
+    O.offset = best[Math.floor(best.length / 2)];
+  }
+}
+const syncedNow = () => Date.now() + O.offset;
+
+/* Google-inloggning (Google Identity Services, ID-token) */
+async function initOnline(){
+  try { O.config = await api('config'); }
+  catch(e){ O.config = {google_client_id: null, mock_auth: false}; }
+  if (O.config.mock_auth) $('mock-box').classList.remove('hidden');
+  if (O.session) {
+    try {
+      const r = await api('me', {session: O.session});
+      O.me = r.player; renderAuth();
+      await restoreRoom();
+      return;
+    } catch(e){ O.session = null; localStorage.removeItem('puls-session'); }
+  }
+  renderAuth(); initGoogleButton();
+  const rum = new URLSearchParams(location.search).get('rum');
+  if (rum) $('join-code').value = rum.toUpperCase().slice(0,4);
+}
+function renderAuth(){
+  const signedIn = !!O.me;
+  $('online-signedout').classList.toggle('hidden', signedIn);
+  $('online-signedin').classList.toggle('hidden', !signedIn);
+  if (signedIn) {
+    $('me-name').textContent = O.me.name;
+    $('me-avatar').innerHTML = avatarHtml(O.me);
+  }
+}
+function initGoogleButton(){
+  const note = $('google-note');
+  if (!O.config || !O.config.google_client_id) {
+    note.textContent = O.config && O.config.mock_auth
+      ? 'Google Client ID är inte ifyllt ännu — testinloggningen nedan fungerar lokalt.'
+      : 'Google-inloggning väntar på konfiguration (client ID). Samma mobil och bot fungerar redan.';
+    return;
+  }
+  note.textContent = 'Vi använder bara namn och profilbild — ingen e-post.';
+  const s = document.createElement('script');
+  s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+  s.onload = () => {
+    google.accounts.id.initialize({
+      client_id: O.config.google_client_id,
+      callback: async resp => {
+        try {
+          const r = await api('auth', {id_token: resp.credential});
+          await setSession(r);
+        } catch(e){ onlineErr(e.message); }
+      }
+    });
+    google.accounts.id.renderButton($('gbtn'),
+      {theme:'filled_black', size:'large', shape:'pill', text:'signin_with', locale:'sv', width: 280});
+  };
+  s.onerror = () => { note.textContent = 'Kunde inte ladda Google-inloggningen. Kontrollera uppkopplingen.'; };
+  document.head.appendChild(s);
+}
+async function setSession(r){
+  O.session = r.session; O.me = r.player;
+  localStorage.setItem('puls-session', O.session);
+  onlineErr(''); renderAuth();
+  const rum = new URLSearchParams(location.search).get('rum');
+  if (rum && /^[A-Za-z0-9]{4}$/.test(rum)) {
+    $('join-code').value = rum.toUpperCase();
+    await joinRoom(rum.toUpperCase());
+  }
+}
+$('mock-login').onclick = async () => {
+  Sound.ensure();
+  try {
+    const r = await api('auth', {mock: true, mock_name: $('mock-name').value.trim() || 'Testare'});
+    await setSession(r);
+  } catch(e){ onlineErr(e.message); }
+};
+$('logout').onclick = async () => {
+  try { await api('logout', {session: O.session}); } catch(e){}
+  O.session = null; O.me = null; clearRoom();
+  localStorage.removeItem('puls-session');
+  renderAuth(); initGoogleButton(); showScreen('home');
+};
+
+/* Skapa / gå med / återinträde */
+$('create-room').onclick = async () => {
+  Sound.ensure(); onlineErr('');
+  try {
+    const r = await api('create', {session: O.session, target: onlineTarget()});
+    enterRoom(r.code, r.player_token, r.state);
+  } catch(e){ handleAuthError(e); onlineErr(e.message); }
+};
+$('join-room').onclick = () => joinRoom($('join-code').value.trim().toUpperCase());
+async function joinRoom(code){
+  Sound.ensure(); onlineErr('');
+  if (!/^[A-Z2-9]{4}$/.test(code)) { onlineErr('Rumskoden ska vara 4 tecken.'); return; }
+  try {
+    const r = await api('join', {session: O.session, code});
+    enterRoom(r.code, r.player_token, r.state);
+  } catch(e){ handleAuthError(e); onlineErr(e.message); }
+}
+function handleAuthError(e){
+  if (e.code === 'session_expired' || e.code === 'bad_session' || e.code === 'no_session') {
+    O.session = null; O.me = null; localStorage.removeItem('puls-session');
+    renderAuth(); initGoogleButton();
+  }
+}
+function enterRoom(code, playerToken, state){
+  O.code = code; O.playerToken = playerToken; O.state = state;
+  O.seat = state.your_seat; O.tappedRound = -1; O.shownResult = -1; O.finishedShown = false;
+  localStorage.setItem('puls-room', JSON.stringify({code, playerToken}));
+  gameKind = 'online';
+  $('half1').classList.remove('flip');
+  syncClock(); renderOnline(); schedulePoll(60);
+}
+function clearRoom(){
+  O.code = null; O.playerToken = null; O.state = null;
+  localStorage.removeItem('puls-room');
+  clearTimeout(O.pollTimer); cancelAnimationFrame(O.raf);
+  if (gameKind === 'online') gameKind = null;
+}
+async function restoreRoom(){
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('puls-room') || 'null'); } catch(e){}
+  const rum = new URLSearchParams(location.search).get('rum');
+  if (rum && (!saved || saved.code !== rum.toUpperCase())) {
+    $('join-code').value = rum.toUpperCase().slice(0,4);
+    return;
+  }
+  if (!saved) return;
+  try {
+    const r = await api('state', {code: saved.code, player_token: saved.playerToken});
+    enterRoom(saved.code, saved.playerToken, r.state);
+  } catch(e){ localStorage.removeItem('puls-room'); }
+}
+</script>
+
+<script>
+'use strict';
+/* Polling + rendering av servertillstånd */
+function schedulePoll(ms){
+  clearTimeout(O.pollTimer);
+  O.pollTimer = setTimeout(poll, ms);
+}
+async function poll(){
+  if (!O.code) return;
+  try {
+    const r = await api('state', {code: O.code, player_token: O.playerToken});
+    O.state = r.state; O.seat = r.state.your_seat;
+    renderOnline();
+  } catch(e){
+    if (e.code === 'room_not_found' || e.code === 'bad_player_token') {
+      clearRoom(); showScreen('home');
+      onlineErr('Rummet finns inte längre. Skapa ett nytt eller gå med via en ny länk.');
+      return;
+    }
+    showPresence('⚠ Tappade kontakten med servern — försöker igen…');
+  }
+  const phase = O.state && O.state.phase;
+  const interval = document.hidden ? 2000 : (phase === 'lobby' || phase === 'finished' ? 800 : 250);
+  schedulePoll(interval);
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && O.code) { syncClock(); schedulePoll(30); }
+});
+function showPresence(text){
+  const el = $('presence');
+  if (!text) { el.classList.add('hidden'); return; }
+  el.textContent = text; el.classList.remove('hidden');
+}
+function opp(){ return O.state && O.state.players[1 - O.seat]; }
+function meP(){ return O.state && O.state.players[O.seat]; }
+
+function renderOnline(){
+  const st = O.state; if (!st) return;
+  if (st.phase === 'lobby') { renderLobby(); return; }
+  showScreen('game');
+  const me = meP(), op = opp() || {name:'Väntar…', score:0, streak:0, best_ms:null};
+  setHalf(0, me, {extra: 'du'});
+  setHalf(1, op);
+  // Närvaro
+  if (op && op.connected === false && st.phase !== 'finished') {
+    showPresence(`⚠ ${op.name} har kopplat bort — väntar på återanslutning…`);
+    O.prevOppConnected = false;
+  } else {
+    if (O.prevOppConnected === false && op) {
+      showPresence(`✓ ${op.name} är tillbaka!`);
+      setTimeout(() => showPresence(null), 2200);
+    } else if (O.prevOppConnected !== false) showPresence(null);
+    O.prevOppConnected = true;
+  }
+  if (st.phase === 'finished') { showFinishedOnline(); return; }
+  $('overlay').classList.add('hidden'); O.finishedShown = false;
+  if (st.phase === 'result' && st.result && O.shownResult !== st.result.round) {
+    O.shownResult = st.result.round;
+    showResultOnline(st);
+  }
+  if (st.phase === 'waiting' || st.phase === 'countdown') {
+    const matchBall = Math.max(me.score, op.score) >= st.target - 1 && me.score !== op.score;
+    setSpecialTag(specialText(st.special,
+      st.underdog_seat !== null && !st.special ? st.players[st.underdog_seat].name : null)
+      || (matchBall && st.phase === 'waiting' ? '✦ MATCHBOLL ✦' : null));
+    startOrbLoop(matchBall);
+  }
+}
+/* Orb drivs av synkad klocka mot serverns go_at/fake_at */
+let orbLoopOn = false, lastOrbState = '';
+function startOrbLoop(matchBall){
+  if (orbLoopOn) return; orbLoopOn = true;
+  let lastBeat = 0;
+  const step = () => {
+    const st = O.state;
+    if (!st || (st.phase !== 'waiting' && st.phase !== 'countdown')) { orbLoopOn = false; lastOrbState=''; return; }
+    const now = syncedNow();
+    let state, text, banner, sub;
+    if (st.phase === 'countdown') {
+      const left = Math.max(0, st.countdown_until - now);
+      state = 'waiting'; text = String(Math.max(1, Math.ceil(left / 1000)));
+      banner = 'Matchen startar…'; sub = `Först till ${st.target} · runda 1 på väg`;
+    } else if (now < st.announce_until) {
+      state = 'waiting'; text = '✦';
+      banner = st.special === 'double' ? 'Dubbelpoäng den här rundan!' : 'Vinnaren stjäl 2 poäng!';
+      sub = `Runda ${st.round}`;
+    } else if (st.fake_at && now >= st.fake_at && now < st.fake_at + 190 && now < st.go_at) {
+      state = 'fake'; text = 'FAKE!'; banner = 'Vänta…'; sub = 'Inte än!';
+      if (lastOrbState !== 'fake') Sound.fake();
+    } else if (now >= st.go_at) {
+      state = 'go'; text = 'NU!'; banner = 'NU!'; sub = O.tappedRound === st.round ? 'Tryckt! Väntar på avgörande…' : '';
+      if (lastOrbState !== 'go') { Sound.go(); vibrate(35); }
+    } else {
+      state = 'waiting'; text = 'VÄNTA'; banner = 'Vänta…';
+      sub = `Runda ${st.round} · tryck när det blir guld`;
+      if (now - lastBeat > (matchBall ? 520 : 820)) { lastBeat = now; Sound.heartbeat(matchBall); }
+    }
+    const key = state + text + banner + sub;
+    if (key !== lastOrbState) { lastOrbState = key; setOrb(state, text); setBanner(banner, sub); }
+    O.raf = requestAnimationFrame(step);
+  };
+  step();
+}
+function showResultOnline(st){
+  const r = st.result, me = meP(), op = opp();
+  const myMs = r.reactions[O.seat], opMs = r.reactions[1 - O.seat];
+  setSpecialTag(null);
+  flashHalves(r.winner === null ? null : (r.winner === O.seat ? 0 : 1));
+  setHalf(0, me, {pop: r.winner === O.seat, extra:'du'});
+  setHalf(1, op, {pop: r.winner !== null && r.winner !== O.seat});
+  const times = (myMs !== null || opMs !== null)
+    ? `Du ${myMs ?? '–'} ms · ${esc(op.name)} ${opMs ?? '–'} ms${r.diff_ms !== null ? ` · <b>${r.diff_ms} ms</b> skillnad` : ''}` : '';
+  if (r.winner === null) {
+    setOrb('result','💤'); setBanner('Ingen hann!', 'Ny runda…');
+  } else if (r.reason === 'early') {
+    const loser = st.players[1 - r.winner];
+    setOrb('result','🪤'); Sound.early(); vibrate([60,40,60]);
+    $('screen-game').classList.remove('shake'); void $('screen-game').offsetWidth; $('screen-game').classList.add('shake');
+    setBanner(r.winner === O.seat ? `${esc(loser.name)} tryckte för tidigt! 🎉` : 'FÖR TIDIGT! 🪤',
+      `${esc(st.players[r.winner].name)} får +${r.points}${r.stolen ? ` och stjäl ${r.stolen}` : ''}`);
+  } else if (r.winner === O.seat) {
+    setOrb('result', myMs + ' ms'); Sound.win(); vibrate(45);
+    Particles.burst(innerWidth/2, innerHeight/2, '#22d3ee');
+    setBanner(`Du vann rundan — ${verdict(myMs)}`,
+      `+${r.points} poäng${r.stolen ? ` · stal ${r.stolen}` : ''}<br>${times}`);
+  } else {
+    setOrb('result', opMs + ' ms'); Sound.early(); vibrate(70);
+    setBanner(`${esc(op.name)} var snabbare${r.diff_ms !== null && r.diff_ms <= 40 ? ' — så nära!' : ''}`,
+      `+${r.points} till ${esc(op.name)}${r.stolen ? ` · stal ${r.stolen} av dig` : ''}<br>${times}`);
+  }
+}
+async function onlineTap(){
+  const st = O.state;
+  if (!st || st.phase !== 'waiting' || O.tappedRound === st.round) return;
+  O.tappedRound = st.round;
+  const reaction = Math.round(syncedNow() - st.go_at);
+  try {
+    const r = await api('tap', {code: O.code, player_token: O.playerToken,
+      round: st.round, reaction_ms: reaction});
+    O.state = r.state; renderOnline(); schedulePoll(40);
+  } catch(e){ /* nästa poll rättar tillståndet */ schedulePoll(60); }
+}
+
+/* Lobby */
+function renderLobby(){
+  showScreen('lobby');
+  const st = O.state;
+  $('lobby-code').textContent = st.code;
+  $('lobby-sub').textContent = `Först till ${st.target} · skicka länken till din motståndare.`;
+  const cards = [0,1].map(seat => {
+    const p = st.players[seat];
+    if (!p) return `<div class="lp waiting"><span class="avatar avatar-fallback">?</span>
+      <b>Väntar på motståndare…</b><div class="st">Skicka inbjudningslänken</div></div>`;
+    const status = p.ready ? '<div class="st ready">✓ REDO</div>'
+      : (p.connected ? '<div class="st">Ansluten — inte redo än</div>' : '<div class="st">⚠ Bortkopplad</div>');
+    return `<div class="lp">${avatarHtml(p)}<b>${esc(p.name)}${seat === O.seat ? ' (du)' : ''}</b>${status}</div>`;
+  });
+  $('lobby-players').innerHTML = cards[0] + '<div class="vs">VS</div>' + cards[1];
+  const me = meP(), op = opp();
+  $('ready-btn').disabled = !op || me.ready;
+  $('ready-btn').textContent = me.ready ? '✓ Du är redo — väntar på motståndaren' : 'JAG ÄR REDO';
+  $('lobby-status').textContent = !op
+    ? 'När motståndaren öppnar länken och loggar in dyker hen upp här.'
+    : (me.ready && !op.ready ? `${op.name} behöver trycka REDO.` :
+       !me.ready && op.ready ? `${op.name} är redo — din tur!` : 'Båda trycker REDO så startar matchen.');
+}
+$('ready-btn').onclick = async () => {
+  Sound.ensure();
+  try {
+    const r = await api('ready', {code: O.code, player_token: O.playerToken});
+    O.state = r.state; syncClock(); renderOnline(); schedulePoll(60);
+  } catch(e){ $('lobby-err').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+};
+$('share-link').onclick = async () => {
+  const text = `Jag utmanar dig i PULS DUELL 😏 Vänta på guld, tryck först, akta fejken. Gå med i mitt rum:`;
+  if (navigator.share) {
+    try { await navigator.share({title:'PULS DUELL', text, url: inviteLink()}); return; } catch(e){}
+  }
+  copyInvite();
+};
+async function copyInvite(){
+  try {
+    await navigator.clipboard.writeText(
+      `Jag utmanar dig i PULS DUELL 😏 Vänta på guld, tryck först, akta fejken: ${inviteLink()}`);
+    $('copy-link').textContent = '✓ Länk kopierad!';
+    setTimeout(() => $('copy-link').textContent = '🔗 Kopiera länk', 2200);
+  } catch(e){
+    $('lobby-err').innerHTML = `<div class="err">Kopiera länken manuellt: ${esc(inviteLink())}</div>`;
+  }
+}
+$('copy-link').onclick = copyInvite;
+async function leaveRoom(){
+  try { await api('leave', {code: O.code, player_token: O.playerToken}); } catch(e){}
+  clearRoom(); showScreen('home');
+}
+$('leave-lobby').onclick = leaveRoom;
+
+/* Slutskärm online + revansch */
+function showFinishedOnline(){
+  const st = O.state, me = meP(), op = opp() || {name:'Motståndaren', score:0, best_ms:null, longest_streak:0, rematch:false};
+  const iWon = st.match_winner === O.seat;
+  if (!O.finishedShown) {
+    O.finishedShown = true;
+    if (iWon) { Sound.fanfare(); vibrate([70,50,70,50,140]);
+      Particles.burst(innerWidth/2, innerHeight/3, '#f5c451', 90); }
+    else { Sound.early(); vibrate(90); }
+  }
+  const myRematch = me.rematch, opRematch = op.rematch;
+  $('sheet').innerHTML = `
+    <div class="trophy">${iWon ? '🏆' : '💔'}</div>
+    <h2>${iWon ? 'Du vinner!' : esc(op.name) + ' vinner'}</h2>
+    <div class="final">${me.score} – ${op.score}</div>
+    <div class="series">SERIE ${st.series[O.seat]} – ${st.series[1 - O.seat]}</div>
+    <div class="stats">
+      <div class="stat"><b>${me.best_ms ?? '–'}${me.best_ms ? ' ms' : ''}</b><span>din bästa reaktion</span></div>
+      <div class="stat"><b>${op.best_ms ?? '–'}${op.best_ms ? ' ms' : ''}</b><span>${esc(op.name)}s bästa</span></div>
+      <div class="stat"><b>${Math.max(me.longest_streak, op.longest_streak)} 🔥</b><span>längsta streak</span></div>
+    </div>
+    <button class="cta" id="rematch-online" ${myRematch ? 'disabled' : ''}>
+      ${myRematch ? (opRematch ? 'Startar…' : `✓ Väntar på ${esc(op.name)}…`) : 'REVANSCH'}</button>
+    ${opRematch && !myRematch ? `<p class="note">${esc(op.name)} vill ha revansch! 🔥</p>` : ''}
+    <button class="ghost" id="leave-online">Lämna rummet</button>`;
+  $('overlay').classList.remove('hidden');
+  const rb = $('rematch-online');
+  if (rb && !myRematch) rb.onclick = async () => {
+    Sound.ensure();
+    try {
+      const r = await api('rematch', {code: O.code, player_token: O.playerToken});
+      O.state = r.state; O.finishedShown = false; syncClock(); renderOnline(); schedulePoll(60);
+    } catch(e){}
+  };
+  $('leave-online').onclick = leaveRoom;
+}
+function showOnlineMenu(){
+  const st = O.state, me = meP(), op = opp();
+  $('sheet').innerHTML = `
+    <div class="trophy">⏸</div><h2>Online-match</h2>
+    <div class="final" style="font-size:38px">${me ? me.score : 0} – ${op ? op.score : 0}</div>
+    <p class="note">En online-match kan inte pausas — servern fortsätter rundorna.
+    Lämnar du mitt i matchen vinner motståndaren.</p>
+    <button class="cta" id="resume-online">TILLBAKA TILL MATCHEN</button>
+    <button class="ghost" id="quit-online">Lämna rummet</button>`;
+  $('overlay').classList.remove('hidden');
+  $('resume-online').onclick = () => { $('overlay').classList.add('hidden'); O.finishedShown = false; renderOnline(); };
+  $('quit-online').onclick = leaveRoom;
+}
+
+initOnline();
+</script>
+</body>
+</html>

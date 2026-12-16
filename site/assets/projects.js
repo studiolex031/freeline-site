@@ -565,6 +565,29 @@ window.FREELINE_PROJECTS = [
     "noShot": true
   },
   {
+    "id": "puls-duell",
+    "name": "PULS DUELL",
+    "tagline": "Reaktionsduell för två — online på distans eller samma mobil. Vänta på guld, tryck först, akta fejken.",
+    "category": "society",
+    "status": "live",
+    "year": 2026,
+    "accent": "#fb7185",
+    "description": "Extremt beroendeframkallande reaktionsduell för två personer. Spela online på distans med Google-inloggning och inbjudningslänk, mittemot varandra på samma mobil eller träna mot bot. Streakbonus, specialrundor, matchboll och revansch — gratis att spela.",
+    "features": [
+      "Online på distans med Google-inloggning",
+      "Samma mobil eller mot bot",
+      "Streakbonus, specialrundor och revansch",
+      "Gratis att spela"
+    ],
+    "stack": [
+      "HTML",
+      "JavaScript",
+      "PHP"
+    ],
+    "live": "https://freeline.se/puls-duell/",
+    "noShot": true
+  },
+  {
     "id": "pal-kungen",
     "name": "Pål: King of the Galaxy",
     "tagline": "Put yourself in. Command the war. Become the episode.",
