@@ -572,7 +572,7 @@ window.FREELINE_PROJECTS = [
     "status": "live",
     "year": 2026,
     "accent": "#f59e0b",
-    "description": "Interactive TikTok series where the audience puts itself in, chooses a side — Attack or Negotiate — and votes for the next episode. New episodes 11:30 & 17:30; the most-voted continuation becomes the next official episode. Episodes 2–4 in Swedish, English from Episode 5.",
+    "description": "Interactive TikTok series where the audience puts itself in, chooses a side — Attack or Negotiate — and votes for the next episode. New episodes 11:30 & 17:30; the most-voted continuation becomes the next official episode. All episodes in English.",
     "features": [
       "Put yourself in and choose your role",
       "Team war: Attack vs Negotiate",
