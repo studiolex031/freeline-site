@@ -1,239 +1,625 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>StjärnKnuff — fler ärliga Google-omdömen för småföretag</title>
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>StjärnKnuff — fler Google-omdömen från nöjda kunder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#070b16;color:#f4f6fb;overflow-x:hidden;line-height:1.55}
-:root{--gold:#fbbc04;--gold2:#ffd75e;--blue:#4285f4;--green:#34a853;--red:#ea4335;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.13);--mut:#b9c2d8}
-.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 85% -5%,rgba(251,188,4,.20),transparent 60%),radial-gradient(800px 520px at 5% 10%,rgba(66,133,244,.22),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(52,168,83,.14),transparent 60%),linear-gradient(180deg,#0a1122,#070b16 55%,#0a0f1e)}
-#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.fstar{position:absolute;color:var(--gold);opacity:0;animation:fall linear infinite;text-shadow:0 0 12px rgba(251,188,4,.8)}
-@keyframes fall{0%{transform:translateY(-6vh) rotate(0);opacity:0}12%{opacity:.95}85%{opacity:.7}100%{transform:translateY(108vh) rotate(340deg);opacity:0}}
-.snow{position:absolute;background:#fff;border-radius:50%;opacity:0;animation:fall linear infinite}
-.garland{display:flex;justify-content:space-between;padding:10px 14px 0;max-width:1180px;margin:auto}
-.garland i{width:9px;height:9px;border-radius:50%;animation:blink 1.6s ease-in-out infinite alternate}
-.garland i:nth-child(4n+1){background:var(--gold);box-shadow:0 0 14px var(--gold)}
-.garland i:nth-child(4n+2){background:var(--red);box-shadow:0 0 14px var(--red);animation-delay:.4s}
-.garland i:nth-child(4n+3){background:var(--green);box-shadow:0 0 14px var(--green);animation-delay:.8s}
-.garland i:nth-child(4n){background:var(--blue);box-shadow:0 0 14px var(--blue);animation-delay:1.2s}
-@keyframes blink{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
-.wrap{max-width:1180px;margin:auto;padding:0 20px 110px}
-header{display:flex;align-items:center;gap:14px;padding:22px 0 8px;flex-wrap:wrap}
-.emblem{position:relative;width:62px;height:62px;display:grid;place-items:center;font-size:46px;color:var(--gold);text-shadow:0 0 26px rgba(251,188,4,.75);animation:rock 3.2s ease-in-out infinite}
-@keyframes rock{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(7deg) scale(1.08)}}
-.emblem:after{content:"🎅";position:absolute;top:-24px;right:-16px;font-size:26px;transform:rotate(18deg)}
-.logo{font-size:26px;font-weight:900;letter-spacing:-.02em}.logo b{color:var(--gold)}
-.godjul{margin-left:auto;background:rgba(251,188,4,.13);border:1px solid rgba(251,188,4,.45);color:var(--gold2);padding:8px 16px;border-radius:999px;font-weight:800;animation:pulseGlow 2.4s ease-in-out infinite}
-@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(251,188,4,0)}50%{box-shadow:0 0 26px rgba(251,188,4,.45)}}
-.hero{text-align:center;padding:52px 0 30px}
-.eyebrow{color:var(--gold2);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
-h1{font-size:clamp(38px,7vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:950;margin:16px auto;max-width:900px}
-h1 .g{color:var(--gold);text-shadow:0 0 34px rgba(251,188,4,.45)} h1 .b{color:#7db3ff}
-.lead{color:var(--mut);font-size:clamp(17px,2.4vw,21px);max-width:760px;margin:auto}
-.lead b{color:#fff}
-.bigstars{font-size:clamp(34px,6vw,54px);letter-spacing:.18em;margin:26px 0 4px}
-.bigstars span{display:inline-block;color:var(--gold);text-shadow:0 0 22px rgba(251,188,4,.7);animation:pop 1.8s ease-in-out infinite}
-.bigstars span:nth-child(2){animation-delay:.18s}.bigstars span:nth-child(3){animation-delay:.36s}.bigstars span:nth-child(4){animation-delay:.54s}.bigstars span:nth-child(5){animation-delay:.72s;color:rgba(255,255,255,.28);text-shadow:none}
-@keyframes pop{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.28) translateY(-7px) rotate(8deg)}}
-.priceplate{display:inline-block;margin:24px auto 8px;background:linear-gradient(135deg,rgba(251,188,4,.24),rgba(251,188,4,.08));border:2px solid var(--gold);border-radius:22px;padding:18px 34px;animation:pulseGlow 2.2s ease-in-out infinite}
-.priceplate .p{font-size:clamp(42px,7vw,64px);font-weight:950;color:var(--gold);line-height:1}
-.priceplate .s{font-weight:900;font-size:18px;margin-top:6px}
-.cta{display:inline-block;margin-top:22px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1400;font-weight:950;font-size:19px;padding:17px 38px;border-radius:999px;text-decoration:none;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(251,188,4,.35);transition:transform .2s}
-.cta:hover{transform:translateY(-3px) scale(1.03)}
-.cta:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:shine 2.8s ease-in-out infinite}
-@keyframes shine{0%{left:-80%}55%,100%{left:130%}}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 14px;text-align:center;transition:transform .25s,border-color .25s}
-.kpi:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--gold)}
-.kpi .n{font-size:clamp(30px,4.6vw,46px);font-weight:950;color:var(--gold)}
-.kpi .n.blue{color:#7db3ff}.kpi .n.green{color:#5fd68a}
-.kpi .t{color:var(--mut);font-weight:700;font-size:14px}
-section{margin:64px 0}
-h2{font-size:clamp(30px,4.6vw,48px);letter-spacing:-.03em;line-height:1.08;margin-bottom:14px}
-.sub{color:var(--mut);max-width:760px;font-size:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;margin-top:24px}
-.bars{display:grid;gap:12px;margin-top:8px}
-.bar{display:grid;grid-template-columns:64px 1fr 52px;align-items:center;gap:14px;font-weight:800}
-.track{height:18px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden}
-.fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 18px rgba(251,188,4,.55);transition:width 1.4s cubic-bezier(.2,.9,.25,1)}
-.bar:nth-child(4) .fill{background:linear-gradient(90deg,#b45309,#f59e0b)}
-.bar:nth-child(5) .fill{background:linear-gradient(90deg,var(--red),#ff7a6e)}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
-.reveal.in{opacity:1;transform:none}
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-label{font-weight:800;display:block;margin:18px 0 6px}
-input[type=range]{width:100%;accent-color:var(--gold);height:34px}
-input[type=text]{width:100%;padding:16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font-size:17px;font-weight:700}
-.bignum{font-size:clamp(72px,11vw,124px);font-weight:950;color:var(--gold);line-height:1;text-shadow:0 0 40px rgba(251,188,4,.4);animation:pop 2.6s ease-in-out infinite}
-.qrcard{background:linear-gradient(160deg,#fff,#fdf3d7);color:#141414;border-radius:24px;padding:28px;text-align:center;transform:rotate(-1.6deg);transition:transform .3s;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.qrcard:hover{transform:rotate(0) scale(1.03)}
-.qrcard h3{font-size:26px}.qrcard .st{color:var(--gold);font-size:30px;letter-spacing:.2em}
-.qr{width:150px;height:150px;margin:16px auto;background:
- repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/26px 26px;border:10px solid #fff;outline:3px solid #111;border-radius:6px;animation:qrpulse 2.4s ease-in-out infinite}
-@keyframes qrpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:transform .25s}
-.step:hover{transform:translateY(-7px);border-color:var(--gold)}
-.step .no{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1400;font-size:26px;font-weight:950;animation:pop 2.4s ease-in-out infinite}
-.step h3{margin:16px 0 8px;font-size:21px}.step p{color:var(--mut)}
-.sms{max-width:520px;margin:24px auto 0;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:26px;padding:24px}
-.bubble{background:#1f6feb;border-radius:20px 20px 6px 20px;padding:15px 18px;margin:10px 0 10px 44px;font-weight:600;animation:floaty 4s ease-in-out infinite}
-.bubble.me{background:rgba(255,255,255,.12);border-radius:20px 20px 20px 6px;margin:10px 44px 10px 0;animation-delay:1.2s}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.honest{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-.honest div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:16px;padding:20px}
-.honest b{color:#5fd68a}
-.vote{text-align:center}
-.vote button{font:inherit;font-weight:950;font-size:19px;padding:16px 34px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:#fff;cursor:pointer;margin:10px;transition:transform .2s,background .2s;min-height:56px}
-.vote button:hover{transform:scale(1.07) rotate(-1deg);background:rgba(251,188,4,.18)}
-#voteOut{font-weight:900;color:var(--gold2);min-height:28px;margin-top:10px}
-.priceblock{text-align:center;background:linear-gradient(160deg,rgba(251,188,4,.16),rgba(66,133,244,.10));border:2px solid var(--gold);border-radius:30px;padding:44px 26px;animation:pulseGlow 3s ease-in-out infinite}
-.priceblock .p{font-size:clamp(64px,10vw,96px);font-weight:950;color:var(--gold);line-height:1}
-.priceblock ul{list-style:none;padding:0;margin:24px auto;max-width:560px;text-align:left;display:grid;gap:11px;font-size:17px}
-.priceblock li:before{content:"★ ";color:var(--gold)}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-top:12px}
-summary{font-weight:900;cursor:pointer;font-size:18px}details p{color:var(--mut);margin-top:10px}
-footer{color:var(--mut);text-align:center;padding:40px 0 10px;font-size:14px}
-.sticky{display:none}
-@media(max-width:760px){
- .kpis{grid-template-columns:1fr 1fr}.calc,.steps,.honest{grid-template-columns:1fr}
- .wrap{padding:0 16px 130px}.card{padding:22px}
- .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:12px;align-items:center;justify-content:space-between;background:rgba(8,12,24,.94);backdrop-filter:blur(10px);border-top:3px solid var(--gold);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
- .sticky .sp{font-weight:950}.sticky .sp b{color:var(--gold);font-size:23px}
- .sticky a{background:var(--gold);color:#1a1400;font-weight:950;padding:15px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
- .godjul{margin-left:0}
+:root{
+  --bg:#0b0f19; --bg2:#0e1424; --panel:#121a2e; --panel2:#16203a;
+  --ink:#f2efe6; --muted:#a9b2c8; --faint:#7c87a3;
+  --gold:#e8b64c; --amber:#f59e0b; --gold-soft:#f6d488; --emerald:#2fbf8f;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --r:18px; --r-sm:12px;
+  --spring:cubic-bezier(.16,1,.3,1);
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.fill{transition:none}}
-</style><!-- Google Analytics (FreeLine) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VQTP8RP0QZ');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(a)gtag('event','stripe_click',{product:'StjärnKnuff',link_url:a.href});});</script>
-</head><body>
-<div class="bg"></div><div id="stars"></div>
-<div class="garland" aria-hidden="true"></div>
-<div class="wrap">
-<header><div class="emblem">★</div><div class="logo">Stjärn<b>Knuff</b></div><div class="godjul">God jul från StjärnKnuff ✦</div></header>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--gold);color:#14100a}
+button,input{font:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 
-<div class="hero">
- <div class="eyebrow">För småföretag med nöjda kunder</div>
- <h1>Din konkurrent har <span class="g">4,8</span>.<br>Du har <span class="b">nöjdare kunder</span>.</h1>
- <p class="lead">En liten knuff mot stjärnorna — även i jul. Problemet är inte jobbet du gör — det är att <b>för få berättar om det</b>. StjärnKnuff ger dig ett QR-kort till disken och färdiga SMS/mejl-mallar, så att du kan be <b>alla</b> kunder om ett ärligt omdöme, direkt efter jobbet.</p>
- <div class="bigstars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
- <div><div class="priceplate"><div class="p">49 kr/mån</div><div class="s">inkl. moms · 14 dagar gratis utan kort · ingen bindningstid</div></div></div>
- <a class="cta" href="app/">Starta 14 dagar gratis ★</a>
+/* aurora + grain + stars */
+.aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;background:radial-gradient(1100px 600px at 85% -10%,#1b2a4d 0%,transparent 60%),radial-gradient(900px 700px at -10% 30%,#14213f 0%,transparent 55%),linear-gradient(180deg,#0b0f19,#0a0e18 60%,#0b0f19)}
+.aurora::before,.aurora::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.aurora::before{width:560px;height:560px;right:-140px;top:-180px;background:radial-gradient(circle,rgba(232,182,76,.34),transparent 65%);animation:drift 18s var(--spring) infinite alternate}
+.aurora::after{width:520px;height:520px;left:-180px;top:34%;background:radial-gradient(circle,rgba(47,191,143,.20),transparent 65%);animation:drift 22s var(--spring) infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sky{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold-soft);opacity:.25;animation:twinkle 3.6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.85;transform:scale(1.5)}}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+h1,h2{letter-spacing:-.03em;line-height:1.04;font-weight:700}
+h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+h2 .serif{color:var(--gold-soft);letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:62ch;font-size:1.06rem}
+section{padding:clamp(64px,9vw,118px) 0}
+.reveal{transition:opacity .9s var(--spring),transform .9s var(--spring)}
+.reveal.pre{opacity:0;transform:translateY(26px)}
+
+/* top strip */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 0;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.topbar .brand{color:var(--ink);display:flex;align-items:center;gap:9px;font-weight:600}
+.topbar svg{width:18px;height:18px}
+.dec{color:var(--gold-soft);border:1px solid rgba(232,182,76,.35);border-radius:999px;padding:6px 12px;background:rgba(232,182,76,.07);white-space:nowrap}
+
+/* hero */
+.hero{padding-top:clamp(44px,7vw,84px);padding-bottom:clamp(56px,8vw,96px)}
+.hero-grid>*{min-width:0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,68px);align-items:center}
+h1{font-size:clamp(2.55rem,6.2vw,4.6rem);margin:20px 0 22px}
+h1 .serif{color:var(--gold-soft)}
+h1 .knuff{position:relative;white-space:nowrap}
+h1 .knuff::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--gold));opacity:.85}
+.hero .lead{font-size:1.13rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:14px 24px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:transform .25s var(--spring),background .25s,border-color .25s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,#f6d488,var(--gold) 55%,#d99a2b);color:#191204;box-shadow:0 14px 38px -14px rgba(232,182,76,.65)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--ink);border-color:var(--line2)}
+.btn-ghost:hover{border-color:rgba(232,182,76,.55)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--faint);font-size:.9rem}
+.hero-meta b{color:var(--emerald);font-weight:600}
+.stars-row{display:flex;gap:3px;margin-bottom:6px}
+.stars-row svg{width:20px;height:20px;fill:var(--gold);filter:drop-shadow(0 2px 8px rgba(232,182,76,.45))}
+
+/* sign mockup */
+.sign-stage{position:relative;perspective:1100px}
+.sign-glow{position:absolute;inset:8% 4% -4%;background:radial-gradient(closest-side,rgba(232,182,76,.28),transparent);filter:blur(38px)}
+.sign{position:relative;border-radius:26px;padding:34px 30px 28px;text-align:center;transform:rotate(1.6deg);transition:transform .7s var(--spring),background .5s,color .5s;box-shadow:0 42px 80px -32px rgba(0,0,0,.75);overflow:hidden}
+.sign:hover{transform:rotate(0) translateY(-4px)}
+.sign[data-style="mork"]{background:linear-gradient(160deg,#182540,#0e1628 70%);color:var(--ink);border:1px solid var(--line2)}
+.sign[data-style="ljus"]{background:linear-gradient(160deg,#fdfbf4,#f3ecd9);color:#1a1c26;border:1px solid rgba(0,0,0,.08)}
+.sign[data-style="guld"]{background:linear-gradient(155deg,#f8dc96,#e8b64c 58%,#cf9427);color:#241a05;border:1px solid rgba(120,80,0,.3)}
+.sign .mock-tag{position:absolute;top:16px;right:-34px;transform:rotate(38deg);background:#b3352b;color:#fff;font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:600;letter-spacing:.14em;padding:5px 44px}
+.sign .biz{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;opacity:.72;min-height:1.2em;overflow-wrap:anywhere}
+.sign h3{font-size:clamp(1.55rem,3.4vw,2.05rem);letter-spacing:-.025em;line-height:1.12;margin:14px 0 6px}
+.sign h3 .serif{color:var(--amber)}
+.sign[data-style="guld"] h3 .serif{color:#7a5200}
+.sign .sub{opacity:.78;font-size:.96rem;max-width:34ch;margin:0 auto}
+.sign .stars-row{justify-content:center;margin:16px 0 18px}
+.sign[data-style="ljus"] .stars-row svg,.sign[data-style="guld"] .stars-row svg{fill:var(--amber)}
+.qr{width:172px;height:172px;margin:0 auto;border-radius:16px;padding:14px;background:#fff;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.qr canvas{width:100%;height:100%;display:block}
+.qr .qr-star{position:absolute;inset:0;display:grid;place-items:center}
+.qr .qr-star span{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.16)}
+.qr .qr-star svg{width:24px;height:24px;fill:var(--amber)}
+.sign .scan{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.sign .foot{margin-top:20px;padding-top:16px;border-top:1px dashed currentColor;font-size:.82rem;opacity:.65}
+.sign-note{text-align:center;color:var(--faint);font-size:.85rem;margin-top:18px}
+
+/* generator panel */
+.gen{margin-top:26px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden}
+.gen::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(232,182,76,.10),transparent 65%);pointer-events:none}
+.gen label{display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.gen input{width:100%;background:#0a0f1d;border:1px solid var(--line2);border-radius:var(--r-sm);color:var(--ink);padding:15px 16px;font-size:1.05rem;font-weight:600;min-height:52px}
+.gen input::placeholder{color:var(--faint);font-weight:400}
+.gen input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,182,76,.22)}
+.style-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.style-row span{font-size:.85rem;color:var(--faint);margin-right:2px}
+.chip{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:600;transition:all .25s var(--spring)}
+.chip[aria-pressed="true"]{background:rgba(232,182,76,.14);border-color:var(--gold);color:var(--gold-soft)}
+.share-box{margin-top:18px;background:#0a0f1d;border:1px solid var(--line);border-radius:var(--r-sm);padding:16px}
+.share-box p{font-size:.94rem;color:var(--muted);white-space:pre-line}
+.copy-btn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:rgba(47,191,143,.13);border:1px solid rgba(47,191,143,.45);color:#7fe3c0;border-radius:999px;padding:11px 18px;font-weight:700;transition:transform .25s var(--spring)}
+.copy-btn:active{transform:scale(.97)}
+.copy-btn svg{width:16px;height:16px}
+
+/* calculator */
+.calc-grid>*,.split>*{min-width:0}
+.calc-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(32px,5vw,64px);align-items:start}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.4vw,34px);position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;inset:0;background:radial-gradient(460px circle at var(--mx,50%) var(--my,0%),rgba(232,182,76,.09),transparent 65%);pointer-events:none}
+.slider-block{margin-bottom:28px;position:relative}
+.slider-block:last-child{margin-bottom:4px}
+.slider-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:10px}
+.slider-head label{font-weight:600}
+.slider-head output{font-family:"IBM Plex Mono",monospace;font-size:1.25rem;font-weight:600;color:var(--gold-soft);white-space:nowrap}
+.slider-head output small{font-size:.72rem;color:var(--faint);letter-spacing:.06em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--gold) var(--fill,50%),rgba(255,255,255,.13) var(--fill,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--gold);margin-top:-10px;box-shadow:0 4px 14px rgba(0,0,0,.45);transition:transform .2s var(--spring)}
+input[type=range]::-webkit-slider-thumb:active{transform:scale(1.18)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,.13)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--gold)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+.hint{color:var(--faint);font-size:.86rem}
+.result{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;text-align:center;margin-top:6px;position:relative}
+.result .num{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.4rem,6vw,3.6rem);font-weight:600;line-height:1;letter-spacing:-.03em}
+.result .lbl{color:var(--faint);font-size:.84rem;margin-top:8px;line-height:1.45}
+.result .before .num{color:var(--muted)}
+.result .after .num{color:var(--gold-soft);text-shadow:0 0 34px rgba(232,182,76,.35)}
+.result .arrow{color:var(--emerald);font-size:1.6rem}
+.bars{margin-top:26px;display:grid;gap:10px;position:relative}
+.bar-row{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center;font-size:.82rem;color:var(--faint)}
+.bar-track{height:12px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .8s var(--spring)}
+.bar-fill.b{background:#5b6a8c}.bar-fill.a{background:linear-gradient(90deg,var(--amber),var(--gold))}
+.delta{margin-top:24px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;position:relative}
+.delta .big{font-family:"IBM Plex Mono",monospace;font-size:1.7rem;font-weight:600;color:var(--emerald)}
+.delta span{color:var(--muted)}
+.assumptions{margin-top:18px;color:var(--faint);font-size:.86rem;border:1px dashed rgba(255,255,255,.16);border-radius:var(--r-sm);padding:14px 16px;position:relative}
+.assumptions b{color:var(--muted)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.step{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;position:relative;overflow:hidden;transition:transform .45s var(--spring),border-color .45s}
+.step::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(232,182,76,.11),transparent 65%);pointer-events:none}
+.step:hover{transform:translateY(-4px);border-color:rgba(232,182,76,.4)}
+.step .day{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-soft)}
+.step h3{font-size:1.18rem;letter-spacing:-.02em;margin:10px 0 8px}
+.step p{color:var(--muted);font-size:.94rem}
+.step .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(232,182,76,.12);border:1px solid rgba(232,182,76,.3);margin-bottom:16px}
+.step .icon svg{width:21px;height:21px;stroke:var(--gold-soft);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sms{margin-top:16px;background:#0a0f1d;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:13px 15px;font-size:.88rem;color:#d8deee;line-height:1.55}
+.sms .from{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.sms-copy{margin-top:12px;background:none;border:none;color:var(--emerald);font-weight:700;font-size:.88rem;padding:8px 2px;display:inline-flex;gap:7px;align-items:center;min-height:40px}
+.sms-copy svg{width:15px;height:15px}
+.process-note{margin-top:22px;color:var(--faint);font-size:.92rem;max-width:72ch}
+.process-note b{color:var(--muted)}
+
+/* honesty + pricing */
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,5vw,64px);align-items:start}
+.honest-list{list-style:none;display:grid;gap:0;margin-top:30px}
+.honest-list li{display:flex;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.honest-list li:last-child{border-bottom:1px solid var(--line)}
+.honest-list svg{flex:none;width:22px;height:22px;stroke:var(--emerald);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.honest-list b{display:block}
+.honest-list span{color:var(--muted);font-size:.94rem}
+.price-card{background:linear-gradient(165deg,#1a2745,#101a30 65%);border:1px solid rgba(232,182,76,.38);border-radius:24px;padding:clamp(26px,4vw,40px);position:relative;overflow:hidden;box-shadow:0 36px 80px -36px rgba(0,0,0,.8)}
+.price-card::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,80%) var(--my,0%),rgba(232,182,76,.16),transparent 62%);pointer-events:none}
+.price-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:relative}
+.price-top .name{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+.places{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:#191204;background:linear-gradient(135deg,#f6d488,var(--gold));border-radius:999px;padding:6px 12px;font-weight:600;white-space:nowrap}
+.price-main{display:flex;align-items:baseline;gap:10px;margin-top:22px;position:relative;flex-wrap:wrap}
+.price-main .amount{font-family:"IBM Plex Mono",monospace;font-size:clamp(3.4rem,8vw,5rem);font-weight:600;line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.price-main .per{color:var(--muted);font-size:1.05rem}
+.price-main .vat{width:100%;color:var(--faint);font-size:.9rem}
+.trial{display:inline-flex;gap:8px;align-items:center;margin-top:18px;background:rgba(47,191,143,.12);border:1px solid rgba(47,191,143,.4);color:#7fe3c0;border-radius:999px;padding:9px 16px;font-weight:700;position:relative}
+.setup{margin-top:26px;border-top:1px solid var(--line);padding-top:24px;position:relative}
+.setup-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.setup-head h3{font-size:1.15rem;letter-spacing:-.02em}
+.setup-head .s-amount{font-family:"IBM Plex Mono",monospace;font-size:1.9rem;font-weight:600;color:var(--gold-soft)}
+.setup ul{list-style:none;margin-top:14px;display:grid;gap:9px;color:var(--muted);font-size:.95rem}
+.setup li{display:flex;gap:10px}
+.setup li::before{content:"✦";color:var(--gold);flex:none}
+.price-cta{margin-top:28px;position:relative}
+.price-cta .btn{width:100%;justify-content:center;font-size:1.02rem}
+.price-fine{margin-top:14px;color:var(--faint);font-size:.85rem;text-align:center;position:relative}
+
+footer{border-top:1px solid var(--line);padding:38px 0 54px;color:var(--faint);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer .serif{color:var(--gold-soft);font-size:1.05rem}
+.toast{visibility:hidden;opacity:0;position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#16263f;border:1px solid rgba(47,191,143,.55);color:#c9f5e4;border-radius:999px;padding:13px 22px;font-weight:700;z-index:60;transition:transform .55s var(--spring);box-shadow:0 18px 44px -14px rgba(0,0,0,.7);max-width:92vw;text-align:center}
+.toast.show{visibility:visible;opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:920px){
+  .hero-grid,.calc-grid,.split{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .sign-stage{max-width:480px;margin:0 auto;width:100%}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .topbar .dec{display:none}
+  .result{grid-template-columns:1fr auto 1fr;gap:8px}
+  .sign{padding:30px 22px 24px;transform:none}
+  h1{font-size:2.42rem}
+  .sign-stage{max-width:100%}
+  section{padding:58px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+  .reveal{animation:none!important;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="wrap">
+  <div class="topbar">
+    <span class="brand"><svg viewBox="0 0 24 24" fill="#e8b64c" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>StjärnKnuff</span>
+    <span class="dec">✦ December · 5 setup-platser</span>
+  </div>
+</header>
+
+<main>
+<!-- HERO + GENERATOR -->
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <div class="stars-row" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+      </div>
+      <p class="eyebrow">Google-omdömen, utan tjat</p>
+      <h1>Nöjda kunder glömmer att lämna omdöme. <span class="serif">Ge dem en</span> <span class="knuff">knuff.</span></h1>
+      <p class="lead">StjärnKnuff sätter en QR-skylt där kunden redan står — och skickar vänliga påminnelser dag 3, 7 och 14 till den som glömde. Kunden skannar, skriver sitt eget omdöme på Google och är klar på under en minut.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#generator">Se din skylt direkt ↓</a>
+        <a class="btn btn-ghost" href="#kalkylator">Räkna på dina omdömen</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>49 kr/mån</b> inkl. moms</span>
+        <span><b>14 dagar gratis</b> utan kort</span>
+        <span>Inga köpta eller fejkade omdömen</span>
+      </div>
+
+      <div class="gen spot" id="generator">
+        <label for="bizInput">Prova själv — skriv ditt företagsnamn</label>
+        <input id="bizInput" type="text" maxlength="42" placeholder="T.ex. Salong Nova, Bygg &amp; Fix AB …" autocomplete="organization">
+        <div class="style-row" role="group" aria-label="Skyltens stil">
+          <span>Stil:</span>
+          <button type="button" class="chip" data-style="mork" aria-pressed="true">Midnatt</button>
+          <button type="button" class="chip" data-style="ljus" aria-pressed="false">Elfenben</button>
+          <button type="button" class="chip" data-style="guld" aria-pressed="false">Stjärnguld</button>
+        </div>
+        <div class="share-box">
+          <p id="shareText"></p>
+          <button type="button" class="copy-btn" id="copyShare">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            Kopiera delningstext
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sign-stage">
+      <div class="sign-glow" aria-hidden="true"></div>
+      <div class="sign" id="sign" data-style="mork" role="img" aria-label="Mockup av QR-skylt för Google-omdömen">
+        <span class="mock-tag">Mockup</span>
+        <p class="biz" id="signBiz">Ditt företag</p>
+        <h3>Nöjd med besöket? <span class="serif">Skanna</span> och lämna ett Google-omdöme</h3>
+        <p class="sub">Det tar under en minut — och betyder massor för oss.</p>
+        <div class="stars-row" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+        </div>
+        <div class="qr" aria-hidden="true">
+          <canvas id="qrCanvas" width="300" height="300"></canvas>
+          <div class="qr-star"><span><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span></div>
+        </div>
+        <p class="scan">Rikta kameran mot koden</p>
+        <p class="foot">Mockup — koden är inte aktiv. Din riktiga skylt länkar direkt till din Google-profil.</p>
+      </div>
+      <p class="sign-note">Så här kan skylten se ut på disken, bordet eller i skyltfönstret — med ditt namn på.</p>
+    </div>
+  </div>
 </div>
 
-<div class="kpis">
- <div class="kpi"><div class="n">4,1→4,8</div><div class="t">exempel när fler berättar*</div></div>
- <div class="kpi"><div class="n blue">1 min</div><div class="t">till ditt QR-kort</div></div>
- <div class="kpi"><div class="n green">3 dagar</div><div class="t">till vänlig påminnelse</div></div>
- <div class="kpi"><div class="n">49 kr</div><div class="t">per månad inkl. moms</div></div>
-</div>
-<p style="text-align:center;color:var(--mut)">*Exempel — appen garanterar inga omdömen eller betyg.</p>
-
-<section class="reveal"><h2>Så här kan betyget röra sig ★</h2>
-<p class="sub">När fler nöjda kunder faktiskt lämnar omdöme flyttar sig staplarna. Ärligt, utan filtrering — precis som Google vill ha det.</p>
-<div class="card"><div class="bars" id="bars">
- <div class="bar"><span>5 ★</span><div class="track"><div class="fill" data-w="86"></div></div><span>86 %</span></div>
- <div class="bar"><span>4 ★</span><div class="track"><div class="fill" data-w="9"></div></div><span>9 %</span></div>
- <div class="bar"><span>3 ★</span><div class="track"><div class="fill" data-w="3"></div></div><span>3 %</span></div>
- <div class="bar"><span>2 ★</span><div class="track"><div class="fill" data-w="1"></div></div><span>1 %</span></div>
- <div class="bar"><span>1 ★</span><div class="track"><div class="fill" data-w="1"></div></div><span>1 %</span></div>
-</div><p style="color:var(--mut);margin-top:14px">Illustrativ fördelning. Ditt betyg beror på dina kunder och ditt jobb.</p></div></section>
-
-<section class="reveal"><h2>Hur många omdömen behövs egentligen?</h2>
-<p class="sub">Dra i reglagen. Kalkylatorn räknar ärligt: så här många nya 5-stjärniga omdömen krävs för att nå målet — och säger till om målet är omöjligt.</p>
-<div class="card calc"><div>
- <label>Ditt betyg idag: <span id="curV">4,1</span></label><input type="range" id="cur" min="1" max="5" step="0.1" value="4.1">
- <label>Antal omdömen idag: <span id="cntV">23</span></label><input type="range" id="cnt" min="1" max="500" step="1" value="23">
- <label>Målbetyg: <span id="goalV">4,8</span></label><input type="range" id="goal" min="3" max="5" step="0.1" value="4.8">
-</div><div style="text-align:center"><div class="bignum" id="need">81</div>
-<p style="font-weight:800;font-size:19px" id="needT">nya 5-stjärniga omdömen för att nå 4,8</p>
-<p style="color:var(--mut);margin-top:10px">Det låter mycket — men det är precis därför du ska be <i>varje</i> kund, varje gång, direkt efter jobbet. Det är det StjärnKnuff gör enkelt.</p></div></div></section>
-
-<section class="reveal"><h2>Ditt QR-kort, klart på en minut</h2>
-<p class="sub">Skriv ditt företagsnamn och se diskkortet ta form. I appen genereras en riktig QR-kod till din Google-omdömeslänk — skriv ut kortet eller en A4-affisch och ställ på disken.</p>
-<div class="card calc"><div>
- <label>Ditt företagsnamn</label><input type="text" id="biz" value="Lindqvist Rör &amp; Värme">
- <p style="color:var(--mut);margin-top:16px">Kortet ber kunden berätta hur ni gjorde ifrån er — ärligt, utan belöning och utan uppmaning om ett visst betyg. Precis som Googles policy kräver.</p>
- <a class="cta" href="app/">Gör mitt riktiga kort — 14 dagar gratis</a>
-</div><div class="qrcard"><div class="st">★★★★★</div><h3 id="bizOut">Lindqvist Rör &amp; Värme</h3>
-<p><b>Berätta hur vi gjorde ifrån oss</b></p><div class="qr"></div>
-<p><b>Skanna med mobilkameran ★</b></p><p>Ditt ärliga omdöme hjälper oss att bli bättre.</p>
-<p style="font-size:12px;color:#777">Exempelkort</p></div></div></section>
-
-<section class="reveal"><h2>Tre steg. Sedan rullar det.</h2><p class="sub">Ingen ny vana att bygga — bara en knuff i rätt ögonblick.</p>
-<div class="steps">
- <div class="step"><div class="no">1</div><h3>Ställ QR-kortet på disken</h3><p>Skriv ut diskkortet eller A4-affischen från appen. Kunden skannar och landar rakt på din Google-omdömessida.</p></div>
- <div class="step"><div class="no">2</div><h3>Skicka mallen direkt efter jobbet</h3><p>Färdiga svenska SMS- och mejl-mallar med kundens namn och din länk. Ett tryck öppnar SMS/mejl förifyllt — du skickar själv.</p></div>
- <div class="step"><div class="no">3</div><h3>Påminnelse efter 3 dagar</h3><p>Appen listar vilka som inte svarat och ger dig en vänlig påminnelsemall. Markera svar och följ svarsfrekvensen.</p></div>
-</div></section>
-
-<section class="reveal"><h2>Mallen som känns som du, inte som en robot</h2>
-<p class="sub">Kort, varm och ärlig. Den ber alla kunder — även den som kanske inte var helt nöjd. Det är så omdömena blir att lita på, och det är så Google vill ha det.</p>
-<div class="sms"><div class="bubble">Hej Anna! Tack för att du valde Lindqvist Rör &amp; Värme. Vill du berätta hur vi gjorde ifrån oss? Ett ärligt omdöme hjälper oss att bli bättre: g.page/r/… ★</div>
-<div class="bubble me">Klart! Tack för hjälpen idag 🙏</div>
-<div class="bubble">Tack själv! / Lindqvist Rör &amp; Värme</div>
-<p style="text-align:center;color:var(--mut);font-size:13px">Exempel</p></div></section>
-
-<section class="reveal"><h2>Ärligt på riktigt — det är hela poängen</h2>
-<p class="sub">Många verktyg filtrerar bort missnöjda kunder innan de får lämna omdöme. Det kallas review gating och strider mot Googles policy — det kan kosta dig omdömen och synlighet. StjärnKnuff gör tvärtom, med flit:</p>
-<div class="honest">
- <div><b>Alla kunder får frågan</b> — aldrig bara de nöjda. Ingen filtrering, någonsin.</div>
- <div><b>Ingen belöning</b> för omdömen. Inga rabatter, inga utlottningar, inga ”ge oss fem stjärnor”.</div>
- <div><b>Följer Googles regler</b> för hur man får be om omdömen — så betyget du bygger får stå kvar.</div>
- <div><b>Du skickar själv.</b> Appen öppnar SMS/mejl förifyllt; inget skickas bakom din rygg.</div>
-</div></section>
-
-<section class="reveal vote"><h2>Ber du alla kunder om omdöme i dag?</h2>
-<button onclick="vote('Då är du redan på rätt väg — StjärnKnuff gör det till en vana som rullar av sig själv. ★')">Ja, alla</button>
-<button onclick="vote('Du är inte ensam. Det är exakt den knuffen StjärnKnuff ger — ett tryck efter jobbet. ★')">Nej, glömmer ofta</button>
-<div id="voteOut"></div></section>
-
-<section class="reveal"><div class="priceblock">
-<h2>En knuff för 49 kr i månaden</h2><p class="sub" style="margin:auto">Mindre än en kaffe på stan. Börja gratis, avsluta när du vill.</p>
-<div style="font-weight:950;color:var(--gold2);margin-top:18px">14 dagar gratis</div>
-<div class="p">49 kr/mån</div><div style="font-weight:900;font-size:19px">inkl. moms</div>
-<ul>
-<li>QR-kort för disken + A4-affisch, redo att skriva ut</li>
-<li>Färdiga SMS-, mejl- och påminnelsemallar på svenska</li>
-<li>Påminnelser efter 3 dagar och statistik på svarsfrekvens</li>
-<li>Betygskalkylator: se exakt vad som krävs för nästa nivå</li>
-<li>Installerbar app (PWA) som fungerar offline</li>
-<li>14 dagar gratis utan kort — paus om betalmetod saknas efter provperioden</li>
-<li>Ingen bindningstid</li>
-</ul>
-<a class="cta" href="app/">Starta 14 dagar gratis ★</a>
-<p style="color:var(--mut);margin-top:14px">Inget kort krävs för att börja. Betalning via Stripe.</p>
-</div></section>
-
-<section class="reveal"><h2>Frågor &amp; ärliga svar</h2>
-<details><summary>Får man verkligen be kunder om omdömen?</summary><p>Ja — du får be alla kunder om ett ärligt omdöme, så länge du inte erbjuder någon belöning och inte filtrerar bort missnöjda. Så säger Googles policy, och StjärnKnuff är byggd exakt efter den: alla får frågan, ingen belöning, ingen uppmaning om ett visst betyg.</p></details>
-<details><summary>Vad händer om en missnöjd kund lämnar ett lågt betyg?</summary><p>Det kan hända, och det är okej. Ett betyg som bara består av toppbetyg ser köpt ut. Ärliga omdömen — även kritiska — gör profilen trovärdig, och du får veta vad du kan bli bättre på. Att dölja missnöjda kunder (review gating) strider mot Googles regler.</p></details>
-<details><summary>Behöver jag en skrivare?</summary><p>Bara om du vill ha QR-kortet på disken. Du kan lika gärna bara skicka SMS/mejl-mallen efter varje jobb. Kort eller SMS — välj själv, eller kör båda.</p></details>
-<details><summary>Var sparas min data?</summary><p>Lokalt i appen på din enhet (localStorage) i den här MVP-versionen — ingen molnsynk ännu. Det betyder också att datan försvinner om du rensar webbläsaren, så se appen som ett arbetsverktyg, inte ett arkiv.</p></details>
-<details><summary>Skickar appen SMS åt mig?</summary><p>Nej. Appen förbereder texten och öppnar ditt SMS- eller mejlprogram förifyllt med ett tryck. Du ser exakt vad som skickas och trycker själv på skicka. Inga dolda utskick, inga extra kostnader.</p></details>
-<details><summary>Garanterar StjärnKnuff fler omdömen eller högre betyg?</summary><p>Nej, och var skeptisk mot alla som lovar det. Appen gör det enkelt att be alla kunder i rätt ögonblick — omdömena och betyget beror på dina kunder och ditt jobb. Kalkylatorn visar vad som krävs, men den är en uppskattning.</p></details>
-<details><summary>Vad kostar det efter provperioden?</summary><p>49 kr/mån inkl. moms, ingen bindningstid. Provperioden är 14 dagar gratis utan kort; saknas betalmetod när den tar slut pausas prenumerationen i stället för att debitera dig.</p></details>
+<!-- CALCULATOR -->
+<section id="kalkylator">
+  <div class="wrap calc-grid">
+    <div class="reveal">
+      <p class="eyebrow">Omdömeskalkylator</p>
+      <h2 style="margin:16px 0 18px">Hur många omdömen <span class="serif">glöms bort</span> hos dig?</h2>
+      <p class="lead">Dra i reglagen med dina egna siffror. Kalkylatorn visar skillnaden mellan att hoppas att kunden kommer ihåg — och att ge en vänlig knuff medan besöket fortfarande är färskt.</p>
+      <div class="assumptions">
+        <b>Exempelantaganden, inga garantier.</b> Andelarna nedan är dina egna gissningar som du ställer in själv — de är inte uppmätta resultat och StjärnKnuff lovar ingen viss mängd omdömen. Månad = vecka × 4,33. Omdömen avrundas till hela tal.
+      </div>
+    </div>
+    <div class="panel spot reveal">
+      <div class="slider-block">
+        <div class="slider-head"><label for="customers">Nöjda kunder per vecka</label><output id="customersOut">40 <small>/ vecka</small></output></div>
+        <input type="range" id="customers" min="5" max="300" step="5" value="40">
+        <p class="hint">Kunder som gick hem nöjda — inte alla besökare.</p>
+      </div>
+      <div class="slider-block">
+        <div class="slider-head"><label for="without">Lämnar omdöme utan knuff</label><output id="withoutOut">3 %</output></div>
+        <input type="range" id="without" min="0" max="30" step="1" value="3">
+        <p class="hint">Andel som på eget initiativ hittar till Google och skriver.</p>
+      </div>
+      <div class="slider-block">
+        <div class="slider-head"><label for="with">Lämnar omdöme med knuff</label><output id="withOut">18 %</output></div>
+        <input type="range" id="with" min="0" max="60" step="1" value="18">
+        <p class="hint">Ditt antagande med QR-skylt + påminnelser dag 3/7/14.</p>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="before"><div class="num" id="resBefore">5</div><div class="lbl">omdömen / månad<br>utan knuff</div></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="after"><div class="num" id="resAfter">31</div><div class="lbl">omdömen / månad<br>med StjärnKnuff</div></div>
+      </div>
+      <div class="bars" aria-hidden="true">
+        <div class="bar-row"><span>Utan knuff</span><div class="bar-track"><div class="bar-fill b" id="barBefore"></div></div></div>
+        <div class="bar-row"><span>Med knuff</span><div class="bar-track"><div class="bar-fill a" id="barAfter"></div></div></div>
+      </div>
+      <div class="delta">
+        <span class="big" id="resDelta">+26</span>
+        <span id="resDeltaText">fler omdömen i månaden enligt dina antaganden — <span class="mono" id="resYear">≈ +312 per år</span>.</span>
+      </div>
+    </div>
+  </div>
 </section>
 
-<footer>StjärnKnuff · God jul ✦ · Appen garanterar inga omdömen eller betyg. Kontakt: hej@freeline.se</footer>
-</div>
-<div class="sticky"><div class="sp"><b>49 kr/mån</b> inkl. moms<br>14 dagar gratis utan kort</div><a href="app/">Starta gratis ★</a></div>
+<!-- PROCESS -->
+<section id="process" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Så fungerar knuffen</p>
+      <h2 style="margin:16px 0 18px">En skylt. Tre vänliga påminnelser. <span class="serif">Sedan tystnad.</span></h2>
+      <p class="lead">Kunden som skannar är klar direkt. Den som glömde får en kort SMS-påminnelse — aldrig mer än tre, och varje meddelande går att svara STOPP på.</p>
+    </div>
+    <div class="steps">
+      <article class="step spot reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></div>
+        <p class="day">I butiken</p>
+        <h3>Skylten står där kunden står</h3>
+        <p>QR-skylten vid kassan, bordet eller dörren länkar rakt till din Google-profil. Ingen app, ingen inloggning för kunden.</p>
+      </article>
+      <article class="step spot reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+        <p class="day">Dag 3</p>
+        <h3>Första knuffen</h3>
+        <p>Besöket är fortfarande färskt. Ett kort tack och länken — det räcker för de flesta som tänkte skriva.</p>
+        <div class="sms"><span class="from">SMS · Dag 3</span><span data-sms>Hej! Tack för besöket hos [Företag]. Blev du nöjd? Ett Google-omdöme hjälper oss enormt: [länk] Svara STOPP för att slippa fler.</span></div>
+        <button type="button" class="sms-copy" data-copy-sms><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Kopiera mall</button>
+      </article>
+      <article class="step spot reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></div>
+        <p class="day">Dag 7</p>
+        <h3>En vecka senare</h3>
+        <p>För den som hade fullt upp. Samma vänliga ton, ingen press — kunden bestämmer själv vad hen skriver.</p>
+        <div class="sms"><span class="from">SMS · Dag 7</span><span data-sms>Hej igen från [Företag]! Hade du en bra upplevelse hos oss? Dela gärna några ord på Google: [länk] Svara STOPP för att slippa fler.</span></div>
+        <button type="button" class="sms-copy" data-copy-sms><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Kopiera mall</button>
+      </article>
+      <article class="step spot reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <p class="day">Dag 14</p>
+        <h3>Sista påminnelsen</h3>
+        <p>Ett sista, kort hej — sedan är det klart. Inga fler meddelanden, oavsett om kunden skrev eller inte.</p>
+        <div class="sms"><span class="from">SMS · Dag 14</span><span data-sms>Sista hejet från [Företag]! Ditt omdöme gör skillnad för ett litet företag: [länk] Tack oavsett — och svara STOPP så hör vi inte av oss igen.</span></div>
+        <button type="button" class="sms-copy" data-copy-sms><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Kopiera mall</button>
+      </article>
+    </div>
+    <p class="process-note reveal"><b>Varför det fungerar:</b> de flesta nöjda kunder vill hjälpa till — de glömmer bara. Knuffen tar bort glömskan, inte kundens fria vilja. Varje omdöme skrivs av kunden själv, med egna ord och egna stjärnor.</p>
+  </div>
+</section>
+
+<!-- HONESTY + PRICING -->
+<section id="pris" style="padding-top:0">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Ärligt, rakt igenom</p>
+      <h2 style="margin:16px 0 6px">Riktiga omdömen. <span class="serif">Inget annat.</span></h2>
+      <ul class="honest-list">
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><b>Inga köpta eller fejkade omdömen</b><span>StjärnKnuff påminner dina riktiga kunder. Texten och stjärnorna är alltid kundens egna.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><b>Inga resultatgarantier</b><span>Kalkylatorn bygger på dina antaganden. Hur många som skriver beror på dina kunder — det lovar vi inget om.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><b>Inga påhittade kunder</b><span>Inga falska loggor, betyg eller citat på den här sidan. Det du ser är verktyget — prova skylten med ditt eget namn.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><b>Max tre påminnelser</b><span>Dag 3, 7 och 14 — sedan tyst. STOPP fungerar alltid, direkt.</span></div></li>
+      </ul>
+    </div>
+    <div class="price-card spot reveal">
+      <div class="price-top">
+        <span class="name">StjärnKnuff</span>
+        <span class="places">✦ 5 setup-platser i december</span>
+      </div>
+      <div class="price-main">
+        <span class="amount">49 kr</span><span class="per">/ månad</span>
+        <span class="vat">inkl. moms · QR-skylt + påminnelser dag 3/7/14</span>
+      </div>
+      <span class="trial">14 dagar gratis — utan kort</span>
+      <div class="setup">
+        <div class="setup-head"><h3>Setup — vi sätter upp allt åt dig</h3><span class="s-amount">1 490 kr</span></div>
+        <ul>
+          <li>1 490 kr totalt — ingen moms tillkommer</li>
+          <li>Betalas vid beställning</li>
+          <li>Uppsatt inom 48 timmar: skylt med ditt namn, länk till din Google-profil och SMS-mallarna klara</li>
+          <li>5 setup-platser i december — först till kvarn</li>
+        </ul>
+      </div>
+      <div class="price-cta">
+        <a class="btn btn-gold" href="#generator">Börja med att se din skylt ↑</a>
+        <a class="btn btn-ghost" href="app/">Öppna appen</a>
+        <a class="btn btn-ghost" href="https://buy.stripe.com/5kQ7sK57O4Ezanb1Y4g7e0S">Starta 14 dagar gratis</a>
+        <p class="price-fine">Prova skylten och kalkylatorn här på sidan först. Inget kort, ingen bindningstid på provperioden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="serif">StjärnKnuff</span> — en knuff till nöjda kunder som glömde.</span>
+    <span class="mono" style="font-size:.78rem">49 kr/mån inkl. moms · 14 dagar gratis utan kort · Setup 1 490 kr totalt</span>
+    <span><a href="mailto:hej@freeline.se">hej@freeline.se</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const g=document.querySelector('.garland');for(let i=0;i<36;i++)g.appendChild(document.createElement('i'));
-const S=document.getElementById('stars'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!rm){for(let i=0;i<42;i++){const s=document.createElement('div');s.className='fstar';s.textContent='★';s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*20)+'px';s.style.animationDuration=(7+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';S.appendChild(s)}
-for(let i=0;i<50;i++){const s=document.createElement('div');s.className='snow';const z=2+Math.random()*4;s.style.width=s.style.height=z+'px';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*14)+'s';S.appendChild(s)}}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')}}),{threshold:.18});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const fmt=n=>n.toFixed(1).replace('.',',');
-function calc(){const cur=+document.getElementById('cur').value,cnt=+document.getElementById('cnt').value,goal=+document.getElementById('goal').value;
-document.getElementById('curV').textContent=fmt(cur);document.getElementById('cntV').textContent=cnt;document.getElementById('goalV').textContent=fmt(goal);
-const needEl=document.getElementById('need'),t=document.getElementById('needT');
-if(goal>=5&&cur<5){needEl.textContent='∞';t.textContent='5,0 går inte att nå med gamla omdömen kvar — sikta på 4,9.';return}
-if(cur>=goal){needEl.textContent='0';t.textContent='Du är redan på målet — fortsätt be alla kunder så det håller. ★';return}
-const n=Math.ceil((goal*cnt-cur*cnt)/(5-goal));needEl.textContent=n;t.textContent='nya 5-stjärniga omdömen för att nå '+fmt(goal)}
-['cur','cnt','goal'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
-document.getElementById('biz').addEventListener('input',e=>document.getElementById('bizOut').textContent=e.target.value||'Ditt företag');
-function vote(m){document.getElementById('voteOut').textContent=m}
-</script></body></html>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* twinkling sky */
+  var sky = document.getElementById("sky");
+  for (var i = 0; i < 42; i++) {
+    var s = document.createElement("i");
+    s.style.left = (Math.random() * 100) + "%";
+    s.style.top = (Math.random() * 70) + "%";
+    s.style.animationDelay = (Math.random() * 3.6) + "s";
+    if (i % 5 === 0) { s.style.width = "4px"; s.style.height = "4px"; }
+    sky.appendChild(s);
+  }
+
+  /* toast */
+  var toast = document.getElementById("toast"), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+  }
+  function copyText(text, msg){
+    function done(){ showToast(msg); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ showToast("Kopiera texten manuellt — den står i rutan."); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* decorative QR-like pattern (mockup only, not scannable) */
+  var canvas = document.getElementById("qrCanvas"), ctx = canvas.getContext("2d");
+  function hash(str){
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function drawQR(seedStr){
+    var seed = hash(seedStr || "stjarnknuff");
+    function rnd(){ seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; }
+    var n = 25, size = canvas.width, cell = size / n;
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = "#141a2c";
+    function finder(x, y){
+      ctx.fillRect(x*cell, y*cell, cell*7, cell*7);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect((x+1)*cell, (y+1)*cell, cell*5, cell*5);
+      ctx.fillStyle = "#141a2c"; ctx.fillRect((x+2)*cell, (y+2)*cell, cell*3, cell*3);
+    }
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++){
+      var inFinder = (x < 8 && y < 8) || (x > n-9 && y < 8) || (x < 8 && y > n-9);
+      var inCenter = x > 9 && x < 15 && y > 9 && y < 15;
+      if (!inFinder && !inCenter && rnd() > 0.52) ctx.fillRect(x*cell, y*cell, cell, cell);
+    }
+    finder(0,0); finder(n-7,0); finder(0,n-7);
+  }
+
+  /* generator */
+  var input = document.getElementById("bizInput"),
+      signBiz = document.getElementById("signBiz"),
+      sign = document.getElementById("sign"),
+      shareText = document.getElementById("shareText");
+  function bizName(){ return input.value.trim(); }
+  function updateSign(){
+    var name = bizName();
+    signBiz.textContent = name || "Ditt företag";
+    drawQR(name.toLowerCase() || "stjarnknuff");
+    shareText.textContent =
+      "⭐ Nöjd med besöket hos " + (name || "[ditt företag]") + "?\n" +
+      "Skanna QR-skylten i butiken och lämna ett Google-omdöme — det tar under en minut och betyder massor för oss. Tack! 🙏\n" +
+      "(Mockup från StjärnKnuff — den riktiga skylten länkar direkt till vår Google-profil.)";
+  }
+  input.addEventListener("input", updateSign);
+  updateSign();
+
+  document.querySelectorAll(".chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      chip.setAttribute("aria-pressed","true");
+      sign.dataset.style = chip.dataset.style;
+    });
+  });
+  document.getElementById("copyShare").addEventListener("click", function(){
+    copyText(shareText.textContent, "Delningstexten är kopierad ✓");
+  });
+
+  /* calculator */
+  var customers = document.getElementById("customers"),
+      without = document.getElementById("without"),
+      withEl = document.getElementById("with");
+  function fmt(n){ return n.toLocaleString("sv-SE"); }
+  function paintRange(el){
+    var pct = (el.value - el.min) / (el.max - el.min) * 100;
+    el.style.setProperty("--fill", pct + "%");
+  }
+  function animateNum(el, to){
+    var from = parseInt(el.dataset.v || "0", 10);
+    el.dataset.v = to;
+    if (reduced || from === to){ el.textContent = fmt(to); return; }
+    var start = performance.now(), dur = 550;
+    function frame(t){
+      var p = Math.min(1, (t - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * eased));
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  function calc(){
+    [customers, without, withEl].forEach(paintRange);
+    var c = +customers.value, b = +without.value, a = +withEl.value;
+    document.getElementById("customersOut").innerHTML = fmt(c) + " <small>/ vecka</small>";
+    document.getElementById("withoutOut").textContent = b + " %";
+    document.getElementById("withOut").textContent = a + " %";
+    var before = Math.round(c * 4.33 * b / 100);
+    var after = Math.round(c * 4.33 * a / 100);
+    animateNum(document.getElementById("resBefore"), before);
+    animateNum(document.getElementById("resAfter"), after);
+    var max = Math.max(after, before, 1);
+    document.getElementById("barBefore").style.width = (before / max * 100) + "%";
+    document.getElementById("barAfter").style.width = (after / max * 100) + "%";
+    var delta = after - before;
+    document.getElementById("resDelta").textContent = (delta >= 0 ? "+" : "") + fmt(delta);
+    document.getElementById("resYear").textContent = "≈ " + (delta >= 0 ? "+" : "") + fmt(delta * 12) + " per år";
+  }
+  [customers, without, withEl].forEach(function(el){ el.addEventListener("input", calc); });
+  calc();
+
+  /* SMS copy */
+  document.querySelectorAll("[data-copy-sms]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var sms = btn.parentElement.querySelector("[data-sms]").textContent.trim();
+      copyText(sms, "SMS-mallen är kopierad ✓");
+    });
+  });
+
+  /* spotlight hover */
+  document.querySelectorAll(".spot").forEach(function(el){
+    el.addEventListener("pointermove", function(e){
+      var r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+      el.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+    });
+  });
+
+  /* scroll reveals — never leave content hidden: fallback reveals all */
+  if (!reduced && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.remove("pre"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px 60px 0px" });
+    document.querySelectorAll(".reveal").forEach(function(el){
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+        el.classList.add("pre"); io.observe(el);
+      }
+    });
+    setTimeout(function(){
+      document.querySelectorAll(".reveal.pre").forEach(function(el){ el.classList.remove("pre"); });
+    }, 1400);
+  }
+})();
+</script>
+</body>
+</html>
