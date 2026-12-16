@@ -32,6 +32,30 @@ window.FREELINE_PROJECTS = [
     "livePayments": true
   },
   {
+    "id": "flagships",
+    "name": "FlagShips",
+    "tagline": "Bygg ditt eget AI-flaggskepp. Äg det, kör det, sälj det vidare.",
+    "category": "ai",
+    "status": "live",
+    "year": 2026,
+    "accent": "#d4af37",
+    "description": "Ditt eget AI-operativsystem i eget varumärke: agentchatt, minne, mål, dashboards, schemaläggning, kopplingar och godkännandekö samlat i ett flaggskepp du äger. Gratis open source-kärna lanseras stegvis, Premium och Private med manuell onboarding. Marknadsplats för att köpa och sälja flaggskepp kommer snart.",
+    "features": [
+      "14 dagar gratis utan kort",
+      "Premium 499 kr/mån totalt, ingen moms tillkommer",
+      "Private 2 990 kr/mån totalt, ingen moms tillkommer",
+      "Eget skepp + kapten som avatar",
+      "Marknadsplats kommer snart"
+    ],
+    "stack": [
+      "AI-agent",
+      "Open source",
+      "Stripe"
+    ],
+    "live": "https://freeline.se/flagships/",
+    "livePayments": true
+  },
+  {
     "id": "verifieringsfliken",
     "name": "Verifieringsfliken",
     "tagline": "En flik där varje siffra har en källa.",
