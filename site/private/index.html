@@ -137,6 +137,61 @@ footer{text-align:center;padding:44px 0 60px;color:#d9bd85;font-size:14px}
 <p class="sub" style="margin-top:28px">Tre platser. Ingen kö, ingen press — bara en öppen dörr, för dig. ✨</p>
 </section>
 
+<!-- GULDLARMET ✦ — sektion för FreeLine Private (freeline.se/private/)
+     Klistra in före inbjudningssektionen. Kräver sidans befintliga CSS-variabler/klasser
+     (.card, .cta, .sub, h2 em) + tilläggs-CSS nedan. Formuläret bygger ett förifyllt
+     mejl till hej@freeline.se med ämnesrad [GULDLARMET P1/P2/P3] — bevakningen
+     (cron guldlarmet-bevakning, var 15:e minut) larmar Alexander direkt i chatten.
+     Ärligt: utan backend är mejlet triggern; gästen måste trycka "skicka" i sin mejlapp. -->
+<style>
+.alarm{max-width:760px;margin:auto;text-align:center;background:linear-gradient(160deg,rgba(255,196,86,.18),rgba(255,240,214,.05));border:1px solid rgba(242,198,109,.55);border-radius:32px;padding:40px 30px;box-shadow:0 24px 70px rgba(232,169,61,.28)}
+.alarm .bell{font-size:44px;filter:drop-shadow(0 0 18px rgba(255,196,86,.8));animation:bellpulse 2.6s ease-in-out infinite}
+@keyframes bellpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.alarm .bell{animation:none}}
+.prio{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:26px 0;text-align:left}
+.prio label{cursor:pointer;background:rgba(255,248,232,.07);border:1px solid rgba(242,198,109,.35);border-radius:18px;padding:18px;color:#fff1d8}
+.prio label:has(input:checked){border-color:#ffd98a;background:rgba(255,196,86,.18);box-shadow:0 0 0 1px #ffd98a}
+.prio strong{display:block;color:#ffd98a;font-family:Fraunces,serif;font-size:19px;margin-bottom:6px}
+.prio span{font-size:14px}
+.alarm input[type=text],.alarm textarea{width:100%;padding:15px 18px;border-radius:16px;border:1px solid rgba(242,198,109,.5);background:rgba(255,248,232,.95);color:#2a1c05;font-size:16px;margin:8px 0;font-family:inherit}
+.alarm .cta{border:0;cursor:pointer;margin-top:14px}
+#alarmMsg{margin-top:16px;color:#ffd98a;font-weight:500;min-height:24px}
+</style>
+
+<section id="guldlarmet">
+<div class="alarm">
+<div class="bell">🔔</div>
+<div class="eyebrow">Endast för våra Private-gäster</div>
+<h2>Guldlarmet <em>✦</em></h2>
+<p class="sub">Ljudet strular inför en deadline? Andas. Tryck på Guldlarmet så går signalen direkt till Alexander personligen — ingen kö, ingen supportdesk, bara din värd som tar hand om det. 💛</p>
+<form onsubmit="return sendAlarm(event)">
+<div class="prio">
+<label><input type="radio" name="prio" value="P1" checked> <strong>🔴 P1 · Akut</strong><span>Publicering idag / trasig inspelning. Vi svarar så fort vi ser larmet, vardagar inom 1 timme.</span></label>
+<label><input type="radio" name="prio" value="P2"> <strong>🟠 P2 · Brådskande</strong><span>Deadline inom 48 timmar. Svar samma vardag.</span></label>
+<label><input type="radio" name="prio" value="P3"> <strong>🟡 P3 · Viktigt</strong><span>Fråga eller önskemål utan panik. Svar inom nästa vardag.</span></label>
+</div>
+<input type="text" id="alarmName" placeholder="Ditt namn / podd" autocomplete="name">
+<input type="text" id="alarmDeadline" placeholder="Deadline (t.ex. idag 18:00)">
+<textarea id="alarmText" rows="3" placeholder="Vad har hänt med ljudet? (brus, eko, trasig fil …)"></textarea>
+<button class="cta" type="submit">🔔 Slå Guldlarmet</button>
+<div id="alarmMsg"></div>
+<p class="note">Larmet går som mejl till hej@freeline.se med prioritet i ämnesraden och bevakas var 15:e minut — Alexander larmas direkt i chatten. Samma dag-garantins villkor gäller som vanligt: komplett material ≤60 min senast 10:00 vardag + bekräftad plats, annars akuträddning efter bekräftad plats.</p>
+</form>
+</div>
+</section>
+<script>
+function sendAlarm(e){e.preventDefault();
+var p=document.querySelector('input[name=prio]:checked').value;
+var n=document.getElementById('alarmName').value.trim()||'Private-gäst';
+var d=document.getElementById('alarmDeadline').value.trim();
+var t=document.getElementById('alarmText').value.trim();
+var subj='[GULDLARMET '+p+'] '+n+(d?' · deadline '+d:'');
+var body='Hej Alexander!\n\nGuldlarmet '+p+' från '+n+'.\nDeadline: '+(d||'ej angiven')+'\n\n'+(t||'(beskrivning saknas)')+'\n\n— Skickat via FreeLine Private';
+document.getElementById('alarmMsg').textContent='Underbart att du larmade — tryck "skicka" i mejlet som öppnas så når signalen Alexander direkt. Vi tar hand om resten. 💛';
+location.href='mailto:hej@freeline.se?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+return false;}
+</script>
+
 <section class="invite" id="inbjudan">
 <h2>Har du fått en <em>inbjudan?</em></h2>
 <p class="sub">Underbart — välkommen! Ange din personliga kod så öppnar vi dörren och bokar din plats.</p>
