@@ -1,0 +1,5 @@
+# Pretty image URLs -> img.php decodes the committed .b64 text.
+# A real binary file uploaded later takes precedence.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^assets/(og-flagships\.jpg|favicon\.png|apple-touch-icon\.png|flagships-logo\.webp|flagships-logo-900\.webp)$ assets/img.php?f=$1 [L,QSA]

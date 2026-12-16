@@ -1,0 +1,5 @@
+# FlagShips screenshots committed as .b64 text -> img.php decodes them.
+# A real binary file uploaded later takes precedence. Other shots unaffected.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(flagships-[dm]\.webp)$ img.php?f=$1 [L,QSA]
