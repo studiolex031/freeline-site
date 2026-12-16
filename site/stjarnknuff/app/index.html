@@ -114,9 +114,28 @@
     .desk-card,.poster{box-shadow:none;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}
     .wrap{padding:0}
   }
+
+/* StjärnKnuff multimiljon jul-skal (godkänd 2026-12-16) — funktioner/localStorage orörda */
+body{background:radial-gradient(900px 520px at 85% -10%,#3a2f06 0%,transparent 55%),radial-gradient(700px 460px at -10% 40%,#123a6e55,transparent),linear-gradient(180deg,#0a111e,#0d1626 70%,#0a111e)!important}
+.mm-garland{display:flex;justify-content:space-between;padding:10px 14px;position:relative;z-index:5}
+.mm-garland i{width:7px;height:7px;border-radius:50%;animation:mm-twinkle 1.6s ease-in-out infinite alternate}
+@keyframes mm-twinkle{from{opacity:.25;transform:scale(.8)}to{opacity:1;transform:scale(1.25);box-shadow:0 0 16px currentColor}}
+.mm-stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.mm-stars i{position:absolute;top:-12px;color:#ffd76a;opacity:.35;animation:mm-fall linear infinite}
+@keyframes mm-fall{to{transform:translateY(110vh) rotate(320deg)}}
+.mm-julrow{text-align:center;padding:6px 14px 0;font-weight:900;color:#ffc94d;position:relative;z-index:5}
+.mm-priceplate{display:inline-flex;flex-wrap:wrap;align-items:center;gap:14px;margin:14px auto;padding:14px 22px;border-radius:18px;background:linear-gradient(120deg,#ffc94d,#ff9d2e);color:#241a00;box-shadow:0 16px 44px #ff9d2e44;animation:mm-platepulse 2.8s ease-in-out infinite alternate}
+@keyframes mm-platepulse{from{transform:scale(1)}to{transform:scale(1.025)}}
+.mm-priceplate .big{font-size:clamp(32px,6vw,46px);font-weight:950;letter-spacing:-.03em;line-height:1}
+.mm-priceplate .sub{font-weight:900;line-height:1.3;text-align:left}
+.mm-center{text-align:center;position:relative;z-index:5}
+.mm-popstars{font-size:26px;letter-spacing:6px;color:#ffc94d;text-shadow:0 0 18px #ffc94d88}
+.mm-popstars span{display:inline-block;animation:mm-pop 1.8s ease-in-out infinite alternate}
+@keyframes mm-pop{from{transform:scale(.85) rotate(-6deg)}to{transform:scale(1.18) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.mm-garland i,.mm-stars i,.mm-priceplate,.mm-popstars span{animation:none!important}}
 </style>
 </head>
-<body>
+<body><div class="mm-stars" id="mmStars"></div><div class="mm-garland" id="mmGarland"></div><div class="mm-julrow">God jul från StjärnKnuff! ✦ Fler ärliga omdömen under julruschen.</div><div class="mm-center"><div class="mm-popstars"><span>★</span><span style="animation-delay:.15s">★</span><span style="animation-delay:.3s">★</span><span style="animation-delay:.45s">★</span><span style="animation-delay:.6s">★</span></div><div class="mm-priceplate"><span class="big">49 kr/mån</span><span class="sub">inkl. moms<br>14 dagar gratis utan kort</span></div></div>
 <div class="wrap">
   <header>
     <a class="logo" href="../"><span class="st">★</span> StjärnKnuff</a>
@@ -608,5 +627,5 @@
   }
 })();
 </script>
-</body>
+<script>(function(){var cols=["#ffc94d","#4285f4","#34a853","#ea4335","#ffd76a"],g=document.getElementById("mmGarland");for(var i=0;i<28;i++){var d=document.createElement("i");d.style.background=cols[i%5];d.style.color=cols[i%5];d.style.animationDelay=(i*0.11)+"s";g.appendChild(d)}var s=document.getElementById("mmStars");for(var j=0;j<40;j++){var f=document.createElement("i");f.textContent="★";f.style.left=(Math.random()*100)+"%";f.style.fontSize=(8+Math.random()*14)+"px";f.style.animationDuration=(7+Math.random()*9)+"s";f.style.animationDelay=(-Math.random()*12)+"s";s.appendChild(f)})();</script></body>
 </html>

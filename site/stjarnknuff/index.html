@@ -1,542 +1,239 @@
-<!DOCTYPE html>
-<html lang="sv">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="sv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>StjärnKnuff — fler ärliga Google-omdömen för småföretag</title>
-<meta name="description" content="Din konkurrent har 4,8. Du har nöjdare kunder. StjärnKnuff ger dig QR-kort till disken och färdiga SMS/mejl-mallar så att alla kunder kan berätta hur du gjorde ifrån dig. 49 kr/mån inkl. moms, 14 dagar gratis utan kort.">
-<meta name="theme-color" content="#070b24">
-<link rel="icon" href="app/icon.svg" type="image/svg+xml">
-<!-- Google Analytics (FreeLine) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VQTP8RP0QZ');
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
-    if (a) gtag('event', 'stripe_click', {product: 'StjärnKnuff', link_url: a.href});
-  });
-</script>
 <style>
-  :root{
-    --bg:#070b24; --bg2:#0d1338; --ink:#f4f1e6; --muted:#b9bce0;
-    --gold:#ffc94d; --gold2:#ff9d2e; --card:rgba(255,255,255,.06);
-    --line:rgba(255,201,77,.28); --radius:20px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:radial-gradient(1100px 600px at 80% -10%,#2a2f6e 0%,transparent 60%),
-               radial-gradient(800px 500px at 0% 30%,#1b1f52 0%,transparent 55%),
-               linear-gradient(180deg,var(--bg),var(--bg2) 60%,#090e2c);
-    color:var(--ink);line-height:1.55;overflow-x:hidden}
-  a{color:var(--gold)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  /* stjärnhimmel */
-  .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
-  .stars i{position:absolute;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 3s ease-in-out infinite}
-  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
-  .shoot{position:fixed;width:130px;height:2px;z-index:0;pointer-events:none;border-radius:2px;
-    background:linear-gradient(90deg,transparent,#ffe9a8,#fff);opacity:0;transform:rotate(-24deg)}
-  .shoot.s1{top:12%;left:70%;animation:shoot 7s linear infinite 1.2s}
-  .shoot.s2{top:26%;left:85%;animation:shoot 9s linear infinite 4.5s}
-  @keyframes shoot{0%{opacity:0;translate:0 0}4%{opacity:1}12%{opacity:0;translate:-46vw 20vh}100%{opacity:0;translate:-46vw 20vh}}
-  header,main,footer{position:relative;z-index:1}
-  header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-  .logo{font-weight:900;font-size:1.35rem;letter-spacing:.02em;color:var(--ink);text-decoration:none}
-  .logo .st{color:var(--gold);text-shadow:0 0 14px rgba(255,201,77,.9);display:inline-block;animation:spinPulse 5s ease-in-out infinite}
-  @keyframes spinPulse{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.18)}}
-  .btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00;
-    font-weight:800;text-decoration:none;padding:15px 26px;border-radius:999px;border:0;cursor:pointer;
-    box-shadow:0 8px 30px rgba(255,157,46,.35);transition:transform .18s,box-shadow .18s;font-size:1.02rem}
-  .btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 38px rgba(255,157,46,.5)}
-  .btn:active{transform:scale(.98)}
-  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
-  .small{font-size:.88rem;color:var(--muted)}
-  /* tack-banner */
-  #tack{display:none;background:linear-gradient(135deg,rgba(255,201,77,.22),rgba(255,157,46,.14));
-    border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:10px 0 0}
-  #tack.show{display:block;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
-  @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-  /* hero */
-  .hero{padding:44px 0 30px;text-align:center;position:relative}
-  .badge{display:inline-block;border:1px solid var(--line);color:var(--gold);border-radius:999px;
-    padding:6px 14px;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-    background:rgba(255,201,77,.08)}
-  h1{font-size:clamp(2.1rem,6.4vw,4rem);line-height:1.08;margin:20px auto 14px;max-width:15ch;font-weight:900}
-  h1 .num{color:var(--gold);text-shadow:0 0 26px rgba(255,201,77,.55);white-space:nowrap}
-  .lead{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--muted);max-width:56ch;margin:0 auto 26px}
-  .lead strong{color:var(--ink)}
-  .hero-stars{font-size:clamp(2rem,7vw,3.4rem);letter-spacing:.14em;line-height:1;margin:8px 0 2px}
-  .hero-stars .s{color:rgba(255,255,255,.16);display:inline-block;transition:color .35s,text-shadow .35s,transform .35s}
-  .hero-stars .s.on{color:var(--gold);text-shadow:0 0 22px rgba(255,201,77,.95);transform:translateY(-4px) scale(1.12)}
-  .hero-score{font-size:clamp(3.4rem,11vw,5.6rem);font-weight:900;line-height:1;
-    background:linear-gradient(180deg,#fff3cf,var(--gold) 55%,var(--gold2));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 6px 24px rgba(255,157,46,.35))}
-  .hero-score-label{color:var(--muted);margin-bottom:24px}
-  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  /* flytande omdömeskort */
-  .float-cards{position:relative;height:0}
-  .fcard{position:absolute;width:230px;text-align:left;background:var(--card);border:1px solid rgba(255,255,255,.14);
-    border-radius:16px;padding:14px 16px;backdrop-filter:blur(10px);font-size:.9rem;
-    box-shadow:0 18px 44px rgba(0,0,0,.45);animation:floaty 6s ease-in-out infinite}
-  .fcard .who{font-weight:700}
-  .fcard .st{color:var(--gold);letter-spacing:.1em}
-  .fcard .ex{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);float:right}
-  .fcard.a{left:-78px;top:-330px;transform:rotate(-4deg)}
-  .fcard.b{right:-78px;top:-210px;transform:rotate(3deg);animation-delay:1.6s}
-  .fcard.c{left:-58px;top:-90px;transform:rotate(2deg);animation-delay:3s}
-  @keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -12px}}
-  @media(max-width:1180px){.fcard{display:none}}
-  section{padding:52px 0}
-  h2{font-size:clamp(1.6rem,4.4vw,2.4rem);margin:0 0 10px;font-weight:900;line-height:1.15}
-  h2 .g{color:var(--gold)}
-  .sub{color:var(--muted);max-width:62ch;margin:0 0 28px}
-  .glass{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);
-    padding:26px;backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
-  /* kalkylator */
-  .calc label{display:block;font-weight:700;margin:18px 0 6px}
-  .calc label output{float:right;color:var(--gold);font-size:1.25rem;font-weight:900}
-  input[type=range]{width:100%;accent-color:var(--gold);height:34px;cursor:pointer}
-  .calc-result{text-align:center;padding:10px 0 2px}
-  .calc-result .big{font-size:clamp(3rem,9vw,4.6rem);font-weight:900;color:var(--gold);line-height:1;
-    text-shadow:0 0 30px rgba(255,201,77,.45)}
-  .calc-result .big.pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
-  .calc-stars{font-size:1.7rem;letter-spacing:.12em;color:var(--gold)}
-  /* QR-kort demo */
-  .qr-input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);
-    background:rgba(0,0,0,.3);color:var(--ink);font-size:1.05rem}
-  .qr-input:focus{outline:2px solid var(--gold);outline-offset:2px}
-  .desk-card{background:linear-gradient(160deg,#121a4d,#0a0f33);border:2px solid var(--gold);
-    border-radius:22px;padding:26px 22px;text-align:center;position:relative;overflow:hidden;
-    box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 6px rgba(255,201,77,.07);
-    transition:transform .3s}
-  .desk-card:hover{transform:rotate(-1deg) scale(1.015)}
-  .desk-card .dc-stars{color:var(--gold);font-size:1.5rem;letter-spacing:.2em;text-shadow:0 0 16px rgba(255,201,77,.8)}
-  .desk-card h3{margin:8px 0 2px;font-size:1.5rem;word-break:break-word}
-  .desk-card p{color:var(--muted);margin:4px 0 14px}
-  .qr-box{background:#fff;border-radius:14px;padding:12px;display:inline-block;line-height:0}
-  .desk-card .scan{margin-top:14px;font-weight:700}
-  .ex-tag{position:absolute;top:12px;right:-34px;transform:rotate(38deg);background:var(--gold);
-    color:#241a00;font-size:.68rem;font-weight:900;letter-spacing:.1em;padding:4px 40px;text-transform:uppercase}
-  /* steg */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  @media(max-width:820px){.steps{grid-template-columns:1fr}}
-  .step{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px;position:relative}
-  .step .n{font-size:2.6rem;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--gold);line-height:1}
-  .step h3{margin:12px 0 6px}
-  .step p{color:var(--muted);margin:0}
-  /* ärlighet */
-  .honest{border:1px solid var(--line);background:linear-gradient(150deg,rgba(255,201,77,.12),rgba(255,255,255,.03));
-    border-radius:var(--radius);padding:30px}
-  .honest ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:12px}
-  .honest li{padding-left:34px;position:relative}
-  .honest li::before{content:"★";position:absolute;left:0;color:var(--gold);text-shadow:0 0 12px rgba(255,201,77,.8)}
-  /* telefonmock */
-  .phone{width:min(300px,86vw);margin:0 auto;background:#0a0f33;border:2px solid rgba(255,255,255,.22);
-    border-radius:38px;padding:16px 14px 20px;box-shadow:0 30px 70px rgba(0,0,0,.55);position:relative}
-  .phone::before{content:"";display:block;width:90px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 14px}
-  .sms{background:rgba(255,255,255,.09);border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:.9rem;margin-bottom:10px}
-  .sms.me{background:linear-gradient(135deg,rgba(255,201,77,.3),rgba(255,157,46,.22));border-radius:18px 18px 4px 18px;margin-left:34px}
-  .phone .ex{position:absolute;top:14px;right:16px;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-  /* pris */
-  .price-card{max-width:520px;margin:0 auto;text-align:center;position:relative;overflow:hidden}
-  .stamp{position:absolute;top:22px;right:-44px;transform:rotate(32deg);background:var(--gold);color:#241a00;
-    font-weight:900;letter-spacing:.08em;padding:7px 52px;font-size:.82rem;box-shadow:0 8px 22px rgba(0,0,0,.4)}
-  .price{font-size:4rem;font-weight:900;line-height:1;color:var(--gold)}
-  .price small{font-size:1.05rem;color:var(--muted);font-weight:600}
-  .price-card ul{list-style:none;padding:0;margin:20px 0;text-align:left;display:grid;gap:9px}
-  .price-card li{padding-left:30px;position:relative}
-  .price-card li::before{content:"★";position:absolute;left:2px;color:var(--gold)}
-  /* FAQ */
-  details{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 20px;margin-bottom:12px}
-  summary{cursor:pointer;font-weight:800;font-size:1.02rem}
-  summary::marker{color:var(--gold)}
-  details p{color:var(--muted);margin:10px 0 2px}
-  footer{padding:36px 0 110px;color:var(--muted);font-size:.9rem;border-top:1px solid rgba(255,255,255,.1)}
-  /* sticky CTA mobil */
-  .sticky-cta{display:none}
-  @media(max-width:720px){
-    .sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;
-      align-items:center;gap:12px;background:rgba(10,15,51,.92);border:1px solid var(--line);
-      border-radius:999px;padding:8px 8px 8px 18px;backdrop-filter:blur(12px);
-      box-shadow:0 16px 44px rgba(0,0,0,.55)}
-    .sticky-cta .p{font-weight:900;color:var(--gold);white-space:nowrap}
-    .sticky-cta .btn{flex:1;text-align:center;padding:13px 10px}
-  }
-  /* scroll-reveal */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,1,.3,1)}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion: reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    html{scroll-behavior:auto}
-    .reveal{opacity:1;transform:none}
-    .shoot{display:none}
-  }
-</style>
-<style id="jul-2026">
-#jul-sno{position:fixed;inset:0;z-index:60;pointer-events:none}
-.jul-slinga{position:fixed;top:0;left:0;right:0;height:26px;z-index:61;pointer-events:none;display:flex;justify-content:space-around}
-.jul-slinga i{width:9px;height:9px;border-radius:50%;margin-top:6px;animation:julpuls 1.6s ease-in-out infinite alternate}
-.jul-slinga i:nth-child(4n+1){background:#ffd98a;box-shadow:0 0 14px 4px rgba(255,205,110,.75)}
-.jul-slinga i:nth-child(4n+2){background:#ff7a7a;box-shadow:0 0 14px 4px rgba(255,90,90,.65);animation-delay:.4s}
-.jul-slinga i:nth-child(4n+3){background:#8fe6a8;box-shadow:0 0 14px 4px rgba(110,230,150,.6);animation-delay:.8s}
-.jul-slinga i:nth-child(4n){background:#fff3d6;box-shadow:0 0 16px 5px rgba(255,240,200,.8);animation-delay:1.2s}
-@keyframes julpuls{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
-.jul-badge{position:relative;z-index:62;display:block;width:fit-content;text-align:center;margin:34px auto 4px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,217,138,.6);background:rgba(60,30,10,.55);color:#ffe9bb;font:600 15px system-ui}
-.jul-halsning{position:relative;z-index:62;text-align:center;color:#ffe9bb;font:15px system-ui;margin:10px auto 0;max-width:640px;width:fit-content;padding:7px 16px;border-radius:999px;background:rgba(60,30,10,.62)}
-@media(prefers-reduced-motion:reduce){.jul-slinga i{animation:none}}
-</style></head>
-<body>
-<div class="stars" id="stars" aria-hidden="true"></div>
-<div class="shoot s1" aria-hidden="true"></div>
-<div class="shoot s2" aria-hidden="true"></div>
-
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#070b16;color:#f4f6fb;overflow-x:hidden;line-height:1.55}
+:root{--gold:#fbbc04;--gold2:#ffd75e;--blue:#4285f4;--green:#34a853;--red:#ea4335;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.13);--mut:#b9c2d8}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 85% -5%,rgba(251,188,4,.20),transparent 60%),radial-gradient(800px 520px at 5% 10%,rgba(66,133,244,.22),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(52,168,83,.14),transparent 60%),linear-gradient(180deg,#0a1122,#070b16 55%,#0a0f1e)}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fstar{position:absolute;color:var(--gold);opacity:0;animation:fall linear infinite;text-shadow:0 0 12px rgba(251,188,4,.8)}
+@keyframes fall{0%{transform:translateY(-6vh) rotate(0);opacity:0}12%{opacity:.95}85%{opacity:.7}100%{transform:translateY(108vh) rotate(340deg);opacity:0}}
+.snow{position:absolute;background:#fff;border-radius:50%;opacity:0;animation:fall linear infinite}
+.garland{display:flex;justify-content:space-between;padding:10px 14px 0;max-width:1180px;margin:auto}
+.garland i{width:9px;height:9px;border-radius:50%;animation:blink 1.6s ease-in-out infinite alternate}
+.garland i:nth-child(4n+1){background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.garland i:nth-child(4n+2){background:var(--red);box-shadow:0 0 14px var(--red);animation-delay:.4s}
+.garland i:nth-child(4n+3){background:var(--green);box-shadow:0 0 14px var(--green);animation-delay:.8s}
+.garland i:nth-child(4n){background:var(--blue);box-shadow:0 0 14px var(--blue);animation-delay:1.2s}
+@keyframes blink{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
+.wrap{max-width:1180px;margin:auto;padding:0 20px 110px}
+header{display:flex;align-items:center;gap:14px;padding:22px 0 8px;flex-wrap:wrap}
+.emblem{position:relative;width:62px;height:62px;display:grid;place-items:center;font-size:46px;color:var(--gold);text-shadow:0 0 26px rgba(251,188,4,.75);animation:rock 3.2s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(7deg) scale(1.08)}}
+.emblem:after{content:"🎅";position:absolute;top:-24px;right:-16px;font-size:26px;transform:rotate(18deg)}
+.logo{font-size:26px;font-weight:900;letter-spacing:-.02em}.logo b{color:var(--gold)}
+.godjul{margin-left:auto;background:rgba(251,188,4,.13);border:1px solid rgba(251,188,4,.45);color:var(--gold2);padding:8px 16px;border-radius:999px;font-weight:800;animation:pulseGlow 2.4s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(251,188,4,0)}50%{box-shadow:0 0 26px rgba(251,188,4,.45)}}
+.hero{text-align:center;padding:52px 0 30px}
+.eyebrow{color:var(--gold2);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:950;margin:16px auto;max-width:900px}
+h1 .g{color:var(--gold);text-shadow:0 0 34px rgba(251,188,4,.45)} h1 .b{color:#7db3ff}
+.lead{color:var(--mut);font-size:clamp(17px,2.4vw,21px);max-width:760px;margin:auto}
+.lead b{color:#fff}
+.bigstars{font-size:clamp(34px,6vw,54px);letter-spacing:.18em;margin:26px 0 4px}
+.bigstars span{display:inline-block;color:var(--gold);text-shadow:0 0 22px rgba(251,188,4,.7);animation:pop 1.8s ease-in-out infinite}
+.bigstars span:nth-child(2){animation-delay:.18s}.bigstars span:nth-child(3){animation-delay:.36s}.bigstars span:nth-child(4){animation-delay:.54s}.bigstars span:nth-child(5){animation-delay:.72s;color:rgba(255,255,255,.28);text-shadow:none}
+@keyframes pop{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.28) translateY(-7px) rotate(8deg)}}
+.priceplate{display:inline-block;margin:24px auto 8px;background:linear-gradient(135deg,rgba(251,188,4,.24),rgba(251,188,4,.08));border:2px solid var(--gold);border-radius:22px;padding:18px 34px;animation:pulseGlow 2.2s ease-in-out infinite}
+.priceplate .p{font-size:clamp(42px,7vw,64px);font-weight:950;color:var(--gold);line-height:1}
+.priceplate .s{font-weight:900;font-size:18px;margin-top:6px}
+.cta{display:inline-block;margin-top:22px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1400;font-weight:950;font-size:19px;padding:17px 38px;border-radius:999px;text-decoration:none;position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(251,188,4,.35);transition:transform .2s}
+.cta:hover{transform:translateY(-3px) scale(1.03)}
+.cta:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%{left:-80%}55%,100%{left:130%}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 14px;text-align:center;transition:transform .25s,border-color .25s}
+.kpi:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--gold)}
+.kpi .n{font-size:clamp(30px,4.6vw,46px);font-weight:950;color:var(--gold)}
+.kpi .n.blue{color:#7db3ff}.kpi .n.green{color:#5fd68a}
+.kpi .t{color:var(--mut);font-weight:700;font-size:14px}
+section{margin:64px 0}
+h2{font-size:clamp(30px,4.6vw,48px);letter-spacing:-.03em;line-height:1.08;margin-bottom:14px}
+.sub{color:var(--mut);max-width:760px;font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;margin-top:24px}
+.bars{display:grid;gap:12px;margin-top:8px}
+.bar{display:grid;grid-template-columns:64px 1fr 52px;align-items:center;gap:14px;font-weight:800}
+.track{height:18px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 18px rgba(251,188,4,.55);transition:width 1.4s cubic-bezier(.2,.9,.25,1)}
+.bar:nth-child(4) .fill{background:linear-gradient(90deg,#b45309,#f59e0b)}
+.bar:nth-child(5) .fill{background:linear-gradient(90deg,var(--red),#ff7a6e)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+label{font-weight:800;display:block;margin:18px 0 6px}
+input[type=range]{width:100%;accent-color:var(--gold);height:34px}
+input[type=text]{width:100%;padding:16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font-size:17px;font-weight:700}
+.bignum{font-size:clamp(72px,11vw,124px);font-weight:950;color:var(--gold);line-height:1;text-shadow:0 0 40px rgba(251,188,4,.4);animation:pop 2.6s ease-in-out infinite}
+.qrcard{background:linear-gradient(160deg,#fff,#fdf3d7);color:#141414;border-radius:24px;padding:28px;text-align:center;transform:rotate(-1.6deg);transition:transform .3s;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.qrcard:hover{transform:rotate(0) scale(1.03)}
+.qrcard h3{font-size:26px}.qrcard .st{color:var(--gold);font-size:30px;letter-spacing:.2em}
+.qr{width:150px;height:150px;margin:16px auto;background:
+ repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/26px 26px;border:10px solid #fff;outline:3px solid #111;border-radius:6px;animation:qrpulse 2.4s ease-in-out infinite}
+@keyframes qrpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:transform .25s}
+.step:hover{transform:translateY(-7px);border-color:var(--gold)}
+.step .no{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1400;font-size:26px;font-weight:950;animation:pop 2.4s ease-in-out infinite}
+.step h3{margin:16px 0 8px;font-size:21px}.step p{color:var(--mut)}
+.sms{max-width:520px;margin:24px auto 0;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:26px;padding:24px}
+.bubble{background:#1f6feb;border-radius:20px 20px 6px 20px;padding:15px 18px;margin:10px 0 10px 44px;font-weight:600;animation:floaty 4s ease-in-out infinite}
+.bubble.me{background:rgba(255,255,255,.12);border-radius:20px 20px 20px 6px;margin:10px 44px 10px 0;animation-delay:1.2s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.honest{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.honest div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:16px;padding:20px}
+.honest b{color:#5fd68a}
+.vote{text-align:center}
+.vote button{font:inherit;font-weight:950;font-size:19px;padding:16px 34px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:#fff;cursor:pointer;margin:10px;transition:transform .2s,background .2s;min-height:56px}
+.vote button:hover{transform:scale(1.07) rotate(-1deg);background:rgba(251,188,4,.18)}
+#voteOut{font-weight:900;color:var(--gold2);min-height:28px;margin-top:10px}
+.priceblock{text-align:center;background:linear-gradient(160deg,rgba(251,188,4,.16),rgba(66,133,244,.10));border:2px solid var(--gold);border-radius:30px;padding:44px 26px;animation:pulseGlow 3s ease-in-out infinite}
+.priceblock .p{font-size:clamp(64px,10vw,96px);font-weight:950;color:var(--gold);line-height:1}
+.priceblock ul{list-style:none;padding:0;margin:24px auto;max-width:560px;text-align:left;display:grid;gap:11px;font-size:17px}
+.priceblock li:before{content:"★ ";color:var(--gold)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-top:12px}
+summary{font-weight:900;cursor:pointer;font-size:18px}details p{color:var(--mut);margin-top:10px}
+footer{color:var(--mut);text-align:center;padding:40px 0 10px;font-size:14px}
+.sticky{display:none}
+@media(max-width:760px){
+ .kpis{grid-template-columns:1fr 1fr}.calc,.steps,.honest{grid-template-columns:1fr}
+ .wrap{padding:0 16px 130px}.card{padding:22px}
+ .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:12px;align-items:center;justify-content:space-between;background:rgba(8,12,24,.94);backdrop-filter:blur(10px);border-top:3px solid var(--gold);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+ .sticky .sp{font-weight:950}.sticky .sp b{color:var(--gold);font-size:23px}
+ .sticky a{background:var(--gold);color:#1a1400;font-weight:950;padding:15px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
+ .godjul{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.fill{transition:none}}
+</style><!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VQTP8RP0QZ');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(a)gtag('event','stripe_click',{product:'StjärnKnuff',link_url:a.href});});</script>
+</head><body>
+<div class="bg"></div><div id="stars"></div>
+<div class="garland" aria-hidden="true"></div>
 <div class="wrap">
-  <header>
-    <a class="logo" href="./"><span class="st">★</span> StjärnKnuff</a>
-    <a class="btn ghost" href="app/">Öppna appen</a>
-  </header>
+<header><div class="emblem">★</div><div class="logo">Stjärn<b>Knuff</b></div><div class="godjul">God jul från StjärnKnuff ✦</div></header>
 
-  <div id="tack" role="status">
-    <strong>Tack! ★</strong> Din provperiod på 14 dagar är igång — inget kort behövdes.
-    <a href="app/">Öppna appen</a> och gör ditt första QR-kort på en minut.
-  </div>
-
-  <main>
-    <div class="hero">
-      <span class="badge">För småföretag med nöjda kunder</span>
-      <h1>Din konkurrent har <span class="num">4,8</span>. Du har nöjdare kunder.</h1><div class="jul-badge">God jul från StjärnKnuff ✦</div><p class="jul-halsning">En liten knuff mot stjärnorna — även i jul.</p>
-      <p class="lead">Problemet är inte jobbet du gör — det är att <strong>för få berättar om det</strong>.
-        StjärnKnuff ger dig ett QR-kort till disken och färdiga SMS/mejl-mallar, så att du kan be
-        <strong>alla</strong> kunder om ett ärligt omdöme, direkt efter jobbet.</p>
-
-      <div class="float-cards" aria-hidden="true">
-        <div class="fcard a"><span class="ex">Exempel</span><div class="st">★★★★★</div>
-          <div class="who">Anna</div>”Kom i tid, fixade läckan, städade efter sig.”</div>
-        <div class="fcard b"><span class="ex">Exempel</span><div class="st">★★★★★</div>
-          <div class="who">Björn</div>”Tydligt pris från start. Rekommenderas.”</div>
-        <div class="fcard c"><span class="ex">Exempel</span><div class="st">★★★★★</div>
-          <div class="who">Cecilia</div>”Svarade samma dag. Så ska det vara.”</div>
-      </div>
-
-      <div class="hero-stars" id="heroStars" aria-hidden="true">
-        <span class="s">★</span><span class="s">★</span><span class="s">★</span><span class="s">★</span><span class="s">★</span>
-      </div>
-      <div class="hero-score" id="heroScore">4,1</div>
-      <div class="hero-score-label">Så här kan det röra sig när fler nöjda kunder faktiskt lämnar omdöme.
-        <br><span class="small">Exempel — appen garanterar inga omdömen eller betyg.</span></div>
-
-      <div class="cta-row">
-        <a class="btn" href="https://buy.stripe.com/5kQ7sK57O4Ezanb1Y4g7e0S">Starta 14 dagar gratis</a>
-        <a class="btn ghost" href="#kalkylator">Räkna på ditt betyg</a>
-      </div>
-      <p class="small">49 kr/mån inkl. moms · 14 dagar gratis utan kort · ingen bindningstid</p>
-    </div>
-
-    <section id="kalkylator" class="reveal">
-      <h2>Hur många omdömen <span class="g">behövs egentligen?</span></h2>
-      <p class="sub">Dra i reglagen. Kalkylatorn räknar ärligt: så här många nya
-        5-stjärniga omdömen krävs för att nå målet — och säger till om målet är omöjligt.</p>
-      <div class="grid2">
-        <div class="glass calc">
-          <label for="curAvg">Ditt betyg idag <output id="curAvgOut">4,1</output></label>
-          <input type="range" id="curAvg" min="1" max="5" step="0.1" value="4.1">
-          <label for="curCount">Antal omdömen idag <output id="curCountOut">23</output></label>
-          <input type="range" id="curCount" min="0" max="300" step="1" value="23">
-          <label for="target">Målbetyg <output id="targetOut">4,8</output></label>
-          <input type="range" id="target" min="3" max="5" step="0.1" value="4.8">
-        </div>
-        <div class="glass calc-result" aria-live="polite">
-          <div class="calc-stars" aria-hidden="true">★★★★★</div>
-          <div class="big" id="calcBig">81</div>
-          <p id="calcText" style="margin:8px 0 4px;font-weight:700">nya 5-stjärniga omdömen för att nå 4,8</p>
-          <p class="small" id="calcNote"></p>
-          <p class="small">Det låter mycket — men det är precis därför du ska be <em>varje</em> kund,
-            varje gång, direkt efter jobbet. Det är det StjärnKnuff gör enkelt.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="reveal">
-      <h2>Ditt QR-kort, <span class="g">klart på en minut</span></h2>
-      <p class="sub">Skriv ditt företagsnamn och se diskkortet ta form. I appen genereras en riktig
-        QR-kod till din Google-omdömeslänk — skriv ut kortet eller en A4-affisch och ställ på disken.</p>
-      <div class="grid2">
-        <div class="glass">
-          <label for="companyInput" style="font-weight:700;display:block;margin-bottom:8px">Ditt företagsnamn</label>
-          <input class="qr-input" id="companyInput" type="text" value="Lindqvist Rör &amp; Värme" maxlength="48" autocomplete="organization">
-          <p class="small" style="margin-top:14px">Kortet ber kunden berätta hur ni gjorde ifrån er —
-            ärligt, utan belöning och utan uppmaning om ett visst betyg. Precis som Googles policy kräver.</p>
-          <a class="btn" href="https://buy.stripe.com/5kQ7sK57O4Ezanb1Y4g7e0S">Gör mitt riktiga kort — 14 dagar gratis</a>
-        </div>
-        <div class="desk-card" aria-label="Förhandsvisning av QR-kort, exempel">
-          <span class="ex-tag">Exempel</span>
-          <div class="dc-stars" aria-hidden="true">★ ★ ★ ★ ★</div>
-          <h3 id="cardCompany">Lindqvist Rör &amp; Värme</h3>
-          <p>Berätta hur vi gjorde ifrån oss</p>
-          <div class="qr-box"><svg id="demoQr" width="168" height="168" viewBox="0 0 25 25" role="img" aria-label="Dekorativ QR-kod, exempel"></svg></div>
-          <div class="scan">Skanna med mobilkameran ★</div>
-          <p class="small">Ditt ärliga omdöme hjälper oss att bli bättre.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="reveal">
-      <h2>Tre steg. <span class="g">Sedan rullar det.</span></h2>
-      <p class="sub">Ingen ny vana att bygga — bara en knuff i rätt ögonblick.</p>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Ställ QR-kortet på disken</h3>
-          <p>Skriv ut diskkortet eller A4-affischen från appen. Kunden skannar och landar rakt på din Google-omdömessida.</p></div>
-        <div class="step"><div class="n">2</div><h3>Skicka mallen direkt efter jobbet</h3>
-          <p>Färdiga svenska SMS- och mejl-mallar med kundens namn och din länk. Ett tryck öppnar SMS/mejl förifyllt — du skickar själv.</p></div>
-        <div class="step"><div class="n">3</div><h3>Påminnelse efter 3 dagar</h3>
-          <p>Appen listar vilka som inte svarat och ger dig en vänlig påminnelsemall. Markera svar och följ svarsfrekvensen.</p></div>
-      </div>
-
-      <div class="grid2" style="margin-top:34px;align-items:center">
-        <div>
-          <h2 style="font-size:1.7rem">Mallen som känns som <span class="g">du</span>, inte som en robot</h2>
-          <p class="sub" style="margin-bottom:14px">Kort, varm och ärlig. Den ber alla kunder — även den som
-            kanske inte var helt nöjd. Det är så omdömena blir att lita på, och det är så Google vill ha det.</p>
-          <a class="btn ghost" href="app/">Prova appen med demodata</a>
-        </div>
-        <div class="phone" aria-label="Telefonmock med exempel-SMS">
-          <span class="ex">Exempel</span>
-          <div class="sms me">Hej Anna! Tack för att du valde Lindqvist Rör &amp; Värme. Vill du berätta hur vi gjorde ifrån oss? Ett ärligt omdöme hjälper oss att bli bättre: g.page/r/… ★</div>
-          <div class="sms">Klart! Tack för hjälpen idag 🙏</div>
-          <div class="sms me">Tack själv! / Lindqvist Rör &amp; Värme</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="reveal">
-      <div class="honest">
-        <h2>Ärligt på riktigt — <span class="g">det är hela poängen</span></h2>
-        <p class="sub" style="margin-bottom:0">Många verktyg filtrerar bort missnöjda kunder innan de får
-          lämna omdöme. Det kallas review gating och strider mot Googles policy — det kan kosta dig
-          omdömen och synlighet. StjärnKnuff gör tvärtom, med flit:</p>
-        <ul>
-          <li><strong>Alla kunder får frågan</strong> — aldrig bara de nöjda. Ingen filtrering, någonsin.</li>
-          <li><strong>Ingen belöning</strong> för omdömen. Inga rabatter, inga utlottningar, inga ”ge oss fem stjärnor”.</li>
-          <li><strong>Följer Googles regler</strong> för hur man får be om omdömen — så betyget du bygger får stå kvar.</li>
-          <li><strong>Du skickar själv.</strong> Appen öppnar SMS/mejl förifyllt; inget skickas bakom din rygg.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="reveal" id="pris">
-      <h2 style="text-align:center">En knuff för <span class="g">49 kr i månaden</span></h2>
-      <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">Mindre än en kaffe på stan.
-        Börja gratis, avsluta när du vill.</p>
-      <div class="glass price-card">
-        <span class="stamp">14 dagar gratis</span>
-        <div class="price">49 kr<small>/mån inkl. moms</small></div>
-        <ul>
-          <li>QR-kort för disken + A4-affisch, redo att skriva ut</li>
-          <li>Färdiga SMS-, mejl- och påminnelsemallar på svenska</li>
-          <li>Påminnelser efter 3 dagar och statistik på svarsfrekvens</li>
-          <li>Betygskalkylator: se exakt vad som krävs för nästa nivå</li>
-          <li>Installerbar app (PWA) som fungerar offline</li>
-          <li>14 dagar gratis utan kort — paus om betalmetod saknas efter provperioden</li>
-          <li>Ingen bindningstid</li>
-        </ul>
-        <a class="btn" href="https://buy.stripe.com/5kQ7sK57O4Ezanb1Y4g7e0S" style="width:100%">Starta 14 dagar gratis</a>
-        <p class="small">Inget kort krävs för att börja. Betalning via Stripe.</p>
-      </div>
-    </section>
-
-    <section class="reveal">
-      <h2>Frågor &amp; <span class="g">ärliga svar</span></h2>
-      <div style="margin-top:22px">
-        <details><summary>Får man verkligen be kunder om omdömen?</summary>
-          <p>Ja — du får be <strong>alla</strong> kunder om ett ärligt omdöme, så länge du inte erbjuder
-            någon belöning och inte filtrerar bort missnöjda. Så säger Googles policy, och StjärnKnuff
-            är byggd exakt efter den: alla får frågan, ingen belöning, ingen uppmaning om ett visst betyg.</p></details>
-        <details><summary>Vad händer om en missnöjd kund lämnar ett lågt betyg?</summary>
-          <p>Det kan hända, och det är okej. Ett betyg som bara består av toppbetyg ser köpt ut.
-            Ärliga omdömen — även kritiska — gör profilen trovärdig, och du får veta vad du kan bli
-            bättre på. Att dölja missnöjda kunder (review gating) strider mot Googles regler.</p></details>
-        <details><summary>Behöver jag en skrivare?</summary>
-          <p>Bara om du vill ha QR-kortet på disken. Du kan lika gärna bara skicka SMS/mejl-mallen
-            efter varje jobb. Kort eller SMS — välj själv, eller kör båda.</p></details>
-        <details><summary>Var sparas min data?</summary>
-          <p>Lokalt i appen på din enhet (localStorage) i den här MVP-versionen — ingen molnsynk ännu.
-            Det betyder också att datan försvinner om du rensar webbläsaren, så se appen som ett
-            arbetsverktyg, inte ett arkiv.</p></details>
-        <details><summary>Skickar appen SMS åt mig?</summary>
-          <p>Nej. Appen förbereder texten och öppnar ditt SMS- eller mejlprogram förifyllt med ett tryck.
-            Du ser exakt vad som skickas och trycker själv på skicka. Inga dolda utskick, inga extra kostnader.</p></details>
-        <details><summary>Garanterar StjärnKnuff fler omdömen eller högre betyg?</summary>
-          <p>Nej, och var skeptisk mot alla som lovar det. Appen gör det enkelt att be alla kunder i rätt
-            ögonblick — omdömena och betyget beror på dina kunder och ditt jobb. Kalkylatorn visar vad
-            som krävs, men den är en uppskattning.</p></details>
-        <details><summary>Vad kostar det efter provperioden?</summary>
-          <p>49 kr/mån inkl. moms, ingen bindningstid. Provperioden är 14 dagar gratis utan kort;
-            saknas betalmetod när den tar slut pausas prenumerationen i stället för att debitera dig.</p></details>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p><strong style="color:var(--ink)">★ StjärnKnuff</strong> — en FreeLine-app för småföretag som vill att
-      betyget ska spegla jobbet.</p>
-    <p>Ärlighetsnotis: StjärnKnuff är en MVP. Data sparas lokalt på din enhet, ingen molnsynk ännu.
-      Appen garanterar inga omdömen eller betyg och ber alltid alla kunder om ärliga omdömen utan belöning,
-      enligt Googles policy. Exempel på sidan är markerade ”Exempel”.</p>
-    <p>Kontakt: <a href="mailto:hej@freeline.se">hej@freeline.se</a> ·
-      <a href="app/">Öppna appen</a> ·
-      <a href="https://buy.stripe.com/5kQ7sK57O4Ezanb1Y4g7e0S">Starta 14 dagar gratis</a></p>
-  </footer>
+<div class="hero">
+ <div class="eyebrow">För småföretag med nöjda kunder</div>
+ <h1>Din konkurrent har <span class="g">4,8</span>.<br>Du har <span class="b">nöjdare kunder</span>.</h1>
+ <p class="lead">En liten knuff mot stjärnorna — även i jul. Problemet är inte jobbet du gör — det är att <b>för få berättar om det</b>. StjärnKnuff ger dig ett QR-kort till disken och färdiga SMS/mejl-mallar, så att du kan be <b>alla</b> kunder om ett ärligt omdöme, direkt efter jobbet.</p>
+ <div class="bigstars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+ <div><div class="priceplate"><div class="p">49 kr/mån</div><div class="s">inkl. moms · 14 dagar gratis utan kort · ingen bindningstid</div></div></div>
+ <a class="cta" href="app/">Starta 14 dagar gratis ★</a>
 </div>
 
-<div class="sticky-cta">
-  <span class="p">49 kr/mån</span>
-  <a class="btn" href="https://buy.stripe.com/5kQ7sK57O4Ezanb1Y4g7e0S">14 dagar gratis ★</a>
+<div class="kpis">
+ <div class="kpi"><div class="n">4,1→4,8</div><div class="t">exempel när fler berättar*</div></div>
+ <div class="kpi"><div class="n blue">1 min</div><div class="t">till ditt QR-kort</div></div>
+ <div class="kpi"><div class="n green">3 dagar</div><div class="t">till vänlig påminnelse</div></div>
+ <div class="kpi"><div class="n">49 kr</div><div class="t">per månad inkl. moms</div></div>
 </div>
+<p style="text-align:center;color:var(--mut)">*Exempel — appen garanterar inga omdömen eller betyg.</p>
 
+<section class="reveal"><h2>Så här kan betyget röra sig ★</h2>
+<p class="sub">När fler nöjda kunder faktiskt lämnar omdöme flyttar sig staplarna. Ärligt, utan filtrering — precis som Google vill ha det.</p>
+<div class="card"><div class="bars" id="bars">
+ <div class="bar"><span>5 ★</span><div class="track"><div class="fill" data-w="86"></div></div><span>86 %</span></div>
+ <div class="bar"><span>4 ★</span><div class="track"><div class="fill" data-w="9"></div></div><span>9 %</span></div>
+ <div class="bar"><span>3 ★</span><div class="track"><div class="fill" data-w="3"></div></div><span>3 %</span></div>
+ <div class="bar"><span>2 ★</span><div class="track"><div class="fill" data-w="1"></div></div><span>1 %</span></div>
+ <div class="bar"><span>1 ★</span><div class="track"><div class="fill" data-w="1"></div></div><span>1 %</span></div>
+</div><p style="color:var(--mut);margin-top:14px">Illustrativ fördelning. Ditt betyg beror på dina kunder och ditt jobb.</p></div></section>
+
+<section class="reveal"><h2>Hur många omdömen behövs egentligen?</h2>
+<p class="sub">Dra i reglagen. Kalkylatorn räknar ärligt: så här många nya 5-stjärniga omdömen krävs för att nå målet — och säger till om målet är omöjligt.</p>
+<div class="card calc"><div>
+ <label>Ditt betyg idag: <span id="curV">4,1</span></label><input type="range" id="cur" min="1" max="5" step="0.1" value="4.1">
+ <label>Antal omdömen idag: <span id="cntV">23</span></label><input type="range" id="cnt" min="1" max="500" step="1" value="23">
+ <label>Målbetyg: <span id="goalV">4,8</span></label><input type="range" id="goal" min="3" max="5" step="0.1" value="4.8">
+</div><div style="text-align:center"><div class="bignum" id="need">81</div>
+<p style="font-weight:800;font-size:19px" id="needT">nya 5-stjärniga omdömen för att nå 4,8</p>
+<p style="color:var(--mut);margin-top:10px">Det låter mycket — men det är precis därför du ska be <i>varje</i> kund, varje gång, direkt efter jobbet. Det är det StjärnKnuff gör enkelt.</p></div></div></section>
+
+<section class="reveal"><h2>Ditt QR-kort, klart på en minut</h2>
+<p class="sub">Skriv ditt företagsnamn och se diskkortet ta form. I appen genereras en riktig QR-kod till din Google-omdömeslänk — skriv ut kortet eller en A4-affisch och ställ på disken.</p>
+<div class="card calc"><div>
+ <label>Ditt företagsnamn</label><input type="text" id="biz" value="Lindqvist Rör &amp; Värme">
+ <p style="color:var(--mut);margin-top:16px">Kortet ber kunden berätta hur ni gjorde ifrån er — ärligt, utan belöning och utan uppmaning om ett visst betyg. Precis som Googles policy kräver.</p>
+ <a class="cta" href="app/">Gör mitt riktiga kort — 14 dagar gratis</a>
+</div><div class="qrcard"><div class="st">★★★★★</div><h3 id="bizOut">Lindqvist Rör &amp; Värme</h3>
+<p><b>Berätta hur vi gjorde ifrån oss</b></p><div class="qr"></div>
+<p><b>Skanna med mobilkameran ★</b></p><p>Ditt ärliga omdöme hjälper oss att bli bättre.</p>
+<p style="font-size:12px;color:#777">Exempelkort</p></div></div></section>
+
+<section class="reveal"><h2>Tre steg. Sedan rullar det.</h2><p class="sub">Ingen ny vana att bygga — bara en knuff i rätt ögonblick.</p>
+<div class="steps">
+ <div class="step"><div class="no">1</div><h3>Ställ QR-kortet på disken</h3><p>Skriv ut diskkortet eller A4-affischen från appen. Kunden skannar och landar rakt på din Google-omdömessida.</p></div>
+ <div class="step"><div class="no">2</div><h3>Skicka mallen direkt efter jobbet</h3><p>Färdiga svenska SMS- och mejl-mallar med kundens namn och din länk. Ett tryck öppnar SMS/mejl förifyllt — du skickar själv.</p></div>
+ <div class="step"><div class="no">3</div><h3>Påminnelse efter 3 dagar</h3><p>Appen listar vilka som inte svarat och ger dig en vänlig påminnelsemall. Markera svar och följ svarsfrekvensen.</p></div>
+</div></section>
+
+<section class="reveal"><h2>Mallen som känns som du, inte som en robot</h2>
+<p class="sub">Kort, varm och ärlig. Den ber alla kunder — även den som kanske inte var helt nöjd. Det är så omdömena blir att lita på, och det är så Google vill ha det.</p>
+<div class="sms"><div class="bubble">Hej Anna! Tack för att du valde Lindqvist Rör &amp; Värme. Vill du berätta hur vi gjorde ifrån oss? Ett ärligt omdöme hjälper oss att bli bättre: g.page/r/… ★</div>
+<div class="bubble me">Klart! Tack för hjälpen idag 🙏</div>
+<div class="bubble">Tack själv! / Lindqvist Rör &amp; Värme</div>
+<p style="text-align:center;color:var(--mut);font-size:13px">Exempel</p></div></section>
+
+<section class="reveal"><h2>Ärligt på riktigt — det är hela poängen</h2>
+<p class="sub">Många verktyg filtrerar bort missnöjda kunder innan de får lämna omdöme. Det kallas review gating och strider mot Googles policy — det kan kosta dig omdömen och synlighet. StjärnKnuff gör tvärtom, med flit:</p>
+<div class="honest">
+ <div><b>Alla kunder får frågan</b> — aldrig bara de nöjda. Ingen filtrering, någonsin.</div>
+ <div><b>Ingen belöning</b> för omdömen. Inga rabatter, inga utlottningar, inga ”ge oss fem stjärnor”.</div>
+ <div><b>Följer Googles regler</b> för hur man får be om omdömen — så betyget du bygger får stå kvar.</div>
+ <div><b>Du skickar själv.</b> Appen öppnar SMS/mejl förifyllt; inget skickas bakom din rygg.</div>
+</div></section>
+
+<section class="reveal vote"><h2>Ber du alla kunder om omdöme i dag?</h2>
+<button onclick="vote('Då är du redan på rätt väg — StjärnKnuff gör det till en vana som rullar av sig själv. ★')">Ja, alla</button>
+<button onclick="vote('Du är inte ensam. Det är exakt den knuffen StjärnKnuff ger — ett tryck efter jobbet. ★')">Nej, glömmer ofta</button>
+<div id="voteOut"></div></section>
+
+<section class="reveal"><div class="priceblock">
+<h2>En knuff för 49 kr i månaden</h2><p class="sub" style="margin:auto">Mindre än en kaffe på stan. Börja gratis, avsluta när du vill.</p>
+<div style="font-weight:950;color:var(--gold2);margin-top:18px">14 dagar gratis</div>
+<div class="p">49 kr/mån</div><div style="font-weight:900;font-size:19px">inkl. moms</div>
+<ul>
+<li>QR-kort för disken + A4-affisch, redo att skriva ut</li>
+<li>Färdiga SMS-, mejl- och påminnelsemallar på svenska</li>
+<li>Påminnelser efter 3 dagar och statistik på svarsfrekvens</li>
+<li>Betygskalkylator: se exakt vad som krävs för nästa nivå</li>
+<li>Installerbar app (PWA) som fungerar offline</li>
+<li>14 dagar gratis utan kort — paus om betalmetod saknas efter provperioden</li>
+<li>Ingen bindningstid</li>
+</ul>
+<a class="cta" href="app/">Starta 14 dagar gratis ★</a>
+<p style="color:var(--mut);margin-top:14px">Inget kort krävs för att börja. Betalning via Stripe.</p>
+</div></section>
+
+<section class="reveal"><h2>Frågor &amp; ärliga svar</h2>
+<details><summary>Får man verkligen be kunder om omdömen?</summary><p>Ja — du får be alla kunder om ett ärligt omdöme, så länge du inte erbjuder någon belöning och inte filtrerar bort missnöjda. Så säger Googles policy, och StjärnKnuff är byggd exakt efter den: alla får frågan, ingen belöning, ingen uppmaning om ett visst betyg.</p></details>
+<details><summary>Vad händer om en missnöjd kund lämnar ett lågt betyg?</summary><p>Det kan hända, och det är okej. Ett betyg som bara består av toppbetyg ser köpt ut. Ärliga omdömen — även kritiska — gör profilen trovärdig, och du får veta vad du kan bli bättre på. Att dölja missnöjda kunder (review gating) strider mot Googles regler.</p></details>
+<details><summary>Behöver jag en skrivare?</summary><p>Bara om du vill ha QR-kortet på disken. Du kan lika gärna bara skicka SMS/mejl-mallen efter varje jobb. Kort eller SMS — välj själv, eller kör båda.</p></details>
+<details><summary>Var sparas min data?</summary><p>Lokalt i appen på din enhet (localStorage) i den här MVP-versionen — ingen molnsynk ännu. Det betyder också att datan försvinner om du rensar webbläsaren, så se appen som ett arbetsverktyg, inte ett arkiv.</p></details>
+<details><summary>Skickar appen SMS åt mig?</summary><p>Nej. Appen förbereder texten och öppnar ditt SMS- eller mejlprogram förifyllt med ett tryck. Du ser exakt vad som skickas och trycker själv på skicka. Inga dolda utskick, inga extra kostnader.</p></details>
+<details><summary>Garanterar StjärnKnuff fler omdömen eller högre betyg?</summary><p>Nej, och var skeptisk mot alla som lovar det. Appen gör det enkelt att be alla kunder i rätt ögonblick — omdömena och betyget beror på dina kunder och ditt jobb. Kalkylatorn visar vad som krävs, men den är en uppskattning.</p></details>
+<details><summary>Vad kostar det efter provperioden?</summary><p>49 kr/mån inkl. moms, ingen bindningstid. Provperioden är 14 dagar gratis utan kort; saknas betalmetod när den tar slut pausas prenumerationen i stället för att debitera dig.</p></details>
+</section>
+
+<footer>StjärnKnuff · God jul ✦ · Appen garanterar inga omdömen eller betyg. Kontakt: hej@freeline.se</footer>
+</div>
+<div class="sticky"><div class="sp"><b>49 kr/mån</b> inkl. moms<br>14 dagar gratis utan kort</div><a href="app/">Starta gratis ★</a></div>
 <script>
-(function () {
-  'use strict';
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* tack-banner */
-  if (/[?&]tack=1(&|$)/.test(location.search)) {
-    document.getElementById('tack').classList.add('show');
-  }
-
-  /* stjärnhimmel */
-  var sky = document.getElementById('stars');
-  var frag = document.createDocumentFragment();
-  for (var i = 0; i < 110; i++) {
-    var s = document.createElement('i');
-    var size = (Math.random() * 2.2 + 0.8).toFixed(1);
-    s.style.width = size + 'px'; s.style.height = size + 'px';
-    s.style.left = (Math.random() * 100) + '%';
-    s.style.top = (Math.random() * 100) + '%';
-    s.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
-    if (Math.random() < 0.18) s.style.background = '#ffc94d';
-    frag.appendChild(s);
-  }
-  sky.appendChild(frag);
-
-  /* hero: betyg räknas 4,1 -> 4,8, stjärnor fylls */
-  var scoreEl = document.getElementById('heroScore');
-  var starEls = document.querySelectorAll('#heroStars .s');
-  function setStars(v) {
-    starEls.forEach(function (el, idx) { el.classList.toggle('on', v >= idx + 0.6); });
-  }
-  function fmt(v) { return v.toFixed(1).replace('.', ','); }
-  if (reduced) {
-    scoreEl.textContent = '4,8'; setStars(4.8);
-  } else {
-    var start = null;
-    function tick(ts) {
-      if (!start) start = ts;
-      var p = Math.min(1, (ts - start) / 2600);
-      var eased = 1 - Math.pow(1 - p, 3);
-      var v = 4.1 + 0.7 * eased;
-      scoreEl.textContent = fmt(v); setStars(v);
-      if (p < 1) requestAnimationFrame(tick);
-      else setTimeout(replay, 4200);
-    }
-    function replay() {
-      scoreEl.textContent = '4,1'; setStars(4.1); start = null;
-      setTimeout(function () { requestAnimationFrame(tick); }, 700);
-    }
-    setStars(4.1);
-    requestAnimationFrame(tick);
-  }
-
-  /* betygskalkylator (samma matte som i appen/core.js) */
-  function needed(A, N, T) {
-    if (N === 0) return { possible: true, needed: 1, note: 'Du har inga omdömen ännu — det första sätter betyget.' };
-    if (A >= T) return { possible: true, needed: 0, note: 'Du är redan på eller över målet. Fortsätt be alla kunder, så håller det sig.' };
-    if (T >= 5) return { possible: false, needed: null,
-      note: 'Ett snitt på exakt 5,0 går inte att nå så länge det finns lägre betyg i historiken — det närmar sig bara. Sikta på 4,9 i stället.' };
-    return { possible: true, needed: Math.ceil(N * (T - A) / (5 - T) - 1e-9),
-      note: 'Uppskattning: Google avrundar betyget till en decimal, så det kan slå om något tidigare eller senare.' };
-  }
-  var curAvg = document.getElementById('curAvg'), curCount = document.getElementById('curCount'),
-      target = document.getElementById('target');
-  var big = document.getElementById('calcBig'), text = document.getElementById('calcText'),
-      note = document.getElementById('calcNote');
-  function calc() {
-    var A = parseFloat(curAvg.value), N = parseInt(curCount.value, 10), T = parseFloat(target.value);
-    document.getElementById('curAvgOut').textContent = fmt(A);
-    document.getElementById('curCountOut').textContent = N;
-    document.getElementById('targetOut').textContent = fmt(T);
-    var r = needed(A, N, T);
-    if (!r.possible) {
-      big.textContent = '∞';
-      text.textContent = 'omöjligt mål — men 4,9 är inom räckhåll';
-    } else if (r.needed === 0) {
-      big.textContent = '0';
-      text.textContent = 'du är redan framme ★';
-    } else {
-      big.textContent = r.needed;
-      text.textContent = (r.needed === 1 ? 'nytt 5-stjärnigt omdöme' : 'nya 5-stjärniga omdömen') +
-        ' för att nå ' + fmt(T);
-    }
-    note.textContent = r.note;
-    if (!reduced) { big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop'); }
-  }
-  [curAvg, curCount, target].forEach(function (el) { el.addEventListener('input', calc); });
-  calc();
-
-  /* QR-kortförhandsvisning: dekorativt mönster (exempel), uppdateras med namnet */
-  var input = document.getElementById('companyInput');
-  var cardName = document.getElementById('cardCompany');
-  var svg = document.getElementById('demoQr');
-  function drawDemoQr(seedText) {
-    var seed = 7;
-    for (var i = 0; i < seedText.length; i++) seed = (seed * 31 + seedText.charCodeAt(i)) >>> 0;
-    function rnd() { seed = (seed * 1103515245 + 12345) >>> 0; return seed / 4294967296; }
-    var out = '<rect width="25" height="25" fill="#ffffff"/>';
-    function finder(x, y) {
-      return '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="#141b3d"/>' +
-             '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#ffffff"/>' +
-             '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="#141b3d"/>';
-    }
-    for (var y = 0; y < 25; y++) for (var x = 0; x < 25; x++) {
-      var inFinder = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
-      if (!inFinder && rnd() < 0.44) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="#141b3d"/>';
-    }
-    out += finder(0, 0) + finder(18, 0) + finder(0, 18);
-    svg.innerHTML = out;
-  }
-  function syncCard() {
-    var name = input.value.trim() || 'Ditt företag';
-    cardName.textContent = name;
-    drawDemoQr(name);
-  }
-  input.addEventListener('input', syncCard);
-  syncCard();
-
-  /* scroll-reveal */
-  var reveals = document.querySelectorAll('.reveal');
-  if (reduced || !('IntersectionObserver' in window)) {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
-  }
-})();
-</script>
-<canvas id="jul-sno" aria-hidden="true"></canvas><div class="jul-slinga" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<script>(function(){var c=document.getElementById('jul-sno'),x=c.getContext('2d'),W,H,fl=[];
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
-for(var i=0;i<90;i++)fl.push({x:Math.random()*2000,y:Math.random()*1200,r:.8+Math.random()*2.2,s:.3+Math.random()*.9,p:Math.random()*6.28});
-var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function draw(t){x.clearRect(0,0,W,H);fl.forEach(function(f){f.y+=f.s;f.x+=Math.sin(t/900+f.p)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
-x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fillStyle='rgba(255,246,224,'+(.45+.4*Math.sin(t/500+f.p))+')';x.shadowColor='rgba(255,220,150,.9)';x.shadowBlur=6;x.fill()});
-if(!red&&!document.hidden)requestAnimationFrame(draw)}requestAnimationFrame(draw);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(draw)})})();</script></body>
-</html>
+const g=document.querySelector('.garland');for(let i=0;i<36;i++)g.appendChild(document.createElement('i'));
+const S=document.getElementById('stars'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm){for(let i=0;i<42;i++){const s=document.createElement('div');s.className='fstar';s.textContent='★';s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*20)+'px';s.style.animationDuration=(7+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';S.appendChild(s)}
+for(let i=0;i<50;i++){const s=document.createElement('div');s.className='snow';const z=2+Math.random()*4;s.style.width=s.style.height=z+'px';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*14)+'s';S.appendChild(s)}}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')}}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const fmt=n=>n.toFixed(1).replace('.',',');
+function calc(){const cur=+document.getElementById('cur').value,cnt=+document.getElementById('cnt').value,goal=+document.getElementById('goal').value;
+document.getElementById('curV').textContent=fmt(cur);document.getElementById('cntV').textContent=cnt;document.getElementById('goalV').textContent=fmt(goal);
+const needEl=document.getElementById('need'),t=document.getElementById('needT');
+if(goal>=5&&cur<5){needEl.textContent='∞';t.textContent='5,0 går inte att nå med gamla omdömen kvar — sikta på 4,9.';return}
+if(cur>=goal){needEl.textContent='0';t.textContent='Du är redan på målet — fortsätt be alla kunder så det håller. ★';return}
+const n=Math.ceil((goal*cnt-cur*cnt)/(5-goal));needEl.textContent=n;t.textContent='nya 5-stjärniga omdömen för att nå '+fmt(goal)}
+['cur','cnt','goal'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+document.getElementById('biz').addEventListener('input',e=>document.getElementById('bizOut').textContent=e.target.value||'Ditt företag');
+function vote(m){document.getElementById('voteOut').textContent=m}
+</script></body></html>
