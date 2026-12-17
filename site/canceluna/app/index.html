@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canceluna app — Before it charges</title>
+<meta name="description" content="Track free trials and subscriptions, see cancel-by dates and next month's total. No bank login.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M65 10a40 40 0 1 0 25 55A32 32 0 0 1 65 10z' fill='%23ff6b57'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0d1117;color:#eef1f5}
+.wrap{max-width:820px;margin:0 auto;padding:22px 16px 64px}
+h1{font-size:30px;margin:6px 0}.logo span{color:#ff8a75}
+.sub{color:#aeb9c6;line-height:1.55}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0}
+.kpi{background:#161e29;border:1px solid #273444;border-radius:16px;padding:16px}
+.kpi b{font-size:26px;display:block}.kpi span{color:#93a2b5;font-size:13px}
+form,.item{background:#131a23;border:1px solid #273444;border-radius:18px;padding:18px;margin:14px 0}
+label{display:block;font-size:13px;color:#aeb9c6;margin:10px 0 4px}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #33445a;background:#0d1117;color:#eef1f5;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{background:#ff6b57;color:#fff;border:0;font-weight:900;padding:14px 22px;border-radius:999px;font-size:16px;cursor:pointer;margin-top:16px}
+button.small{padding:8px 14px;font-size:13px;margin:0 6px 0 0}
+button.ghost{background:transparent;border:1px solid #3a4759;color:#eef1f5}
+.item b{font-size:18px}.meta{color:#aeb9c6;line-height:1.6;font-size:14px}
+.warn{color:#ffb199;font-weight:800}.ok{color:#40e0b0;font-weight:800}
+.empty{color:#93a2b5;text-align:center;padding:28px}
+a{color:#ff8a75}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="logo" style="font-weight:900;font-size:20px">🌙 Cancel<span>una</span></div>
+<h1>Before it charges.</h1>
+<p class="sub">Your trials and subscriptions, stored only in this browser. No bank login, no card. 14 days free, then $2.99/€2.99 per month total.</p>
+<div class="kpis">
+<div class="kpi"><b id="kNext">—</b><span>next charge</span></div>
+<div class="kpi"><b id="kMonth">—</b><span id="kMonthLabel">next month's total</span></div>
+<div class="kpi"><b id="kCount">0</b><span>active trials &amp; subscriptions</span></div>
+</div>
+<form id="add">
+<b>Add a trial or subscription</b>
+<label>Name</label><input id="fName" required placeholder="e.g. Streaming trial">
+<div class="row"><div><label>Price</label><input id="fPrice" type="number" step="0.01" min="0" required placeholder="9.99"></div>
+<div><label>Currency</label><select id="fCur"><option value="$">$ USD</option><option value="€">€ EUR</option></select></div></div>
+<div class="row"><div><label>First charge / renewal date</label><input id="fDate" type="date" required></div>
+<div><label>Repeats</label><select id="fCycle"><option value="trial">Free trial (one charge)</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></div></div>
+<button type="submit">Add — remind me before it charges</button>
+</form>
+<h2 id="january">Coming charges</h2>
+<div id="list"></div>
+<h2>Cancellation log</h2>
+<div id="log"></div>
+<p class="sub"><a href="../">← Canceluna by FreeLine</a> · Questions: <a href="mailto:hej@freeline.se">hej@freeline.se</a></p>
+</div>
+<script>
+const KEY='canceluna-v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"items":[],"log":[]}');
+const $=id=>document.getElementById(id);
+const fmt=(n,c)=>c+n.toFixed(2);
+const dstr=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render();}
+function nextDate(it,from){let d=new Date(it.date+'T12:00:00');if(it.cycle==='trial')return d;while(d<from){if(it.cycle==='monthly')d.setMonth(d.getMonth()+1);else d.setFullYear(d.getFullYear()+1);}return d;}
+function render(){
+ const now=new Date();now.setHours(0,0,0,0);
+ const rows=state.items.map(it=>({...it,next:nextDate(it,now)})).sort((a,b)=>a.next-b.next);
+ $('kCount').textContent=rows.length;
+ $('kNext').textContent=rows.length?fmt(rows[0].price,rows[0].cur):'—';
+ const nm=new Date(now.getFullYear(),now.getMonth()+1,1),nmEnd=new Date(now.getFullYear(),now.getMonth()+2,1);
+ let total=0,cur=rows.length?rows[0].cur:'$';
+ rows.forEach(it=>{let d=nextDate(it,nm);if(d>=nm&&d<nmEnd)total+=it.price;});
+ $('kMonth').textContent=rows.length?fmt(total,cur):'—';
+ $('kMonthLabel').textContent=nm.toLocaleDateString('en-GB',{month:'long'})+' will charge you';
+ $('list').innerHTML=rows.length?rows.map(it=>{
+  const days=Math.round((it.next-now)/864e5);
+  const cancelBy=new Date(it.next);cancelBy.setDate(cancelBy.getDate()-1);
+  return `<div class="item"><b>${it.name}</b> <span class="meta">· ${fmt(it.price,it.cur)} · ${it.cycle}</span>
+  <div class="meta">Charges <b>${dstr(it.next)}</b> (${days===0?'today':days===1?'tomorrow':'in '+days+' days'}) ·
+  <span class="${days<=3?'warn':'ok'}">cancel by ${dstr(cancelBy)}</span></div>
+  <div style="margin-top:10px"><button class="small" onclick="cancelItem('${it.id}')">I cancelled it</button>
+  <button class="small ghost" onclick="removeItem('${it.id}')">Remove</button></div></div>`;}).join('')
+  :'<div class="item empty">Nothing here yet. Add your first free trial above — Canceluna will watch the date for you. 🌙</div>';
+ $('log').innerHTML=state.log.length?state.log.map(l=>`<div class="item"><b>${l.name}</b><div class="meta">Cancelled ${l.when} · would have charged ${fmt(l.price,l.cur)} on ${l.charge}</div></div>`).join('')
+  :'<div class="item empty">No cancellations logged yet.</div>';
+}
+window.cancelItem=id=>{const it=state.items.find(i=>i.id===id);if(!it)return;
+ state.log.unshift({name:it.name,price:it.price,cur:it.cur,when:dstr(new Date()),charge:dstr(nextDate(it,new Date()))});
+ state.items=state.items.filter(i=>i.id!==id);save();};
+window.removeItem=id=>{state.items=state.items.filter(i=>i.id!==id);save();};
+$('add').addEventListener('submit',e=>{e.preventDefault();
+ state.items.push({id:Date.now()+'',name:$('fName').value.trim(),price:parseFloat($('fPrice').value),cur:$('fCur').value,date:$('fDate').value,cycle:$('fCycle').value});
+ e.target.reset();save();});
+render();
+</script></body></html>

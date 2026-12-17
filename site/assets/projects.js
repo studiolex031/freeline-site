@@ -427,6 +427,28 @@ window.FREELINE_PROJECTS = [
     "noShot": true
   },
   {
+    "id": "canceluna",
+    "name": "Canceluna",
+    "tagline": "Never pay for a free trial you meant to cancel. Before it charges.",
+    "category": "society",
+    "status": "live",
+    "year": 2026,
+    "accent": "#ff6b57",
+    "description": "Canceluna by FreeLine is the global version of Provperiodsräddaren: cancel-by dates, next month's total and a cancellation log — no bank login, no card to start.",
+    "features": [
+      "14 days free without a card",
+      "$2.99/€2.99 per month total",
+      "No bank connection",
+      "Cancellation log"
+    ],
+    "stack": [
+      "HTML",
+      "JavaScript"
+    ],
+    "live": "https://freeline.se/canceluna/",
+    "noShot": true
+  },
+  {
     "id": "hakuna-matata",
     "name": "Hakuna Matata",
     "tagline": "Wellbeing-app med maskoten Solle. Allt blir bra.",
