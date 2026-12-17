@@ -1,61 +1,823 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Canceluna by FreeLine — Before it charges</title>
-<meta name="description" content="Never pay for a free trial you meant to cancel. Canceluna shows what charges next, reminds you before a trial converts, and keeps a cancellation log. No bank login, no card to start. $2.99/month, 14 days free.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M65 10a40 40 0 1 0 25 55A32 32 0 0 1 65 10z' fill='%23ff6b57'/%3E%3Cpath d='M78 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%2340e0b0'/%3E%3C/svg%3E">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Canceluna by FreeLine — a warning before the charge</title>
+<meta name="description" content="Canceluna by FreeLine warns you before free trials and subscriptions are charged. No bank connection. $2.99/€2.99 per month, 14 days free with no card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0d1117;color:#eef1f5;overflow-x:hidden}
-.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 72px;position:relative;z-index:2}
-.garland{display:flex;justify-content:space-between;padding:6px 4px 0}
-.garland i{width:9px;height:9px;border-radius:50%;background:#ffd166;box-shadow:0 0 12px 3px rgba(255,209,102,.55);animation:tw 1.8s ease-in-out infinite alternate}
-.garland i:nth-child(3n){background:#ff6b57;box-shadow:0 0 12px 3px rgba(255,107,87,.5)}
-.garland i:nth-child(3n+1){background:#40e0b0;box-shadow:0 0 12px 3px rgba(64,224,176,.5)}
-@keyframes tw{from{opacity:.45;transform:translateY(0)}to{opacity:1;transform:translateY(3px)}}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(2px 2px at 20px 30px,#fff9,transparent),radial-gradient(2px 2px at 130px 90px,#fff7,transparent),radial-gradient(1.5px 1.5px at 70px 160px,#fff8,transparent),radial-gradient(2px 2px at 200px 40px,#fff6,transparent);background-size:240px 240px;animation:fall 14s linear infinite}
-@keyframes fall{to{background-position:40px 240px,80px 240px,-30px 240px,20px 240px}}
-@media(prefers-reduced-motion:reduce){.snow,.garland i{animation:none}}
-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
-.logo{font-weight:900;font-size:22px}.logo span{color:#ff8a75}
-nav a{color:#c3ccd7;text-decoration:none;font-weight:700}
-section{margin-top:20px;border-radius:28px;padding:48px 32px;background:radial-gradient(900px 420px at 10% -10%,rgba(255,107,87,.30),transparent 60%),radial-gradient(700px 380px at 95% 110%,rgba(64,224,176,.20),transparent 60%),linear-gradient(160deg,#131a20,#0d1117);border:1px solid #243140}
-.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:800;color:#ff8a75}
-h1{font-size:clamp(34px,6vw,60px);line-height:1.04;margin:14px 0;letter-spacing:-.02em}
-.sub{font-size:clamp(16px,2.4vw,20px);color:#c3ccd7;max-width:740px;line-height:1.55}
-.price{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0}
-.plate{background:#f5f1e6;color:#141a23;border-radius:18px;padding:20px 24px;min-width:215px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.plate b{font-size:40px;display:block;letter-spacing:-.02em}.plate span{font-size:14px;color:#4a5566}
-.plate.alt{background:#1b2431;color:#eef1f5;border:1px solid #2e3b4d}.plate.alt span{color:#aeb9c6}
-.cta{display:inline-block;background:#ff6b57;color:#fff;font-weight:900;padding:16px 30px;border-radius:999px;text-decoration:none;font-size:17px;box-shadow:0 12px 30px rgba(255,107,87,.35)}
-.ghost{display:inline-block;margin-left:10px;color:#eef1f5;border:1px solid #3a4759;padding:15px 24px;border-radius:999px;text-decoration:none;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:36px}
-.card{background:#161e29;border:1px solid #273444;border-radius:18px;padding:20px}
-.card b{font-size:17px}.card p{color:#aeb9c6;line-height:1.55;margin:8px 0 0}
-.trust{font-size:13px;color:#93a2b5;margin-top:18px}
-footer{color:#7d8b9d;font-size:13px;padding:28px 4px;line-height:1.7}
-footer a{color:#aeb9c6}
-@media(max-width:640px){section{padding:30px 20px}.ghost{margin:12px 0 0}.plate{min-width:100%}}
-</style></head><body>
-<div class="snow" aria-hidden="true"></div>
+:root{
+  --bg:#0b0f19; --bg2:#0e1424; --surface:#121a2e; --surface2:#17223c; --surface3:#1d2a49;
+  --ink:#f4f1ea; --ink2:#c3cbdd; --ink3:#8b96b0;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --coral:#ff6b57; --coral2:#ff8a70; --violet:#8b7cf6; --violet2:#b3a6ff;
+  --gold:#e8c476; --green:#4ade9e;
+  --r-lg:24px; --r-md:16px; --r-sm:10px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Manrope",system-ui,sans-serif;font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--coral);color:#1a0b08}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:2px solid var(--coral2);outline-offset:3px;border-radius:6px}
+
+/* atmosphere */
+.glow{position:fixed;top:0;left:0;width:100vw;max-width:100%;height:100vh;pointer-events:none;z-index:0;overflow:clip;contain:strict}
+.glow::before,.glow::after{content:"";position:absolute;border-radius:50%;filter:blur(90px)}
+.glow::before{width:640px;height:640px;top:-260px;right:-160px;background:radial-gradient(circle,rgba(255,107,87,.20),transparent 65%)}
+.glow::after{width:720px;height:720px;top:34%;left:-320px;background:radial-gradient(circle,rgba(139,124,246,.18),transparent 65%)}
+.grain{position:fixed;top:0;left:0;width:100vw;height:100vh;overflow:clip;pointer-events:none;z-index:1;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.snow{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:1;overflow:hidden}
+.snow i{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-2vh,0);opacity:0}8%{opacity:.5}92%{opacity:.35}100%{transform:translate3d(3vw,104vh,0);opacity:0}}
+
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.01em}
+.shield{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(140deg,var(--coral),var(--violet));box-shadow:0 8px 24px rgba(255,107,87,.35)}
+.shield svg{width:21px;height:21px}
+.top nav{display:flex;gap:6px;align-items:center}
+.top nav a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink2);font-size:15px;font-weight:600;transition:background .18s,color .18s}
+.top nav a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.preview-badge{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(232,196,118,.4);padding:6px 11px;border-radius:999px;white-space:nowrap}
+@media(max-width:640px){.top nav a{display:none}.top nav a.cta-mini{display:inline-flex}
+  .wrap{padding:0 18px}.brand{font-size:15px;gap:9px}.shield{width:34px;height:34px;border-radius:10px}
+  .preview-badge{font-size:10px;letter-spacing:.08em;padding:6px 9px}.top{flex-wrap:wrap;gap:10px}.top nav{margin-left:auto}.top nav a.cta-mini{padding:7px 10px}}
+
+/* hero */
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+@media(max-width:920px){.hero{grid-template-columns:1fr;gap:40px;padding-top:40px}}
+.lights{display:flex;gap:14px;margin-bottom:26px}
+.lights i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px 2px rgba(232,196,118,.55);animation:twinkle 2.6s ease-in-out infinite}
+.lights i:nth-child(2n){background:var(--coral2);box-shadow:0 0 12px 2px rgba(255,138,112,.5);animation-delay:.5s}
+.lights i:nth-child(3n){background:var(--violet2);box-shadow:0 0 12px 2px rgba(179,166,255,.5);animation-delay:1s}
+@keyframes twinkle{0%,100%{opacity:.45}50%{opacity:1}}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral2);margin:0 0 18px}
+h1{font-size:clamp(42px,6.4vw,76px);line-height:1.02;letter-spacing:-.032em;font-weight:800;margin:0 0 24px;text-wrap:balance}
+h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em;
+  background:linear-gradient(92deg,var(--coral2),var(--violet2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--ink2);max-width:34em;margin:0 0 32px}
+.lede strong{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 28px;
+  font-weight:800;font-size:16px;text-decoration:none;transition:transform .18s var(--ease),box-shadow .18s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(92deg,var(--coral),#ff7d5c 55%,var(--violet));color:#fff;
+  box-shadow:0 14px 36px rgba(255,107,87,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(255,107,87,.4)}
+.btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero-note{font-size:14px;color:var(--ink3);margin:16px 0 0}
+.hero-note b{color:var(--ink2)}
+
+/* warning card (hero) */
+.alert-stack{position:relative}
+.alert-card{position:relative;background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:var(--r-lg);padding:28px;
+  box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden}
+.alert-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,var(--coral),var(--violet),var(--gold))}
+.alert-card .pulse{position:absolute;top:26px;right:26px;width:11px;height:11px;border-radius:50%;background:var(--coral)}
+.alert-card .pulse::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--coral);opacity:.6;animation:ping 1.8s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.55);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+.alert-kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral2);margin:0 0 10px}
+.alert-title{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0 0 6px;padding-right:28px}
+.alert-sub{color:var(--ink2);font-size:15px;margin:0 0 22px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.count div{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 6px;text-align:center}
+.count b{display:block;font-family:"IBM Plex Mono",monospace;font-size:clamp(24px,3.4vw,34px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.count span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.alert-row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.alert-row span{color:var(--ink3)}
+.alert-row b{font-variant-numeric:tabular-nums;text-align:right}
+.alert-row .risk{color:var(--coral2)}
+.alert-row .safe{color:var(--green)}
+.stack-shadow{position:absolute;inset:16px -6px -16px 10px;border-radius:var(--r-lg);z-index:-1;
+  background:linear-gradient(150deg,rgba(139,124,246,.22),rgba(255,107,87,.14));border:1px solid var(--line);transform:rotate(1.1deg)}
+
+/* sections */
+section{padding:84px 0 8px}
+.sec-head{max-width:44em;margin-bottom:40px}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:0 0 16px;text-wrap:balance}
+h2 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--violet2)}
+.sec-head p{color:var(--ink2);margin:0;font-size:18px}
+.mono-label{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--violet2);margin:0 0 14px}
+
+/* demo */
+.demo{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px;align-items:stretch}
+@media(max-width:920px){.demo{grid-template-columns:1fr}}
+.panel{background:linear-gradient(170deg,var(--surface),var(--bg2));border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:30px;position:relative;overflow:hidden}
+.panel::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,138,112,.09),transparent 65%)}
+.panel:hover::after{opacity:1}
+.panel h3{font-size:21px;letter-spacing:-.015em;margin:0 0 6px}
+.panel .hint{color:var(--ink3);font-size:14.5px;margin:0 0 22px}
+.presets{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+.chip{border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink2);
+  border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;transition:all .18s}
+.chip:hover{border-color:var(--coral);color:var(--ink)}
+.chip[aria-pressed="true"]{background:rgba(255,107,87,.16);border-color:var(--coral);color:#ffd9d1}
+.field{margin-bottom:18px}
+.field label{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.field input,.field select{width:100%;background:rgba(0,0,0,.32);border:1px solid var(--line2);
+  border-radius:var(--r-sm);padding:14px 16px;font-size:17px;font-weight:600;min-height:52px;color-scheme:dark}
+.field input:focus,.field select:focus{outline:2px solid var(--violet);outline-offset:1px;border-color:transparent}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.field-row{grid-template-columns:1fr}}
+.demo-note{font-size:13.5px;color:var(--ink3);margin:4px 0 0}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:9px;top:14px;bottom:14px;width:2px;
+  background:linear-gradient(var(--green),var(--gold),var(--coral));border-radius:2px;opacity:.65}
+.timeline li{position:relative;padding:0 0 26px 40px}
+.timeline li:last-child{padding-bottom:4px}
+.timeline .dot{position:absolute;left:2px;top:5px;width:16px;height:16px;border-radius:50%;
+  border:3px solid var(--bg);background:var(--green);box-shadow:0 0 0 2px rgba(74,222,158,.4)}
+.timeline li.warn .dot{background:var(--gold);box-shadow:0 0 0 2px rgba(232,196,118,.45)}
+.timeline li.charge .dot{background:var(--coral);box-shadow:0 0 0 2px rgba(255,107,87,.5)}
+.timeline .when{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.timeline .what{font-weight:800;font-size:18px;letter-spacing:-.01em;margin:2px 0}
+.timeline .desc{color:var(--ink2);font-size:15px;margin:0}
+.verdict{margin-top:22px;border-radius:var(--r-md);padding:18px 20px;font-size:15.5px;
+  background:rgba(74,222,158,.09);border:1px solid rgba(74,222,158,.35)}
+.verdict.late{background:rgba(255,107,87,.1);border-color:rgba(255,107,87,.45)}
+.verdict b{letter-spacing:-.01em}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+@media(max-width:920px){.calc{grid-template-columns:1fr}}
+.slider-row{margin-bottom:28px}
+.slider-row:last-of-type{margin-bottom:8px}
+.slider-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:10px}
+.slider-top label{font-weight:700;font-size:16px}
+.slider-top output{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;color:var(--coral2);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;
+  background:linear-gradient(90deg,var(--coral) var(--fill,50%),rgba(255,255,255,.14) var(--fill,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--coral);margin-top:-11px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--coral)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--coral)}
+.formula{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink3);line-height:1.7;
+  border-top:1px dashed var(--line2);padding-top:16px;margin-top:20px}
+.calc-result{display:flex;flex-direction:column;justify-content:center;text-align:left}
+.calc-result .big{font-size:clamp(52px,7vw,84px);font-weight:800;letter-spacing:-.04em;line-height:1;
+  font-variant-numeric:tabular-nums;background:linear-gradient(92deg,var(--coral2),var(--violet2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.calc-result .big-label{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink3);margin:0 0 12px}
+.calc-result p{color:var(--ink2);margin:16px 0 0;font-size:16px}
+.calc-result p b{color:var(--ink)}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px}
+@media(max-width:920px){.steps{grid-template-columns:1fr}}
+.step{background:linear-gradient(170deg,var(--surface),var(--bg2));border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:30px;position:relative;overflow:hidden}
+.step .num{font-family:"Instrument Serif",serif;font-style:italic;font-size:56px;line-height:1;color:var(--violet2);opacity:.9}
+.step:nth-child(2) .num{color:var(--gold)}
+.step:nth-child(3) .num{color:var(--coral2)}
+.step h3{font-size:21px;letter-spacing:-.015em;margin:16px 0 8px}
+.step p{color:var(--ink2);margin:0;font-size:15.5px}
+.no-bank{margin-top:22px;display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(74,222,158,.35);
+  background:rgba(74,222,158,.07);border-radius:var(--r-lg);padding:24px 28px}
+.no-bank svg{flex:none;margin-top:3px}
+.no-bank p{margin:0;color:var(--ink2)}
+.no-bank b{color:var(--ink)}
+
+/* rescue card */
+.rescue{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:920px){.rescue{grid-template-columns:1fr;gap:32px}}
+.share-card{border-radius:var(--r-lg);padding:34px;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#1c1430,#2a1220 55%,#33160f);
+  border:1px solid rgba(255,138,112,.35);box-shadow:0 36px 80px rgba(0,0,0,.5)}
+.share-card::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  top:-170px;right:-110px;background:radial-gradient(circle,rgba(255,107,87,.4),transparent 65%);filter:blur(30px)}
+.share-card>*{position:relative}
+.share-card .sc-kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.share-card .sc-title{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:0 0 10px}
+.share-card .sc-title em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--coral2)}
+.share-card .sc-body{color:#e6d9d2;margin:0 0 24px;font-size:16px}
+.share-card .sc-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,.18);padding-top:18px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#d8c9c2}
+.copy-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.copy-status{font-size:14.5px;color:var(--green);font-weight:700;opacity:0;transition:opacity .25s}
+.copy-status.show{opacity:1}
+
+/* pricing */
+.price{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+@media(max-width:920px){.price{grid-template-columns:1fr}}
+.price-main{border-radius:var(--r-lg);padding:38px;position:relative;overflow:hidden;
+  background:linear-gradient(155deg,var(--surface3),var(--surface));border:1px solid var(--line2)}
+.price-main::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,var(--coral),var(--violet),var(--gold))}
+.price-amount{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.price-amount .amt{font-size:clamp(72px,10vw,112px);font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.price-amount .per{font-size:20px;color:var(--ink2);font-weight:700}
+.price-sub{color:var(--ink2);margin:0 0 26px}
+.price-sub b{color:var(--green)}
+.includes{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.includes li{display:flex;gap:12px;align-items:flex-start;color:var(--ink2);font-size:16px}
+.includes svg{flex:none;margin-top:4px}
+.includes b{color:var(--ink)}
+.compare{display:flex;flex-direction:column;gap:22px}
+.compare .panel{flex:1;display:flex;flex-direction:column;justify-content:center}
+.compare .vs{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
+.compare .vs-amount{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.compare p{color:var(--ink2);margin:10px 0 0;font-size:15.5px}
+
+/* faq + footer */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{padding:22px 4px;font-weight:800;font-size:18px;letter-spacing:-.01em;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"IBM Plex Mono",monospace;font-size:24px;color:var(--coral2);transition:transform .25s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink2);margin:0 4px 24px;max-width:62ch}
+footer{margin-top:100px;border-top:1px solid var(--line);padding:36px 0 48px;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--ink3);font-size:14.5px}
+footer b{color:var(--ink2)}
+
+/* reveal */
+.reveal{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.armed{transform:translateY(22px)}
+.reveal.armed.in{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .reveal{opacity:1;transform:none}
+  .snow{display:none}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
 <div class="wrap">
-<div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<nav><div class="logo">🌙 Cancel<span>una</span> <small style="color:#93a2b5;font-weight:700">by FreeLine</small></div><a href="app/">Open the app →</a></nav>
-<section>
-<div class="eyebrow">🌙 Canceluna by FreeLine — Before it charges.</div>
-<h1>Never pay for a free trial you meant to cancel.</h1>
-<p class="sub">Add your trials and subscriptions in seconds. Canceluna shows what charges next, reminds you before a trial converts, and keeps a cancellation log — <b>no bank login, no card to start.</b></p>
-<div class="price">
-<div class="plate"><b>$2.99/mo</b><span>€2.99 · total price · cancel anytime</span></div>
-<div class="plate"><b>14 days free</b><span>no card required to start</span></div>
-<div class="plate alt"><b>$19.99/yr</b><span>€19.99 · ten months' price for twelve</span></div>
+  <header class="top">
+    <div class="brand">
+      <span class="shield" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+      </span>
+      Canceluna by FreeLine
+    </div>
+    <nav aria-label="Page navigation">
+      <a href="#demo">Try the demo</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#pricing">Pricing</a>
+      <a class="cta-mini" href="/canceluna/app/">Open the app</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="eyebrow">A warning before the charge</p>
+      <h1>The free trial ended. <em>The charge didn’t.</em></h1>
+      <p class="lede">Canceluna keeps track of your free trials and subscriptions — and <strong>warns you in time</strong>, before the money is taken. No bank connection. No card details. Just a warning when it actually matters.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#demo">Try the warning yourself
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://buy.stripe.com/6oU9ASbwc7QL2UJfOUg7e12">$2.99/mo · 14 days free</a>
+      </div>
+      <p class="hero-note"><b>14 days free, no card.</b> Cancel whenever you want — anything else would be ironic.</p>
+    </div>
+
+    <div class="alert-stack" aria-label="Example warning card">
+      <div class="stack-shadow" aria-hidden="true"></div>
+      <div class="alert-card">
+        <span class="pulse" aria-hidden="true"></span>
+        <p class="alert-kicker">⚠ Warning · free trial</p>
+        <p class="alert-title" id="heroService">Your streaming service will be charged soon</p>
+        <p class="alert-sub">You still have time to cancel — or keep it on purpose.</p>
+        <div class="count" role="timer" aria-label="Countdown to the charge">
+          <div><b id="cdD">–</b><span>days</span></div>
+          <div><b id="cdH">–</b><span>hours</span></div>
+          <div><b id="cdM">–</b><span>min</span></div>
+          <div><b id="cdS">–</b><span>sec</span></div>
+        </div>
+        <div class="alert-row"><span>Charge date</span><b id="heroCharge">–</b></div>
+        <div class="alert-row"><span>Amount charged</span><b class="risk" id="heroAmount">–</b></div>
+        <div class="alert-row"><span>If you forget it for a year</span><b class="risk" id="heroYear">–</b></div>
+        <div class="alert-row"><span>Your warning</span><b class="safe" id="heroWarn">–</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO -->
+  <section id="demo">
+    <div class="sec-head reveal">
+      <p class="mono-label">Interactive demo</p>
+      <h2>Add a service. <em>See the warning.</em></h2>
+      <p>This is exactly how it feels: you enter the service once, Canceluna counts down and warns you before the charge. The demo runs only in your browser — nothing is saved or sent.</p>
+    </div>
+
+    <div class="demo">
+      <div class="panel reveal" data-spotlight>
+        <h3>Your free trial</h3>
+        <p class="hint">Choose an example or enter your own service.</p>
+        <div class="presets" role="group" aria-label="Example services">
+          <button type="button" class="chip" data-preset="Streaming service" data-amount="14.99" aria-pressed="true">Streaming service · $14.99</button>
+          <button type="button" class="chip" data-preset="Fitness app" data-amount="9.99" aria-pressed="false">Fitness app · $9.99</button>
+          <button type="button" class="chip" data-preset="Cloud storage" data-amount="12.99" aria-pressed="false">Cloud storage · $12.99</button>
+          <button type="button" class="chip" data-preset="Music service" data-amount="11.99" aria-pressed="false">Music service · $11.99</button>
+        </div>
+        <div class="field">
+          <label for="svcName">Service</label>
+          <input id="svcName" type="text" value="Streaming service" maxlength="40" autocomplete="off">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="svcAmount">Amount $/mo</label>
+            <input id="svcAmount" type="number" value="14.99" min="0.01" max="100000" step="0.01" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="svcWarn">Warn me</label>
+            <select id="svcWarn">
+              <option value="7">7 days before</option>
+              <option value="3" selected>3 days before</option>
+              <option value="1">1 day before</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="svcDate">Free trial ends</label>
+          <input id="svcDate" type="date">
+        </div>
+        <p class="demo-note">In the app you can add as many services as you want. Here, one is enough to feel the effect.</p>
+      </div>
+
+      <div class="panel reveal" data-spotlight>
+        <h3>Your warning plan</h3>
+        <p class="hint" id="planHint">Here is the timeline for your service.</p>
+        <ol class="timeline">
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <div class="when" id="tlTodayWhen">Today</div>
+            <div class="what">Added and watched</div>
+            <p class="desc" id="tlTodayDesc">Canceluna is keeping watch. You can forget the service — that is the whole point.</p>
+          </li>
+          <li class="warn">
+            <span class="dot" aria-hidden="true"></span>
+            <div class="when" id="tlWarnWhen">–</div>
+            <div class="what">The warning lands</div>
+            <p class="desc" id="tlWarnDesc">–</p>
+          </li>
+          <li class="charge">
+            <span class="dot" aria-hidden="true"></span>
+            <div class="when" id="tlChargeWhen">–</div>
+            <div class="what" id="tlChargeWhat">The charge</div>
+            <p class="desc" id="tlChargeDesc">–</p>
+          </li>
+        </ol>
+        <div class="verdict" id="verdict" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="calculator">
+    <div class="sec-head reveal">
+      <p class="mono-label">Savings calculator</p>
+      <h2>What does <em>forgetting</em> cost per year?</h2>
+      <p>Move the sliders with your own numbers. No invented averages — just your maths, written out so you can check it.</p>
+    </div>
+
+    <div class="calc">
+      <div class="panel reveal" data-spotlight>
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="calcCount">Subscriptions &amp; free trials per year</label>
+            <output id="calcCountOut" for="calcCount">6</output>
+          </div>
+          <input type="range" id="calcCount" min="1" max="24" step="1" value="6">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="calcAmount">Average amount per month</label>
+            <output id="calcAmountOut" for="calcAmount">$12.99</output>
+          </div>
+          <input type="range" id="calcAmount" min="2.99" max="49.99" step="1" value="12.99">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="calcForgotten">Share you forget to cancel</label>
+            <output id="calcForgottenOut" for="calcForgotten">1 in 3</output>
+          </div>
+          <input type="range" id="calcForgotten" min="0" max="100" step="5" value="35">
+        </div>
+        <p class="formula" id="calcFormula"></p>
+      </div>
+
+      <div class="panel calc-result reveal" data-spotlight>
+        <p class="big-label">Risk per year with your numbers</p>
+        <div class="big" id="calcRisk">$0.00</div>
+        <p id="calcText"></p>
+        <p>Canceluna costs <b>$2.99/mo = $35.88/yr</b>, or <b>$19.99/yr</b> on the yearly plan (€2.99/mo or €19.99/yr). If it saves you from a single forgotten charge of $12.99 a month, it has paid for itself many times over — but it is your maths above that decides, not a promise from us.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works">
+    <div class="sec-head reveal">
+      <p class="mono-label">How it works</p>
+      <h2>Three steps. <em>Then you can forget.</em></h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="num" aria-hidden="true">1</div>
+        <h3>Add the service</h3>
+        <p>Name, amount and end date. It takes under a minute — the same minute you start the free trial, while you still have the date in front of you.</p>
+      </article>
+      <article class="step reveal">
+        <div class="num" aria-hidden="true">2</div>
+        <h3>Get the warning in time</h3>
+        <p>7, 3 or 1 day before the charge, the warning lands: the service, the amount and exactly how many days you have. No panic, no surprise on your bank statement.</p>
+      </article>
+      <article class="step reveal">
+        <div class="num" aria-hidden="true">3</div>
+        <h3>Cancel — or keep it on purpose</h3>
+        <p>The decision is yours, but now it is a decision. Not a charge that just happened because your calendar was full.</p>
+      </article>
+    </div>
+    <div class="no-bank reveal">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+      <p><b>No bank connection.</b> Canceluna never reads your account, never sees your card details and can never take money. It only knows what you enter yourself — service, amount and date.</p>
+    </div>
+  </section>
+
+  <!-- RESCUE CARD -->
+  <section id="rescue-card">
+    <div class="rescue">
+      <div class="reveal">
+        <p class="mono-label">Share the rescue</p>
+        <h2>Your <em>rescue card</em></h2>
+        <p style="color:var(--ink2);font-size:18px;margin:0 0 8px">The card updates live from your demo above. Copy it and send it to someone who also has a free trial about to become a charge — it is the kind of Christmas gift that actually saves money.</p>
+        <div class="copy-row">
+          <button type="button" class="btn btn-primary" id="copyBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy the rescue card
+          </button>
+          <span class="copy-status" id="copyStatus" role="status">Copied — paste it anywhere ✓</span>
+        </div>
+      </div>
+      <div class="share-card reveal" aria-label="Shareable rescue card">
+        <p class="sc-kicker">✦ Rescue card · Canceluna by FreeLine</p>
+        <p class="sc-title" id="scTitle">I made it before the charge.</p>
+        <p class="sc-body" id="scBody">–</p>
+        <div class="sc-foot">
+          <span id="scFootLeft">–</span>
+          <span>$2.99 / €2.99 per month · 14 days free, no card</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="sec-head reveal">
+      <p class="mono-label">Pricing</p>
+      <h2>One warning. <em>$2.99.</em></h2>
+      <p>No free trial that quietly turns into a charge here either — you try it without a card, so there is nothing to take.</p>
+    </div>
+    <div class="price">
+      <div class="price-main reveal">
+        <p class="mono-label" style="color:var(--coral2)">Canceluna by FreeLine</p>
+        <div class="price-amount"><span class="amt">$2.99</span><span class="per">/ month · €2.99/month</span></div>
+        <p class="price-sub"><b>14 days free, no card.</b> Then $2.99/month (€2.99/month), or $19.99/year (€19.99/year). Cancel whenever you want.</p>
+        <ul class="includes">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Unlimited services</b> — free trials and subscriptions in one place</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Warning 7, 3 or 1 day before</b> — you choose the lead time for each service</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>No bank connection</b> — no card details, no account reading</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4ade9e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Yearly cost made visible</b> — every service shows what it costs if you forget it</span></li>
+        </ul>
+        <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn-primary" href="https://buy.stripe.com/6oU9ASbwc7QL2UJfOUg7e12">14 days free, then $2.99/mo</a>
+          <a class="btn btn-ghost" href="https://buy.stripe.com/00w7sK6bS2wr9j7byEg7e13">14 days free, then €2.99/mo</a>
+          <a class="btn btn-ghost" href="https://buy.stripe.com/9B614mas8gnhgLz7iog7e14">$19.99/yr</a>
+          <a class="btn btn-ghost" href="https://buy.stripe.com/eVqdR843Kgnh3YN0U0g7e15">€19.99/yr</a>
+        </div>
+      </div>
+      <div class="compare">
+        <div class="panel reveal" data-spotlight>
+          <p class="vs">One forgotten service · $12.99/mo</p>
+          <div class="vs-amount" style="color:var(--coral2)">$155.88/yr</div>
+          <p>That is what a single forgotten subscription costs in a year. Canceluna costs $35.88 in the same year — or $19.99 on the yearly plan.</p>
+        </div>
+        <div class="panel reveal" data-spotlight>
+          <p class="vs">Canceluna · $2.99/mo</p>
+          <div class="vs-amount" style="color:var(--green)">$35.88/yr</div>
+          <p>Less than three months of forgetting a single service — and the yearly plan is $19.99/yr (€19.99/yr). The first 14 days are free, with no card, so no charge can sneak up on you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head reveal">
+      <p class="mono-label">Frequently asked questions</p>
+      <h2>Straight answers</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Do you need a connection to my bank?</summary>
+        <p>No. Canceluna works entirely without a bank connection. You enter the service, amount and end date yourself, and the warning is based only on that. We never see your account or your card details.</p>
+      </details>
+      <details>
+        <summary>What happens after the 14 free days?</summary>
+        <p>You try it without a card, so there is nothing to charge when the trial ends. If you want to continue, it costs $2.99/month (€2.99/month), or $19.99/year (€19.99/year). If you don’t, nothing happens — exactly as it should be everywhere.</p>
+      </details>
+      <details>
+        <summary>Do you cancel the subscription for me?</summary>
+        <p>No — we warn you in time; the decision and the cancellation are yours to make with the service. That is deliberate: without a bank connection we cannot touch your accounts, and the warning gives you days instead of minutes.</p>
+      </details>
+      <details>
+        <summary>Do you guarantee that I will save money?</summary>
+        <p>No, and be sceptical of anyone who does. The calculator above shows your risk using your own numbers. If the warning saves you from a single forgotten charge, it has paid for itself — but that is your maths, not our promise.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <span><b>Canceluna</b> · a FreeLine product</span>
+    <span>$2.99/€2.99 per month · $19.99/€19.99 per year · 14 days free, no card · no bank connection</span>
+  </footer>
 </div>
-<a class="cta" href="https://buy.stripe.com/6oU9ASbwc7QL2UJfOUg7e12">Start free for 14 days — $2.99/mo</a><a class="ghost" href="https://buy.stripe.com/00w7sK6bS2wr9j7byEg7e13">€2.99/mo</a><a class="ghost" href="https://buy.stripe.com/9B614mas8gnhgLz7iog7e14">$19.99/yr</a><a class="ghost" href="https://buy.stripe.com/eVqdR843Kgnh3YN0U0g7e15">€19.99/yr</a><a class="ghost" href="app/">Open the app</a>
-<p class="trust">🎄 Merry Christmas! No card required · No bank connection · Your list stays in your browser</p>
-<div class="grid">
-<div class="card"><b>📅 Cancel-by dates</b><p>Not just renewal dates — the last day you can still cancel before money leaves your account.</p></div>
-<div class="card"><b>🧾 Next month's total</b><p>See it at a glance: “January will charge you $86.40” — before January does.</p></div>
-<div class="card"><b>🔔 Reminders first</b><p>A heads-up before a free trial converts into a paid subscription you never wanted.</p></div>
-<div class="card"><b>🗂️ Cancellation log</b><p>Cancelled on this date, confirmation noted, access until that date. Proof, kept.</p></div>
-</div>
-</section>
-<footer>Canceluna by FreeLine · $2.99/€2.99 per month total, 14 days free without a card · <a href="app/">Open the app</a> · <a href="https://freeline.se/">freeline.se</a> · <a href="mailto:hej@freeline.se">hej@freeline.se</a><br>Your list is stored locally in your browser — no bank login, ever.</footer>
-</div></body></html>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var money = function(n){ return "$" + n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); };
+  var fmtDate = function(d){
+    return d.toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long"});
+  };
+  var fmtShort = function(d){
+    return d.toLocaleDateString("en-US",{day:"numeric",month:"short"});
+  };
+
+  /* snow (subtle Christmas layer) */
+  if(!reduced){
+    var snow = document.getElementById("snow");
+    for(var i=0;i<36;i++){
+      var f=document.createElement("i");
+      var s=2+Math.random()*3.5;
+      f.style.width=f.style.height=s+"px";
+      f.style.left=(Math.random()*100)+"%";
+      f.style.animationDuration=(11+Math.random()*14)+"s";
+      f.style.animationDelay=(-Math.random()*20)+"s";
+      snow.appendChild(f);
+    }
+  }
+
+  /* reveal */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+  },{threshold:.12}) : null;
+  document.querySelectorAll(".reveal").forEach(function(el){
+    if(io && !reduced && el.getBoundingClientRect().top > window.innerHeight){
+      el.classList.add("armed"); io.observe(el);
+    } else el.classList.add("in");
+  });
+  setTimeout(function(){
+    document.querySelectorAll(".reveal.armed:not(.in)").forEach(function(el){
+      if(el.getBoundingClientRect().top < window.innerHeight*1.2) el.classList.add("in");
+    });
+  },1500);
+
+  /* spotlight */
+  if(!reduced){
+    document.querySelectorAll("[data-spotlight]").forEach(function(p){
+      p.addEventListener("pointermove",function(ev){
+        var r=p.getBoundingClientRect();
+        p.style.setProperty("--mx",((ev.clientX-r.left)/r.width*100)+"%");
+        p.style.setProperty("--my",((ev.clientY-r.top)/r.height*100)+"%");
+      });
+    });
+  }
+
+  /* ---- demo ---- */
+  var nameEl=document.getElementById("svcName"),
+      amtEl=document.getElementById("svcAmount"),
+      warnEl=document.getElementById("svcWarn"),
+      dateEl=document.getElementById("svcDate");
+
+  var def=new Date(); def.setDate(def.getDate()+6);
+  dateEl.value=def.toISOString().slice(0,10);
+
+  var state={name:"Streaming service",amount:14.99,warnDays:3,end:null};
+
+  function readState(){
+    state.name=(nameEl.value||"").trim()||"Your service";
+    var a=parseFloat(amtEl.value);
+    state.amount=(isFinite(a)&&a>0)?a:0;
+    state.warnDays=parseInt(warnEl.value,10)||3;
+    var d=dateEl.value?new Date(dateEl.value+"T09:00:00"):null;
+    state.end=(d&&isFinite(d))?d:null;
+  }
+
+  function render(){
+    readState();
+    var now=new Date();
+    var end=state.end;
+    var warnDate=end?new Date(end.getTime()-state.warnDays*864e5):null;
+    var year=state.amount*12;
+
+    document.getElementById("heroService").textContent=state.name+" will be charged soon";
+    document.getElementById("heroCharge").textContent=end?fmtDate(end):"Choose a date";
+    document.getElementById("heroAmount").textContent=state.amount?money(state.amount)+" / mo":"–";
+    document.getElementById("heroYear").textContent=state.amount?money(year):"–";
+    document.getElementById("heroWarn").textContent=warnDate?(fmtShort(warnDate)+" · "+state.warnDays+" days before"):"–";
+
+    document.getElementById("tlTodayWhen").textContent="Today · "+fmtShort(now);
+    document.getElementById("tlTodayDesc").textContent=
+      state.name+" is added and watched. You can forget it — that is the whole point.";
+    document.getElementById("tlWarnWhen").textContent=warnDate?fmtDate(warnDate):"–";
+    document.getElementById("tlWarnDesc").textContent=warnDate?
+      ("“"+state.name+" will be charged in "+state.warnDays+(state.warnDays===1?" day":" days")+" — "+
+       money(state.amount)+"/mo. Cancel it, or keep it on purpose.”"):"Choose an end date to see the warning.";
+    document.getElementById("tlChargeWhen").textContent=end?fmtDate(end):"–";
+    document.getElementById("tlChargeWhat").textContent=state.amount?("Charge: "+money(state.amount)):"The charge";
+    document.getElementById("tlChargeDesc").textContent=end?
+      ("Without a warning: "+money(state.amount)+" is taken, and "+money(year)+" in a year if it is forgotten. With a warning: your decision, in time."):"";
+
+    var verdict=document.getElementById("verdict");
+    if(!end){
+      verdict.className="verdict late";
+      verdict.innerHTML="<b>Choose an end date</b> and Canceluna will work out your warning plan.";
+    } else if(end<=now){
+      verdict.className="verdict late";
+      verdict.innerHTML="<b>That date has already passed.</b> Exactly the feeling the warning exists to spare you. Choose an upcoming date and see the difference.";
+    } else if(warnDate<=now){
+      verdict.className="verdict late";
+      verdict.innerHTML="<b>The warning would already have landed.</b> With "+state.warnDays+" days’ notice, you would have known about the "+money(state.amount)+" charge as early as "+fmtShort(warnDate)+".";
+    } else {
+      var days=Math.ceil((end-now)/864e5);
+      verdict.className="verdict";
+      verdict.innerHTML="<b>You are covered.</b> The warning lands on "+fmtDate(warnDate)+", "+state.warnDays+
+        (state.warnDays===1?" day":" days")+" before "+money(state.amount)+" is taken. "+
+        days+(days===1?" day":" days")+" left until the charge — and zero surprises.";
+    }
+
+    /* rescue card */
+    var scTitle=document.getElementById("scTitle"),
+        scBody=document.getElementById("scBody"),
+        scFoot=document.getElementById("scFootLeft");
+    if(end&&end>now){
+      var dleft=Math.ceil((end-now)/864e5);
+      scTitle.innerHTML="I made it <em>before</em> the charge.";
+      scBody.textContent=state.name+" would have taken "+money(state.amount)+"/mo in "+dleft+
+        (dleft===1?" day":" days")+" ("+fmtShort(end)+"). The warning came "+state.warnDays+
+        (state.warnDays===1?" day":" days")+" before — the decision was mine, not my calendar’s.";
+      scFoot.textContent="✦ "+money(year)+"/yr at risk, under control";
+    } else {
+      scTitle.innerHTML="The free trial ended. <em>The charge didn’t.</em>";
+      scBody.textContent="Add the service, get the warning before the money is taken. No bank connection.";
+      scFoot.textContent="✦ A warning before the charge";
+    }
+    tick();
+  }
+
+  function pad(n){return (n<10?"0":"")+n;}
+  function tick(){
+    var end=state.end, now=new Date();
+    var diff=end?end-now:0;
+    if(diff<0)diff=0;
+    var s=Math.floor(diff/1000);
+    document.getElementById("cdD").textContent=Math.floor(s/86400);
+    document.getElementById("cdH").textContent=pad(Math.floor(s%86400/3600));
+    document.getElementById("cdM").textContent=pad(Math.floor(s%3600/60));
+    document.getElementById("cdS").textContent=pad(s%60);
+  }
+  setInterval(tick,1000);
+
+  [nameEl,amtEl,warnEl,dateEl].forEach(function(el){
+    el.addEventListener("input",function(){
+      document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false");});
+      render();
+    });
+  });
+  document.querySelectorAll(".chip").forEach(function(chip){
+    chip.addEventListener("click",function(){
+      document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false");});
+      chip.setAttribute("aria-pressed","true");
+      nameEl.value=chip.getAttribute("data-preset");
+      amtEl.value=chip.getAttribute("data-amount");
+      render();
+    });
+  });
+
+  /* copy the rescue card */
+  var copyBtn=document.getElementById("copyBtn"), copyStatus=document.getElementById("copyStatus");
+  copyBtn.addEventListener("click",function(){
+    readState();
+    var end=state.end, now=new Date(), text;
+    if(end&&end>now){
+      var dleft=Math.ceil((end-now)/864e5);
+      text="✦ Rescue card — Canceluna by FreeLine\n"+
+        "I made it before the charge.\n"+
+        state.name+" would have taken "+money(state.amount)+"/mo in "+dleft+(dleft===1?" day":" days")+
+        " ("+fmtShort(end)+"). The warning came "+state.warnDays+(state.warnDays===1?" day":" days")+
+        " before — the decision was mine, not my calendar’s.\n"+
+        money(state.amount*12)+"/yr at risk, under control.\n"+
+        "Canceluna: $2.99/€2.99 per month or $19.99/€19.99 per year, 14 days free with no card. No bank connection.";
+    } else {
+      text="✦ Rescue card — Canceluna by FreeLine\n"+
+        "The free trial ended. The charge didn’t.\n"+
+        "Add the service, get the warning before the money is taken. No bank connection.\n"+
+        "$2.99/€2.99 per month or $19.99/€19.99 per year, 14 days free with no card.";
+    }
+    function done(){
+      copyStatus.classList.add("show");
+      setTimeout(function(){copyStatus.classList.remove("show");},3200);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand("copy");}catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  });
+
+  /* ---- calculator ---- */
+  var cCount=document.getElementById("calcCount"),
+      cAmt=document.getElementById("calcAmount"),
+      cForg=document.getElementById("calcForgotten");
+
+  function fill(el){
+    var pct=(el.value-el.min)/(el.max-el.min)*100;
+    el.style.setProperty("--fill",pct+"%");
+  }
+  function calc(){
+    [cCount,cAmt,cForg].forEach(fill);
+    var n=+cCount.value, amt=+cAmt.value, pct=+cForg.value;
+    document.getElementById("calcCountOut").textContent=n;
+    document.getElementById("calcAmountOut").textContent=money(amt);
+    var forgLabel;
+    if(pct===0) forgLabel="none";
+    else if(pct<=20) forgLabel="1 in 5";
+    else if(pct<=40) forgLabel="1 in 3";
+    else if(pct<=60) forgLabel="half";
+    else if(pct<100) forgLabel=pct+" %";
+    else forgLabel="all";
+    document.getElementById("calcForgottenOut").textContent=forgLabel;
+
+    var forgotten=n*pct/100;
+    var risk=forgotten*amt*12;
+    document.getElementById("calcRisk").textContent=money(risk);
+    document.getElementById("calcFormula").textContent=
+      "Formula: "+n+" services × "+pct+"% forgotten × "+money(amt)+"/mo × 12 months = "+money(risk)+"/yr";
+    var txt=document.getElementById("calcText");
+    if(risk===0){
+      txt.innerHTML="You forget nothing — then you don’t need Canceluna. <b>Honestly.</b> Raise the share to what happens during a stressful month and look at the number again.";
+    } else {
+      var months=risk/2.99;
+      txt.innerHTML="That is the equivalent of <b>"+Math.round(months)+" months</b> of Canceluna — or "+
+        (forgotten<1?"part of one forgotten service":("<b>"+(Math.round(forgotten*10)/10).toLocaleString("en-US")+" forgotten services</b>"))+
+        " that keep taking "+money(amt)+" every month, month after month.";
+    }
+  }
+  [cCount,cAmt,cForg].forEach(function(el){el.addEventListener("input",calc);});
+
+  render();
+  calc();
+})();
+</script>
+<p style="text-align:center;padding:24px;opacity:.75;font-size:14px">Questions? <a href="mailto:hej@freeline.se" style="color:inherit">hej@freeline.se</a> · <a href="/canceluna/app/" style="color:inherit">Open the app</a></p>
+</body>
+</html>
