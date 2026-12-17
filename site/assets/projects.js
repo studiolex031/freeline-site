@@ -608,6 +608,29 @@ window.FREELINE_PROJECTS = [
     ],
     "live": "https://freeline.se/pal-kungen/",
     "noShot": true
+  },
+  {
+    "id": "portfolio",
+    "name": "Portfolio — Alexander Pålsson",
+    "tagline": "Musikproducent från whoa.nu-eran. I dag redigerar jag poddar och ljudböcker för hand.",
+    "category": "society",
+    "status": "live",
+    "year": 2026,
+    "accent": "#e8b64c",
+    "description": "Golden Sound Productions under whoa.nu-eran, avslappningsalbumet Moments of Peace som 17-åring och singeln Sometimes 2007. I dag FreeLine Audio Studio: varm, ren dialog utan robotröst, med mätrapport på varje avsnitt.",
+    "features": [
+      "Före/efter-bevis direkt på sidan",
+      "Första hela avsnittet gratis för dem vi skickar erbjudandet till*",
+      "690 kr totalt/avsnitt · 1 990 kr totalt/månad, ingen moms tillkommer",
+      "Klart på 48 timmar efter bekräftad plats + komplett material"
+    ],
+    "stack": [
+      "Audio Studio",
+      "HTML",
+      "JavaScript"
+    ],
+    "live": "https://freeline.se/portfolio/",
+    "noShot": true
   }
 ];
 
