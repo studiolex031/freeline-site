@@ -316,11 +316,9 @@ footer .f-brand .bolt svg{width:13px;height:13px}
 
   <!-- HERO -->
   <div class="hero reveal in">
-    <p class="dateline">✦ &nbsp;I kväll, onsdag 16 december · SE4</p>
+    <p class="dateline" id="dateline">✦ &nbsp;Hämtar dagens priser…</p>
     <h1>Tvättar du kl&nbsp;18? <span class="serif">Då betalar du</span> <span class="u">för mycket.</span></h1>
-    <p class="lede">I kväll kostar elen <strong>249 öre/kWh klockan 18</strong> — men bara <strong>140 öre klockan 23</strong>.
-      Samma tvätt, samma maskin, <strong>44&nbsp;% lägre pris</strong> om du väntar till Lag&nbsp;23:s tid.
-      EnergyBridge visar duellen varje dag, för ditt elområde.</p>
+    <p class="lede" id="lede">EnergyBridge visar duellen varje dag, för ditt elområde. Dagens priser hämtas nu — inga siffror visas förrän de är verifierade för i dag.</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="#duellen">Se kvällens duell
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
@@ -329,7 +327,7 @@ footer .f-brand .bolt svg{width:13px;height:13px}
     </div>
     <p class="fresh-note">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
-      <span>Priserna ovan är dagens verifierade SE4-priser för onsdag 16 december. EnergyBridge uppdaterar priserna <strong style="color:var(--ink2)">varje dag</strong> — du ser aldrig gårdagens siffror som om de vore dagens.</span>
+      <span id="fresh-note">Dagens priser hämtas nu. EnergyBridge uppdaterar priserna <strong style="color:var(--ink2)">varje dag</strong> — du ser aldrig gårdagens siffror som om de vore dagens.</span>
     </p>
   </div>
 
@@ -341,7 +339,7 @@ footer .f-brand .bolt svg{width:13px;height:13px}
     </div>
     <div class="card duel">
       <div class="duel-top">
-        <span class="when">I kväll · onsdag 16 december · <b>SE4</b></span>
+        <span class="when" id="duel-when">Hämtar dagens priser…</span>
         <span class="countdown" role="timer" aria-label="Nedräkning till klockan 23">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           <span id="cd-label">Till Lag 23:s tid</span><b id="cd-time">--:--:--</b>
@@ -349,30 +347,30 @@ footer .f-brand .bolt svg{width:13px;height:13px}
       </div>
 
       <div class="teams">
-        <div class="team loser">
+        <div class="team loser" id="team-18">
           <div class="tname">Lag 18</div>
           <div class="clock">Tvättar kl 18:00</div>
-          <div class="price" data-count="249">249</div>
+          <div class="price" id="price-18">—</div>
           <div class="unit">öre / kWh</div>
-          <span class="tag">Dyrast i duellen</span>
+          <span class="tag" id="tag-18">Hämtar…</span>
         </div>
         <div class="vs" aria-hidden="true">vs</div>
-        <div class="team winner">
+        <div class="team winner" id="team-23">
           <div class="tname">Lag 23 ✦</div>
           <div class="clock">Väntar till kl 23:00</div>
-          <div class="price" data-count="140">140</div>
+          <div class="price" id="price-23">—</div>
           <div class="unit">öre / kWh</div>
-          <span class="tag">44 % lägre pris</span>
+          <span class="tag" id="tag-23">Hämtar…</span>
         </div>
       </div>
 
       <div class="bars" aria-hidden="true">
-        <div class="bar-row"><span>KL 18</span><div class="bar-track"><div class="bar-fill a" data-w="100"></div></div><span class="val">249 öre</span></div>
-        <div class="bar-row"><span>KL 23</span><div class="bar-track"><div class="bar-fill b" data-w="56"></div></div><span class="val">140 öre</span></div>
+        <div class="bar-row"><span>KL 18</span><div class="bar-track"><div class="bar-fill a" id="bar-18" data-w="0"></div></div><span class="val" id="bar-val-18">— öre</span></div>
+        <div class="bar-row"><span>KL 23</span><div class="bar-track"><div class="bar-fill b" id="bar-23" data-w="0"></div></div><span class="val" id="bar-val-23">— öre</span></div>
       </div>
 
       <div class="duel-foot">
-        <span>Skillnad i kväll: <strong>109 öre per kWh</strong> — på varje kilowattimme du flyttar från kl 18 till kl 23.</span>
+        <span id="duel-diff">Skillnaden visas när dagens priser är hämtade.</span>
         <span>Dagens priser · uppdateras dagligen</span>
       </div>
     </div>
@@ -389,12 +387,12 @@ footer .f-brand .bolt svg{width:13px;height:13px}
         <button type="button" class="vote-btn" id="vote18" aria-pressed="false">
           <span class="vt">Lag 18</span>
           <span class="vv" style="display:block">Jag kör nu</span>
-          <span class="vs2" style="display:block">Bekvämt, men 249 öre/kWh i kväll</span>
+          <span class="vs2" id="vote-sub-18" style="display:block">Bekvämt — dagens pris hämtas…</span>
         </button>
         <button type="button" class="vote-btn" id="vote23" aria-pressed="false">
           <span class="vt">Lag 23 ✦</span>
           <span class="vv" style="display:block">Jag väntar</span>
-          <span class="vs2" style="display:block">140 öre/kWh — 44 % lägre i kväll</span>
+          <span class="vs2" id="vote-sub-23" style="display:block">Dagens pris hämtas…</span>
         </button>
       </div>
       <div class="vote-results" aria-hidden="true">
@@ -409,7 +407,7 @@ footer .f-brand .bolt svg{width:13px;height:13px}
   <section class="reveal" aria-labelledby="calc-h">
     <div class="sec-head">
       <h2 id="calc-h">Vad är väntan <span class="serif">värd för dig?</span></h2>
-      <p>Räkna med kvällens verkliga skillnad: 109 öre per flyttad kilowattimme.</p>
+      <p id="calc-intro">Räkna med kvällens verkliga skillnad per flyttad kilowattimme.</p>
     </div>
     <div class="card calc">
       <div class="calc-grid">
@@ -481,22 +479,22 @@ footer .f-brand .bolt svg{width:13px;height:13px}
           <span class="bolt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
           EnergyBridge
         </div>
-        <div class="dc-date" id="dc-date">Onsdag 16 december · SE4</div>
+        <div class="dc-date" id="dc-date">Hämtar dagens priser…</div>
         <div class="dc-title" id="dc-title">Jag är Lag 23 i kväll.</div>
         <div class="dc-rows">
           <div class="dc-row" id="dc-row-18">
             <span class="dl">Lag 18 · kl 18:00 <span class="mine-tag" id="dc-mine-18" hidden>· mitt lag</span></span>
-            <span class="dp" id="dc-price-18">249 <small>öre/kWh</small></span>
+            <span class="dp" id="dc-price-18">— <small>öre/kWh</small></span>
           </div>
           <div class="dc-row" id="dc-row-23">
             <span class="dl">Lag 23 · kl 23:00 <span class="mine-tag" id="dc-mine-23">· mitt lag ✦</span></span>
-            <span class="dp" id="dc-price-23">140 <small>öre/kWh</small></span>
+            <span class="dp" id="dc-price-23">— <small>öre/kWh</small></span>
           </div>
         </div>
         <p class="dc-verdict" id="dc-verdict"></p>
         <div class="dc-foot">
           <span>LAG 18 VS LAG 23</span>
-          <span id="dc-foot-right">44 % LÄGRE KL 23 · SE4</span>
+          <span id="dc-foot-right">DAGENS PRISER</span>
         </div>
       </div>
     </div>
@@ -551,8 +549,8 @@ footer .f-brand .bolt svg{width:13px;height:13px}
       <span class="bolt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
       EnergyBridge — Lag 18 vs Lag 23
     </div>
-    <p>Priserna på den här sidan gäller onsdag 16 december i elområde SE4: 249 öre/kWh kl 18 och 140 öre/kWh kl 23 (44&nbsp;% lägre). EnergyBridge uppdaterar priserna dagligen för SE1–SE4; äldre dagars priser visas aldrig som dagens.</p>
-    <p>Spar-exemplen räknar med kvällens skillnad på 109 öre/kWh. Din faktiska besparing beror på ditt elavtal, din förbrukning och hur priserna rör sig framöver — därför lovar vi inga bestämda belopp, bara dagens verkliga siffror. Röstningen på den här sidan är en demo som inte sparas. Priser: spotpris inkl. moms (elprisetjustnu.se), timmedel av kvartspriser.</p>
+    <p id="footer-prices">Priserna på den här sidan hämtas färska varje dag för SE1–SE4. Äldre dagars priser visas aldrig som dagens.</p>
+    <p id="footer-savings">Spar-exemplen räknar med kvällens prisskillnad i valt elområde. Din faktiska besparing beror på ditt elavtal, din förbrukning och hur priserna rör sig framöver — därför lovar vi inga bestämda belopp, bara dagens verkliga siffror. Röstningen på den här sidan är en demo som inte sparas. Priser: spotpris inkl. moms (elprisetjustnu.se), timmedel av kvartspriser.</p>
     <p><a href="/energybridge/app/">EnergyBridge-appen</a> · <a href="/energybridge/kvartspris/">Kvartspris</a> · <a href="/energybridge/januari-2027/">Januari 2027</a> · <a href="mailto:hej@freeline.se">hej@freeline.se</a></p>
   </footer>
 </div>
@@ -562,12 +560,15 @@ footer .f-brand .bolt svg{width:13px;height:13px}
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fmt = new Intl.NumberFormat("sv-SE",{maximumFractionDigits:0});
-  /* LIVE prices: defaults are the verified 2026-12-16 SE4 duel (spot incl. VAT).
-     Fresh values are fetched daily from elprisetjustnu.se (same source as the app)
-     and replace every number on the page; stale numbers are never shown as current. */
-  var LIVE = {area:"SE4", p18:249, p23:140, dateLabel:"onsdag 16 december", when:"I kväll", fresh:false, areas:{}};
-  function diffOre(){ return LIVE.p18 - LIVE.p23; }
+  /* LIVE prices: NO baked-in prices or dates. Nothing numeric is shown until
+     today's values have been fetched from elprisetjustnu.se (spot incl. VAT,
+     hourly mean of quarter-hour prices) and verified for the target date.
+     If the fetch fails, an honest error state is shown instead of old numbers. */
+  var LIVE = {area:"SE4", p18:null, p23:null, dateLabel:"", when:"I kväll", fresh:false, failed:false, areas:{}};
+  var state = {area:"SE4", team:"23"};
+  function diffOre(){ return (LIVE.p18==null||LIVE.p23==null) ? 0 : LIVE.p18 - LIVE.p23; }
   function pctLower(){ return LIVE.p18 ? Math.round((1 - LIVE.p23/LIVE.p18)*100) : 0; }
+  function hasPrices(){ return LIVE.fresh && LIVE.p18!=null && LIVE.p23!=null; }
 
   /* garland stars */
   var g = document.getElementById("garland"), html = "";
@@ -584,41 +585,15 @@ footer .f-brand .bolt svg{width:13px;height:13px}
   });
 
   /* scroll reveals + bar animation */
-  function animateBars(scope){
-    scope.querySelectorAll(".bar-fill[data-w]").forEach(function(b){
-      b.style.width = b.getAttribute("data-w") + "%";
-    });
-  }
-  function countUp(el){
-    var target = parseInt(el.getAttribute("data-count"),10);
-    if (reduced){ el.textContent = fmt.format(target); return; }
-    var start = null, dur = 1300;
-    function step(t){
-      if (!start) start = t;
-      var p = Math.min((t-start)/dur,1);
-      var eased = 1-Math.pow(1-p,4);
-      el.textContent = fmt.format(Math.round(target*eased));
-      if (p<1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
   if ("IntersectionObserver" in window && !reduced){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        if (en.isIntersecting){
-          en.target.classList.add("in");
-          animateBars(en.target);
-          en.target.querySelectorAll("[data-count]").forEach(countUp);
-          io.unobserve(en.target);
-        }
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
       });
     },{threshold:.18});
     document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
   } else {
-    document.querySelectorAll(".reveal").forEach(function(el){
-      el.classList.add("in"); animateBars(el);
-      el.querySelectorAll("[data-count]").forEach(countUp);
-    });
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
   }
 
   /* countdown to next 23:00 local */
@@ -656,7 +631,9 @@ footer .f-brand .bolt svg{width:13px;height:13px}
       if (myVote) votes[myVote]--;
       myVote = t; votes[t]++;
       renderVote();
-      vMsg.innerHTML = t==="23"
+      vMsg.innerHTML = !hasPrices()
+        ? "Du är <strong>Lag "+t+(t==="23"?" ✦":"")+"</strong> — dagens priser är inte hämtade än. Ställningen är demo och sparas inte."
+        : t==="23"
         ? "Du är <strong>Lag 23 ✦</strong> — du väntar till "+LIVE.p23+" öre/kWh. Ställningen är demo och sparas inte."
         : "Du är <strong>Lag 18</strong> — bekvämlighet först, "+LIVE.p18+" öre/kWh. Ställningen är demo och sparas inte.";
     });
@@ -671,6 +648,19 @@ footer .f-brand .bolt svg{width:13px;height:13px}
   var presets = document.querySelectorAll(".preset");
   function renderCalc(){
     var kwh = parseInt(slider.value,10);
+    kwhVal.textContent = kwh;
+    var fill0 = (kwh-slider.min)/(slider.max-slider.min)*100;
+    slider.style.setProperty("--fill", fill0+"%");
+    presets.forEach(function(p){
+      p.setAttribute("aria-pressed", parseInt(p.getAttribute("data-kwh"),10)===kwh ? "true":"false");
+    });
+    if(!hasPrices()){
+      outMonth.textContent = "–"; outYear.textContent = "–";
+      formula.textContent = LIVE.failed
+        ? "Dagens priser kunde inte hämtas, så kalkylatorn visar inga siffror. Försök igen om en stund."
+        : "Kalkylatorn aktiveras när dagens priser har hämtats.";
+      return;
+    }
     var perYear = kwh*52*Math.max(diffOre(),0)/100;
     var perMonth = perYear/12;
     kwhVal.textContent = kwh;
@@ -691,15 +681,14 @@ footer .f-brand .bolt svg{width:13px;height:13px}
   renderCalc();
 
   /* day card */
-  var state = {area:"SE4", team:"23"};
   var dcDate=document.getElementById("dc-date"), dcTitle=document.getElementById("dc-title"),
       dcP18=document.getElementById("dc-price-18"), dcP23=document.getElementById("dc-price-23"),
       dcRow18=document.getElementById("dc-row-18"), dcRow23=document.getElementById("dc-row-23"),
       dcMine18=document.getElementById("dc-mine-18"), dcMine23=document.getElementById("dc-mine-23"),
       dcVerdict=document.getElementById("dc-verdict"), dcFoot=document.getElementById("dc-foot-right");
-  function areaPrices(a){ return LIVE.areas[a] || (a==="SE4" ? {p18:LIVE.p18,p23:LIVE.p23} : null); }
+  function areaPrices(a){ return LIVE.areas[a] || null; }
   function cardText(){
-    var ap = areaPrices(state.area);
+    var ap = hasPrices() ? areaPrices(state.area) : null;
     if (ap){
       var pc = ap.p18 ? Math.round((1-ap.p23/ap.p18)*100) : 0;
       return "⚡ Lag 18 vs Lag 23 — "+LIVE.dateLabel+" · "+state.area+"\n"+
@@ -707,19 +696,21 @@ footer .f-brand .bolt svg{width:13px;height:13px}
         "Jag är Lag "+state.team+". Skillnaden: "+Math.abs(ap.p18-ap.p23)+" öre per kWh.\n"+
         "— EnergyBridge, dagens priser för SE1–SE4 · freeline.se/energybridge";
     }
-    return "⚡ Lag 18 vs Lag 23 — "+LIVE.dateLabel+" · "+state.area+"\n"+
+    return "⚡ Lag 18 vs Lag 23 · "+state.area+"\n"+
       "Jag är Lag "+state.team+".\n"+
       "Dagens priser för "+state.area+" finns i EnergyBridge — uppdateras varje dag, aldrig gårdagens siffror.\n"+
       "— EnergyBridge, dagens priser för SE1–SE4 · freeline.se/energybridge";
   }
   function renderCard(){
-    dcDate.textContent = LIVE.dateLabel.charAt(0).toUpperCase()+LIVE.dateLabel.slice(1)+" · "+state.area;
+    dcDate.textContent = LIVE.fresh && LIVE.dateLabel
+      ? LIVE.dateLabel.charAt(0).toUpperCase()+LIVE.dateLabel.slice(1)+" · "+state.area
+      : (LIVE.failed ? "Dagens priser kunde inte hämtas" : "Hämtar dagens priser…");
     dcTitle.textContent = "Jag är Lag "+state.team+" i kväll.";
     dcRow18.classList.toggle("mine", state.team==="18");
     dcRow23.classList.toggle("mine", state.team==="23");
     dcMine18.hidden = state.team!=="18";
     dcMine23.hidden = state.team!=="23";
-    var ap = areaPrices(state.area);
+    var ap = hasPrices() ? areaPrices(state.area) : null;
     if (ap){
       var pc = ap.p18 ? Math.round((1-ap.p23/ap.p18)*100) : 0;
       dcP18.innerHTML = ap.p18+' <small>öre/kWh</small>';
@@ -733,7 +724,9 @@ footer .f-brand .bolt svg{width:13px;height:13px}
     } else {
       dcP18.innerHTML = '— <small>i appen</small>';
       dcP23.innerHTML = '— <small>i appen</small>';
-      dcVerdict.innerHTML = "Dagens priser för <strong>"+state.area+"</strong> hämtas färska i EnergyBridge varje dag — inga påhittade siffror här.";
+      dcVerdict.innerHTML = LIVE.failed
+        ? "Dagens priser kunde inte hämtas just nu — inga gamla siffror visas i stället."
+        : "Dagens priser för <strong>"+state.area+"</strong> hämtas färska i EnergyBridge varje dag — inga påhittade siffror här.";
       dcFoot.textContent = "DAGENS PRISER · "+state.area;
     }
   }
@@ -745,14 +738,13 @@ footer .f-brand .bolt svg{width:13px;height:13px}
         seg.querySelectorAll("button").forEach(function(x){
           x.setAttribute("aria-pressed", x===b ? "true":"false");
         });
-        renderCard();
+        renderAll();
         document.getElementById("copy-feedback").textContent = "";
       });
     });
   }
   wireSeg("area-seg","area","data-area");
   wireSeg("team-seg","team","data-team");
-  renderCard();
 
   /* copy */
   var copyBtn=document.getElementById("copy-btn"), copyFb=document.getElementById("copy-feedback");
@@ -782,50 +774,69 @@ footer .f-brand .bolt svg{width:13px;height:13px}
     if(!v.length) return null;
     return Math.round(v.reduce(function(a,b){return a+b;},0)/v.length);
   }
-  function refreshStatic(old){
-    var pc=pctLower(), df=diffOre();
-    var map=[
-      [old.p18+" öre", LIVE.p18+" öre"],[old.p23+" öre", LIVE.p23+" öre"],
-      [Math.abs(old.p18-old.p23)+" öre", Math.abs(df)+" öre"],
-      [old.pct+" % lägre", Math.abs(pc)+" % "+(pc>=0?"lägre":"högre")],
-      [old.pct+"\u00a0% lägre", Math.abs(pc)+"\u00a0% "+(pc>=0?"lägre":"högre")],
-      ["onsdag 16 december", LIVE.dateLabel],
-      ["Onsdag 16 december", LIVE.dateLabel.charAt(0).toUpperCase()+LIVE.dateLabel.slice(1)],
-      ["I kväll", LIVE.when],["i kväll", LIVE.when.toLowerCase()]
-    ];
-    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-    var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(function(n){
-      if(n.parentNode && (n.parentNode.tagName==="SCRIPT"||n.parentNode.tagName==="STYLE")) return;
-      var t=n.nodeValue;
-      map.forEach(function(pair){ t=t.split(pair[0]).join(pair[1]); });
-      if(t!==n.nodeValue) n.nodeValue=t;
-    });
-    document.querySelectorAll("[data-count]").forEach(function(el){
-      var v=parseInt(el.getAttribute("data-count"),10);
-      var nv = v===old.p18 ? LIVE.p18 : (v===old.p23 ? LIVE.p23 : v);
-      el.setAttribute("data-count",nv); el.textContent=fmt.format(nv);
-    });
-    var fills=document.querySelectorAll(".bar-fill[data-w]");
-    if(fills.length>=2 && LIVE.p18>0){
-      fills[0].style.width="100%";
-      fills[1].style.width=Math.max(4,Math.round(LIVE.p23/LIVE.p18*100))+"%";
+  function el(id){ return document.getElementById(id); }
+  function cap(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
+
+  /* Single render path for the whole page: hero, duel, vote, calculator,
+     day card and footer always show the selected area's verified prices,
+     or a loading/error state with no numbers at all. */
+  function renderAll(){
+    var ap = LIVE.fresh ? areaPrices(state.area) : null;
+    LIVE.area = state.area;
+    LIVE.p18 = ap ? ap.p18 : null;
+    LIVE.p23 = ap ? ap.p23 : null;
+    if(!ap){
+      var msg = LIVE.failed
+        ? "Dagens priser kunde inte hämtas — inga gamla siffror visas i stället. Försök igen om en stund."
+        : "Dagens priser hämtas nu — inga siffror visas förrän de är verifierade för i dag.";
+      el("dateline").innerHTML = "✦ &nbsp;"+(LIVE.failed ? "Dagens priser kunde inte hämtas" : "Hämtar dagens priser…");
+      el("lede").textContent = "EnergyBridge visar duellen varje dag, för ditt elområde. "+msg;
+      el("fresh-note").textContent = msg+" EnergyBridge uppdaterar priserna varje dag — du ser aldrig gårdagens siffror som om de vore dagens.";
+      el("duel-when").textContent = LIVE.failed ? "Dagens priser kunde inte hämtas" : "Hämtar dagens priser…";
+      el("price-18").textContent = "—"; el("price-23").textContent = "—";
+      el("tag-18").textContent = LIVE.failed ? "Inga siffror visas" : "Hämtar…";
+      el("tag-23").textContent = LIVE.failed ? "Inga siffror visas" : "Hämtar…";
+      el("bar-18").style.width = "0%"; el("bar-23").style.width = "0%";
+      el("bar-val-18").textContent = "— öre"; el("bar-val-23").textContent = "— öre";
+      el("duel-diff").textContent = "Skillnaden visas när dagens priser är hämtade.";
+      el("vote-sub-18").textContent = "Bekvämt — dagens pris är inte hämtat än";
+      el("vote-sub-23").textContent = "Dagens pris är inte hämtat än";
+      el("calc-intro").textContent = "Räkna med kvällens verkliga skillnad per flyttad kilowattimme.";
+      el("footer-prices").textContent = "Priserna på den här sidan hämtas färska varje dag för SE1–SE4. Äldre dagars priser visas aldrig som dagens.";
+      renderCalc(); renderCard();
+      return;
     }
+    var pc = pctLower(), df = diffOre(), whenLow = LIVE.when.toLowerCase();
+    var cheaper23 = pc >= 0;
+    el("dateline").innerHTML = "✦ &nbsp;"+LIVE.when+", "+LIVE.dateLabel+" · "+state.area;
+    el("lede").innerHTML = cap(whenLow)+" kostar elen <strong>"+LIVE.p18+" öre/kWh klockan 18</strong> — men bara <strong>"+LIVE.p23+" öre klockan 23</strong>. "+
+      "Samma tvätt, samma maskin, <strong>"+Math.abs(pc)+"&nbsp;% "+(cheaper23?"lägre":"högre")+" pris</strong> om du väntar till Lag&nbsp;23:s tid. "+
+      "EnergyBridge visar duellen varje dag, för ditt elområde ("+state.area+").";
+    el("fresh-note").innerHTML = "Priserna ovan är dagens verifierade "+state.area+"-priser för "+LIVE.dateLabel+" (spotpris inkl. moms, timmedel av kvartspriser). EnergyBridge uppdaterar priserna <strong style=\"color:var(--ink2)\">varje dag</strong> — du ser aldrig gårdagens siffror som om de vore dagens.";
+    el("duel-when").innerHTML = LIVE.when+" · "+LIVE.dateLabel+" · <b>"+state.area+"</b>";
+    el("price-18").textContent = fmt.format(LIVE.p18);
+    el("price-23").textContent = fmt.format(LIVE.p23);
+    el("team-18").classList.toggle("winner", !cheaper23);
+    el("team-18").classList.toggle("loser", cheaper23);
+    el("team-23").classList.toggle("winner", cheaper23);
+    el("team-23").classList.toggle("loser", !cheaper23);
+    el("tag-18").textContent = cheaper23 ? "Dyrast i duellen" : Math.abs(pc)+" % lägre pris";
+    el("tag-23").textContent = cheaper23 ? Math.abs(pc)+" % lägre pris" : "Dyrast i duellen";
+    var maxP = Math.max(LIVE.p18, LIVE.p23, 1);
+    el("bar-18").style.width = Math.round(LIVE.p18/maxP*100)+"%";
+    el("bar-23").style.width = Math.max(4, Math.round(LIVE.p23/maxP*100))+"%";
+    el("bar-val-18").textContent = LIVE.p18+" öre";
+    el("bar-val-23").textContent = LIVE.p23+" öre";
+    el("duel-diff").innerHTML = "Skillnad "+whenLow+": <strong>"+Math.abs(df)+" öre per kWh</strong> — på varje kilowattimme du flyttar från kl 18 till kl 23 i "+state.area+".";
+    el("vote-sub-18").textContent = "Bekvämt, men "+LIVE.p18+" öre/kWh "+whenLow;
+    el("vote-sub-23").textContent = LIVE.p23+" öre/kWh — "+Math.abs(pc)+" % "+(cheaper23?"lägre":"högre")+" "+whenLow;
+    el("calc-intro").textContent = "Räkna med kvällens verkliga skillnad i "+state.area+": "+Math.abs(df)+" öre per flyttad kilowattimme.";
+    el("footer-prices").innerHTML = "Priserna på den här sidan gäller "+LIVE.dateLabel+" i elområde "+state.area+": "+LIVE.p18+" öre/kWh kl 18 och "+LIVE.p23+" öre/kWh kl 23 ("+Math.abs(pc)+"&nbsp;% "+(cheaper23?"lägre":"högre")+"). EnergyBridge uppdaterar priserna dagligen för SE1–SE4; äldre dagars priser visas aldrig som dagens.";
+    el("footer-savings").innerHTML = "Spar-exemplen räknar med kvällens skillnad på "+Math.abs(df)+" öre/kWh i "+state.area+". Din faktiska besparing beror på ditt elavtal, din förbrukning och hur priserna rör sig framöver — därför lovar vi inga bestämda belopp, bara dagens verkliga siffror. Röstningen på den här sidan är en demo som inte sparas. Priser: spotpris inkl. moms (elprisetjustnu.se), timmedel av kvartspriser.";
     renderCalc(); renderCard();
   }
-  function hideStale(){
-    /* Fetch failed and the baked-in date has passed: never show old numbers as current. */
-    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-    var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(function(n){
-      if(n.parentNode && (n.parentNode.tagName==="SCRIPT"||n.parentNode.tagName==="STYLE")) return;
-      n.nodeValue=n.nodeValue
-        .replace(/249 öre/g,"— öre").replace(/140 öre/g,"— öre")
-        .replace(/109 öre/g,"— öre").replace(/44\s?% lägre/g,"dagens skillnad")
-        .replace(/onsdag 16 december/g,"i dag");
-    });
-    document.querySelectorAll("[data-count]").forEach(function(el){ el.textContent="—"; });
-  }
+
+  renderAll();
   (function loadLive(){
     var now=new Date();
     var target=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -838,20 +849,13 @@ footer .f-brand .bolt svg{width:13px;height:13px}
         .then(function(rows){ return {area:a,p18:hourAvgInclVat(rows,18),p23:hourAvgInclVat(rows,23)}; })
         .catch(function(){ return {area:a,p18:null,p23:null}; });
     })).then(function(res){
-      var se4=null;
-      res.forEach(function(r){ if(r.p18&&r.p23){ LIVE.areas[r.area]={p18:r.p18,p23:r.p23}; if(r.area==="SE4") se4=r; } });
-      if(!se4){
-        var baked=new Date(2026,11,16);
-        if(now>baked) hideStale();
-        return;
-      }
-      var old={p18:LIVE.p18,p23:LIVE.p23,pct:pctLower()};
-      LIVE.p18=se4.p18; LIVE.p23=se4.p23; LIVE.fresh=true; LIVE.when=when;
+      var any=false;
+      res.forEach(function(r){ if(r.p18&&r.p23){ LIVE.areas[r.area]={p18:r.p18,p23:r.p23}; any=true; } });
+      if(!any){ LIVE.failed=true; renderAll(); return; }
+      LIVE.fresh=true; LIVE.when=when;
       LIVE.dateLabel=DAYS[target.getDay()]+" "+target.getDate()+" "+MONTHS[target.getMonth()];
-      refreshStatic(old);
-    }).catch(function(){
-      if(now>new Date(2026,11,16)) hideStale();
-    });
+      renderAll();
+    }).catch(function(){ LIVE.failed=true; renderAll(); });
   })();
 
 })();
