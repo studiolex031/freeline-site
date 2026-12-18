@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FjordTone Audio — Where Sound Meets Emotion | Podcast Production, Restoration &amp; Mastering</title>
+<meta name="description" content="FjordTone Audio is a Nordic premium audio production house: podcast production, audio restoration, dialogue editing, mixing &amp; mastering and sound design. Crafted with precision. Delivered with purpose.">
+<meta name="theme-color" content="#F8F5EF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FjordTone Audio — Where Sound Meets Emotion">
+<meta property="og:description" content="Professional audio production, restoration and sound design. Crafted with precision. Delivered with purpose.">
+<meta property="og:url" content="https://freeline.se/fjordtone/">
+<meta property="og:image" content="https://freeline.se/fjordtone/assets/img/fjord-hero.webp">
+<link rel="canonical" href="https://freeline.se/fjordtone/">
+<link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"FjordTone Audio","slogan":"Where Sound Meets Emotion","description":"Nordic premium audio production: podcast production, audio restoration, dialogue editing, mixing and mastering, sound design.","areaServed":"Worldwide","knowsLanguage":["en","sv"]}
+</script>
+<style>
+:root{
+  --fjord-white:#F8F5EF; --warm-ivory:#F1EBDD; --champagne:#DCC9A5; --champagne-deep:#B89B62;
+  --glacier:#A9C9C7; --nordic:#7399AD; --peach:#E9B99D; --deep:#243F50; --deep-soft:#33566B;
+  --ink:#2B3A44; --muted:#6B7A83; --line:rgba(36,63,80,.14);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fjord-white);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--deep);line-height:1.12}
+.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--champagne-deep);font-weight:500}
+.btn{display:inline-block;padding:16px 34px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;text-decoration:none;border-radius:999px;transition:all .45s var(--ease);cursor:pointer;border:1px solid transparent}
+.btn-solid{background:var(--deep);color:var(--fjord-white)}
+.btn-solid:hover{background:var(--deep-soft);transform:translateY(-2px);box-shadow:0 14px 34px rgba(36,63,80,.25)}
+.btn-ghost{background:rgba(248,245,239,.16);color:#fff;border-color:rgba(255,255,255,.65);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(248,245,239,.9);color:var(--deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:var(--fjord-white)}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:all .5s var(--ease);padding:22px 0}
+header.scrolled{background:rgba(248,245,239,.92);backdrop-filter:blur(14px);padding:12px 0;box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;transition:color .4s}
+header.scrolled .brand{color:var(--deep)}
+.brand svg{width:46px;height:46px;flex:none}
+.brand .name{font-family:var(--serif);font-size:23px;letter-spacing:.34em;line-height:1}
+.brand .sub{font-size:9px;letter-spacing:.62em;opacity:.8;margin-top:4px}
+nav.links{display:flex;gap:38px;align-items:center}
+nav.links a{text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#fff;font-weight:400;position:relative;padding:4px 0}
+header.scrolled nav.links a{color:var(--deep)}
+nav.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--champagne);transition:width .4s var(--ease)}
+nav.links a:hover::after{width:100%}
+nav.links a.cta{border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:10px 22px}
+header.scrolled nav.links a.cta{border-color:var(--deep)}
+nav.links a.cta::after{display:none}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:2px;background:#fff;margin:6px 0;transition:.3s}
+header.scrolled .burger span{background:var(--deep)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:-6% 0;background:url("assets/img/fjord-hero.webp") center/cover no-repeat;will-change:transform}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,63,80,.28) 0%,rgba(36,63,80,0) 34%,rgba(36,63,80,0) 55%,rgba(24,44,58,.55) 100%)}
+.hero .inner{position:relative;width:min(1240px,92vw);margin:0 auto;padding:0 0 9vh}
+.hero .eyebrow{color:var(--champagne)}
+.hero h1{color:#fff;font-size:clamp(44px,7.2vw,96px);letter-spacing:.04em;max-width:12ch;margin:18px 0 22px;text-shadow:0 2px 40px rgba(24,44,58,.35)}
+.hero p.lede{max-width:560px;font-size:19px;line-height:1.8;color:rgba(255,255,255,.94)}
+.hero .actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:38px}
+.hero .scroll{position:absolute;right:4vw;bottom:9vh;writing-mode:vertical-rl;font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.hero .scroll::after{content:"";display:block;width:1px;height:64px;background:linear-gradient(180deg,var(--champagne),transparent);margin:14px auto 0}
+/* sections */
+section{padding:130px 0}
+.statement{text-align:center}
+.statement h2{font-size:clamp(34px,4.6vw,58px);max-width:22ch;margin:22px auto 26px}
+.statement p{max-width:680px;margin:0 auto;color:var(--muted);font-size:18px}
+.rule{width:72px;height:1px;background:var(--champagne);margin:44px auto 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(36px,4.4vw,56px);margin-top:16px;max-width:16ch}
+.sec-head p{max-width:420px;color:var(--muted)}
+/* services */
+.services{background:linear-gradient(180deg,var(--fjord-white),var(--warm-ivory))}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:20px;padding:42px 36px;transition:all .5s var(--ease);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--glacier),var(--champagne),var(--peach));opacity:0;transition:opacity .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(36,63,80,.12);background:#fff}
+.card:hover::before{opacity:1}
+.card .num{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--champagne-deep)}
+.card h3{font-size:29px;margin:14px 0 12px}
+.card p{color:var(--muted);font-size:15.5px}
+.card a.more{display:inline-block;margin-top:22px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--deep);font-weight:500;border-bottom:1px solid var(--champagne);padding-bottom:4px}
+.card a.more:hover{color:var(--champagne-deep)}
+/* sound */
+.sound{background:var(--deep);color:var(--fjord-white);position:relative;overflow:hidden}
+.sound::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 0%,rgba(169,201,199,.22),transparent 60%),radial-gradient(50% 45% at 8% 100%,rgba(233,185,157,.16),transparent 60%)}
+.sound .wrap{position:relative}
+.sound h2{color:var(--fjord-white)}
+.sound .sec-head p{color:rgba(248,245,239,.72)}
+.player{background:rgba(248,245,239,.06);border:1px solid rgba(248,245,239,.18);border-radius:24px;padding:44px;backdrop-filter:blur(8px)}
+.player .tag{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--champagne)}
+.player h3{color:#fff;font-size:34px;margin:12px 0 8px}
+.player p{color:rgba(248,245,239,.75);max-width:640px;font-size:15.5px}
+.toggle{display:inline-flex;background:rgba(0,0,0,.25);border:1px solid rgba(248,245,239,.25);border-radius:999px;padding:5px;margin:30px 0 8px}
+.toggle button{border:0;background:transparent;color:rgba(248,245,239,.75);font-family:var(--sans);font-size:12px;letter-spacing:.26em;text-transform:uppercase;padding:11px 28px;border-radius:999px;cursor:pointer;transition:all .35s}
+.toggle button.active{background:var(--champagne);color:var(--deep);font-weight:600}
+.wave{display:flex;align-items:center;gap:3px;height:76px;margin:22px 0 6px;cursor:pointer}
+.wave i{flex:1;background:rgba(169,201,199,.4);border-radius:2px;min-height:4px;transition:background .2s}
+.wave i.played{background:var(--champagne)}
+.transport{display:flex;align-items:center;gap:22px;margin-top:14px}
+.play{width:64px;height:64px;border-radius:50%;border:1px solid var(--champagne);background:transparent;color:var(--champagne);font-size:20px;cursor:pointer;transition:all .35s;flex:none}
+.play:hover{background:var(--champagne);color:var(--deep)}
+.time{font-size:13px;letter-spacing:.18em;color:rgba(248,245,239,.8);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:rgba(248,245,239,.55);margin-top:20px}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:26px}
+.mini{border:1px solid rgba(248,245,239,.16);border-radius:20px;padding:32px;background:rgba(248,245,239,.04)}
+.mini h4{font-family:var(--serif);font-size:24px;font-weight:500;color:#fff;margin-bottom:8px}
+.mini p{font-size:14.5px;color:rgba(248,245,239,.68)}
+.mini .soon{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--glacier)}
+/* difference / founder */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.split .photo{border-radius:24px;overflow:hidden;box-shadow:0 34px 70px rgba(36,63,80,.18)}
+.split .photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3.4;transition:transform 1.4s var(--ease)}
+.split .photo:hover img{transform:scale(1.04)}
+.split h2{font-size:clamp(34px,4vw,52px);margin:16px 0 20px}
+.split p{color:var(--muted);margin-bottom:18px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:8px 34px;margin-top:28px}
+.values div{padding:16px 0;border-top:1px solid var(--line)}
+.values b{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--deep);display:block}
+.values span{font-size:14px;color:var(--muted)}
+.founder{background:var(--warm-ivory)}
+.founder blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,36px);line-height:1.4;color:var(--deep);margin:22px 0}
+.sig{font-family:var(--serif);font-size:26px;color:var(--deep)}
+.sig small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.step{padding:38px 30px;border-top:1px solid var(--champagne);position:relative}
+.step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--champagne)}
+.step .n{font-size:11px;letter-spacing:.4em;color:var(--champagne-deep);text-transform:uppercase}
+.step h3{font-size:28px;margin:12px 0 10px;letter-spacing:.06em}
+.step p{font-size:15px;color:var(--muted)}
+.pilot{margin-top:70px;background:linear-gradient(120deg,var(--warm-ivory),#fff);border:1px solid var(--line);border-radius:24px;padding:52px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.pilot h3{font-size:36px;margin:10px 0 8px}
+.pilot p{color:var(--muted);max-width:560px}
+.offer-list{list-style:none;margin:24px 0 18px;display:grid;gap:10px}
+.offer-list li{padding-left:30px;position:relative;color:var(--ink);font-size:15.5px}
+.offer-list li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:1px;background:var(--champagne-deep)}
+.offer-note{font-style:italic;font-family:var(--serif);font-size:19px;color:var(--deep)!important}
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line);padding:24px 4px}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font-family:var(--serif);font-size:25px;color:var(--deep);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--champagne-deep);font-size:28px;line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq p{color:var(--muted);margin-top:12px;max-width:680px}
+/* contact */
+.contact{background:linear-gradient(180deg,var(--fjord-white),var(--warm-ivory))}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--deep);font-weight:500}
+input,select,textarea{font-family:var(--sans);font-size:16px;font-weight:300;color:var(--ink);background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:12px;padding:15px 18px;outline:none;transition:border .3s,box-shadow .3s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--nordic);box-shadow:0 0 0 4px rgba(169,201,199,.35)}
+textarea{min-height:150px;resize:vertical}
+.form-msg{grid-column:1/-1;font-size:14.5px;color:var(--deep-soft);min-height:22px}
+footer{background:var(--deep);color:rgba(248,245,239,.8);padding:80px 0 44px}
+.foot{display:flex;justify-content:space-between;gap:50px;flex-wrap:wrap}
+footer .brand{color:#fff}
+footer nav{display:flex;gap:34px;flex-wrap:wrap}
+footer nav a{color:rgba(248,245,239,.85);text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+footer nav a:hover{color:var(--champagne)}
+.legal{margin-top:56px;padding-top:26px;border-top:1px solid rgba(248,245,239,.16);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(248,245,239,.55)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--nordic);outline-offset:3px}
+@media (max-width:980px){
+  .grid,.mini-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:44px}
+  .steps{grid-template-columns:1fr 1fr}
+  nav.links{position:fixed;inset:0;background:rgba(36,63,80,.97);flex-direction:column;justify-content:center;gap:34px;opacity:0;pointer-events:none;transition:opacity .4s}
+  nav.links.open{opacity:1;pointer-events:auto}
+  nav.links a{color:#fff!important;font-size:16px}
+  .burger{display:block;z-index:60;position:relative}
+  section{padding:90px 0}
+  .player,.pilot{padding:32px 24px}
+}
+@media (max-width:620px){
+  .grid,.mini-grid,.steps,form,.values{grid-template-columns:1fr}
+  .hero .scroll{display:none}
+  .brand .name{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="FjordTone Audio — home">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 36 L23 15 L33 29 L41 20 L58 36"/><path d="M11 44 q5.5 -4 11 0 t11 0 t11 0" opacity=".75"/><path d="M17 52 q5.5 -4 11 0 t11 0" opacity=".5"/><circle cx="47" cy="12" r="3.4" fill="#DCC9A5" stroke="none"/></svg>
+      <span><span class="name">FJORDTONE</span><span class="sub" style="display:block">AUDIO</span></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#sound">Sound</a>
+      <a href="#difference">Difference</a>
+      <a href="#process">Process</a>
+      <a class="cta" href="#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="bg" id="heroBg" role="img" aria-label="A Norwegian fjord at sunset, mirror-still water reflecting champagne light"></div>
+    <div class="shade"></div>
+    <div class="inner">
+      <p class="eyebrow">FjordTone Audio · Nordic Audio Production</p>
+      <h1>WHERE SOUND MEETS EMOTION.</h1>
+      <p class="lede">Professional audio production, restoration and sound design. Crafted with precision. Delivered with purpose.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#contact">Let&rsquo;s create something exceptional</a>
+        <a class="btn btn-ghost" href="#sound">Explore our sound</a>
+      </div>
+    </div>
+    <div class="scroll" aria-hidden="true">Scroll</div>
+  </div>
+
+  <section class="statement">
+    <div class="wrap reveal">
+      <p class="eyebrow">Our philosophy</p>
+      <h2>Calm on the surface.<br>Exact underneath.</h2>
+      <p>A fjord holds its power in stillness. We work the same way — removing everything that stands between your listener and the feeling you recorded. No noise. No distraction. Only the voice, the story, the emotion — exactly as it was meant to be heard.</p>
+      <div class="rule"></div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Services</p><h2>Everything your sound needs. Nothing it doesn&rsquo;t.</h2></div>
+        <p>Six disciplines, one standard: broadcast-ready audio that feels effortless to listen to — whether it is a weekly podcast or a single, critical recording.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal"><span class="num">01</span><h3>Podcast Production</h3><p>End-to-end post-production for shows that publish on schedule: editing, levelling, music, intros and delivery in every format your platforms require.</p><a class="more" href="#contact" data-service="Podcast Production">Start a podcast project</a></article>
+        <article class="card reveal"><span class="num">02</span><h3>Audio Restoration</h3><p>Rescue recordings others would discard. Noise, echo, hum, clipping and room problems are treated carefully — the voice stays human, the damage disappears.</p><a class="more" href="#contact" data-service="Audio Restoration">Rescue a recording</a></article>
+        <article class="card reveal"><span class="num">03</span><h3>Mixing &amp; Mastering</h3><p>Balanced, warm and translation-safe mixes, mastered to the loudness target of each destination — streaming, broadcast or cinema — never one setting for everything.</p><a class="more" href="#contact" data-service="Mixing &amp; Mastering">Mix &amp; master</a></article>
+        <article class="card reveal"><span class="num">04</span><h3>Sound Design</h3><p>Sonic identities, transitions and atmospheres that give a production its own recognisable world — designed, not downloaded.</p><a class="more" href="#contact" data-service="Sound Design">Design a sound</a></article>
+        <article class="card reveal"><span class="num">05</span><h3>Dialogue Editing</h3><p>Invisible edits. Breath control, pacing, de-essing and consistency across speakers and sessions, so conversation flows exactly as it should.</p><a class="more" href="#contact" data-service="Dialogue Editing">Edit dialogue</a></article>
+        <article class="card reveal"><span class="num">06</span><h3>Corporate Audio</h3><p>Dependable production support for companies and agencies: internal podcasts, film sound, voice-over finishing and recurring audio needs, handled quietly.</p><a class="more" href="#contact" data-service="Corporate Audio Production">Partner with us</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sound" id="sound">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Sound experience</p><h2>Don&rsquo;t take our word for it. Listen.</h2></div>
+        <p>Switch between before and after while it plays. The difference you hear is the work: room, noise and harshness removed — presence kept.</p>
+      </div>
+      <div class="player reveal">
+        <span class="tag">Demonstration · Dialogue restoration</span>
+        <h3>The same voice. Two different rooms.</h3>
+        <p>A short demonstration recording, treated with our dialogue restoration chain. This is demonstration material produced to show the process — not a client project.</p>
+        <div class="toggle" role="group" aria-label="Choose before or after">
+          <button type="button" id="btnBefore" class="active">Before</button>
+          <button type="button" id="btnAfter">After</button>
+        </div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <div class="transport">
+          <button class="play" id="playBtn" aria-label="Play demonstration">&#9654;</button>
+          <span class="time"><span id="cur">0:00</span> / <span id="dur">0:06</span></span>
+          <span class="time" id="modeLabel">Listening: original recording</span>
+        </div>
+        <audio id="audioBefore" src="assets/audio/dialogue-before.mp3" preload="metadata"></audio>
+        <audio id="audioAfter" src="assets/audio/dialogue-after.mp3" preload="metadata"></audio>
+        <p class="note">Headphones recommended. Loudness is matched so you judge clarity, not volume.</p>
+      </div>
+      <div class="mini-grid">
+        <div class="mini reveal"><span class="soon">In production</span><h4>Podcast episode</h4><p>A full episode example — intro, dialogue balance and mastering for streaming — is being prepared for this space.</p></div>
+        <div class="mini reveal"><span class="soon">In production</span><h4>Audio rescue</h4><p>A damaged field recording restored step by step, so you can hear each stage of the rescue.</p></div>
+        <div class="mini reveal"><span class="soon">In production</span><h4>Sound design</h4><p>An original sonic identity for a brand film, from first sketch to final mix.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="difference">
+    <div class="wrap split">
+      <div class="photo reveal"><img src="assets/img/studio-console.webp" alt="Hands resting on a mixing console in warm Scandinavian studio light" loading="lazy"></div>
+      <div class="reveal">
+        <p class="eyebrow">The FjordTone difference</p>
+        <h2>Precision you can hear. Care you can feel.</h2>
+        <p>Every project passes the same disciplined chain — analysis, restoration, editing, mix, master, measured quality control on the final file. What changes is never the standard. It is the sound we shape for you.</p>
+        <div class="values">
+          <div><b>Precision</b><span>Measured loudness and true-peak control for every destination.</span></div>
+          <div><b>Personal</b><span>You work directly with the person who mixes your audio.</span></div>
+          <div><b>Professional workflow</b><span>Originals preserved, versions tracked, nothing overwritten.</span></div>
+          <div><b>Reliable delivery</b><span>Agreed deadlines, broadcast-ready files, no surprises.</span></div>
+          <div><b>Technical quality</b><span>Transparent processing — subtle first, strong only when needed.</span></div>
+          <div><b>Flexible capacity</b><span>One episode or a full season; we scale with your schedule.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="founder" id="founder">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">The founder</p>
+        <h2>One pair of ears.<br>Full responsibility.</h2>
+        <blockquote>&ldquo;I started FjordTone because great recordings deserve better than &lsquo;good enough&rsquo;. When you send us your audio, I am the one who listens — first, last, and at every step between.&rdquo;</blockquote>
+        <p>FjordTone Audio is founded and run by Alexander, working from Sweden with clients wherever good sound is needed. The studio is deliberately personal: no hand-offs, no anonymous queues, no project too small to matter. If your recording matters to you, it is treated that way here.</p>
+        <p class="sig">Alexander<small>Founder, FjordTone Audio</small></p>
+      </div>
+      <div class="photo reveal"><img src="assets/img/studio-microphone.webp" alt="A condenser microphone in soft evening light in a bright Scandinavian studio" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Process</p><h2>Simple to start. Calm throughout.</h2></div>
+        <p>You always know where your project stands, what happens next, and when you will hear it.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="n">Step 01</span><h3>BRIEF</h3><p>Tell us about the project and send your files. We listen first, then confirm scope, price and delivery date — before any work begins.</p></div>
+        <div class="step reveal"><span class="n">Step 02</span><h3>PRODUCTION</h3><p>Restoration, editing, mix and master through our full quality-controlled chain. Your originals are preserved untouched.</p></div>
+        <div class="step reveal"><span class="n">Step 03</span><h3>REVIEW</h3><p>You listen and respond. Adjustments are made with the same care as the first pass, until it sounds right to you.</p></div>
+        <div class="step reveal"><span class="n">Step 04</span><h3>DELIVERY</h3><p>Final files in the formats and loudness targets your platforms require, verified after encoding — ready to publish.</p></div>
+      </div>
+      <div class="pilot reveal" id="offer">
+        <div>
+          <p class="eyebrow">The offer · Start small</p>
+          <h3>The pilot episode</h3>
+          <p>Send one episode or one recording — up to 60 minutes — and hear exactly what FjordTone does to your sound before you commit to anything more.</p>
+          <ul class="offer-list">
+            <li>Full treatment: restoration, dialogue edit, mix &amp; master</li>
+            <li>Measured loudness for your platforms, verified on the final file</li>
+            <li>Two revision rounds included</li>
+            <li>Fixed quote confirmed before work begins — no surprises after</li>
+            <li>Delivery within five business days of receiving your files</li>
+            <li>Your originals preserved untouched; confidential handling, NDA on request</li>
+          </ul>
+          <p class="offer-note">If the pilot does not sound clearly better than what you sent, you simply do not continue. No subscription, no lock-in, no obligation beyond the pilot itself.</p>
+        </div>
+        <a class="btn btn-solid" href="#contact" data-service="Pilot episode / pilot recording">Request your pilot</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Questions</p><h2>Before you ask.</h2></div>
+      </div>
+      <div class="faq reveal">
+        <details><summary>What do you need from me to start?</summary><p>Your audio files — WAV if you have them, MP3 works too — and a few lines about the project: where it will be published and how it should feel. We listen first, then confirm scope, fixed quote and delivery date before any work begins.</p></details>
+        <details><summary>How fast is delivery?</summary><p>A pilot episode is delivered within five business days. Recurring podcast production is scheduled around your publishing rhythm, so episodes land before you need them.</p></details>
+        <details><summary>Is my material confidential?</summary><p>Yes. Originals are preserved untouched, work happens on copies, and nothing is shared or published. An NDA can be signed before you send anything sensitive.</p></details>
+        <details><summary>English or Swedish?</summary><p>Both. We produce in English and Swedish and reply in the language you write to us. <span lang="sv">Skriv gärna på svenska — vi svarar på svenska.</span></p></details>
+        <details><summary>What does it cost?</summary><p>Every recording is different, so we quote a fixed price after listening to your material — before work starts, never after. The pilot exists so you can judge the result before committing to a season or a larger project.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap split" style="align-items:start">
+      <div class="reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Tell us what you are making.</h2>
+        <p>A podcast season, a recording that needs rescuing, a film that needs its sound — describe it in a few lines. We reply personally, in English or Swedish.</p>
+        <p lang="sv">Svenska kunder är varmt välkomna att skriva på svenska — vi svarar på samma språk.</p>
+        <p>Prefer email? Write to <a href="mailto:freeline031@gmail.com"><strong>freeline031@gmail.com</strong></a></p>
+      </div>
+      <form id="contactForm" class="reveal" novalidate>
+        <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-type">Type of project</label>
+          <select id="f-type" name="type">
+            <option>Podcast Production</option><option>Audio Restoration</option>
+            <option>Mixing &amp; Mastering</option><option>Sound Design</option>
+            <option>Dialogue Editing</option><option>Corporate Audio Production</option>
+            <option>Pilot episode / pilot recording</option><option>Something else</option>
+          </select></div>
+        <div class="field full"><label for="f-desc">About your project *</label><textarea id="f-desc" name="description" required placeholder="What are you making, how much audio is it, and what should it sound like?"></textarea></div>
+        <div class="field full"><label for="f-when">Desired delivery</label><input id="f-when" name="when" placeholder="e.g. first episode in three weeks, then weekly"></div>
+        <div class="field full"><button class="btn btn-solid" type="submit" style="align-self:flex-start">Send enquiry</button></div>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top" aria-label="FjordTone Audio — back to top">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 36 L23 15 L33 29 L41 20 L58 36"/><path d="M11 44 q5.5 -4 11 0 t11 0 t11 0" opacity=".75"/><path d="M17 52 q5.5 -4 11 0 t11 0" opacity=".5"/><circle cx="47" cy="12" r="3.4" fill="#DCC9A5" stroke="none"/></svg>
+        <span><span class="name">FJORDTONE</span><span class="sub" style="display:block">AUDIO</span></span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="#services">Services</a><a href="#sound">Sound</a><a href="#difference">Difference</a>
+        <a href="#founder">Founder</a><a href="#process">Process</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>&copy; <span id="year"></span> FjordTone Audio. Where sound meets emotion.</span>
+      <span>Demonstration audio on this page is produced material, not client work.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- Configuration: enquiries route to the monitored FreeLine inbox until
+// the fjordtone mailbox exists; change this one line then ----
+const CONTACT_EMAIL = "freeline031@gmail.com";
+
+const header = document.getElementById('header');
+const heroBg = document.getElementById('heroBg');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', scrollY > 40);
+  if (!reduced && scrollY < innerHeight) heroBg.style.transform = `translateY(${scrollY * 0.22}px)`;
+}, {passive:true});
+
+const burger = document.getElementById('burger'), links = document.getElementById('links');
+burger.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+links.addEventListener('click', e => { if (e.target.tagName === 'A') links.classList.remove('open'); });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Service links pre-select the project type in the form
+document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => {
+  const sel = document.getElementById('f-type');
+  [...sel.options].forEach(o => { if (o.text === a.dataset.service) sel.value = o.value || o.text; });
+}));
+
+// ---- Before / after player ----
+const audios = { before: document.getElementById('audioBefore'), after: document.getElementById('audioAfter') };
+let mode = 'before';
+const playBtn = document.getElementById('playBtn'), cur = document.getElementById('cur'),
+      dur = document.getElementById('dur'), modeLabel = document.getElementById('modeLabel'),
+      wave = document.getElementById('wave');
+const bars = [];
+for (let i = 0; i < 72; i++) {
+  const b = document.createElement('i');
+  const h = 18 + 62 * Math.abs(Math.sin(i * .55)) * (0.45 + 0.55 * Math.abs(Math.sin(i * .13 + 1)));
+  b.style.height = h + '%'; wave.appendChild(b); bars.push(b);
+}
+const fmt = s => isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}` : '0:00';
+function paint() {
+  const a = audios[mode], p = a.duration ? a.currentTime / a.duration : 0;
+  cur.textContent = fmt(a.currentTime); dur.textContent = fmt(a.duration);
+  bars.forEach((b, i) => b.classList.toggle('played', i / bars.length <= p));
+}
+function setMode(next) {
+  if (next === mode) return;
+  const from = audios[mode], to = audios[next], wasPlaying = !from.paused;
+  to.currentTime = from.currentTime; from.pause(); mode = next;
+  document.getElementById('btnBefore').classList.toggle('active', mode === 'before');
+  document.getElementById('btnAfter').classList.toggle('active', mode === 'after');
+  modeLabel.textContent = mode === 'before' ? 'Listening: original recording' : 'Listening: FjordTone restoration';
+  if (wasPlaying) to.play();
+  paint();
+}
+document.getElementById('btnBefore').addEventListener('click', () => setMode('before'));
+document.getElementById('btnAfter').addEventListener('click', () => setMode('after'));
+playBtn.addEventListener('click', () => {
+  const a = audios[mode];
+  if (a.paused) { a.play(); playBtn.innerHTML = '&#10073;&#10073;'; playBtn.setAttribute('aria-label','Pause demonstration'); }
+  else { a.pause(); playBtn.innerHTML = '&#9654;'; playBtn.setAttribute('aria-label','Play demonstration'); }
+});
+Object.values(audios).forEach(a => {
+  a.addEventListener('timeupdate', paint);
+  a.addEventListener('loadedmetadata', paint);
+  a.addEventListener('ended', () => { playBtn.innerHTML = '&#9654;'; paint(); });
+});
+wave.addEventListener('click', e => {
+  const r = wave.getBoundingClientRect(), a = audios[mode];
+  if (a.duration) { a.currentTime = ((e.clientX - r.left) / r.width) * a.duration; paint(); }
+});
+
+// ---- Contact form: composes a ready-to-send email in the visitor's mail app.
+// No message is silently "sent" by the page itself. ----
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target), msg = document.getElementById('formMsg');
+  const name = (f.get('name')||'').trim(), email = (f.get('email')||'').trim(), desc = (f.get('description')||'').trim();
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !desc) {
+    msg.textContent = 'Please add your name, a valid email and a few lines about the project.';
+    return;
+  }
+  const subject = `FjordTone enquiry — ${f.get('type')} — ${name}`;
+  const body = [
+    `Name: ${name}`,
+    f.get('company') ? `Company: ${f.get('company')}` : null,
+    `Email: ${email}`,
+    `Project type: ${f.get('type')}`,
+    f.get('when') ? `Desired delivery: ${f.get('when')}` : null,
+    '', desc
+  ].filter(Boolean).join('\n');
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  msg.textContent = 'Your mail app should now open with the enquiry ready to send. If it did not, write to ' + CONTACT_EMAIL + ' directly.';
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
