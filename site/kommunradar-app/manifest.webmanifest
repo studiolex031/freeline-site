@@ -1,0 +1,30 @@
+{
+  "name": "Kommunradar — Se möjligheterna. Före alla andra.",
+  "short_name": "Kommunradar",
+  "description": "Offentliga upphandlingar och kommunala kontrakt i hela Sverige. 14 dagar gratis utan kort, från 290 kr/mån.",
+  "lang": "sv",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#04122e",
+  "theme_color": "#04122e",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
