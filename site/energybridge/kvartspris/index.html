@@ -120,6 +120,14 @@ footer{border-top:1px solid rgba(216,178,106,.25)}
 @media (prefers-reduced-motion:reduce){.girlang i,.stjarna{animation:none}}
 @media (max-width:560px){.luva{left:14px;width:32px}.godjul{border-radius:22px;padding:12px 16px}}
 </style>
+<!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+</script>
 </head><body><div class="snow"></div><div class="girlang" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="stjarna" style="left:4%;top:16%;font-size:17px;animation-delay:0s">✦</span><span class="stjarna" style="left:93%;top:20%;font-size:20px;animation-delay:0.8s">✦</span><span class="stjarna" style="left:8%;top:52%;font-size:13px;animation-delay:1.6s">✦</span><span class="stjarna" style="left:95%;top:58%;font-size:15px;animation-delay:0.4s">✦</span><span class="stjarna" style="left:88%;top:84%;font-size:12px;animation-delay:2.2s">✦</span><span class="stjarna" style="left:3%;top:86%;font-size:14px;animation-delay:1.1s">✦</span><div class="wrap"><header><a class="brand" href="/energybridge/"><svg class="emblem" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d49a"/><stop offset="1" stop-color="#b98c3e"/></linearGradient></defs><path d="M6 46 Q32 18 58 46" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/><path d="M14 46 V36 M32 46 V27 M50 46 V36" stroke="#2fd08c" stroke-width="3" stroke-linecap="round"/><path d="M35 6 L24 24 h7 L27 38 L42 19 h-7 L39 6 Z" fill="url(#g)"/></svg><svg class="luva" viewBox="0 0 48 38" aria-hidden="true"><path d="M6 30 Q10 8 30 4 Q44 2 42 12 Q40 20 32 22 L34 30 Z" fill="#c93b4e"/><rect x="4" y="27" width="34" height="8" rx="4" fill="#fff6e8"/><circle cx="42" cy="13" r="6" fill="#fff6e8"/></svg><span class="wordmark">ENERGYBRIDGE<small>FREELINE · ELPRISKOLLEN</small></span></a><nav><a href="/energybridge/" class="">Översikt</a><a href="/energybridge/app/" class="">Appen</a><a href="/energybridge/januari-2027/" class="">Januari 2027</a><a href="/energybridge/kvartspris/" class="on">Kvartspris</a></nav></header><div class="godjul"><span class="st">✦</span><span>God jul från EnergyBridge — <b>96 priser om dygnet, även på julafton.</b></span><span class="st">✦</span></div>
 <section class="hero">
 <span class="eyebrow">✦ Kvartspris förklarat</span>
@@ -174,5 +182,28 @@ for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s;f.x+=Math.sin(t/1400+f.d)*.35;
 if(f.y>H+4){f.y=-4;f.x=Math.random()*W}if(f.x>W+4)f.x=-4;if(f.x<-4)f.x=W+4;
 x.globalAlpha=.35+.55*Math.abs(Math.sin(t/900+f.d));x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fill()}
 x.globalAlpha=1;requestAnimationFrame(tick)})(0)})();
+</script>
+<!-- Organisk CPA mätpunkter B/D 2026-12-19 (godkänt av Alexander, spec A–E) -->
+<script>
+(function(){
+  /* B: begin_checkout + client_reference_id=utm_content på Stripe-länkar */
+  document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.gtag)gtag('event','begin_checkout',{link_url:a.href});
+      try{var u=new URL(a.href);var c=new URLSearchParams(location.search).get('utm_content');
+        if(c){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
+      try{var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
+    });
+  });
+  /* D: provperiod startad (Stripe redirect ?tack=1) — trial är aldrig pengar */
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('tack')==='1'&&!sessionStorage.getItem('cpa_tack_done')){
+      sessionStorage.setItem('cpa_tack_done','1');
+      if(window.gtag)gtag('event','trial_start',{product:'energybridge'});
+      q.delete('tack');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);
+    }
+  }catch(e){}
+})();
 </script>
 </body></html>

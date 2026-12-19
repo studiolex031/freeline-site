@@ -40,7 +40,15 @@ h1,h2{letter-spacing:-.02em}
 .jul-badge{position:relative;z-index:62;display:block;width:fit-content;text-align:center;margin:34px auto 4px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,217,138,.6);background:rgba(60,30,10,.55);color:#ffe9bb;font:600 15px system-ui}
 .jul-halsning{position:relative;z-index:62;text-align:center;color:#ffe9bb;font:15px system-ui;margin:10px auto 0;max-width:640px;width:fit-content;padding:7px 16px;border-radius:999px;background:rgba(60,30,10,.62)}
 @media(prefers-reduced-motion:reduce){.jul-slinga i{animation:none}}
-</style></head><body><div class="pv-julrad">God jul från ParkeringsVakt — vi vaktar parkeringstiden, med varningar i god tid och bevisfoto som underlag.</div><main>
+</style><!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+</script>
+</head><body><div class="pv-julrad">God jul från ParkeringsVakt — vi vaktar parkeringstiden, med varningar i god tid och bevisfoto som underlag.</div><main>
 <p>🚗 <a href="../" style="color:#ffd400;text-decoration:none;font-weight:800">ParkeringsVakt</a> · Kommun-kollen 🎄</p>
 <h1>Höjer din kommun <span class="accent">p-boten vid nyår?</span></h1>
 <p>Från 1 januari 2027 höjer flera kommuner felparkeringsavgiften — i Skellefteå föreslås 700 → 1 300 kr. Sök din kommun:</p>
@@ -71,4 +79,27 @@ function draw(t){x.clearRect(0,0,W,H);fl.forEach(function(f){f.y+=f.s;f.x+=Math.
 x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fillStyle='rgba(255,246,224,'+(.45+.4*Math.sin(t/500+f.p))+')';x.shadowColor='rgba(255,220,150,.9)';x.shadowBlur=6;x.fill()});
 if(!red&&!document.hidden)requestAnimationFrame(draw)}requestAnimationFrame(draw);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(draw)})})();</script>
-<div class="pv-sticky"><div class="sb-txt"><b>29 kr/mån</b>inkl. moms · 14 dagar gratis</div><a href="https://buy.stripe.com/eVq4gy6bS4Ez3YNeKQg7e0O">Starta gratis utan kort</a></div></body></html>
+<div class="pv-sticky"><div class="sb-txt"><b>29 kr/mån</b>inkl. moms · 14 dagar gratis</div><a href="https://buy.stripe.com/eVq4gy6bS4Ez3YNeKQg7e0O">Starta gratis utan kort</a></div><!-- Organisk CPA mätpunkter B/D 2026-12-19 (godkänt av Alexander, spec A–E) -->
+<script>
+(function(){
+  /* B: begin_checkout + client_reference_id=utm_content på Stripe-länkar */
+  document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.gtag)gtag('event','begin_checkout',{link_url:a.href});
+      try{var u=new URL(a.href);var c=new URLSearchParams(location.search).get('utm_content');
+        if(c){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
+      try{var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
+    });
+  });
+  /* D: provperiod startad (Stripe redirect ?tack=1) — trial är aldrig pengar */
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('tack')==='1'&&!sessionStorage.getItem('cpa_tack_done')){
+      sessionStorage.setItem('cpa_tack_done','1');
+      if(window.gtag)gtag('event','trial_start',{product:'parkeringsvakt'});
+      q.delete('tack');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);
+    }
+  }catch(e){}
+})();
+</script>
+</body></html>

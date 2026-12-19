@@ -119,7 +119,15 @@ body{background:
 footer{border-top:1px solid rgba(255,138,30,.25)}
 @media (prefers-reduced-motion:reduce){.girlang i,.stjarna{animation:none}}
 @media (max-width:560px){.luva{left:14px;width:32px}.godjul{border-radius:22px;padding:12px 16px}}
-</style></head><body><div class="girlang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="sno"></canvas><div class="snow"></div><span class="stjarna" style="left:6%;top:18%;font-size:16px;animation-delay:0s">✦</span><span class="stjarna" style="left:92%;top:24%;font-size:20px;animation-delay:1s">✦</span><span class="stjarna" style="left:12%;top:62%;font-size:14px;animation-delay:2s">✦</span><span class="stjarna" style="left:88%;top:70%;font-size:16px;animation-delay:0.5s">✦</span><span class="stjarna" style="left:50%;top:10%;font-size:13px;animation-delay:1.5s">✦</span>
+</style><!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+</script>
+</head><body><div class="girlang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="sno"></canvas><div class="snow"></div><span class="stjarna" style="left:6%;top:18%;font-size:16px;animation-delay:0s">✦</span><span class="stjarna" style="left:92%;top:24%;font-size:20px;animation-delay:1s">✦</span><span class="stjarna" style="left:12%;top:62%;font-size:14px;animation-delay:2s">✦</span><span class="stjarna" style="left:88%;top:70%;font-size:16px;animation-delay:0.5s">✦</span><span class="stjarna" style="left:50%;top:10%;font-size:13px;animation-delay:1.5s">✦</span>
 <div class="wrap"><header><a class="brand" href="./"><svg class="luva" viewBox="0 0 40 32" aria-hidden="true"><path d="M4 26C8 10 20 3 34 6c-6 3-8 8-7 14z" fill="#c43c4a"/><rect x="2" y="24" width="30" height="6" rx="3" fill="#fff1e0"/><circle cx="35" cy="7" r="5" fill="#fff1e0"/></svg><svg class="emblem" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc27a"/><stop offset="1" stop-color="#c25e00"/></linearGradient></defs><rect x="6" y="6" width="52" height="52" rx="14" fill="#101a30" stroke="rgba(255,138,30,.5)"/><path d="M12 36h11l5-13 8 24 6-11h10" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#7fa6c9"/></svg><span class="wordmark">OFFERTPULS<small>FREELINE</small></span></a>
 <nav><a class="on" href="./">Start</a><a href="app/">Appen</a><a href="#pris">Pris</a></nav></header>
 <div class="godjul"><span class="st">✦</span><span>God jul från OffertPuls — fler offerter, mindre admin, <b>även mellan julbord och nyår.</b></span><span class="st">✦</span></div>
@@ -223,4 +231,27 @@ for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s;f.x+=Math.sin(t/1400+f.d)*.35;
 if(f.y>H+4){f.y=-4;f.x=Math.random()*W}if(f.x>W+4)f.x=-4;if(f.x<-4)f.x=W+4;
 x.globalAlpha=.35+.55*Math.abs(Math.sin(t/900+f.d));x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fill()}
 x.globalAlpha=1;requestAnimationFrame(tick)})(0)})();
-</script></body></html>
+</script><!-- Organisk CPA mätpunkter B/D 2026-12-19 (godkänt av Alexander, spec A–E) -->
+<script>
+(function(){
+  /* B: begin_checkout + client_reference_id=utm_content på Stripe-länkar */
+  document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.gtag)gtag('event','begin_checkout',{link_url:a.href});
+      try{var u=new URL(a.href);var c=new URLSearchParams(location.search).get('utm_content');
+        if(c){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
+      try{var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
+    });
+  });
+  /* D: provperiod startad (Stripe redirect ?tack=1) — trial är aldrig pengar */
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('tack')==='1'&&!sessionStorage.getItem('cpa_tack_done')){
+      sessionStorage.setItem('cpa_tack_done','1');
+      if(window.gtag)gtag('event','trial_start',{product:'offertpuls'});
+      q.delete('tack');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);
+    }
+  }catch(e){}
+})();
+</script>
+</body></html>

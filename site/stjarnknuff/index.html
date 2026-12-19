@@ -226,6 +226,14 @@ footer .serif{color:var(--gold-soft);font-size:1.05rem}
   .reveal{animation:none!important;opacity:1;transform:none}
 }
 </style>
+<!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+</script>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -619,6 +627,29 @@ footer .serif{color:var(--gold-soft);font-size:1.05rem}
       document.querySelectorAll(".reveal.pre").forEach(function(el){ el.classList.remove("pre"); });
     }, 1400);
   }
+})();
+</script>
+<!-- Organisk CPA mätpunkter B/D 2026-12-19 (godkänt av Alexander, spec A–E) -->
+<script>
+(function(){
+  /* B: begin_checkout + client_reference_id=utm_content på Stripe-länkar */
+  document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.gtag)gtag('event','begin_checkout',{link_url:a.href});
+      try{var u=new URL(a.href);var c=new URLSearchParams(location.search).get('utm_content');
+        if(c){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
+      try{var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
+    });
+  });
+  /* D: provperiod startad (Stripe redirect ?tack=1) — trial är aldrig pengar */
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('tack')==='1'&&!sessionStorage.getItem('cpa_tack_done')){
+      sessionStorage.setItem('cpa_tack_done','1');
+      if(window.gtag)gtag('event','trial_start',{product:'stjarnknuff'});
+      q.delete('tack');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);
+    }
+  }catch(e){}
 })();
 </script>
 </body>

@@ -218,6 +218,14 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:38px 0 46px;pos
   .reveal{opacity:1;transform:none}
 }
 </style>
+<!-- Google Analytics (FreeLine) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VQTP8RP0QZ');
+</script>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -649,5 +657,32 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:38px 0 46px;pos
   });
 })();
 </script>
-<p style="text-align:center;padding:24px;font-size:14px;opacity:.75">Contact: <a href="mailto:hej@freeline.se">hej@freeline.se</a></p></body>
+<p style="text-align:center;padding:24px;font-size:14px;opacity:.75">Contact: <a href="mailto:hej@freeline.se">hej@freeline.se</a></p><!-- Organisk CPA mätpunkter B/D 2026-12-19 (godkänt av Alexander, spec A–E) -->
+<script>
+(function(){
+  /* B: begin_checkout + client_reference_id=utm_content på Stripe-länkar */
+  document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.gtag)gtag('event','begin_checkout',{link_url:a.href});
+      try{var u=new URL(a.href);var c=new URLSearchParams(location.search).get('utm_content');
+        if(c){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
+      try{var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
+    });
+  });
+  /* D: betald order (Stripe redirect ?tack=1) — aldrig för trial; betalt verifieras i Stripe */
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('tack')==='1'&&!sessionStorage.getItem('cpa_tack_done')){
+      sessionStorage.setItem('cpa_tack_done','1');
+      var p={product:'audio-studio-en',currency:q.get('currency')||'SEK'};
+      var v=parseFloat(q.get('value'));
+      if(!(v>0)){try{var s=JSON.parse(sessionStorage.getItem('cpa_checkout')||'null');if(s&&s.value>0&&Date.now()-s.ts<7200000)v=s.value;}catch(e){}}
+      if(v>0)p.value=v;
+      if(window.gtag)gtag('event','purchase',p);
+      q.delete('tack');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);
+    }
+  }catch(e){}
+})();
+</script>
+</body>
 </html>

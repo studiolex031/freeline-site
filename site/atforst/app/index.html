@@ -768,5 +768,28 @@ input,select{background:#0b1526!important;color:#f6f3ec!important;border-color:#
   }
 })();
 </script>
-<script>(function(){var cols=["#ffb020","#ff5a3c","#7ef0d4","#3ddc84","#ffd76a"],g=document.getElementById("mmGarland");for(var i=0;i<28;i++){var d=document.createElement("i");d.style.background=cols[i%5];d.style.color=cols[i%5];d.style.animationDelay=(i*0.11)+"s";g.appendChild(d)}var s=document.getElementById("mmSnow");for(var j=0;j<36;j++){var f=document.createElement("i");f.textContent="✦";f.style.left=(Math.random()*100)+"%";f.style.fontSize=(8+Math.random()*12)+"px";f.style.animationDuration=(7+Math.random()*9)+"s";f.style.animationDelay=(-Math.random()*12)+"s";s.appendChild(f)}var foods=["🥦","🧀","🥛","🍅","🥕","🍖","🥚","🍲"],fb=document.getElementById("mmFood");foods.forEach(function(e,k){var sp=document.createElement("span");sp.textContent=e;sp.style.left=(4+k*12)+"%";sp.style.top=(12+(k%4)*22)+"%";sp.style.animationDuration=(3.4+k*0.5)+"s";fb.appendChild(sp)})})();</script></body>
+<script>(function(){var cols=["#ffb020","#ff5a3c","#7ef0d4","#3ddc84","#ffd76a"],g=document.getElementById("mmGarland");for(var i=0;i<28;i++){var d=document.createElement("i");d.style.background=cols[i%5];d.style.color=cols[i%5];d.style.animationDelay=(i*0.11)+"s";g.appendChild(d)}var s=document.getElementById("mmSnow");for(var j=0;j<36;j++){var f=document.createElement("i");f.textContent="✦";f.style.left=(Math.random()*100)+"%";f.style.fontSize=(8+Math.random()*12)+"px";f.style.animationDuration=(7+Math.random()*9)+"s";f.style.animationDelay=(-Math.random()*12)+"s";s.appendChild(f)}var foods=["🥦","🧀","🥛","🍅","🥕","🍖","🥚","🍲"],fb=document.getElementById("mmFood");foods.forEach(function(e,k){var sp=document.createElement("span");sp.textContent=e;sp.style.left=(4+k*12)+"%";sp.style.top=(12+(k%4)*22)+"%";sp.style.animationDuration=(3.4+k*0.5)+"s";fb.appendChild(sp)})})();</script><!-- Organisk CPA mätpunkter B/D 2026-12-19 (godkänt av Alexander, spec A–E) -->
+<script>
+(function(){
+  /* B: begin_checkout + client_reference_id=utm_content på Stripe-länkar */
+  document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.gtag)gtag('event','begin_checkout',{link_url:a.href});
+      try{var u=new URL(a.href);var c=new URLSearchParams(location.search).get('utm_content');
+        if(c){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
+      try{var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
+    });
+  });
+  /* D: provperiod startad (Stripe redirect ?tack=1) — trial är aldrig pengar */
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('tack')==='1'&&!sessionStorage.getItem('cpa_tack_done')){
+      sessionStorage.setItem('cpa_tack_done','1');
+      if(window.gtag)gtag('event','trial_start',{product:'atforst'});
+      q.delete('tack');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);
+    }
+  }catch(e){}
+})();
+</script>
+</body>
 </html>
