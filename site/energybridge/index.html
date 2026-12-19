@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0e1a">
 <title>EnergyBridge – Lag 18 vs Lag 23 | FreeLine</title>
-<meta name="description" content="EnergyBridge visar kvartspriser för SE1–SE4 och duellen Lag 18 vs Lag 23 varje dag. Bevakning 49 kr/månad inkl. moms, 14 dagar gratis utan kort.">
+<meta name="description" content="EnergyBridge visar kvartspriser för SE1–SE4 och duellen Lag 18 vs Lag 23 varje dag. Bevakning 29 kr/månad inkl. moms, 14 dagar gratis utan kort.">
 <link rel="canonical" href="https://freeline.se/energybridge/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -297,6 +299,22 @@ footer .f-brand .bolt svg{width:13px;height:13px}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+/* ---------- honesty / bevislogg / widgets / faq (2026-12-19) ---------- */
+.honest{background:linear-gradient(90deg,rgba(245,196,81,.16),rgba(47,208,140,.12));border:1px solid rgba(245,196,81,.45);border-radius:16px;padding:16px 18px;font-size:clamp(16px,2.4vw,20px);font-weight:650;margin:18px 0 6px}
+.honest-sub{color:var(--ink2);margin:0 0 8px;max-width:62ch}
+.logtable{width:100%;border-collapse:collapse}
+.logtable td,.logtable th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.phone{width:280px;max-width:100%;margin:0 auto;background:#0b1220;border:2px solid #26334d;border-radius:38px;padding:16px 14px 22px}
+.phone .clock{text-align:center;font-size:30px;font-weight:700}
+.phone .date{text-align:center;color:var(--ink3);font-size:13px;margin-bottom:12px}
+.hwidget{background:linear-gradient(145deg,#16203a,#0d1322);border:1px solid rgba(245,196,81,.4);border-radius:22px;padding:14px}
+.hwidget .row{display:flex;justify-content:space-between;gap:8px}
+textarea.embed{width:100%;background:#070c16;color:#bfe9ff;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:var(--mono);font-size:12.5px}
+details.faq{border-bottom:1px solid var(--line);padding:12px 0}
+details.faq summary{font-weight:700;cursor:pointer;min-height:44px}
+.price-cut{color:var(--gold2);font-weight:650;margin-top:10px}
+canvas.daycardpng{max-width:100%;border-radius:16px;border:1px solid var(--line)}
 </style>
 <!-- Google Analytics (FreeLine) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
@@ -327,6 +345,9 @@ footer .f-brand .bolt svg{width:13px;height:13px}
     <p class="dateline" id="dateline">✦ &nbsp;Hämtar dagens priser…</p>
     <h1>Tvättar du kl&nbsp;18? <span class="serif">Då betalar du</span> <span class="u">för mycket.</span></h1>
     <p class="lede" id="lede">EnergyBridge visar duellen varje dag, för ditt elområde. Dagens priser hämtas nu — inga siffror visas förrän de är verifierade för i dag.</p>
+    <div class="honest">Kräver kvarts- eller timprisavtal. Priserna är gratis — Bevakning är planen och påminnelsen.</div>
+    <p class="honest-sub"><strong>Byggd för att hjälpa — säg vad du saknar, vi ändrar öppet efter vad folk vill:</strong> <a href="mailto:hej@freeline.se" style="color:var(--gold2)">hej@freeline.se</a>. Kritiken som sänkte priset till 29 kr kom från en användare, och så ska det fortsätta.</p>
+    <p class="honest-sub">Utan kvarts- eller timpris spelar det ingen roll när du förbrukar — räkningen blir densamma. Har du fast pris eller månadsmedel ska du inte betala för Bevakning. Prisdatan hämtar vi från elprisetjustnu.se, samma siffror som alla kan se gratis.</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="#duellen">Se kvällens duell
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
@@ -415,7 +436,7 @@ footer .f-brand .bolt svg{width:13px;height:13px}
   <section class="reveal" aria-labelledby="calc-h">
     <div class="sec-head">
       <h2 id="calc-h">Vad är väntan <span class="serif">värd för dig?</span></h2>
-      <p id="calc-intro">Räkna med kvällens verkliga skillnad per flyttad kilowattimme.</p>
+      <p id="calc-intro">Netto-kalkylatorn: räkna med kvällens verkliga skillnad per flyttad kilowattimme — minus Bevakningens 29 kr/mån. Blir det minus säger den det rakt ut.</p>
     </div>
     <div class="card calc">
       <div class="calc-grid">
@@ -436,17 +457,31 @@ footer .f-brand .bolt svg{width:13px;height:13px}
         </div>
         <div class="calc-out">
           <div class="out-box">
-            <div class="ol">Sparat per månad</div>
+            <div class="ol">Sparat per månad, före avgift</div>
             <div class="ov" id="out-month">–</div>
             <div class="ou">kronor, vid kvällens prisskillnad</div>
           </div>
           <div class="out-box big">
-            <div class="ol">Sparat per år ✦</div>
-            <div class="ov" id="out-year">–</div>
-            <div class="ou">kronor, om skillnaden vore densamma</div>
+            <div class="ol">Netto efter Bevakning 29 kr/mån ✦</div>
+            <div class="ov" id="out-net">–</div>
+            <div class="ou" id="out-verdict">kronor kvar, om skillnaden vore densamma</div>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- BEVISLOGG -->
+  <section class="reveal" aria-labelledby="log-h">
+    <div class="sec-head">
+      <h2 id="log-h">Bevislogg — <span class="serif">kontrollerbart i efterhand</span></h2>
+      <p>Varje exempel är datumstämplat och går att kontrollera mot elprisetjustnu.se. Inga efterhandskonstruktioner, inga garantier — vissa dagar vinner knappt någon.</p>
+    </div>
+    <div class="card">
+      <table class="logtable"><tr><th>Datum</th><th>Exempel</th><th>Skillnad</th></tr>
+      <tr><td>14 dec 2026</td><td>SE4, 40 kWh: ca 157 kr kl. 16–20 mot ca 72 kr kl. 02–06 (spot)</td><td><strong>ca 85 kr</strong></td></tr>
+      <tr><td>16 dec 2026</td><td>SE4-duellen: 249 öre kl. 18 mot 140 öre kl. 23</td><td><strong>109 öre/kWh</strong></td></tr>
+      <tr><td>19 dec 2026</td><td>SE4, 40 kWh: ca 93 kr kl. 16–20 mot ca 54 kr kl. 02–06 (spot inkl. moms)</td><td><strong>ca 39 kr</strong></td></tr></table>
     </div>
   </section>
 
@@ -508,6 +543,46 @@ footer .f-brand .bolt svg{width:13px;height:13px}
     </div>
   </section>
 
+  <!-- WIDGETS -->
+  <section class="reveal" aria-labelledby="widget-h">
+    <div class="sec-head">
+      <h2 id="widget-h">Widget på <span class="serif">startskärmen</span></h2>
+      <p>Lägg EnergyBridge på startskärmen så dagens priser och din plan är ett tryck bort — utan appbutik.</p>
+    </div>
+    <div class="cardgrid">
+      <div class="card">
+        <div class="phone" aria-label="Förhandsvisning av startskärms-widget">
+          <div class="clock" id="w-clock">--:--</div>
+          <div class="date" id="w-date">I dag</div>
+          <div class="hwidget">
+            <div class="row"><strong>⚡ EnergyBridge · <span id="w-area">SE4</span></strong><span id="w-day"></span></div>
+            <div class="row" style="align-items:end;margin-top:8px">
+              <div><div style="font-size:12px;color:var(--ink3)">Lag 18 · kl 18</div><div style="font-size:30px;font-weight:800" id="w-18">— öre</div></div>
+              <div style="text-align:right"><div style="font-size:12px;color:var(--ink3)">Lag 23 · kl 23</div><div style="font-size:30px;font-weight:800;color:var(--emerald2)" id="w-23">— öre</div></div>
+            </div>
+            <div style="font-size:11px;color:var(--ink3);margin-top:6px">Spot inkl. moms · elprisetjustnu.se · Kräver kvarts-/timpris</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Så här ärligt är läget tekniskt</h3>
+        <p>✅ <strong>Nu:</strong> EnergyBridge kan läggas på startskärmen som app-genväg (PWA). Ett tryck öppnar dagens priser och din plan i helskärm.</p>
+        <div class="copy-row"><button type="button" class="btn btn-gold" id="install-btn">Lägg på startskärmen</button></div>
+        <p id="install-help">Android/Chrome: tryck på knappen eller ⋮ → ”Installera app”. iPhone/Safari: Dela-knappen → ”Lägg till på hemskärmen”.</p>
+        <p>🔜 <strong>Nästa steg:</strong> en äkta live-widget som uppdaterar priset direkt på startskärmen utan att öppna appen kräver en native-app (Android App Widget / iOS WidgetKit). Designen här intill är exakt den widgeten — den byggs när appen går till Play Store/App Store. Vi lovar den inte förrän den finns.</p>
+        <h3>Widget för din egen sida eller blogg</h3>
+        <p>Klistra in koden så visas dagens duell hos dig, med länk tillbaka. Gratis — prisdatan är ju gratis.</p>
+        <textarea class="embed" id="embed-code" rows="4" readonly>&lt;iframe src="https://freeline.se/energybridge/widget/?area=SE4" width="340" height="190" style="border:0;border-radius:16px" loading="lazy" title="EnergyBridge dagens elduell"&gt;&lt;/iframe&gt;</textarea>
+        <div class="copy-row"><button type="button" class="btn btn-gold" id="embed-copy">Kopiera embed-kod</button>
+        <span class="copy-feedback" id="embed-feedback" aria-live="polite"></span></div>
+        <h3>Delbart dagskort som bild</h3>
+        <p>Dagens duell som PNG att dela — datumstämplad, så den aldrig kan misstas för dagens priser i morgon.</p>
+        <canvas class="daycardpng" id="daycard-png" width="1080" height="1080" aria-label="Dagskort som bild"></canvas>
+        <div class="copy-row"><button type="button" class="btn btn-gold" id="dl-btn">Ladda ner dagskortet (PNG)</button></div>
+      </div>
+    </div>
+  </section>
+
   <!-- PRICE -->
   <section class="reveal" aria-labelledby="price-h">
     <div class="sec-head">
@@ -518,7 +593,7 @@ footer .f-brand .bolt svg{width:13px;height:13px}
       <div>
         <div class="pl">EnergyBridge Bevakning</div>
         <div class="amount">
-          <span class="n">49 kr</span>
+          <span class="n">29 kr</span>
           <span class="per">/ månad</span>
           <span class="incl">inkl. moms</span>
         </div>
@@ -527,8 +602,9 @@ footer .f-brand .bolt svg{width:13px;height:13px}
           14 dagar gratis — utan kort
         </span>
         <div class="copy-row">
-          <a class="btn btn-gold" id="trial-btn" href="https://buy.stripe.com/6oU8wO8k0db51QFdGMg7e0I?utm_source=energybridge&amp;utm_medium=premiumtest" style="text-decoration:none">Starta 14 dagar gratis</a>
+          <a class="btn btn-gold" id="trial-btn" href="https://buy.stripe.com/fZu8wO7fW6MH8f3cCIg7e1b?utm_source=energybridge&amp;utm_medium=premiumtest" style="text-decoration:none">Starta 14 dagar gratis</a>
         </div>
+        <p class="price-cut">Priset sänkt från 49 till 29 kr/mån — det här ska hjälpa dem som har det svårt med elräkningen, inte vara ännu en räkning.</p>
         <p class="price-note" id="trial-note" aria-live="polite"></p>
       </div>
       <ul>
@@ -546,9 +622,26 @@ footer .f-brand .bolt svg{width:13px;height:13px}
         </li>
         <li>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <span><strong>49 kr/mån inkl. moms</strong> efter provperioden. Inget kort krävs för att börja.</span>
+          <span><strong>29 kr/mån inkl. moms</strong> efter provperioden. Inget kort krävs för att börja.</span>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="reveal" aria-labelledby="faq-h">
+    <div class="sec-head">
+      <h2 id="faq-h">Raka svar på <span class="serif">de hårda frågorna</span></h2>
+    </div>
+    <div class="card">
+      <details class="faq" open><summary>”Prisinfo finns ju gratis — varför betala?”</summary>
+      <p>Du betalar inte för prisinfo. Den är gratis, här och hos elprisetjustnu.se, Tibber och andra. Bevakning är planen och påminnelsen: varje dag vad som är värt att flytta och till vilken kvart, så du slipper bevaka själv. Vill du göra det själv gratis ska du göra det — då är Bevakning inget för dig.</p></details>
+      <details class="faq"><summary>”Måste jag ha kvartsprisavtal?”</summary>
+      <p>Ja, kvarts- eller timpris. Med fast pris eller månadsmedel ändras inte din räkning av när du förbrukar, och då ska du inte betala för Bevakning. Det står högst upp på sidan, inte i det finstilta.</p></details>
+      <details class="faq"><summary>”Hur mycket sparar jag — efter avgiften?”</summary>
+      <p>Det beror på elområde, förbrukning och hur stora prisskillnaderna är den månaden. Därför finns netto-kalkylatorn ovan: den visar besparing minus 29 kr, med datum och antaganden. Blir det minus säger den det rakt ut. Exempel i bevisloggen: 14 december var en enda 40 kWh-laddning i SE4 värd ca 85 kr i skillnad; 19 december ca 39 kr. Ingen månad är garanterad.</p></details>
+      <details class="faq"><summary>”Är 29 kr i månaden värt det?”</summary>
+      <p>348 kr om året. Priset är sänkt från 49 till 29 kr/mån just för att det här ska hjälpa dem som har det svårt med elräkningen, inte vara ännu en räkning. 14 dagar gratis utan kort först, så du ser dina egna siffror innan du betalar något — och netto-kalkylatorn säger ifrån om det inte lönar sig för dig.</p></details>
     </div>
   </section>
 
@@ -651,7 +744,7 @@ footer .f-brand .bolt svg{width:13px;height:13px}
   /* savings calculator: live diff in kr/kWh */
   var slider = document.getElementById("kwh");
   var kwhVal = document.getElementById("kwh-val");
-  var outMonth = document.getElementById("out-month"), outYear = document.getElementById("out-year");
+  var outMonth = document.getElementById("out-month"), outNet = document.getElementById("out-net"), outVerdict = document.getElementById("out-verdict");
   var formula = document.getElementById("calc-formula");
   var presets = document.querySelectorAll(".preset");
   function renderCalc(){
@@ -663,7 +756,7 @@ footer .f-brand .bolt svg{width:13px;height:13px}
       p.setAttribute("aria-pressed", parseInt(p.getAttribute("data-kwh"),10)===kwh ? "true":"false");
     });
     if(!hasPrices()){
-      outMonth.textContent = "–"; outYear.textContent = "–";
+      outMonth.textContent = "–"; outNet.textContent = "–";
       formula.textContent = LIVE.failed
         ? "Dagens priser kunde inte hämtas, så kalkylatorn visar inga siffror. Försök igen om en stund."
         : "Kalkylatorn aktiveras när dagens priser har hämtats.";
@@ -673,7 +766,11 @@ footer .f-brand .bolt svg{width:13px;height:13px}
     var perMonth = perYear/12;
     kwhVal.textContent = kwh;
     outMonth.textContent = fmt.format(Math.round(perMonth))+" kr";
-    outYear.textContent = fmt.format(Math.round(perYear))+" kr";
+    var net = perMonth - 29;
+    outNet.textContent = (net>=0?"+":"−")+fmt.format(Math.round(Math.abs(net)))+" kr";
+    outVerdict.textContent = net>=0
+      ? "kronor kvar efter avgiften, vid kvällens skillnad — en dags siffror, ingen garanti"
+      : "Då ska du inte betala. Använd gratispriserna i stället.";
     formula.innerHTML = "Så räknar vi: <b>"+kwh+" kWh/vecka × 52 veckor × "+(Math.max(diffOre(),0)/100).toFixed(2).replace(".",",")+" kr</b> ("+LIVE.p18+" − "+LIVE.p23+" öre, "+LIVE.area+") = <b>"+
       fmt.format(Math.round(perYear))+" kr/år</b>, alltså cirka <b>"+fmt.format(Math.round(perMonth))+" kr/månad</b>.";
     var fill = (kwh-slider.min)/(slider.max-slider.min)*100;
@@ -890,6 +987,57 @@ footer .f-brand .bolt svg{width:13px;height:13px}
     }
   }catch(e){}
 })();
+
+  /* widgets: clock, install prompt, embed copy, daycard PNG */
+  (function(){
+    var now=new Date();
+    var clock=document.getElementById("w-clock"), date=document.getElementById("w-date"), day=document.getElementById("w-day");
+    if(clock) clock.textContent=now.toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"});
+    var dl=now.toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long"});
+    if(date) date.textContent=dl.charAt(0).toUpperCase()+dl.slice(1);
+    if(day) day.textContent=now.toLocaleDateString("sv-SE",{day:"numeric",month:"short"});
+    var deferred=null;
+    window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
+    var ib=document.getElementById("install-btn");
+    if(ib) ib.addEventListener("click",function(){
+      if(deferred){deferred.prompt();deferred=null;}
+      else{document.getElementById("install-help").innerHTML="<strong>Android/Chrome:</strong> ⋮-menyn → ”Installera app” / ”Lägg till på startskärmen”.<br><strong>iPhone/Safari:</strong> Dela-knappen → ”Lägg till på hemskärmen”.";}
+    });
+    var ec=document.getElementById("embed-copy");
+    if(ec) ec.addEventListener("click",function(){
+      var t=document.getElementById("embed-code");t.select();
+      function ok(){document.getElementById("embed-feedback").textContent="Kopierad ✓";}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(ok,ok);}else{document.execCommand("copy");ok();}
+    });
+    function drawCard(){
+      var c=document.getElementById("daycard-png"); if(!c) return;
+      var x=c.getContext("2d");
+      var g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,"#16203a");g.addColorStop(1,"#0a0e1a");
+      x.fillStyle=g;x.fillRect(0,0,1080,1080);
+      x.fillStyle="#f5c451";x.font="700 44px Archivo,system-ui";x.fillText("⚡ EnergyBridge · "+LIVE.area,70,110);
+      x.fillStyle="#8b94ad";x.font="36px Archivo,system-ui";
+      x.fillText(hasPrices()?LIVE.dateLabel:"Dagens priser hämtas…",70,165);
+      x.fillStyle="#ff7a6b";x.font="800 120px Archivo,system-ui";x.fillText("Lag 18",70,340);
+      x.fillStyle="#f2efe6";x.fillText(hasPrices()?LIVE.p18+" öre":"— öre",70,465);
+      x.fillStyle="#2fd08c";x.fillText("Lag 23",70,650);
+      x.fillStyle="#f2efe6";x.fillText(hasPrices()?LIVE.p23+" öre":"— öre",70,775);
+      x.fillStyle="#f5c451";x.font="700 42px Archivo,system-ui";
+      x.fillText(hasPrices()?"Skillnad: "+diffOre()+" öre/kWh i kväll":"Inga siffror förrän de är verifierade",70,900);
+      x.fillStyle="#8b94ad";x.font="30px Archivo,system-ui";
+      x.fillText("freeline.se/energybridge · Spot inkl. moms · Kräver kvarts-/timpris",70,1025);
+      var w18=document.getElementById("w-18"),w23=document.getElementById("w-23"),wa=document.getElementById("w-area");
+      if(w18) w18.textContent=hasPrices()?LIVE.p18+" öre":"— öre";
+      if(w23) w23.textContent=hasPrices()?LIVE.p23+" öre":"— öre";
+      if(wa) wa.textContent=LIVE.area;
+    }
+    drawCard(); setInterval(drawCard,30000);
+    var dlb=document.getElementById("dl-btn");
+    if(dlb) dlb.addEventListener("click",function(){
+      drawCard();
+      var a=document.createElement("a");a.download="energybridge-dagskort.png";
+      a.href=document.getElementById("daycard-png").toDataURL("image/png");a.click();
+    });
+  })();
 </script>
 </body>
 </html>
