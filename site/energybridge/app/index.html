@@ -174,7 +174,8 @@ footer{border-top:1px solid rgba(216,178,106,.25)}
 <div class="row"><div><div class="t">🍽️ Disk</div><div class="d" id="dish"></div></div><div class="v" style="color:var(--em)">Lag 23</div></div>
 <div class="row"><div><div class="t" id="carTitle">🚗 Elbil 40 kWh</div><div class="d" id="car"></div></div><div class="v" style="color:var(--gold2)" id="carsave"></div></div>
 </div>
-<a class="cta" style="margin:26px 0 10px" href="https://buy.stripe.com/6oU8wO8k0db51QFdGMg7e0I?utm_source=energybridge&utm_medium=app-multimiljon">✦ Bevakning 49 kr/mån</a>
+<p class="small center" style="margin:18px auto 0;max-width:56ch"><strong>Kräver kvarts- eller timprisavtal. Priserna är gratis — Bevakning är planen och påminnelsen.</strong> Priset sänkt från 49 till 29 kr/mån — det här ska hjälpa dem som har det svårt med elräkningen, inte vara ännu en räkning.</p>
+<a class="cta" style="margin:26px 0 10px" href="https://buy.stripe.com/fZu8wO7fW6MH8f3cCIg7e1b?utm_source=energybridge&utm_medium=app-multimiljon">✦ Bevakning 29 kr/mån</a>
 <p class="small center">14 dagar gratis utan kort · inkl. moms · ingen bindningstid</p>
 </div>
 
@@ -219,7 +220,7 @@ footer{border-top:1px solid rgba(216,178,106,.25)}
 <button class="savebtn" id="pfSave" type="button">Spara profil</button>
 <p class="small" id="pfState" style="margin-top:14px"></p>
 </div>
-<p class="small center" style="margin-top:22px">Bevakning skickar morgondagens plan efter kl 13 varje dag och larmar vid dyra dagar — <b>49 kr/mån inkl. moms, 14 dagar gratis utan kort</b>, säg upp när som helst.</p>
+<p class="small center" style="margin-top:22px">Bevakning skickar morgondagens plan efter kl 13 varje dag och larmar vid dyra dagar — <b>29 kr/mån inkl. moms, 14 dagar gratis utan kort</b>, säg upp när som helst.</p>
 </section>
 <p class="small center" style="margin-top:22px">Priserna i förhandsvisningen är daterade exempel (SE4 16 dec 2026: 199 öre kl 18, 112 öre kl 23, spot exkl. moms). I appen hämtas dagens och morgondagens kvartspriser live för SE1–SE4.</p>
 <footer>EnergyBridge · FreeLine · <a href="/energybridge/app/">Öppna appen</a> · <a href="/energybridge/januari-2027/">Januari 2027</a> · <a href="/energybridge/kvartspris/">Kvartspris förklarat</a><br>
@@ -340,7 +341,7 @@ function renderSaved(){
  var goal=Math.max(10,profile.goal||200),pct=Math.min(100,Math.round(m/goal*100));
  $("goalText").textContent=fmtKr(m)+" av "+fmtKr(goal)+" denna månad ("+pct+" %).";
  $("goalBar").style.width=pct+"%";$("goalBarWrap").setAttribute("aria-valuenow",pct);
- $("goalVs").textContent="Bevakningen kostar 49 kr/mån inkl. moms (14 dagar gratis utan kort) — du har bokfört "+fmtKr(m)+" sparat denna månad"+(m>=49?", alltså mer än den kostar.":".");
+ $("goalVs").textContent="Bevakningen kostar 29 kr/mån inkl. moms (14 dagar gratis utan kort) — du har bokfört "+fmtKr(m)+" sparat denna månad"+(m>=29?", alltså mer än den kostar.":".");
  var list=$("logList");list.innerHTML="";
  if(!log.length){list.innerHTML="<li>Inget bokfört ännu — bocka av en åtgärd i dagens plan.</li>";return}
  log.slice(-8).reverse().forEach(function(e){var li=document.createElement("li");

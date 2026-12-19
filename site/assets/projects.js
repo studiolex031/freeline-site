@@ -294,17 +294,17 @@ window.FREELINE_PROJECTS = [
   {
     "id": "energybridge",
     "name": "EnergyBridge",
-    "tagline": "Se elpriset i ditt elområde — och vad du kan spara. Gratis pilot i vinter.",
+    "tagline": "Se elpriset i ditt elområde — och vad flytten är värd netto. Bevakning 29 kr/mån.",
     "category": "data",
     "status": "pilot",
     "year": 2026,
     "accent": "#3b82f6",
-    "description": "EnergyBridge visar kvartspriser för SE1–SE4, morgondagens priser och vad du kan spara genom att flytta förbrukning till billigare timmar. Alla beräkningar visas öppet med källa och antaganden. Gratis pilot under vintern 2026/27 — anmäl dig via hej@freeline.se.",
+    "description": "EnergyBridge visar kvartspriser för SE1–SE4, morgondagens priser och vad du kan spara genom att flytta förbrukning till billigare timmar. Alla beräkningar visas öppet med källa och antaganden. Kräver kvarts- eller timprisavtal. Priserna är gratis — Bevakning (29 kr/mån inkl. moms, 14 dagar gratis utan kort) är planen och påminnelsen.",
     "features": [
       "Kvartspriser för SE1–SE4 och morgondagens priser",
       "Besparingskalkyl med öppna antaganden",
       "Larm vid dyra timmar (under utveckling)",
-      "Gratis pilot under vintern — inget kort krävs"
+      "Bevakning 29 kr/mån inkl. moms, 14 dagar gratis utan kort"
     ],
     "stack": [
       "FastAPI",
