@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243F50">
+<meta name="description" content="FjordTone Breathe — a calm 4-7-8 breathing routine. Where Sound Meets Emotion.">
+<title>FjordTone Breathe — 4·7·8</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Breathe">
+<style>
+  :root{
+    --fjord-white:#F8F5EF; --warm-ivory:#F1EBDD; --champagne:#DCC9A5;
+    --glacier-teal:#A9C9C7; --nordic-blue:#7399AD; --sunset-peach:#E9B99D;
+    --deep-fjord:#243F50;
+    --bg:var(--fjord-white); --surface:#FFFFFF; --ink:var(--deep-fjord);
+    --muted:#5E7482; --line:#E3DAC8; --accent:var(--nordic-blue);
+    --circle-a:var(--glacier-teal); --circle-b:var(--nordic-blue); --circle-c:var(--sunset-peach);
+    --shadow:0 18px 50px rgba(36,63,80,.14);
+  }
+  body.sleep{
+    --bg:#0D1B26; --surface:#122635; --ink:#DCE8EC; --muted:#8FA9B5;
+    --line:#223C4E; --accent:var(--glacier-teal);
+    --circle-a:#2C5A66; --circle-b:#3D7A8C; --circle-c:#8A6A58;
+    --shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(1100px 620px at 85% -10%, color-mix(in srgb, var(--sunset-peach) 34%, transparent), transparent 60%),
+      radial-gradient(900px 560px at -10% 105%, color-mix(in srgb, var(--glacier-teal) 42%, transparent), transparent 60%),
+      var(--bg);
+    color:var(--ink); min-height:100dvh;
+    transition:background .8s ease,color .8s ease;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:20px 20px calc(28px + env(safe-area-inset-bottom))}
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .brand{font-family:Georgia,"Times New Roman",serif;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+  .brand small{display:block;letter-spacing:.22em;font-size:10px;color:var(--muted);margin-top:4px;text-transform:uppercase}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang button{appearance:none;border:0;background:transparent;color:var(--muted);padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--deep-fjord);color:var(--fjord-white)}
+  body.sleep .lang button[aria-pressed="true"]{background:var(--glacier-teal);color:#0D1B26}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(30px,7vw,42px);line-height:1.12;margin:26px 0 6px}
+  h1 em{font-style:italic;color:var(--accent)}
+  .sub{color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 8px;max-width:44ch}
+  .stage{
+    margin-top:18px;background:color-mix(in srgb, var(--surface) 82%, transparent);
+    border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+    padding:26px 18px 22px;text-align:center;backdrop-filter:blur(6px);
+  }
+  .orb-wrap{position:relative;width:min(72vw,300px);aspect-ratio:1;margin:6px auto 4px}
+  .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+  .ring.r2{inset:9%;border-style:dashed;opacity:.7}
+  .orb{
+    position:absolute;inset:17%;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, color-mix(in srgb,var(--circle-c) 75%, #fff), var(--circle-a) 46%, var(--circle-b) 100%);
+    box-shadow:0 22px 55px rgba(36,63,80,.28), inset 0 -14px 34px rgba(36,63,80,.22), inset 0 10px 26px rgba(255,255,255,.45);
+    transform:scale(.72);will-change:transform;
+  }
+  .orb-core{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;
+  }
+  .phase{font-family:Georgia,serif;font-size:clamp(22px,6vw,30px);letter-spacing:.02em}
+  .count{font-size:15px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums;min-height:1.2em}
+  .cycleline{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:10px;font-variant-numeric:tabular-nums}
+  .progress{height:4px;border-radius:99px;background:var(--line);margin:16px 6px 2px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--glacier-teal),var(--nordic-blue),var(--sunset-peach));transition:width .3s linear}
+  .controls{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:13px 22px;font-size:15px;font-weight:600;cursor:pointer;min-height:48px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--deep-fjord);color:var(--fjord-white);border-color:var(--deep-fjord);padding:13px 34px;box-shadow:0 12px 28px rgba(36,63,80,.28)}
+  body.sleep .btn.primary{background:var(--glacier-teal);color:#0D1B26;border-color:var(--glacier-teal)}
+  .btn:focus-visible,.chip:focus-visible,.lang button:focus-visible{outline:3px solid var(--champagne);outline-offset:2px}
+  .group{margin-top:22px}
+  .group h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:700}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px;
+  }
+  .chip[aria-pressed="true"]{background:var(--champagne);border-color:var(--champagne);color:var(--deep-fjord)}
+  .toggles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .toggle{
+    border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:12px 8px;text-align:center;cursor:pointer;
+    font-size:13px;font-weight:600;color:var(--muted);min-height:64px;
+  }
+  .toggle .dot{display:block;width:34px;height:20px;border-radius:99px;background:var(--line);margin:0 auto 7px;position:relative;transition:background .25s}
+  .toggle .dot::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .25s}
+  .toggle[aria-pressed="true"]{color:var(--ink)}
+  .toggle[aria-pressed="true"] .dot{background:var(--nordic-blue)}
+  .toggle[aria-pressed="true"] .dot::after{left:17px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center}
+  .stat b{display:block;font-family:Georgia,serif;font-weight:400;font-size:26px}
+  .stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .note{color:var(--muted);font-size:13px;line-height:1.6;margin-top:22px}
+  footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+  .done{font-family:Georgia,serif;font-style:italic;font-size:19px;margin-top:14px;min-height:1.3em}
+  @media (prefers-reduced-motion: reduce){ .orb{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">FjordTone Audio<small>Where Sound Meets Emotion</small></div>
+    <div class="lang" role="group" aria-label="Language / Språk">
+      <button id="langSv" aria-pressed="true">SV</button>
+      <button id="langEn" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <h1 id="title">Andas in. <em>Håll.</em> Släpp.</h1>
+  <p class="sub" id="subtitle">En lugn 4·7·8-rutin: andas in i 4 sekunder, håll i 7, andas ut i 8. Följ cirkeln i din egen takt.</p>
+
+  <section class="stage" aria-label="Breathing">
+    <div class="orb-wrap" aria-hidden="true">
+      <div class="ring"></div><div class="ring r2"></div>
+      <div class="orb" id="orb"></div>
+      <div class="orb-core">
+        <div class="phase" id="phase">Redo</div>
+        <div class="count" id="count"></div>
+      </div>
+    </div>
+    <div class="cycleline" id="cycleline" aria-live="polite">Cykel 0 av 4</div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="done" id="done" aria-live="polite"></div>
+    <div class="controls">
+      <button class="btn primary" id="startBtn">Starta</button>
+      <button class="btn" id="resetBtn">Återställ</button>
+    </div>
+  </section>
+
+  <div class="group">
+    <h2 id="cyclesLabel">Antal cykler</h2>
+    <div class="chips" id="cycleChips" role="group" aria-label="Cycles">
+      <button class="chip" data-cycles="4" aria-pressed="true">4</button>
+      <button class="chip" data-cycles="8" aria-pressed="false">8</button>
+      <button class="chip" data-cycles="12" aria-pressed="false">12</button>
+      <button class="chip" data-cycles="0" aria-pressed="false" id="freeChip">Fritt ∞</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2 id="optionsLabel">Alternativ</h2>
+    <div class="toggles">
+      <button class="toggle" id="soundToggle" aria-pressed="true"><span class="dot"></span><span data-i18n="sound">Ljud</span></button>
+      <button class="toggle" id="vibrateToggle" aria-pressed="true"><span class="dot"></span><span data-i18n="vibration">Vibration</span></button>
+      <button class="toggle" id="sleepToggle" aria-pressed="false"><span class="dot"></span><span data-i18n="sleep">Sömnläge</span></button>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2 id="historyLabel">Din rutin</h2>
+    <div class="stats">
+      <div class="stat"><b id="statStreak">0</b><span data-i18n="streak">Dagar i rad</span></div>
+      <div class="stat"><b id="statSessions">0</b><span data-i18n="sessions">Sessioner</span></div>
+      <div class="stat"><b id="statMinutes">0</b><span data-i18n="minutes">Minuter</span></div>
+    </div>
+  </div>
+
+  <p class="note" id="note">En avslappningsrutin för vardagen — inga medicinska löften. Känns det obehagligt, avbryt och andas som vanligt. Historiken sparas endast lokalt i din webbläsare.</p>
+  <footer>FjordTone Audio · Breathe 4·7·8</footer>
+</div>
+
+<script>
+"use strict";
+const I18N = {
+  sv:{ title:'Andas in. <em>Håll.</em> Släpp.',
+    subtitle:"En lugn 4·7·8-rutin: andas in i 4 sekunder, håll i 7, andas ut i 8. Följ cirkeln i din egen takt.",
+    ready:"Redo", inhale:"Andas in", hold:"Håll", exhale:"Andas ut",
+    start:"Starta", pause:"Pausa", resume:"Fortsätt", reset:"Återställ",
+    cycles:"Antal cykler", free:"Fritt ∞", options:"Alternativ",
+    sound:"Ljud", vibration:"Vibration", sleep:"Sömnläge",
+    history:"Din rutin", streak:"Dagar i rad", sessions:"Sessioner", minutes:"Minuter",
+    cycle:(a,b)=> b>0 ? `Cykel ${a} av ${b}` : `Cykel ${a} · fritt`,
+    done:"Klart. Vila en stund i stillheten.",
+    note:"En avslappningsrutin för vardagen — inga medicinska löften. Känns det obehagligt, avbryt och andas som vanligt. Historiken sparas endast lokalt i din webbläsare."},
+  en:{ title:'Breathe in. <em>Hold.</em> Release.',
+    subtitle:"A calm 4·7·8 routine: breathe in for 4 seconds, hold for 7, breathe out for 8. Follow the circle at your own pace.",
+    ready:"Ready", inhale:"Breathe in", hold:"Hold", exhale:"Breathe out",
+    start:"Start", pause:"Pause", resume:"Resume", reset:"Reset",
+    cycles:"Cycles", free:"Free ∞", options:"Options",
+    sound:"Sound", vibration:"Vibration", sleep:"Sleep mode",
+    history:"Your routine", streak:"Day streak", sessions:"Sessions", minutes:"Minutes",
+    cycle:(a,b)=> b>0 ? `Cycle ${a} of ${b}` : `Cycle ${a} · free`,
+    done:"Done. Rest a moment in the stillness.",
+    note:"A relaxation routine for everyday life — no medical promises. If it feels uncomfortable, stop and breathe normally. History is stored only locally in your browser."}
+};
+const PHASES=[{key:"inhale",dur:4,from:.72,to:1.12,freq:392},
+              {key:"hold",dur:7,from:1.12,to:1.12,freq:330},
+              {key:"exhale",dur:8,from:1.12,to:.72,freq:262}];
+const $=id=>document.getElementById(id);
+const store={
+  get(k,d){try{const v=localStorage.getItem("fjordtone-breathe:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("fjordtone-breathe:"+k,JSON.stringify(v))}catch(e){}}
+};
+let lang=store.get("lang","sv"); if(!I18N[lang]) lang="sv";
+let targetCycles=store.get("cycles",4);
+let soundOn=store.get("sound",true), vibrateOn=store.get("vibrate",true), sleepOn=store.get("sleep",false);
+let running=false, phaseIdx=0, phaseStart=0, pausedElapsed=0, cycle=0, rafId=null, sessionSeconds=0, lastTick=0;
+let audio=null, wakeLock=null;
+
+function t(){return I18N[lang]}
+function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+function setOrb(scale){$("orb").style.transform=`scale(${scale.toFixed(3)})`}
+function updateCycleLine(){$("cycleline").textContent=t().cycle(Math.min(cycle+(running?1:0),targetCycles||cycle+(running?1:0)),targetCycles)}
+function setPhaseUI(){
+  $("phase").textContent=running?t()[PHASES[phaseIdx].key]:t().ready;
+  updateCycleLine();
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  $("title").innerHTML=t().title; $("subtitle").textContent=t().subtitle;
+  $("cyclesLabel").textContent=t().cycles; $("freeChip").textContent=t().free;
+  $("optionsLabel").textContent=t().options; $("historyLabel").textContent=t().history;
+  $("note").textContent=t().note; $("resetBtn").textContent=t().reset;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t()[el.dataset.i18n]});
+  $("langSv").setAttribute("aria-pressed",String(lang==="sv"));
+  $("langEn").setAttribute("aria-pressed",String(lang==="en"));
+  $("startBtn").textContent=running?t().pause:(pausedElapsed>0||cycle>0?t().resume:t().start);
+  setPhaseUI(); renderStats();
+}
+function applyToggles(){
+  $("soundToggle").setAttribute("aria-pressed",String(soundOn));
+  $("vibrateToggle").setAttribute("aria-pressed",String(vibrateOn));
+  $("sleepToggle").setAttribute("aria-pressed",String(sleepOn));
+  document.body.classList.toggle("sleep",sleepOn);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content",sleepOn?"#0D1B26":"#243F50");
+  if(!soundOn&&audio) audio.gain.gain.setTargetAtTime(0,audio.ctx.currentTime,.1);
+}
+function ensureAudio(){
+  if(audio||!soundOn) return;
+  const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+  const ctx=new AC();
+  const len=ctx.sampleRate*2, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
+  let last=0;
+  for(let i=0;i<len;i++){const w=Math.random()*2-1; last=(last+.02*w)/1.02; d[i]=last*3.2;} // soft brown-ish noise
+  const src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+  const filter=ctx.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=520; filter.Q.value=.4;
+  const gain=ctx.createGain(); gain.gain.value=0;
+  src.connect(filter).connect(gain).connect(ctx.destination); src.start();
+  audio={ctx,gain,filter};
+}
+function chime(freq){
+  if(!soundOn) return; ensureAudio(); if(!audio) return;
+  const {ctx}=audio, now=ctx.currentTime;
+  const osc=ctx.createOscillator(), g=ctx.createGain();
+  osc.type="sine"; osc.frequency.value=freq;
+  g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(.055,now+.35);
+  g.gain.exponentialRampToValueAtTime(.0001,now+1.8);
+  osc.connect(g).connect(ctx.destination); osc.start(now); osc.stop(now+1.9);
+}
+function buzz(pattern){ if(vibrateOn&&navigator.vibrate) try{navigator.vibrate(pattern)}catch(e){} }
+async function requestWake(){ try{ if("wakeLock" in navigator) wakeLock=await navigator.wakeLock.request("screen"); }catch(e){} }
+function releaseWake(){ if(wakeLock){wakeLock.release().catch(()=>{}); wakeLock=null;} }
+
+function beginPhase(idx,now){
+  phaseIdx=idx; phaseStart=now; pausedElapsed=0;
+  setPhaseUI(); chime(PHASES[idx].freq);
+  buzz(idx===0?[30]:idx===1?[18,60,18]:[45]);
+}
+function finish(){
+  running=false; cancelAnimationFrame(rafId); releaseWake();
+  $("phase").textContent=t().ready; $("count").textContent=""; $("bar").style.width="100%";
+  $("done").textContent=t().done; $("startBtn").textContent=t().start;
+  setOrb(.72); buzz([60,80,60]);
+  if(audio) audio.gain.gain.setTargetAtTime(0,audio.ctx.currentTime,.4);
+  recordSession();
+}
+function recordSession(){
+  if(sessionSeconds<10) return;
+  const today=new Date(); const key=today.toISOString().slice(0,10);
+  const days=store.get("days",[]); if(!days.includes(key)){days.push(key); store.set("days",days.slice(-400));}
+  store.set("sessions",store.get("sessions",0)+1);
+  store.set("minutes",Math.round((store.get("minutes",0)+sessionSeconds/60)*10)/10);
+  sessionSeconds=0; renderStats();
+}
+function streak(){
+  const days=new Set(store.get("days",[])); let n=0; const d=new Date();
+  if(!days.has(d.toISOString().slice(0,10))) d.setDate(d.getDate()-1);
+  while(days.has(d.toISOString().slice(0,10))){n++; d.setDate(d.getDate()-1);}
+  return n;
+}
+function renderStats(){
+  $("statStreak").textContent=streak();
+  $("statSessions").textContent=store.get("sessions",0);
+  $("statMinutes").textContent=Math.round(store.get("minutes",0));
+}
+function tick(now){
+  if(!running) return;
+  const phase=PHASES[phaseIdx];
+  const elapsed=(now-phaseStart)/1000;
+  sessionSeconds+=Math.min((now-lastTick)/1000,.1); lastTick=now;
+  if(elapsed>=phase.dur){
+    if(phaseIdx===2){
+      cycle++;
+      if(targetCycles>0&&cycle>=targetCycles){finish();return;}
+    }
+    beginPhase((phaseIdx+1)%3,now);
+  }else{
+    const p=elapsed/phase.dur;
+    const scale=phase.from+(phase.to-phase.from)*ease(p);
+    setOrb(scale);
+    $("count").textContent=String(Math.ceil(phase.dur-elapsed));
+    const total=targetCycles>0?targetCycles*19:19;
+    const doneSec=cycle*19+PHASES.slice(0,phaseIdx).reduce((a,x)=>a+x.dur,0)+elapsed;
+    $("bar").style.width=(targetCycles>0?Math.min(100,doneSec/total*100):(doneSec%19)/19*100)+"%";
+    if(audio&&soundOn){
+      const level=phase.key==="inhale"?.012+.05*p:phase.key==="hold"?.05:.062*(1-p)+.008;
+      audio.gain.gain.setTargetAtTime(level,audio.ctx.currentTime,.15);
+      audio.filter.frequency.setTargetAtTime(420+380*(scale-.72)/.4,audio.ctx.currentTime,.2);
+    }
+  }
+  rafId=requestAnimationFrame(tick);
+}
+function startPause(){
+  if(running){
+    running=false; pausedElapsed=(performance.now()-phaseStart)/1000;
+    cancelAnimationFrame(rafId); releaseWake();
+    if(audio) audio.gain.gain.setTargetAtTime(0,audio.ctx.currentTime,.15);
+    $("startBtn").textContent=t().resume; return;
+  }
+  ensureAudio(); if(audio&&audio.ctx.state==="suspended") audio.ctx.resume();
+  running=true; $("done").textContent=""; $("startBtn").textContent=t().pause;
+  requestWake(); lastTick=performance.now();
+  if(pausedElapsed>0||cycle>0){ phaseStart=performance.now()-pausedElapsed*1000; setPhaseUI(); }
+  else beginPhase(0,performance.now());
+  rafId=requestAnimationFrame(tick);
+}
+function reset(){
+  if(cycle>0||sessionSeconds>=19) recordSession(); // count completed cycles in free mode too
+  running=false; cancelAnimationFrame(rafId); releaseWake();
+  phaseIdx=0; cycle=0; pausedElapsed=0; sessionSeconds=0;
+  setOrb(.72); $("count").textContent=""; $("bar").style.width="0%"; $("done").textContent="";
+  $("startBtn").textContent=t().start;
+  if(audio) audio.gain.gain.setTargetAtTime(0,audio.ctx.currentTime,.15);
+  setPhaseUI();
+}
+$("startBtn").addEventListener("click",startPause);
+$("resetBtn").addEventListener("click",reset);
+$("langSv").addEventListener("click",()=>{lang="sv";store.set("lang",lang);applyLang()});
+$("langEn").addEventListener("click",()=>{lang="en";store.set("lang",lang);applyLang()});
+document.querySelectorAll("#cycleChips .chip").forEach(chip=>{
+  chip.setAttribute("aria-pressed",String(Number(chip.dataset.cycles)===targetCycles));
+  chip.addEventListener("click",()=>{
+    targetCycles=Number(chip.dataset.cycles); store.set("cycles",targetCycles);
+    document.querySelectorAll("#cycleChips .chip").forEach(c=>c.setAttribute("aria-pressed",String(c===chip)));
+    reset();
+  });
+});
+$("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;store.set("sound",soundOn);applyToggles();if(soundOn)ensureAudio()});
+$("vibrateToggle").addEventListener("click",()=>{vibrateOn=!vibrateOn;store.set("vibrate",vibrateOn);applyToggles();if(vibrateOn)buzz([25])});
+$("sleepToggle").addEventListener("click",()=>{sleepOn=!sleepOn;store.set("sleep",sleepOn);applyToggles()});
+document.addEventListener("visibilitychange",()=>{ if(running&&document.visibilityState==="visible") requestWake(); });
+applyToggles(); applyLang(); setOrb(.72);
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
