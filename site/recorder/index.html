@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e2a32">
+<meta name="description" content="Podcast Recorder: FreeLine (prototyp) — spela in och mastra din röst med en knapp.">
+<title>Podcast Recorder: FreeLine — prototyp</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#faf8f4; --card:#ffffff; --ink:#1e2a32; --muted:#66737c;
+    --line:#e7e1d6; --accent:#177e7a; --accent-soft:#e2f1ef;
+    --gold:#c9a45c; --rec:#d64541; --rec-soft:#fbe9e8;
+    --radius:18px; --shadow:0 10px 30px rgba(30,42,50,.08);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:linear-gradient(180deg,#fdfbf7 0%,var(--bg) 220px);
+    color:var(--ink); line-height:1.45;
+    padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:640px;margin:0 auto}
+  header{padding:26px 2px 6px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:27px;line-height:1.15;margin:0}
+  h1 .thin{display:block;font-size:15px;font-family:inherit;color:var(--muted);font-weight:400;margin-top:5px}
+  .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);
+    font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 9px;border-radius:999px;vertical-align:middle;margin-left:8px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff;flex:none}
+  .lang button{border:0;background:transparent;padding:7px 13px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+  .lang button.on{background:var(--ink);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;margin-top:16px}
+  .card h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:700}
+  /* Recorder */
+  .timer{font-family:Georgia,serif;font-size:52px;text-align:center;font-variant-numeric:tabular-nums;margin:2px 0 4px}
+  .status{text-align:center;color:var(--muted);font-size:14px;min-height:20px}
+  .status.rec{color:var(--rec);font-weight:600}
+  .meter{height:14px;background:#f0ebe1;border-radius:999px;overflow:hidden;margin:16px 0 6px;position:relative}
+  .meter .fill{height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,#2ea89f 0%,#7fc46a 62%,#e3b341 84%,#d64541 100%);
+    transition:width .05s linear}
+  .meter-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .clip{text-align:center;font-size:13px;font-weight:700;color:var(--rec);min-height:18px;margin-top:4px}
+  .rec-row{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+  .rec-btn{width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;background:var(--rec);
+    color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;
+    box-shadow:0 10px 24px rgba(214,69,65,.35);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+  .rec-btn .dot{width:26px;height:26px;border-radius:50%;background:#fff}
+  .rec-btn.recording{background:var(--ink);box-shadow:0 10px 24px rgba(30,42,50,.3)}
+  .rec-btn.recording .dot{border-radius:6px;width:22px;height:22px}
+  .rec-btn:disabled{opacity:.45;cursor:default}
+  .side-btn{width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:#fff;
+    font-size:11px;font-weight:700;color:var(--ink);cursor:pointer}
+  .side-btn:disabled{opacity:.4;cursor:default}
+  .hint{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+  .warn{background:#fdf3e3;border:1px solid #efdcb4;color:#7a5b14;border-radius:12px;
+    padding:11px 14px;font-size:13.5px;margin-top:14px;display:none}
+  .warn.show{display:block}
+  .draft{background:var(--accent-soft);border:1px solid #c4e2de;color:#0f5a56;border-radius:12px;
+    padding:11px 14px;font-size:13.5px;margin-top:14px;display:none}
+  .draft.show{display:block}
+  .draft button{margin-left:8px}
+  /* Buttons */
+  .btn{border:0;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.dark{background:var(--ink);color:#fff}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn.small{padding:8px 14px;font-size:13px}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  /* Library */
+  .lib-item{display:flex;align-items:center;gap:12px;padding:13px 4px;border-top:1px solid var(--line);cursor:pointer}
+  .lib-item:first-of-type{border-top:0}
+  .lib-item.sel{background:#fbf7ee;border-radius:12px}
+  .lib-main{flex:1;min-width:0}
+  .lib-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lib-meta{font-size:12.5px;color:var(--muted)}
+  .icon-btn{border:1px solid var(--line);background:#fff;border-radius:999px;width:36px;height:36px;
+    font-size:15px;cursor:pointer;flex:none;color:var(--ink)}
+  .empty{color:var(--muted);font-size:14px;padding:6px 2px}
+  /* Editor */
+  canvas#wave{width:100%;height:110px;display:block;background:#f7f3ea;border-radius:12px}
+  .trim{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .trim label{font-size:12.5px;color:var(--muted);font-weight:600;display:block;margin-bottom:5px}
+  .trim output{font-variant-numeric:tabular-nums;color:var(--ink)}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .play-row{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .play-btn{width:54px;height:54px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:19px;cursor:pointer;flex:none}
+  .play-time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+  input[type=text].name{width:100%;font-size:17px;font-weight:600;border:0;border-bottom:1px solid var(--line);
+    padding:6px 2px;background:transparent;color:var(--ink)}
+  input[type=text].name:focus{outline:none;border-bottom-color:var(--accent)}
+  /* Master */
+  .profile-row{display:flex;gap:10px}
+  .profile{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;cursor:pointer;text-align:left}
+  .profile.on{border-color:var(--accent);background:var(--accent-soft)}
+  .profile b{display:block;font-size:15px}
+  .profile span{font-size:12.5px;color:var(--muted)}
+  .master-btn{width:100%;padding:16px;font-size:17px;margin-top:16px;
+    background:linear-gradient(135deg,var(--accent),#0f5a56);color:#fff;border:0;border-radius:999px;
+    font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(23,126,122,.3)}
+  .master-btn:disabled{opacity:.5;cursor:default;box-shadow:none}
+  .ab{display:none;margin-top:16px}
+  .ab.show{display:block}
+  .ab-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .ab-toggle button{flex:1;border:0;background:#fff;padding:12px;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
+  .ab-toggle button.on{background:var(--ink);color:#fff}
+  .measure{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .measure div{background:#f7f3ea;border-radius:12px;padding:11px 13px;font-size:13px;color:var(--muted)}
+  .measure b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .fine{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .price{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:22px;line-height:1.6}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span data-i18n="title">Podcast Recorder: FreeLine</span><span class="badge" data-i18n="proto">Prototyp</span>
+      <span class="thin" data-i18n="subtitle">Spela in &amp; mastra rösten — arbetsnamn, ej beslutat</span>
+    </h1>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="langSv" type="button">SV</button>
+      <button id="langEn" type="button">EN</button>
+    </div>
+  </header>
+
+  <!-- Recorder -->
+  <section class="card" aria-label="Recorder">
+    <h2 data-i18n="recH">Spela in</h2>
+    <div class="timer" id="timer">00:00</div>
+    <div class="status" id="recStatus"></div>
+    <div class="meter"><div class="fill" id="meterFill"></div></div>
+    <div class="meter-scale"><span>-60</span><span>-40</span><span>-20</span><span>-12</span><span>-6</span><span>0 dB</span></div>
+    <div class="clip" id="clipWarn"></div>
+    <div class="rec-row">
+      <button class="side-btn" id="pauseBtn" type="button" disabled data-i18n="pause">Paus</button>
+      <button class="rec-btn" id="recBtn" type="button" aria-label="Record">
+        <span class="dot"></span><span id="recBtnLabel">REC</span>
+      </button>
+      <button class="side-btn" id="importBtn" type="button" data-i18n="import">Import</button>
+    </div>
+    <input type="file" id="importFile" accept="audio/*" class="hidden">
+    <p class="hint" data-i18n="recHint">Inspelningen sparas automatiskt på enheten medan du spelar in. Originalet är alltid ditt och kan laddas ner gratis.</p>
+    <div class="warn" id="micWarn"></div>
+    <div class="draft" id="draftBox"></div>
+  </section>
+
+  <!-- Library -->
+  <section class="card" aria-label="Library">
+    <h2 data-i18n="libH">Bibliotek</h2>
+    <div id="libList"></div>
+    <p class="empty" id="libEmpty" data-i18n="libEmpty">Inga inspelningar ännu. Tryck REC eller importera en ljudfil för att testa.</p>
+  </section>
+
+  <!-- Editor -->
+  <section class="card hidden" id="editorCard" aria-label="Editor">
+    <h2 data-i18n="editH">Redigera &amp; lyssna</h2>
+    <input type="text" class="name" id="recName" maxlength="80">
+    <div style="height:12px"></div>
+    <canvas id="wave" width="1200" height="220"></canvas>
+    <div class="trim">
+      <div>
+        <label><span data-i18n="trimStart">Trimma start</span>: <output id="trimStartOut">0.0 s</output></label>
+        <input type="range" id="trimStart" min="0" max="0" step="0.1" value="0">
+      </div>
+      <div>
+        <label><span data-i18n="trimEnd">Trimma slut</span>: <output id="trimEndOut">0.0 s</output></label>
+        <input type="range" id="trimEnd" min="0" max="0" step="0.1" value="0">
+      </div>
+    </div>
+    <div class="play-row">
+      <button class="play-btn" id="playBtn" type="button" aria-label="Play">▶</button>
+      <span class="play-time" id="playTime">0:00 / 0:00</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn ghost small" id="dlOrigBtn" type="button" data-i18n="dlOrig">Ladda ner original</button>
+      <button class="btn ghost small" id="delBtn" type="button" data-i18n="del">Ta bort</button>
+    </div>
+  </section>
+
+  <!-- Master -->
+  <section class="card hidden" id="masterCard" aria-label="Master">
+    <h2 data-i18n="masterH">Enknapps-master (prov)</h2>
+    <div class="profile-row">
+      <button class="profile on" id="profPodcast" type="button">
+        <b data-i18n="profPodcast">Podcast</b>
+        <span data-i18n="profPodcastSub">−16 LUFS stereo / −19 mono</span>
+      </button>
+      <button class="profile" id="profAudiobook" type="button">
+        <b data-i18n="profAudiobook">Ljudbok</b>
+        <span data-i18n="profAudiobookSub">−20,5 dB RMS (ACX-centrum)</span>
+      </button>
+    </div>
+    <button class="master-btn" id="masterBtn" type="button" data-i18n="masterBtn">Mastra med en knapp</button>
+    <p class="price" data-i18n="priceNote">Prisförslag (ej godkänt): 49 kr per avsnitt. Provet här är gratis.</p>
+
+    <div class="ab" id="abBox">
+      <div class="play-row" style="margin-top:0">
+        <button class="play-btn" id="abPlayBtn" type="button" aria-label="Play A/B">▶</button>
+        <div class="ab-toggle" style="flex:1">
+          <button id="abOrig" type="button" data-i18n="abOrig">Original</button>
+          <button id="abMaster" type="button" class="on" data-i18n="abMaster">Master</button>
+        </div>
+      </div>
+      <div class="measure">
+        <div><span data-i18n="measBefore">Före (ungefär)</span><b id="measBefore">–</b><span id="peakBefore"></span></div>
+        <div><span data-i18n="measAfter">Efter (ungefär)</span><b id="measAfter">–</b><span id="peakAfter"></span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="dlMasterBtn" type="button" data-i18n="dlMaster">Ladda ner master (WAV)</button>
+      </div>
+      <p class="fine" data-i18n="masterFine">A/B är volymmatchad så att ”högre” inte luras att låta ”bättre”. Detta är en prototypapproximation i webbläsaren — den skarpa plattformsmotorn (tal-EQ, brusreducering, QC-rapport på slutfilen) återstår.</p>
+    </div>
+  </section>
+
+  <footer data-i18n="footer">Prototyp för granskning — ingenting laddas upp, allt stannar på enheten. Namnet Podcast Recorder: FreeLine beslutades av Alexander 2026-12-21; varumärkesregistrering är inte kontrollerad.</footer>
+</div>
+
+<script>
+"use strict";
+/* Podcast Recorder: FreeLine — prototyp. Allt körs lokalt i webbläsaren. */
+
+/* ---------- i18n ---------- */
+const STR = {
+  sv: {
+    title:"Podcast Recorder: FreeLine", proto:"Prototyp",
+    subtitle:"Spela in & mastra rösten — arbetsnamn, ej beslutat",
+    recH:"Spela in", pause:"Paus", resume:"Fortsätt", import:"Import",
+    recHint:"Inspelningen sparas automatiskt på enheten medan du spelar in. Originalet är alltid ditt och kan laddas ner gratis.",
+    libH:"Bibliotek", libEmpty:"Inga inspelningar ännu. Tryck REC eller importera en ljudfil för att testa.",
+    editH:"Redigera & lyssna", trimStart:"Trimma start", trimEnd:"Trimma slut",
+    dlOrig:"Ladda ner original", del:"Ta bort",
+    masterH:"Enknapps-master (prov)", profPodcast:"Podcast",
+    profPodcastSub:"−16 LUFS stereo / −19 mono", profAudiobook:"Ljudbok",
+    profAudiobookSub:"−20,5 dB RMS (ACX-centrum)", masterBtn:"Mastra med en knapp",
+    priceNote:"Prisförslag (ej godkänt): 49 kr per avsnitt. Provet här är gratis.",
+    abOrig:"Original", abMaster:"Master", measBefore:"Före (ungefär)", measAfter:"Efter (ungefär)",
+    dlMaster:"Ladda ner master (WAV)",
+    masterFine:"A/B är volymmatchad så att ”högre” inte luras att låta ”bättre”. Detta är en prototypapproximation i webbläsaren — den skarpa plattformsmotorn (tal-EQ, brusreducering, QC-rapport på slutfilen) återstår.",
+    footer:"Prototyp för granskning — ingenting laddas upp, allt stannar på enheten. Namnet Podcast Recorder: FreeLine beslutades av Alexander 2026-12-21; varumärkesregistrering är inte kontrollerad.",
+    ready:"Redo att spela in", recording:"● Spelar in — autosparar på enheten",
+    paused:"Pausad", stop:"STOPP", clip:"⚠ För stark nivå — risk för klippning, backa från mikrofonen",
+    micDenied:"Mikrofonen kunde inte öppnas. Kontrollera behörigheten i webbläsaren. Du kan ändå importera en ljudfil och testa master-provet.",
+    micUnsupported:"Den här webbläsaren stöder inte mikrofoninspelning (MediaRecorder). Importera en ljudfil för att testa resten.",
+    draftFound:"En avbruten inspelning hittades på enheten.", draftRestore:"Återställ", draftDiscard:"Kasta",
+    untitled:"Inspelning", imported:"Importerad fil", mastering:"Mastrar…", masterDone:"Master klar — A/B-lyssna nedan",
+    peak:"Topp", confirmDelete:"Ta bort inspelningen från enheten?",
+    tooShort:"För kort efter trimning för att mastra.", decodeFail:"Filen kunde inte avkodas av webbläsaren.",
+    iosNote:"Tips för iPhone: håll skärmen tänd under inspelning — iOS pausar inspelning i bakgrunden. Autospar skyddar det som redan spelats in."
+  },
+  en: {
+    title:"Podcast Recorder: FreeLine", proto:"Prototype",
+    subtitle:"Record & master your voice — working name, not decided",
+    recH:"Record", pause:"Pause", resume:"Resume", import:"Import",
+    recHint:"Your recording auto-saves on this device while you record. The original is always yours and free to download.",
+    libH:"Library", libEmpty:"No recordings yet. Press REC or import an audio file to try it out.",
+    editH:"Edit & listen", trimStart:"Trim start", trimEnd:"Trim end",
+    dlOrig:"Download original", del:"Delete",
+    masterH:"One-button master (trial)", profPodcast:"Podcast",
+    profPodcastSub:"−16 LUFS stereo / −19 mono", profAudiobook:"Audiobook",
+    profAudiobookSub:"−20.5 dB RMS (ACX centre)", masterBtn:"Master with one button",
+    priceNote:"Price proposal (not approved): SEK 49 per episode. This trial is free.",
+    abOrig:"Original", abMaster:"Master", measBefore:"Before (approx.)", measAfter:"After (approx.)",
+    dlMaster:"Download master (WAV)",
+    masterFine:"A/B is volume-matched so “louder” can't pretend to be “better”. This is a browser prototype approximation — the real platform engine (speech EQ, noise reduction, QC report on the final file) is still to come.",
+    footer:"Prototype for review — nothing is uploaded, everything stays on this device. The name Podcast Recorder: FreeLine was decided by Alexander on 2026-12-21; trademark registration has not been checked.",
+    ready:"Ready to record", recording:"● Recording — auto-saving on device",
+    paused:"Paused", stop:"STOP", clip:"⚠ Level too hot — clipping risk, move back from the mic",
+    micDenied:"Could not open the microphone. Check the browser permission. You can still import an audio file and try the master trial.",
+    micUnsupported:"This browser does not support microphone recording (MediaRecorder). Import an audio file to try the rest.",
+    draftFound:"An interrupted recording was found on this device.", draftRestore:"Restore", draftDiscard:"Discard",
+    untitled:"Recording", imported:"Imported file", mastering:"Mastering…", masterDone:"Master ready — A/B listen below",
+    peak:"Peak", confirmDelete:"Delete this recording from the device?",
+    tooShort:"Too short after trimming to master.", decodeFail:"The browser could not decode this file.",
+    iosNote:"iPhone tip: keep the screen on while recording — iOS pauses recording in the background. Auto-save protects what is already recorded."
+  }
+};
+let lang = localStorage.getItem("freeline-recorder-lang") || "sv";
+const t = (k) => (STR[lang] && STR[lang][k]) || STR.sv[k] || k;
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.getElementById("langSv").classList.toggle("on", lang === "sv");
+  document.getElementById("langEn").classList.toggle("on", lang === "en");
+  localStorage.setItem("freeline-recorder-lang", lang);
+  setRecStatus(recState === "recording" ? t("recording") : recState === "paused" ? t("paused") : t("ready"),
+               recState === "recording");
+  document.getElementById("pauseBtn").textContent = recState === "paused" ? t("resume") : t("pause");
+  renderLibrary();
+}
+document.getElementById("langSv").addEventListener("click", () => { lang = "sv"; applyLang(); });
+document.getElementById("langEn").addEventListener("click", () => { lang = "en"; applyLang(); });
+
+/* ---------- IndexedDB ---------- */
+const DB_NAME = "freeline-recorder", DB_VER = 1;
+function openDb(){
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains("recordings")) db.createObjectStore("recordings", { keyPath:"id" });
+      if (!db.objectStoreNames.contains("draft")) db.createObjectStore("draft", { keyPath:"id" });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idb(store, mode, fn){
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, mode);
+    const req = fn(tx.objectStore(store));
+    tx.oncomplete = () => { db.close(); resolve(req && req.result); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+const dbPutRec = (r) => idb("recordings", "readwrite", s => s.put(r));
+const dbDelRec = (id) => idb("recordings", "readwrite", s => s.delete(id));
+const dbAllRecs = () => idb("recordings", "readonly", s => s.getAll());
+const dbPutDraft = (d) => idb("draft", "readwrite", s => s.put(d));
+const dbGetDraft = () => idb("draft", "readonly", s => s.get("current"));
+const dbClearDraft = () => idb("draft", "readwrite", s => s.delete("current"));
+
+/* ---------- Helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const fmtTime = (s) => {
+  s = Math.max(0, Math.floor(s || 0));
+  const m = Math.floor(s / 60), sec = s % 60;
+  return m + ":" + String(sec).padStart(2, "0");
+};
+const fmtTimer = (s) => {
+  s = Math.max(0, Math.floor(s || 0));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return (h > 0 ? h + ":" + String(m).padStart(2, "0") : String(m).padStart(2, "0")) +
+         ":" + String(sec).padStart(2, "0");
+};
+const dbToLin = (db) => Math.pow(10, db / 20);
+const linToDb = (x) => 20 * Math.log10(Math.max(x, 1e-9));
+function download(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+const safeName = (n) => (n || "inspelning").replace(/[^\p{L}\p{N} _-]+/gu, "").trim().replace(/\s+/g, "-") || "inspelning";
+
+/* ---------- State ---------- */
+let recState = "idle";            // idle | recording | paused
+let mediaRecorder = null, micStream = null, chunks = [], recMime = "";
+let recStartedAt = 0, recElapsedBeforePause = 0, timerInt = null;
+let audioCtx = null, analyser = null, meterRaf = null, wakeLock = null;
+let recordings = [];              // metadata + blob
+let current = null;               // selected recording object
+let currentBuffer = null;         // decoded AudioBuffer of current
+let profile = "podcast";
+let masterBuffer = null, masterInfo = null;
+
+function setRecStatus(text, isRec){
+  const el = $("recStatus");
+  el.textContent = text;
+  el.classList.toggle("rec", !!isRec);
+}
+
+/* ---------- Level meter ---------- */
+function startMeter(stream){
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const src = audioCtx.createMediaStreamSource(stream);
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 2048;
+  src.connect(analyser);
+  const data = new Float32Array(analyser.fftSize);
+  const tick = () => {
+    if (!analyser) return;
+    analyser.getFloatTimeDomainData(data);
+    let peak = 0, sum = 0;
+    for (let i = 0; i < data.length; i++){
+      const a = Math.abs(data[i]);
+      if (a > peak) peak = a;
+      sum += data[i] * data[i];
+    }
+    const rmsDb = linToDb(Math.sqrt(sum / data.length));
+    const pct = Math.min(100, Math.max(0, (rmsDb + 60) / 60 * 100));
+    $("meterFill").style.width = pct.toFixed(1) + "%";
+    $("clipWarn").textContent = (recState === "recording" && linToDb(peak) > -1) ? t("clip") : "";
+    meterRaf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+function stopMeter(){
+  if (meterRaf) cancelAnimationFrame(meterRaf);
+  meterRaf = null; analyser = null;
+  $("meterFill").style.width = "0%";
+  $("clipWarn").textContent = "";
+}
+
+/* ---------- Recording ---------- */
+function pickMime(){
+  const candidates = [
+    "audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", "audio/ogg"
+  ];
+  for (const c of candidates){
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported(c)) return c;
+  }
+  return "";
+}
+async function requestWakeLock(){
+  try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); }
+  catch (e) { /* not critical */ }
+}
+function releaseWakeLock(){
+  if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+}
+function elapsedSec(){
+  if (recState === "recording") return recElapsedBeforePause + (Date.now() - recStartedAt) / 1000;
+  return recElapsedBeforePause;
+}
+function startTimer(){
+  stopTimer();
+  timerInt = setInterval(() => { $("timer").textContent = fmtTimer(elapsedSec()); }, 200);
+}
+function stopTimer(){ if (timerInt) clearInterval(timerInt); timerInt = null; }
+
+async function startRecording(){
+  $("micWarn").classList.remove("show");
+  if (!navigator.mediaDevices || !window.MediaRecorder){
+    showMicWarn(t("micUnsupported"));
+    return;
+  }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation:false, noiseSuppression:false, autoGainControl:false }
+    });
+  } catch (e) {
+    showMicWarn(t("micDenied"));
+    return;
+  }
+  recMime = pickMime();
+  chunks = [];
+  mediaRecorder = recMime ? new MediaRecorder(micStream, { mimeType: recMime, audioBitsPerSecond: 192000 })
+                          : new MediaRecorder(micStream);
+  recMime = mediaRecorder.mimeType || recMime || "audio/webm";
+  mediaRecorder.ondataavailable = (ev) => {
+    if (ev.data && ev.data.size > 0){
+      chunks.push(ev.data);
+      // Autosave draft so an interruption never eats the episode.
+      const blob = new Blob(chunks, { type: recMime });
+      dbPutDraft({ id:"current", blob, mime: recMime, savedAt: Date.now(),
+                   approxDuration: elapsedSec() }).catch(() => {});
+    }
+  };
+  mediaRecorder.onstop = finishRecording;
+  mediaRecorder.start(1000); // 1 s segments -> autosave each second
+  recState = "recording";
+  recElapsedBeforePause = 0;
+  recStartedAt = Date.now();
+  startTimer();
+  startMeter(micStream);
+  requestWakeLock();
+  updateRecUi();
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) showMicWarn(t("iosNote"));
+}
+function showMicWarn(text){
+  const el = $("micWarn");
+  el.textContent = text;
+  el.classList.add("show");
+}
+function pauseRecording(){
+  if (!mediaRecorder) return;
+  if (recState === "recording" && mediaRecorder.state === "recording"){
+    mediaRecorder.pause();
+    recElapsedBeforePause = elapsedSec();
+    recState = "paused";
+  } else if (recState === "paused" && mediaRecorder.state === "paused"){
+    mediaRecorder.resume();
+    recStartedAt = Date.now();
+    recState = "recording";
+  }
+  updateRecUi();
+}
+function stopRecording(){
+  if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+}
+async function finishRecording(){
+  const duration = elapsedSec();
+  recState = "idle";
+  stopTimer(); stopMeter(); releaseWakeLock();
+  if (micStream) micStream.getTracks().forEach(tr => tr.stop());
+  micStream = null; mediaRecorder = null;
+  updateRecUi();
+  $("timer").textContent = "00:00";
+  if (chunks.length === 0) return;
+  const blob = new Blob(chunks, { type: recMime });
+  chunks = [];
+  const now = new Date();
+  const rec = {
+    id: "r" + now.getTime(),
+    name: t("untitled") + " " + now.toLocaleDateString(lang === "sv" ? "sv-SE" : "en-GB") +
+          " " + now.toLocaleTimeString(lang === "sv" ? "sv-SE" : "en-GB", { hour:"2-digit", minute:"2-digit" }),
+    created: now.getTime(), duration, mime: recMime, blob,
+    trimStart: 0, trimEnd: duration
+  };
+  await dbPutRec(rec).catch(() => {});
+  await dbClearDraft().catch(() => {});
+  await loadLibrary();
+  selectRecording(rec.id);
+}
+function updateRecUi(){
+  const btn = $("recBtn");
+  btn.classList.toggle("recording", recState !== "idle");
+  $("recBtnLabel").textContent = recState === "idle" ? "REC" : t("stop");
+  $("pauseBtn").disabled = recState === "idle" ||
+    !(mediaRecorder && typeof mediaRecorder.pause === "function");
+  $("pauseBtn").textContent = recState === "paused" ? t("resume") : t("pause");
+  setRecStatus(recState === "recording" ? t("recording") :
+               recState === "paused" ? t("paused") : t("ready"),
+               recState === "recording");
+}
+$("recBtn").addEventListener("click", () => {
+  if (recState === "idle") startRecording(); else stopRecording();
+});
+$("pauseBtn").addEventListener("click", pauseRecording);
+
+/* ---------- Import (also the way to test without a mic) ---------- */
+$("importBtn").addEventListener("click", () => $("importFile").click());
+$("importFile").addEventListener("change", async (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = "";
+  if (!file) return;
+  const rec = {
+    id: "r" + Date.now(),
+    name: file.name.replace(/\.[^.]+$/, "") || t("imported"),
+    created: Date.now(), duration: 0, mime: file.type || "audio/*", blob: file,
+    trimStart: 0, trimEnd: 0
+  };
+  try {
+    const buf = await decodeBlob(file);
+    rec.duration = buf.duration;
+    rec.trimEnd = buf.duration;
+  } catch (e) { showMicWarn(t("decodeFail")); return; }
+  await dbPutRec(rec).catch(() => {});
+  await loadLibrary();
+  selectRecording(rec.id);
+});
+
+/* ---------- Draft restore ---------- */
+async function checkDraft(){
+  try {
+    const draft = await dbGetDraft();
+    if (draft && draft.blob && draft.blob.size > 0){
+      const box = $("draftBox");
+      box.innerHTML = "";
+      const span = document.createElement("span");
+      span.textContent = t("draftFound") + " (" + fmtTime(draft.approxDuration || 0) + ")";
+      const restore = document.createElement("button");
+      restore.className = "btn small primary"; restore.type = "button";
+      restore.textContent = t("draftRestore");
+      const discard = document.createElement("button");
+      discard.className = "btn small ghost"; discard.type = "button";
+      discard.textContent = t("draftDiscard");
+      restore.addEventListener("click", async () => {
+        let duration = draft.approxDuration || 0;
+        try { duration = (await decodeBlob(draft.blob)).duration; } catch (e) { /* keep approx */ }
+        const rec = { id:"r" + Date.now(), name: t("untitled") + " (draft)",
+          created: draft.savedAt || Date.now(), duration, mime: draft.mime,
+          blob: draft.blob, trimStart: 0, trimEnd: duration };
+        await dbPutRec(rec).catch(() => {});
+        await dbClearDraft().catch(() => {});
+        box.classList.remove("show");
+        await loadLibrary();
+        selectRecording(rec.id);
+      });
+      discard.addEventListener("click", async () => {
+        await dbClearDraft().catch(() => {});
+        box.classList.remove("show");
+      });
+      box.append(span, restore, discard);
+      box.classList.add("show");
+    }
+  } catch (e) { /* IndexedDB unavailable: recording still works in-memory */ }
+}
+
+/* ---------- Library ---------- */
+async function loadLibrary(){
+  try { recordings = (await dbAllRecs()) || []; }
+  catch (e) { recordings = recordings || []; }
+  recordings.sort((a, b) => b.created - a.created);
+  renderLibrary();
+}
+function renderLibrary(){
+  const list = $("libList");
+  list.innerHTML = "";
+  $("libEmpty").style.display = recordings.length ? "none" : "block";
+  for (const rec of recordings){
+    const row = document.createElement("div");
+    row.className = "lib-item" + (current && current.id === rec.id ? " sel" : "");
+    const main = document.createElement("div");
+    main.className = "lib-main";
+    const name = document.createElement("div");
+    name.className = "lib-name"; name.textContent = rec.name;
+    const meta = document.createElement("div");
+    meta.className = "lib-meta";
+    meta.textContent = fmtTime(rec.duration) + " · " +
+      new Date(rec.created).toLocaleString(lang === "sv" ? "sv-SE" : "en-GB",
+        { dateStyle:"medium", timeStyle:"short" }) +
+      " · " + Math.max(1, Math.round((rec.blob ? rec.blob.size : 0) / 1024)) + " kB";
+    main.append(name, meta);
+    const dl = document.createElement("button");
+    dl.className = "icon-btn"; dl.type = "button"; dl.textContent = "↓";
+    dl.title = t("dlOrig");
+    dl.addEventListener("click", (ev) => { ev.stopPropagation(); downloadOriginal(rec); });
+    row.append(main, dl);
+    row.addEventListener("click", () => selectRecording(rec.id));
+    list.appendChild(row);
+  }
+}
+function extForMime(mime){
+  if (!mime) return "webm";
+  if (mime.includes("mp4") || mime.includes("m4a")) return "m4a";
+  if (mime.includes("ogg")) return "ogg";
+  if (mime.includes("wav")) return "wav";
+  if (mime.includes("mpeg") || mime.includes("mp3")) return "mp3";
+  return "webm";
+}
+function downloadOriginal(rec){
+  download(rec.blob, safeName(rec.name) + "-original." + extForMime(rec.mime));
+}
+
+/* ---------- Decode + editor ---------- */
+async function decodeBlob(blob){
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  const arr = await blob.arrayBuffer();
+  return await audioCtx.decodeAudioData(arr);
+}
+async function selectRecording(id){
+  const rec = recordings.find(r => r.id === id);
+  if (!rec) return;
+  stopPlayback(); stopAb();
+  current = rec;
+  masterBuffer = null; masterInfo = null;
+  $("abBox").classList.remove("show");
+  renderLibrary();
+  $("editorCard").classList.remove("hidden");
+  $("masterCard").classList.remove("hidden");
+  $("recName").value = rec.name;
+  try {
+    currentBuffer = await decodeBlob(rec.blob);
+  } catch (e) {
+    showMicWarn(t("decodeFail"));
+    currentBuffer = null;
+    return;
+  }
+  if (!rec.duration || Math.abs(rec.duration - currentBuffer.duration) > 1){
+    rec.duration = currentBuffer.duration;
+  }
+  if (!rec.trimEnd || rec.trimEnd > rec.duration) rec.trimEnd = rec.duration;
+  if (rec.trimStart == null) rec.trimStart = 0;
+  const ts = $("trimStart"), te = $("trimEnd");
+  ts.max = te.max = rec.duration.toFixed(1);
+  ts.value = rec.trimStart; te.value = rec.trimEnd;
+  updateTrimUi();
+  drawWaveform(0);
+  updatePlayTime(0);
+  $("editorCard").scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+$("recName").addEventListener("change", async () => {
+  if (!current) return;
+  current.name = $("recName").value.trim() || current.name;
+  $("recName").value = current.name;
+  await dbPutRec(current).catch(() => {});
+  renderLibrary();
+});
+function updateTrimUi(){
+  $("trimStartOut").textContent = Number($("trimStart").value).toFixed(1) + " s";
+  $("trimEndOut").textContent = Number($("trimEnd").value).toFixed(1) + " s";
+  if (current){
+    current.trimStart = Number($("trimStart").value);
+    current.trimEnd = Number($("trimEnd").value);
+  }
+  drawWaveform(playPos);
+}
+$("trimStart").addEventListener("input", () => {
+  if (Number($("trimStart").value) > Number($("trimEnd").value) - 0.2)
+    $("trimStart").value = Math.max(0, Number($("trimEnd").value) - 0.2);
+  updateTrimUi();
+});
+$("trimEnd").addEventListener("input", () => {
+  if (Number($("trimEnd").value) < Number($("trimStart").value) + 0.2)
+    $("trimEnd").value = Math.min(current ? current.duration : 0, Number($("trimStart").value) + 0.2);
+  updateTrimUi();
+});
+for (const id of ["trimStart", "trimEnd"]){
+  $(id).addEventListener("change", () => { if (current) dbPutRec(current).catch(() => {}); });
+}
+$("dlOrigBtn").addEventListener("click", () => { if (current) downloadOriginal(current); });
+$("delBtn").addEventListener("click", async () => {
+  if (!current || !confirm(t("confirmDelete"))) return;
+  stopPlayback(); stopAb();
+  await dbDelRec(current.id).catch(() => {});
+  current = null; currentBuffer = null; masterBuffer = null;
+  $("editorCard").classList.add("hidden");
+  $("masterCard").classList.add("hidden");
+  await loadLibrary();
+});
+
+/* Waveform with trim shading + playhead */
+function drawWaveform(playheadSec){
+  const canvas = $("wave");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  if (!currentBuffer) return;
+  const ch = currentBuffer.getChannelData(0);
+  const dur = currentBuffer.duration;
+  const bars = 160, barW = W / bars;
+  const t0 = current ? current.trimStart : 0;
+  const t1 = current ? current.trimEnd : dur;
+  for (let i = 0; i < bars; i++){
+    const start = Math.floor(i / bars * ch.length);
+    const end = Math.floor((i + 1) / bars * ch.length);
+    let peak = 0;
+    const step = Math.max(1, Math.floor((end - start) / 200));
+    for (let j = start; j < end; j += step){
+      const a = Math.abs(ch[j]);
+      if (a > peak) peak = a;
+    }
+    const sec = i / bars * dur;
+    const inTrim = sec >= t0 && sec <= t1;
+    ctx.fillStyle = inTrim ? "#177e7a" : "#cfc6b4";
+    const h = Math.max(3, peak * (H - 16));
+    ctx.fillRect(i * barW + 1, (H - h) / 2, barW - 2, h);
+  }
+  if (playheadSec > 0 && dur > 0){
+    const x = playheadSec / dur * W;
+    ctx.fillStyle = "#d64541";
+    ctx.fillRect(x - 1.5, 0, 3, H);
+  }
+}
+
+/* ---------- Playback (trim-aware, WebAudio) ---------- */
+let playSrc = null, playStartedAt = 0, playOffset = 0, playPos = 0, playRaf = null, playing = false;
+function updatePlayTime(pos){
+  const total = current ? (current.trimEnd - current.trimStart) : 0;
+  const rel = current ? Math.max(0, pos - current.trimStart) : 0;
+  $("playTime").textContent = fmtTime(rel) + " / " + fmtTime(total);
+}
+function stopPlayback(){
+  if (playSrc){ try { playSrc.onended = null; playSrc.stop(); } catch (e) {} playSrc = null; }
+  if (playRaf) cancelAnimationFrame(playRaf);
+  playRaf = null; playing = false;
+  $("playBtn").textContent = "▶";
+}
+async function togglePlayback(){
+  if (!currentBuffer || !current) return;
+  if (playing){
+    playPos = playOffset + (audioCtx.currentTime - playStartedAt);
+    stopPlayback();
+    drawWaveform(playPos); updatePlayTime(playPos);
+    return;
+  }
+  stopAb();
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") await audioCtx.resume();
+  if (playPos < current.trimStart || playPos >= current.trimEnd - 0.05) playPos = current.trimStart;
+  playSrc = audioCtx.createBufferSource();
+  playSrc.buffer = currentBuffer;
+  playSrc.connect(audioCtx.destination);
+  playOffset = playPos;
+  playStartedAt = audioCtx.currentTime;
+  playSrc.start(0, playPos, current.trimEnd - playPos);
+  playing = true;
+  $("playBtn").textContent = "❚❚";
+  playSrc.onended = () => {
+    if (playing){ playPos = current ? current.trimStart : 0; stopPlayback(); drawWaveform(0); updatePlayTime(playPos); }
+  };
+  const tick = () => {
+    if (!playing) return;
+    const pos = playOffset + (audioCtx.currentTime - playStartedAt);
+    drawWaveform(pos); updatePlayTime(pos);
+    playRaf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+$("playBtn").addEventListener("click", togglePlayback);
+
+/* ---------- Master prototype chain ----------
+   Transparent and simple on purpose: highpass -> gentle compression ->
+   loudness normalisation toward the profile target -> peak ceiling.
+   Loudness is an RMS/gating approximation of LUFS, NOT the platform
+   engine and NOT a QC measurement. The UI and README say so. */
+$("profPodcast").addEventListener("click", () => setProfile("podcast"));
+$("profAudiobook").addEventListener("click", () => setProfile("audiobook"));
+function setProfile(p){
+  profile = p;
+  $("profPodcast").classList.toggle("on", p === "podcast");
+  $("profAudiobook").classList.toggle("on", p === "audiobook");
+}
+function trimmedBuffer(){
+  const sr = currentBuffer.sampleRate;
+  const start = Math.floor(current.trimStart * sr);
+  const end = Math.floor(current.trimEnd * sr);
+  const len = Math.max(1, end - start);
+  const out = new OfflineAudioContext(currentBuffer.numberOfChannels, len, sr)
+    .createBuffer(currentBuffer.numberOfChannels, len, sr);
+  for (let c = 0; c < currentBuffer.numberOfChannels; c++){
+    out.copyToChannel(currentBuffer.getChannelData(c).subarray(start, end), c);
+  }
+  return out;
+}
+/* Gated integrated loudness approximation (BS.1770-style gating, no K-weighting
+   filters — close enough for a prototype A/B, labelled approximate). */
+function measureLoudness(buf){
+  const sr = buf.sampleRate, nCh = buf.numberOfChannels;
+  const block = Math.floor(0.4 * sr), hop = Math.floor(0.1 * sr);
+  const chans = [];
+  for (let c = 0; c < nCh; c++) chans.push(buf.getChannelData(c));
+  const blockMs = [];
+  for (let s = 0; s + block <= buf.length; s += hop){
+    let sum = 0;
+    for (let c = 0; c < nCh; c++){
+      let cs = 0;
+      const d = chans[c];
+      for (let i = s; i < s + block; i += 4) cs += d[i] * d[i]; // stride 4: speed
+      sum += cs / (block / 4);
+    }
+    blockMs.push(sum);
+  }
+  if (!blockMs.length){
+    let sum = 0, count = 0;
+    for (let c = 0; c < nCh; c++){
+      const d = chans[c];
+      for (let i = 0; i < d.length; i += 4){ sum += d[i] * d[i]; count++; }
+    }
+    const ms = count ? sum / count * nCh : 0;
+    return -0.691 + 10 * Math.log10(Math.max(ms, 1e-12));
+  }
+  const absGate = Math.pow(10, (-70 + 0.691) / 10);
+  let gated = blockMs.filter(ms => ms > absGate);
+  if (!gated.length) gated = blockMs;
+  let mean = gated.reduce((a, b) => a + b, 0) / gated.length;
+  const relGate = mean * Math.pow(10, -10 / 10);
+  gated = gated.filter(ms => ms > relGate);
+  if (gated.length) mean = gated.reduce((a, b) => a + b, 0) / gated.length;
+  return -0.691 + 10 * Math.log10(Math.max(mean, 1e-12));
+}
+function measureRmsDb(buf){
+  let sum = 0, count = 0;
+  for (let c = 0; c < buf.numberOfChannels; c++){
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < d.length; i += 4){ sum += d[i] * d[i]; count++; }
+  }
+  return count ? 10 * Math.log10(Math.max(sum / count, 1e-12)) : -Infinity;
+}
+function measurePeakDb(buf){
+  let peak = 0;
+  for (let c = 0; c < buf.numberOfChannels; c++){
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < d.length; i++){
+      const a = Math.abs(d[i]);
+      if (a > peak) peak = a;
+    }
+  }
+  return linToDb(peak);
+}
+async function renderChain(input, gainDb, withLimiter){
+  const sr = input.sampleRate, nCh = input.numberOfChannels;
+  const ctx = new OfflineAudioContext(nCh, input.length, sr);
+  const src = ctx.createBufferSource();
+  src.buffer = input;
+  const hp = ctx.createBiquadFilter();
+  hp.type = "highpass"; hp.frequency.value = 70; hp.Q.value = 0.707;
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3;
+  comp.attack.value = 0.01; comp.release.value = 0.25;
+  const gain = ctx.createGain();
+  gain.gain.value = dbToLin(gainDb);
+  src.connect(hp); hp.connect(comp); comp.connect(gain);
+  if (withLimiter){
+    const lim = ctx.createDynamicsCompressor();
+    lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20;
+    lim.attack.value = 0.001; lim.release.value = 0.1;
+    gain.connect(lim); lim.connect(ctx.destination);
+  } else {
+    gain.connect(ctx.destination);
+  }
+  src.start();
+  return await ctx.startRendering();
+}
+$("masterBtn").addEventListener("click", async () => {
+  if (!currentBuffer || !current) return;
+  if (current.trimEnd - current.trimStart < 1){ showMicWarn(t("tooShort")); return; }
+  stopPlayback(); stopAb();
+  const btn = $("masterBtn");
+  btn.disabled = true;
+  btn.textContent = t("mastering");
+  try {
+    const input = trimmedBuffer();
+    const isAudiobook = profile === "audiobook";
+    const target = isAudiobook ? -20.5 : (input.numberOfChannels > 1 ? -16 : -19);
+    const unit = isAudiobook ? "dB RMS" : "LUFS";
+    const measure = isAudiobook ? measureRmsDb : measureLoudness;
+
+    const beforeVal = measure(input);
+    const beforePeak = measurePeakDb(input);
+
+    // Pass 1: chain at unity, measure, compute normalisation gain.
+    const pass1 = await renderChain(input, 0, false);
+    let gainDb = target - measure(pass1);
+    // Peak ceiling -1.5 dBFS (sample peak; true-peak margin per reference table).
+    const peakAfterGain = measurePeakDb(pass1) + gainDb;
+    if (peakAfterGain > -1.5) gainDb -= (peakAfterGain + 1.5);
+    gainDb = Math.max(-24, Math.min(24, gainDb));
+
+    // Pass 2: same chain + gain + limiter safety.
+    masterBuffer = await renderChain(input, gainDb, true);
+    const afterVal = measure(masterBuffer);
+    const afterPeak = measurePeakDb(masterBuffer);
+    masterInfo = { beforeVal, beforePeak, afterVal, afterPeak, unit, target,
+                   origBuffer: input, profile };
+
+    const fmt = (v) => (v <= -69 ? "−∞" : v.toFixed(1).replace("-", "−")) + " " + unit;
+    $("measBefore").textContent = fmt(beforeVal);
+    $("measAfter").textContent = fmt(afterVal);
+    $("peakBefore").textContent = t("peak") + " " + beforePeak.toFixed(1).replace("-", "−") + " dBFS";
+    $("peakAfter").textContent = t("peak") + " " + afterPeak.toFixed(1).replace("-", "−") + " dBFS";
+    $("abBox").classList.add("show");
+    setAbSide("master");
+    btn.textContent = t("masterDone");
+    setTimeout(() => { btn.textContent = t("masterBtn"); }, 2600);
+  } catch (e) {
+    btn.textContent = t("masterBtn");
+    showMicWarn(t("decodeFail"));
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ---------- A/B playback (volume-matched) ---------- */
+let abSrcOrig = null, abSrcMaster = null, abGainOrig = null, abGainMaster = null;
+let abPlaying = false, abStartedAt = 0, abOffset = 0, abSide = "master";
+function setAbSide(side){
+  abSide = side;
+  $("abOrig").classList.toggle("on", side === "orig");
+  $("abMaster").classList.toggle("on", side === "master");
+  if (abPlaying && abGainOrig && abGainMaster && audioCtx){
+    const now = audioCtx.currentTime;
+    const matchDb = Math.max(-24, Math.min(24,
+      (masterInfo ? masterInfo.afterVal - masterInfo.beforeVal : 0)));
+    // Original is lifted/lowered to the master's loudness for a fair A/B.
+    abGainOrig.gain.setTargetAtTime(side === "orig" ? dbToLin(matchDb) : 0, now, 0.03);
+    abGainMaster.gain.setTargetAtTime(side === "master" ? 1 : 0, now, 0.03);
+  }
+}
+$("abOrig").addEventListener("click", () => setAbSide("orig"));
+$("abMaster").addEventListener("click", () => setAbSide("master"));
+function stopAb(){
+  for (const s of [abSrcOrig, abSrcMaster]){
+    if (s){ try { s.onended = null; s.stop(); } catch (e) {} }
+  }
+  abSrcOrig = abSrcMaster = abGainOrig = abGainMaster = null;
+  abPlaying = false;
+  $("abPlayBtn").textContent = "▶";
+}
+$("abPlayBtn").addEventListener("click", async () => {
+  if (!masterBuffer || !masterInfo) return;
+  if (abPlaying){
+    abOffset += audioCtx.currentTime - abStartedAt;
+    stopAb();
+    return;
+  }
+  stopPlayback();
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") await audioCtx.resume();
+  const dur = masterBuffer.duration;
+  if (abOffset >= dur - 0.05) abOffset = 0;
+  abGainOrig = audioCtx.createGain();
+  abGainMaster = audioCtx.createGain();
+  abGainOrig.connect(audioCtx.destination);
+  abGainMaster.connect(audioCtx.destination);
+  abSrcOrig = audioCtx.createBufferSource();
+  abSrcOrig.buffer = masterInfo.origBuffer;
+  abSrcOrig.connect(abGainOrig);
+  abSrcMaster = audioCtx.createBufferSource();
+  abSrcMaster.buffer = masterBuffer;
+  abSrcMaster.connect(abGainMaster);
+  const matchDb = Math.max(-24, Math.min(24, masterInfo.afterVal - masterInfo.beforeVal));
+  abGainOrig.gain.value = abSide === "orig" ? dbToLin(matchDb) : 0;
+  abGainMaster.gain.value = abSide === "master" ? 1 : 0;
+  abStartedAt = audioCtx.currentTime;
+  abSrcOrig.start(0, abOffset);
+  abSrcMaster.start(0, abOffset);
+  abPlaying = true;
+  $("abPlayBtn").textContent = "❚❚";
+  abSrcMaster.onended = () => { if (abPlaying){ abOffset = 0; stopAb(); } };
+});
+
+/* ---------- WAV export (16-bit PCM, encoded in JS) ---------- */
+function bufferToWavBlob(buf){
+  const nCh = buf.numberOfChannels, sr = buf.sampleRate, len = buf.length;
+  const bytesPerSample = 2, blockAlign = nCh * bytesPerSample;
+  const dataSize = len * blockAlign;
+  const ab = new ArrayBuffer(44 + dataSize);
+  const v = new DataView(ab);
+  const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+  writeStr(0, "RIFF"); v.setUint32(4, 36 + dataSize, true); writeStr(8, "WAVE");
+  writeStr(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+  v.setUint16(22, nCh, true); v.setUint32(24, sr, true);
+  v.setUint32(28, sr * blockAlign, true); v.setUint16(32, blockAlign, true);
+  v.setUint16(34, 16, true);
+  writeStr(36, "data"); v.setUint32(40, dataSize, true);
+  const chans = [];
+  for (let c = 0; c < nCh; c++) chans.push(buf.getChannelData(c));
+  let off = 44;
+  for (let i = 0; i < len; i++){
+    for (let c = 0; c < nCh; c++){
+      const s = Math.max(-1, Math.min(1, chans[c][i]));
+      v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      off += 2;
+    }
+  }
+  return new Blob([ab], { type: "audio/wav" });
+}
+$("dlMasterBtn").addEventListener("click", () => {
+  if (!masterBuffer || !current) return;
+  download(bufferToWavBlob(masterBuffer),
+           safeName(current.name) + "-master-" + profile + ".wav");
+});
+
+/* ---------- Init ---------- */
+applyLang();
+loadLibrary();
+checkDraft();
+if ("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
