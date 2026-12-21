@@ -1,6 +1,6 @@
 /* Podcast Recorder: FreeLine (prototyp) — offline cache for the app shell.
    Bump VERSION when files change. Recordings live in IndexedDB, never here. */
-const VERSION = "freeline-recorder-v4";
+const VERSION = "freeline-recorder-v5";
 const ASSETS = [
   "./",
   "./index.html",
