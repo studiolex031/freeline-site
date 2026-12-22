@@ -552,7 +552,7 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:38px 0 46px;pos
 
   var playBtn = document.getElementById("playBtn");
   var abAudio = document.getElementById("abAudio");
-  var audioSrc = { before:abAudio.getAttribute("src"), after:"/audio-studio/ljud/sidan-efter.mp3" };
+  var audioSrc = { before:abAudio.getAttribute("src"), after:"/audio-studio/ljud/sidan-efter.mp3?v=pass04-5b7d4a04" };
   function stopPlay(){
     playing=false; playBtn.textContent="▶";
     playBtn.setAttribute("aria-label", mode==="after" ? "Play the after audio" : "Play the before audio");
@@ -684,5 +684,5 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:38px 0 46px;pos
   }catch(e){}
 })();
 </script>
-<section id="ljudbevis" style="max-width:900px;margin:40px auto;padding:28px;background:#111827;color:#fff;border-radius:20px;font-family:system-ui"><h2>Before & after — hear the difference</h2><p>Raw recording vs cleaned, warm and clear.</p><label>Before<audio controls preload="metadata" style="display:block;width:100%;margin:8px 0 18px" src="/audio-studio/ljud/sidan-fore.mp3"></audio></label><label>After<audio controls preload="metadata" style="display:block;width:100%;margin:8px 0" src="/audio-studio/ljud/sidan-efter.mp3"></audio></label></section></body>
+<section id="ljudbevis" style="max-width:900px;margin:40px auto;padding:28px;background:#111827;color:#fff;border-radius:20px;font-family:system-ui"><h2>Before & after — hear the difference</h2><p>Raw recording vs cleaned, warm and clear.</p><label>Before<audio controls preload="metadata" style="display:block;width:100%;margin:8px 0 18px" src="/audio-studio/ljud/sidan-fore.mp3"></audio></label><label>After<audio controls preload="metadata" style="display:block;width:100%;margin:8px 0" src="/audio-studio/ljud/sidan-efter.mp3?v=pass04-5b7d4a04"></audio></label></section></body>
 </html>
