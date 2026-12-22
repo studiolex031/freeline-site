@@ -226,7 +226,7 @@
       <div class="btn-row">
         <button class="btn primary" id="dlMasterBtn" type="button" data-i18n="dlMaster">Ladda ner master (WAV)</button>
       </div>
-      <p class="fine"><a href="https://buy.stripe.com/00w5kCfMs6MHbrffOUg7e1c" data-i18n="studioCta" style="color:inherit;font-weight:600">Vill du ha hela avsnittet mastrat? Boka hos FreeLine Audio Studio — 690 kr →</a></p>
+      <p class="fine"><a href="https://buy.stripe.com/00w5kCfMs6MHbrffOUg7e1c" data-track="master_cta_click" data-track-props='{"destination":"stripe","plan":"episode","price_sek":690}' data-i18n="studioCta" style="color:inherit;font-weight:600">Vill du ha hela avsnittet mastrat? Boka hos FreeLine Audio Studio — 690 kr →</a></p>
       <p class="fine" data-i18n="masterFine">A/B är volymmatchad så att ”högre” inte luras att låta ”bättre”. Detta är en prototypapproximation i webbläsaren — den skarpa plattformsmotorn (tal-EQ, brusreducering, QC-rapport på slutfilen) återstår.</p>
     </div>
   </section>
@@ -360,6 +360,7 @@ const fmtTimer = (s) => {
 const dbToLin = (db) => Math.pow(10, db / 20);
 const linToDb = (x) => 20 * Math.log10(Math.max(x, 1e-9));
 function download(blob, filename){
+  if (window.freelineTrack) freelineTrack("recording_exported", { kind: filename.indexOf("-master-") !== -1 ? "master" : "original" });
   if (window.revealInstallPrompt) window.revealInstallPrompt();
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -529,6 +530,7 @@ async function finishRecording(){
   await dbClearDraft().catch(() => {});
   await loadLibrary();
   selectRecording(rec.id);
+  if (window.freelineTrack) freelineTrack("recording_finished", { duration_sec: Math.round(duration) });
   if (window.revealInstallPrompt) window.revealInstallPrompt();
 }
 function updateRecUi(){
@@ -1075,14 +1077,17 @@ if ("serviceWorker" in navigator){
   window.revealInstallPrompt = function(){ if (!standalone) btn.hidden = false; };
   btn.addEventListener("click", function(){
     if (window.goatcounter) goatcounter.count({ path: "recorder-install-click", event: true });
+    if (window.freelineTrack) freelineTrack("install_click", { app: "recorder" });
     el.showDialog();
   });
   el.addEventListener("pwa-install-success-event", function(){
     btn.hidden = true;
     if (window.goatcounter) goatcounter.count({ path: "recorder-install", event: true });
+    if (window.freelineTrack) freelineTrack("install_completed", { app: "recorder" });
   });
 })();
 </script>
+<script src="../assets/posthog.js"></script>
 <script data-goatcounter="https://fjordtone.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
