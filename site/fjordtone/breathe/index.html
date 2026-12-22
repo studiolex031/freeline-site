@@ -297,6 +297,7 @@ function recordSession(){
   const days=store.get("days",[]); if(!days.includes(key)){days.push(key); store.set("days",days.slice(-400));}
   store.set("sessions",store.get("sessions",0)+1);
   store.set("minutes",Math.round((store.get("minutes",0)+sessionSeconds/60)*10)/10);
+  if(window.freelineTrack) freelineTrack("session_completed",{cycles:cycle});
   sessionSeconds=0; renderStats();
 }
 function streak(){
@@ -397,14 +398,17 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   window.revealInstallPrompt=function(){ if(!standalone) btn.hidden=false; };
   btn.addEventListener("click",function(){
     if(window.goatcounter) goatcounter.count({path:"breathe-install-click",event:true});
+    if(window.freelineTrack) freelineTrack("install_click",{app:"breathe"});
     el.showDialog();
   });
   el.addEventListener("pwa-install-success-event",function(){
     btn.hidden=true;
     if(window.goatcounter) goatcounter.count({path:"breathe-install",event:true});
+    if(window.freelineTrack) freelineTrack("install_completed",{app:"breathe"});
   });
 })();
 </script>
+<script src="../../assets/posthog.js"></script>
 <script data-goatcounter="https://fjordtone.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

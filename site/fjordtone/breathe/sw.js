@@ -1,6 +1,6 @@
 "use strict";
 /* FjordTone Breathe — offline cache. Bump VERSION when files change. */
-const VERSION = "fjordtone-breathe-v4";
+const VERSION = "fjordtone-breathe-v5";
 const ASSETS = [
   "./",
   "./index.html",
