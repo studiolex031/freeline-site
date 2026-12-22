@@ -10,7 +10,11 @@
 <meta property="og:description" content="Spela in podcast direkt i webbläsaren och mastra rösten med en knapp. Gratis, utan konto — en del av FreeLine Audio Studio.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://freeline.se/recorder/">
-<meta property="og:image" content="https://freeline.se/recorder/icons/icon-512.png">
+<meta property="og:image" content="https://freeline.se/recorder/recorder-og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freeline.se/recorder/recorder-og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -227,6 +231,10 @@
     </div>
   </section>
 
+  <div class="btn-row" style="margin-top:16px">
+    <button class="btn ghost small" id="installBtn" type="button" hidden data-i18n="installBtn">Installera appen</button>
+  </div>
+
   <footer data-i18n="footer">Prototyp för granskning — ingenting laddas upp, allt stannar på enheten. Namnet Podcast Recorder: FreeLine beslutades av Alexander 2026-12-21; varumärkesregistrering är inte kontrollerad.</footer>
   <footer style="margin-top:6px"><span data-i18n="partOf">En del av</span> <a href="../audio-studio/" style="color:inherit;font-weight:600">FreeLine Audio Studio</a></footer>
 </div>
@@ -250,7 +258,7 @@ const STR = {
     profAudiobookSub:"−20,5 dB RMS (ACX-centrum)", masterBtn:"Mastra med en knapp",
     priceNote:"Prisförslag (ej godkänt): 49 kr per avsnitt. Provet här är gratis.",
     abOrig:"Original", abMaster:"Master", measBefore:"Före (ungefär)", measAfter:"Efter (ungefär)",
-    dlMaster:"Ladda ner master (WAV)", studioCta:"Vill du ha hela avsnittet mastrat? Boka hos FreeLine Audio Studio — 690 kr →", partOf:"En del av",
+    dlMaster:"Ladda ner master (WAV)", installBtn:"Installera appen", studioCta:"Vill du ha hela avsnittet mastrat? Boka hos FreeLine Audio Studio — 690 kr →", partOf:"En del av",
     masterFine:"A/B är volymmatchad så att ”högre” inte luras att låta ”bättre”. Detta är en prototypapproximation i webbläsaren — den skarpa plattformsmotorn (tal-EQ, brusreducering, QC-rapport på slutfilen) återstår.",
     footer:"Prototyp för granskning — ingenting laddas upp, allt stannar på enheten. Namnet Podcast Recorder: FreeLine beslutades av Alexander 2026-12-21; varumärkesregistrering är inte kontrollerad.",
     ready:"Redo att spela in", recording:"● Spelar in — autosparar på enheten",
@@ -276,7 +284,7 @@ const STR = {
     profAudiobookSub:"−20.5 dB RMS (ACX centre)", masterBtn:"Master with one button",
     priceNote:"Price proposal (not approved): SEK 49 per episode. This trial is free.",
     abOrig:"Original", abMaster:"Master", measBefore:"Before (approx.)", measAfter:"After (approx.)",
-    dlMaster:"Download master (WAV)", studioCta:"Want the full episode mastered? Book FreeLine Audio Studio — 690 SEK →", partOf:"Part of",
+    dlMaster:"Download master (WAV)", installBtn:"Install the app", studioCta:"Want the full episode mastered? Book FreeLine Audio Studio — 690 SEK →", partOf:"Part of",
     masterFine:"A/B is volume-matched so “louder” can't pretend to be “better”. This is a browser prototype approximation — the real platform engine (speech EQ, noise reduction, QC report on the final file) is still to come.",
     footer:"Prototype for review — nothing is uploaded, everything stays on this device. The name Podcast Recorder: FreeLine was decided by Alexander on 2026-12-21; trademark registration has not been checked.",
     ready:"Ready to record", recording:"● Recording — auto-saving on device",
@@ -352,6 +360,7 @@ const fmtTimer = (s) => {
 const dbToLin = (db) => Math.pow(10, db / 20);
 const linToDb = (x) => 20 * Math.log10(Math.max(x, 1e-9));
 function download(blob, filename){
+  if (window.revealInstallPrompt) window.revealInstallPrompt();
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url; a.download = filename;
@@ -520,6 +529,7 @@ async function finishRecording(){
   await dbClearDraft().catch(() => {});
   await loadLibrary();
   selectRecording(rec.id);
+  if (window.revealInstallPrompt) window.revealInstallPrompt();
 }
 function updateRecUi(){
   const btn = $("recBtn");
@@ -1049,6 +1059,29 @@ checkDraft();
 if ("serviceWorker" in navigator){
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
+</script>
+<pwa-install manual-apple manual-chrome use-local-storage
+  manifest-url="manifest.webmanifest"
+  install-description="Installera Podcast Recorder på hemskärmen — spela in direkt, även offline. Gratis, utan konto."></pwa-install>
+<script src="../assets/vendor/pwa-install.bundle.js"></script>
+<script>
+/* Installprompt efter värde (första inspelningen/exporten), aldrig vid sidladdning. */
+(function(){
+  var el = document.querySelector("pwa-install");
+  var btn = document.getElementById("installBtn");
+  if (!el || !btn) return;
+  el.styles = { "--tint-color": "#177e7a" };
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  window.revealInstallPrompt = function(){ if (!standalone) btn.hidden = false; };
+  btn.addEventListener("click", function(){
+    if (window.goatcounter) goatcounter.count({ path: "recorder-install-click", event: true });
+    el.showDialog();
+  });
+  el.addEventListener("pwa-install-success-event", function(){
+    btn.hidden = true;
+    if (window.goatcounter) goatcounter.count({ path: "recorder-install", event: true });
+  });
+})();
 </script>
 <script data-goatcounter="https://fjordtone.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

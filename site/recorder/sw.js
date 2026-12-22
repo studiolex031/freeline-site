@@ -1,6 +1,6 @@
 /* Podcast Recorder: FreeLine (prototyp) — offline cache for the app shell.
    Bump VERSION when files change. Recordings live in IndexedDB, never here. */
-const VERSION = "freeline-recorder-v6";
+const VERSION = "freeline-recorder-v7";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +9,8 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png"
+  "./icons/apple-touch-icon.png",
+  "../assets/vendor/pwa-install.bundle.js"
 ];
 
 self.addEventListener("install", (event) => {
