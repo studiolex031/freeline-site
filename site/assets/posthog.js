@@ -4,9 +4,14 @@
  * avstängd även i projektinställningarna. På localhost laddas ingen SDK
  * och inga events skickas, så testtrafik inte förorenar funneldatan.
  *
- * Design: cookieless (persistence "memory" = inget sparas i webbläsaren),
- * ingen autocapture, ingen session recording, inga personprofiler för
- * anonyma besökare, DNT respekteras. GoatCounter ligger kvar som publik
+ * Design: cookieless_mode "always" (Alexanders beslut 2026-12-22 för
+ * cross-page-funnel): inget sparas i webbläsaren, PostHog räknar besökare
+ * med en server-side hash (dagligt roterande salt, IP/UA/hostname) så
+ * steget recorder → audio-studio → checkout kan sys ihop samma dag.
+ * Kräver "Enable cookieless tracking" på i projektinställningarna
+ * (Settings > Project > Web analytics), annars kastas events.
+ * Ingen autocapture, ingen session recording, inga personprofiler,
+ * DNT respekteras. GoatCounter ligger kvar som publik
  * räknare; PostHog mäter funneln (inspelning → export → CTA → checkout).
  * Inga personuppgifter i events: inga filnamn, namn eller e-post.
  *
@@ -65,8 +70,9 @@
     window.posthog.init(POSTHOG_PROJECT_KEY, {
       api_host: "https://eu.i.posthog.com",
       ui_host: "https://eu.posthog.com",
+      cookieless_mode: "always",
       persistence: "memory",
-      person_profiles: "identified_only",
+      person_profiles: "never",
       autocapture: false,
       capture_pageview: true,
       capture_pageleave: false,
