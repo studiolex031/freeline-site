@@ -32,6 +32,42 @@ window.FREELINE_PROJECTS = [
     "livePayments": true
   },
   {
+    "id": "energybridge",
+    "name": "EnergyBridge",
+    "tagline": "Billigare el. Mer kvar till livet. Bevakning 29 kr/mån inkl. moms, 14 dagar gratis.",
+    "category": "data", "status": "live", "year": 2026, "accent": "#10b981",
+    "description": "Jämför elavtal och se kvartspriser för SE1–SE4 med besparingskalkyl. Billigast för dig först — aldrig provisionen. Bevakning 29 kr/mån inkl. moms, 14 dagar gratis.",
+    "features": ["Kvartspriser SE1–SE4", "Besparingskalkyl", "Bevakning 29 kr/mån inkl. moms, 14 dagar gratis"],
+    "stack": ["HTML", "JavaScript"], "live": "https://freeline.se/energybridge/"
+  },
+  {
+    "id": "fjordtone",
+    "name": "FjordTone Audio",
+    "tagline": "Where sound meets emotion — nordisk premiumljudproduktion och wellbeing.",
+    "category": "ai", "status": "live", "year": 2026, "accent": "#7dd3fc",
+    "description": "Nordiskt premiumvarumärke för ljudproduktion: podd, film och varumärken, plus avslappnande wellbeing-musik och Breathe-appen med 4-7-8-andning.",
+    "features": ["Pilotavsnitt med fast pris före start", "Wellbeing-musik", "Breathe: 4-7-8-andning gratis i webbläsaren"],
+    "stack": ["Ardour", "HTML"], "live": "https://freeline.se/fjordtone/"
+  },
+  {
+    "id": "podcast-recorder",
+    "name": "Podcast Recorder: FreeLine",
+    "tagline": "Spela in din podd gratis direkt i webbläsaren.",
+    "category": "ai", "status": "live", "year": 2026, "accent": "#f59e0b",
+    "description": "Inspelning, autospar, bibliotek och trim i webbläsaren — inspelningar stannar lokalt på din enhet. Enknapps-masterprov med A/B-lyssning, sedan FreeLine Audio Studio.",
+    "features": ["Gratis inspelning i webbläsaren", "Autospar och bibliotek", "Masterprov med A/B"],
+    "stack": ["PWA", "Web Audio"], "live": "https://freeline.se/recorder/"
+  },
+  {
+    "id": "audio-studio",
+    "name": "FreeLine Audio Studio",
+    "tagline": "Varm, ren dialog med mätrapport. 690 kr/avsnitt, 1 990 kr/mån.",
+    "category": "ai", "status": "live", "year": 2026, "accent": "#e8b64c",
+    "description": "Mix och master för podd med före/efter-bevis och mätrapport på varje avsnitt. 690 kr totalt/avsnitt, 1 990 kr totalt/månad, ingen moms tillkommer.",
+    "features": ["690 kr/avsnitt", "1 990 kr/mån", "Före/efter-bevis och mätrapport"],
+    "stack": ["FFmpeg", "HTML"], "live": "https://freeline.se/audio-studio/"
+  },
+  {
     "id": "flagships",
     "name": "FlagShips",
     "tagline": "Bygg ditt eget AI-flaggskepp. Äg det, kör det, sälj det vidare.",
@@ -290,27 +326,6 @@ window.FREELINE_PROJECTS = [
       "Vanilla JS"
     ],
     "live": ""
-  },
-  {
-    "id": "energybridge",
-    "name": "EnergyBridge",
-    "tagline": "Se elpriset i ditt elområde — och vad flytten är värd netto. Bevakning 29 kr/mån.",
-    "category": "data",
-    "status": "pilot",
-    "year": 2026,
-    "accent": "#3b82f6",
-    "description": "EnergyBridge visar kvartspriser för SE1–SE4, morgondagens priser och vad du kan spara genom att flytta förbrukning till billigare timmar. Alla beräkningar visas öppet med källa och antaganden. Kräver kvarts- eller timprisavtal. Priserna är gratis — Bevakning (29 kr/mån inkl. moms, 14 dagar gratis utan kort) är planen och påminnelsen.",
-    "features": [
-      "Kvartspriser för SE1–SE4 och morgondagens priser",
-      "Besparingskalkyl med öppna antaganden",
-      "Larm vid dyra timmar (under utveckling)",
-      "Bevakning 29 kr/mån inkl. moms, 14 dagar gratis utan kort"
-    ],
-    "stack": [
-      "FastAPI",
-      "Python"
-    ],
-    "live": "https://freeline.se/energybridge/"
   },
   {
     "id": "wsl-bridge",
