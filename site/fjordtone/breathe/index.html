@@ -10,7 +10,11 @@
 <meta property="og:description" content="A calm 4-7-8 breathing routine by FjordTone Audio. Free, no account, works offline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://freeline.se/fjordtone/breathe/">
-<meta property="og:image" content="https://freeline.se/fjordtone/breathe/icons/icon-512.png">
+<meta property="og:image" content="https://freeline.se/fjordtone/breathe/breathe-og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://freeline.se/fjordtone/breathe/breathe-og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -144,6 +148,9 @@
       <button class="btn primary" id="startBtn">Starta</button>
       <button class="btn" id="resetBtn">Återställ</button>
     </div>
+    <div class="controls">
+      <button class="btn" id="installBtn" type="button" hidden data-i18n="installBtn">Installera appen</button>
+    </div>
   </section>
 
   <div class="group">
@@ -189,7 +196,7 @@ const I18N = {
     sound:"Ljud", vibration:"Vibration", sleep:"Sömnläge",
     history:"Din rutin", streak:"Dagar i rad", sessions:"Sessioner", minutes:"Minuter",
     cycle:(a,b)=> b>0 ? `Cykel ${a} av ${b}` : `Cykel ${a} · fritt`,
-    done:"Klart. Vila en stund i stillheten.",
+    done:"Klart. Vila en stund i stillheten.", installBtn:"Installera appen",
     note:"En avslappningsrutin för vardagen — inga medicinska löften. Känns det obehagligt, avbryt och andas som vanligt. Historiken sparas endast lokalt i din webbläsare."},
   en:{ title:'Breathe in. <em>Hold.</em> Release.',
     subtitle:"A calm 4·7·8 routine: breathe in for 4 seconds, hold for 7, breathe out for 8. Follow the circle at your own pace.",
@@ -199,7 +206,7 @@ const I18N = {
     sound:"Sound", vibration:"Vibration", sleep:"Sleep mode",
     history:"Your routine", streak:"Day streak", sessions:"Sessions", minutes:"Minutes",
     cycle:(a,b)=> b>0 ? `Cycle ${a} of ${b}` : `Cycle ${a} · free`,
-    done:"Done. Rest a moment in the stillness.",
+    done:"Done. Rest a moment in the stillness.", installBtn:"Install the app",
     note:"A relaxation routine for everyday life — no medical promises. If it feels uncomfortable, stop and breathe normally. History is stored only locally in your browser."}
 };
 const PHASES=[{key:"inhale",dur:4,from:.72,to:1.12,freq:392},
@@ -282,6 +289,7 @@ function finish(){
   setOrb(.72); buzz([60,80,60]);
   if(audio) audio.gain.gain.setTargetAtTime(0,audio.ctx.currentTime,.4);
   recordSession();
+  if(window.revealInstallPrompt) window.revealInstallPrompt();
 }
 function recordSession(){
   if(sessionSeconds<10) return;
@@ -344,6 +352,7 @@ function startPause(){
   rafId=requestAnimationFrame(tick);
 }
 function reset(){
+  if(cycle>0 && window.revealInstallPrompt) window.revealInstallPrompt();
   if(cycle>0||sessionSeconds>=19) recordSession(); // count completed cycles in free mode too
   running=false; cancelAnimationFrame(rafId); releaseWake();
   phaseIdx=0; cycle=0; pausedElapsed=0; sessionSeconds=0;
@@ -372,6 +381,29 @@ applyToggles(); applyLang(); setOrb(.72);
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
+</script>
+<pwa-install manual-apple manual-chrome use-local-storage
+  manifest-url="manifest.webmanifest"
+  install-description="Add Breathe to your home screen — one tap to calm, works offline. Free, no account."></pwa-install>
+<script src="../../assets/vendor/pwa-install.bundle.js"></script>
+<script>
+/* Install prompt after value (first completed session), never on page load. */
+(function(){
+  var el=document.querySelector("pwa-install");
+  var btn=document.getElementById("installBtn");
+  if(!el||!btn) return;
+  el.styles={"--tint-color":"#243F50"};
+  var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+  window.revealInstallPrompt=function(){ if(!standalone) btn.hidden=false; };
+  btn.addEventListener("click",function(){
+    if(window.goatcounter) goatcounter.count({path:"breathe-install-click",event:true});
+    el.showDialog();
+  });
+  el.addEventListener("pwa-install-success-event",function(){
+    btn.hidden=true;
+    if(window.goatcounter) goatcounter.count({path:"breathe-install",event:true});
+  });
+})();
 </script>
 <script data-goatcounter="https://fjordtone.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

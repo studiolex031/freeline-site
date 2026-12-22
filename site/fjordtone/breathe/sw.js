@@ -1,6 +1,6 @@
 "use strict";
 /* FjordTone Breathe — offline cache. Bump VERSION when files change. */
-const VERSION = "fjordtone-breathe-v3";
+const VERSION = "fjordtone-breathe-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +9,8 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png"
+  "./icons/apple-touch-icon.png",
+  "../../assets/vendor/pwa-install.bundle.js"
 ];
 
 self.addEventListener("install", (event) => {
