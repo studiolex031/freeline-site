@@ -47,7 +47,8 @@ window.FREELINE_PROJECTS = [
     "category": "ai", "status": "live", "year": 2026, "accent": "#7dd3fc",
     "description": "Nordiskt premiumvarumärke för ljudproduktion: podd, film och varumärken, plus avslappnande wellbeing-musik och Breathe-appen med 4-7-8-andning.",
     "features": ["Pilotavsnitt med fast pris före start", "Wellbeing-musik", "Breathe: 4-7-8-andning gratis i webbläsaren"],
-    "stack": ["Ardour", "HTML"], "live": "https://freeline.se/fjordtone/"
+    "stack": ["Ardour", "HTML"], "live": "https://freeline.se/fjordtone/",
+    "noShot": true
   },
   {
     "id": "podcast-recorder",
@@ -56,7 +57,8 @@ window.FREELINE_PROJECTS = [
     "category": "ai", "status": "live", "year": 2026, "accent": "#f59e0b",
     "description": "Inspelning, autospar, bibliotek och trim i webbläsaren — inspelningar stannar lokalt på din enhet. Enknapps-masterprov med A/B-lyssning, sedan FreeLine Audio Studio.",
     "features": ["Gratis inspelning i webbläsaren", "Autospar och bibliotek", "Masterprov med A/B"],
-    "stack": ["PWA", "Web Audio"], "live": "https://freeline.se/recorder/"
+    "stack": ["PWA", "Web Audio"], "live": "https://freeline.se/recorder/",
+    "noShot": true
   },
   {
     "id": "audio-studio",
@@ -65,7 +67,8 @@ window.FREELINE_PROJECTS = [
     "category": "ai", "status": "live", "year": 2026, "accent": "#e8b64c",
     "description": "Mix och master för podd med före/efter-bevis och mätrapport på varje avsnitt. 690 kr totalt/avsnitt, 1 990 kr totalt/månad, ingen moms tillkommer.",
     "features": ["690 kr/avsnitt", "1 990 kr/mån", "Före/efter-bevis och mätrapport"],
-    "stack": ["FFmpeg", "HTML"], "live": "https://freeline.se/audio-studio/"
+    "stack": ["FFmpeg", "HTML"], "live": "https://freeline.se/audio-studio/",
+    "noShot": true
   },
   {
     "id": "flagships",
