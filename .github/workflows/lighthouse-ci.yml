@@ -1,0 +1,41 @@
+# Lighthouse-grind mot de live pengasidorna.
+# Körs efter lyckad deploy (testar nydeployad version, inte gamla live),
+# veckovis och manuellt. Ingen upload-artifact/filesystem-upload:
+# Actions-lagringen på kontot är full och får inte förvärras.
+name: Lighthouse CI
+
+on:
+  workflow_run:
+    workflows: ["Deploy to freeline.se"]
+    types: [completed]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-ci
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vänta in deploy-propagering
+        if: github.event_name == 'workflow_run'
+        run: sleep 45
+      - name: Lighthouse collect + assert (ingen upload)
+        run: |
+          npx -y @lhci/cli@0.18.0 collect
+          npx -y @lhci/cli@0.18.0 assert
