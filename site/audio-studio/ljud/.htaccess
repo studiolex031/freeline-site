@@ -1,0 +1,6 @@
+# Fore/efter mp3 committed as .b64 text (snapshot push is UTF-8 only);
+# ljud.php decodes and serves real audio/mpeg with Range support.
+# A real binary .mp3 uploaded later takes precedence (!-f).
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(sidan-(fore|efter)\.mp3)$ ljud.php?f=$1 [L,QSA]
