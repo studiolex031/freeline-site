@@ -127,6 +127,37 @@
   .price{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
   footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:22px;line-height:1.6}
   .hidden{display:none !important}
+  /* Memo (E19) */
+  .memo-row{display:flex;gap:10px;flex-wrap:wrap}
+  .memo-btn{flex:1;min-width:150px;padding:16px;font-size:16px;border:0;border-radius:999px;
+    background:var(--gold);color:#fff;font-weight:700;cursor:pointer;min-height:56px;
+    box-shadow:0 8px 20px rgba(201,164,92,.35)}
+  .memo-btn.recording{background:var(--rec);box-shadow:0 8px 20px rgba(214,69,65,.35)}
+  .memo-btn:disabled{opacity:.45;cursor:default}
+  .marker-btn{padding:16px 20px;font-size:15px;border:1px solid var(--line);border-radius:999px;
+    background:#fff;color:var(--ink);font-weight:700;cursor:pointer;min-height:56px}
+  .marker-btn:disabled{opacity:.4;cursor:default}
+  .memo-tools{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  @media (min-width:560px){.memo-tools{grid-template-columns:2fr 1fr}}
+  .memo-tools input[type=search],.memo-tools select{width:100%;font-size:16px;padding:12px 14px;
+    border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+  .memo-item{border-top:1px solid var(--line);padding:14px 2px}
+  .memo-item:first-of-type{border-top:0}
+  .memo-title{width:100%;font-size:16px;font-weight:600;border:0;border-bottom:1px solid var(--line);
+    padding:6px 2px;background:transparent;color:var(--ink)}
+  .memo-title:focus{outline:none;border-bottom-color:var(--gold)}
+  .memo-meta{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .memo-item audio{width:100%;margin-top:10px;height:44px}
+  .memo-item textarea{width:100%;font-size:15px;border:1px solid var(--line);border-radius:12px;
+    padding:10px 12px;margin-top:10px;background:#fff;color:var(--ink);resize:vertical;min-height:44px}
+  .memo-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);margin-top:12px;display:block}
+  .memo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .memo-actions .btn{min-height:44px}
+  .memo-status{font-size:13.5px;color:var(--muted);margin-top:10px;min-height:18px}
+  .memo-status.rec{color:var(--rec);font-weight:600}
+  .storage-info{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .storage-info.warn{color:#7a5b14;font-weight:600}
 </style>
 </head>
 <body>
@@ -160,6 +191,28 @@
     <p class="hint" data-i18n="recHint">Inspelningen sparas automatiskt på enheten medan du spelar in. Originalet är alltid ditt och kan laddas ner gratis.</p>
     <div class="warn" id="micWarn"></div>
     <div class="draft" id="draftBox"></div>
+  </section>
+
+  <!-- Memo (E19) -->
+  <section class="card" aria-label="Memo">
+    <h2 data-i18n="memoH">Memo</h2>
+    <div class="memo-row">
+      <button class="memo-btn" id="memoBtn" type="button" data-i18n="memoRec">● Spela in memo</button>
+      <button class="marker-btn" id="markerBtn" type="button" disabled data-i18n="memoMarker">⚑ Markör</button>
+    </div>
+    <div class="memo-status" id="memoStatus"></div>
+    <p class="hint" style="text-align:left" data-i18n="memoHint">Ett tryck spelar in ett memo — även mitt i avsnittsinspelningen, utan att avbryta huvudspåret. Memot får då en tidstämpel i avsnittet. Allt sparas lokalt på enheten, ingenting skickas till en server.</p>
+    <div class="memo-tools">
+      <input type="search" id="memoSearch" data-i18n-ph="memoSearchPh" placeholder="Sök bland memos…">
+      <select id="memoEpisodeFilter" aria-label="Avsnitt"></select>
+    </div>
+    <div id="memoList"></div>
+    <p class="empty" id="memoEmpty" data-i18n="memoEmpty">Inga memos ännu.</p>
+    <div class="btn-row">
+      <button class="btn ghost small" id="memoExportZip" type="button" data-i18n="memoExportZip">Exportera alla (zip)</button>
+      <button class="btn ghost small" id="memoExportTxt" type="button" data-i18n="memoExportTxt">Exportera alla (text)</button>
+    </div>
+    <div class="storage-info" id="memoStorage"></div>
   </section>
 
   <!-- Library -->
@@ -269,7 +322,21 @@ const STR = {
     untitled:"Inspelning", imported:"Importerad fil", mastering:"Mastrar…", masterDone:"Master klar — A/B-lyssna nedan",
     peak:"Topp", confirmDelete:"Ta bort inspelningen från enheten?",
     tooShort:"För kort efter trimning för att mastra.", decodeFail:"Filen kunde inte avkodas av webbläsaren.",
-    iosNote:"Tips för iPhone: håll skärmen tänd under inspelning — iOS pausar inspelning i bakgrunden. Autospar skyddar det som redan spelats in."
+    iosNote:"Tips för iPhone: håll skärmen tänd under inspelning — iOS pausar inspelning i bakgrunden. Autospar skyddar det som redan spelats in.",
+    memoH:"Memo", memoRec:"● Spela in memo", memoStop:"■ Stoppa memo", memoMarker:"⚑ Markör",
+    memoHint:"Ett tryck spelar in ett memo — även mitt i avsnittsinspelningen, utan att avbryta huvudspåret. Memot får då en tidstämpel i avsnittet. Allt sparas lokalt på enheten, ingenting skickas till en server.",
+    memoSearchPh:"Sök bland memos…", memoEmpty:"Inga memos ännu.",
+    memoExportZip:"Exportera alla (zip)", memoExportTxt:"Exportera alla (text)",
+    memoAllEpisodes:"Alla avsnitt", memoNoEpisode:"Utan avsnitt",
+    memoTitleLabel:"Memo-titel", memoNote:"Anteckning", memoNotePh:"Skriv en anteckning…",
+    memoTranscript:"Transkript", memoNotTranscribed:"ej transkriberad",
+    memoMarkerOnly:"markör", memoMarkerSaved:"Markör sparad",
+    memoExportWav:"Exportera WAV", memoExportMp3:"Exportera MP3", memoShare:"Dela",
+    memoConfirmDelete:"Ta bort memot från enheten?", memoDefaultTitle:"Memo",
+    memoRecording:"● Spelar in memo",
+    memoStorage:"Lagring på enheten", memoStorageWarn:"nära gränsen — exportera och rensa",
+    memoStorageFull:"Lagringen är full — memot kunde inte sparas. Exportera och ta bort gamla inspelningar/memos.",
+    memoTranscribeAsk:"Transkribera memot med webbläsarens taligenkänning? Den är inte garanterat lokal (Chrome skickar ljud till Googles tjänst). Avbryt = memot markeras ’ej transkriberad’ och ingenting skickas."
   },
   en: {
     title:"Podcast Recorder: FreeLine", proto:"Prototype",
@@ -295,7 +362,21 @@ const STR = {
     untitled:"Recording", imported:"Imported file", mastering:"Mastering…", masterDone:"Master ready — A/B listen below",
     peak:"Peak", confirmDelete:"Delete this recording from the device?",
     tooShort:"Too short after trimming to master.", decodeFail:"The browser could not decode this file.",
-    iosNote:"iPhone tip: keep the screen on while recording — iOS pauses recording in the background. Auto-save protects what is already recorded."
+    iosNote:"iPhone tip: keep the screen on while recording — iOS pauses recording in the background. Auto-save protects what is already recorded.",
+    memoH:"Memo", memoRec:"● Record memo", memoStop:"■ Stop memo", memoMarker:"⚑ Marker",
+    memoHint:"One tap records a memo — even mid-episode, without interrupting the main track. The memo then gets an episode timestamp. Everything is stored locally on this device; nothing is sent to a server.",
+    memoSearchPh:"Search memos…", memoEmpty:"No memos yet.",
+    memoExportZip:"Export all (zip)", memoExportTxt:"Export all (text)",
+    memoAllEpisodes:"All episodes", memoNoEpisode:"No episode",
+    memoTitleLabel:"Memo title", memoNote:"Note", memoNotePh:"Write a note…",
+    memoTranscript:"Transcript", memoNotTranscribed:"not transcribed",
+    memoMarkerOnly:"marker", memoMarkerSaved:"Marker saved",
+    memoExportWav:"Export WAV", memoExportMp3:"Export MP3", memoShare:"Share",
+    memoConfirmDelete:"Delete this memo from the device?", memoDefaultTitle:"Memo",
+    memoRecording:"● Recording memo",
+    memoStorage:"Device storage", memoStorageWarn:"near the limit — export and clean up",
+    memoStorageFull:"Storage is full — the memo could not be saved. Export and delete old recordings/memos.",
+    memoTranscribeAsk:"Transcribe with the browser speech recognition? It is not guaranteed local (Chrome sends audio to Google's service). Cancel = memo is marked 'not transcribed' and nothing is sent."
   }
 };
 let lang = localStorage.getItem("freeline-recorder-lang") || "sv";
@@ -303,6 +384,8 @@ const t = (k) => (STR[lang] && STR[lang][k]) || STR.sv[k] || k;
 function applyLang(){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  if (typeof renderMemos === "function") renderMemos();
   document.getElementById("langSv").classList.toggle("on", lang === "sv");
   document.getElementById("langEn").classList.toggle("on", lang === "en");
   localStorage.setItem("freeline-recorder-lang", lang);
@@ -315,7 +398,7 @@ document.getElementById("langSv").addEventListener("click", () => { lang = "sv";
 document.getElementById("langEn").addEventListener("click", () => { lang = "en"; applyLang(); });
 
 /* ---------- IndexedDB ---------- */
-const DB_NAME = "freeline-recorder", DB_VER = 1;
+const DB_NAME = "freeline-recorder", DB_VER = 2;
 function openDb(){
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, DB_VER);
@@ -323,6 +406,7 @@ function openDb(){
       const db = req.result;
       if (!db.objectStoreNames.contains("recordings")) db.createObjectStore("recordings", { keyPath:"id" });
       if (!db.objectStoreNames.contains("draft")) db.createObjectStore("draft", { keyPath:"id" });
+      if (!db.objectStoreNames.contains("memos")) db.createObjectStore("memos", { keyPath:"id" });
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -529,6 +613,7 @@ async function finishRecording(){
   await dbPutRec(rec).catch(() => {});
   await dbClearDraft().catch(() => {});
   await loadLibrary();
+  if (typeof linkSessionMemos === "function") await linkSessionMemos(rec.id);
   selectRecording(rec.id);
   if (window.freelineTrack) freelineTrack("recording_finished", { duration_sec: Math.round(duration) });
   if (window.revealInstallPrompt) window.revealInstallPrompt();
@@ -543,6 +628,7 @@ function updateRecUi(){
   setRecStatus(recState === "recording" ? t("recording") :
                recState === "paused" ? t("paused") : t("ready"),
                recState === "recording");
+  if (typeof updateMemoUi === "function") updateMemoUi();
 }
 $("recBtn").addEventListener("click", () => {
   if (recState === "idle") startRecording(); else stopRecording();
@@ -1053,6 +1139,439 @@ $("dlMasterBtn").addEventListener("click", () => {
   download(bufferToWavBlob(masterBuffer),
            safeName(current.name) + "-master-" + profile + ".wav");
 });
+
+/* ---------- Memo (E19) ----------
+   Snabbmemo direkt i recordern. Under pågående avsnittsinspelning körs en
+   andra MediaRecorder på samma mikrofonström, så huvudspåret aldrig avbryts;
+   memot får tidstämpel i avsnittet och kopplas till avsnittet när det sparas.
+   Lagring: IndexedDB ("memos"), överlever omladdning, inget till server.
+   Transkribering: webbläsarens taligenkänning är INTE lokal i alla
+   webbläsare (Chrome skickar ljud till Googles tjänst), så den startas bara
+   efter uttryckligt val per memo-session; annars markeras memot ärligt
+   "ej transkriberad". Inget betalt API. */
+/*__MEMO_PURE_START__*/
+function memoCrc32(bytes){
+  let table = memoCrc32._t;
+  if (!table){
+    table = memoCrc32._t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++){
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[n] = c >>> 0;
+    }
+  }
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) crc = table[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+/* Minimal ZIP (store, no compression) — no library, works offline. */
+function memoZipBlob(files){ // files: [{name, data:Uint8Array}]
+  const enc = new TextEncoder();
+  const chunks = [], central = [];
+  let offset = 0;
+  const dosDate = (d) => {
+    const time = ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((d.getSeconds() >> 1) & 31);
+    const date = (((Math.max(1980, d.getFullYear()) - 1980) & 127) << 9) |
+                 (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31);
+    return { time, date };
+  };
+  const now = dosDate(new Date());
+  for (const f of files){
+    const nameBytes = enc.encode(f.name);
+    const crc = memoCrc32(f.data);
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true);
+    local.setUint16(4, 20, true);            // version needed
+    local.setUint16(6, 0x0800, true);        // UTF-8 filename flag
+    local.setUint16(8, 0, true);             // store
+    local.setUint16(10, now.time, true);
+    local.setUint16(12, now.date, true);
+    local.setUint32(14, crc, true);
+    local.setUint32(18, f.data.length, true);
+    local.setUint32(22, f.data.length, true);
+    local.setUint16(26, nameBytes.length, true);
+    local.setUint16(28, 0, true);
+    chunks.push(new Uint8Array(local.buffer), nameBytes, f.data);
+
+    const cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 0x02014b50, true);
+    cen.setUint16(4, 20, true);
+    cen.setUint16(6, 20, true);
+    cen.setUint16(8, 0x0800, true);
+    cen.setUint16(10, 0, true);
+    cen.setUint16(12, now.time, true);
+    cen.setUint16(14, now.date, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, f.data.length, true);
+    cen.setUint32(24, f.data.length, true);
+    cen.setUint16(28, nameBytes.length, true);
+    cen.setUint32(42, offset, true);
+    central.push(new Uint8Array(cen.buffer), nameBytes);
+    offset += 30 + nameBytes.length + f.data.length;
+  }
+  const centralSize = central.reduce((a, c) => a + c.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, files.length, true);
+  end.setUint16(10, files.length, true);
+  end.setUint32(12, centralSize, true);
+  end.setUint32(16, offset, true);
+  return new Blob([...chunks, ...central, new Uint8Array(end.buffer)],
+                  { type: "application/zip" });
+}
+function memoMatches(memo, query){
+  const q = (query || "").trim().toLowerCase();
+  if (!q) return true;
+  return [memo.title, memo.note, memo.transcript]
+    .some(v => (v || "").toLowerCase().includes(q));
+}
+function memoTextExport(memos, episodeName){
+  const lines = [];
+  for (const m of memos){
+    lines.push("== " + m.title + " ==");
+    lines.push(new Date(m.created).toISOString() +
+      (m.episodeAt != null ? "  ·  " + episodeName(m) + " @ " + fmtTime(m.episodeAt) : "") +
+      (m.duration ? "  ·  " + fmtTime(m.duration) : ""));
+    if (m.note) lines.push("Anteckning: " + m.note);
+    lines.push("Transkript: " + (m.transcript || "(ej transkriberad)"));
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+/*__MEMO_PURE_END__*/
+
+const dbPutMemo = (m) => idb("memos", "readwrite", s => s.put(m));
+const dbDelMemo = (id) => idb("memos", "readwrite", s => s.delete(id));
+const dbAllMemos = () => idb("memos", "readonly", s => s.getAll());
+
+let memos = [];
+let memoRecorder = null, memoStream = null, memoChunks = [], memoMime = "";
+let memoStartedAt = 0, memoEpisodeAt = null, memoOwnStream = false;
+let memoSessionIds = [];      // memos made during the current episode take
+let memoRecognition = null, memoTranscriptParts = [], memoTranscribeOptIn = false;
+const memoUrls = new Map();   // memo id -> object URL for <audio>
+
+function memoEpisodeName(m){
+  if (!m.episodeId) return t("memoNoEpisode");
+  const rec = recordings.find(r => r.id === m.episodeId);
+  return rec ? rec.name : t("memoNoEpisode");
+}
+async function loadMemos(){
+  try { memos = (await dbAllMemos()) || []; }
+  catch (e) { memos = memos || []; }
+  memos.sort((a, b) => b.created - a.created);
+  renderMemos();
+  updateMemoStorage();
+}
+function renderMemos(){
+  const list = $("memoList");
+  if (!list) return;
+  // Episode filter options follow the library.
+  const filter = $("memoEpisodeFilter");
+  const prevFilter = filter.value || "all";
+  filter.innerHTML = "";
+  const optAll = document.createElement("option");
+  optAll.value = "all"; optAll.textContent = t("memoAllEpisodes");
+  filter.appendChild(optAll);
+  const optNone = document.createElement("option");
+  optNone.value = "none"; optNone.textContent = t("memoNoEpisode");
+  filter.appendChild(optNone);
+  for (const rec of recordings){
+    const o = document.createElement("option");
+    o.value = rec.id; o.textContent = rec.name;
+    filter.appendChild(o);
+  }
+  filter.value = [...filter.options].some(o => o.value === prevFilter) ? prevFilter : "all";
+
+  const query = $("memoSearch").value;
+  const visible = memos.filter(m =>
+    (filter.value === "all" ||
+     (filter.value === "none" ? !m.episodeId : m.episodeId === filter.value)) &&
+    memoMatches(m, query));
+  $("memoEmpty").style.display = visible.length ? "none" : "block";
+  list.innerHTML = "";
+  for (const m of visible) list.appendChild(memoItemEl(m));
+  updateMemoUi();
+}
+function memoItemEl(m){
+  const item = document.createElement("div");
+  item.className = "memo-item";
+
+  const title = document.createElement("input");
+  title.type = "text"; title.className = "memo-title"; title.maxLength = 120;
+  title.value = m.title;
+  title.setAttribute("aria-label", t("memoTitleLabel"));
+  title.addEventListener("change", async () => {
+    m.title = title.value.trim() || m.title;
+    title.value = m.title;
+    await dbPutMemo(m).catch(() => {});
+  });
+
+  const meta = document.createElement("div");
+  meta.className = "memo-meta";
+  meta.textContent =
+    new Date(m.created).toLocaleString(lang === "sv" ? "sv-SE" : "en-GB",
+      { dateStyle:"medium", timeStyle:"short" }) +
+    (m.duration ? " · " + fmtTime(m.duration) : " · " + t("memoMarkerOnly")) +
+    (m.episodeAt != null ? " · " + memoEpisodeName(m) + " @ " + fmtTime(m.episodeAt)
+                         : (m.episodeId ? " · " + memoEpisodeName(m) : ""));
+  item.append(title, meta);
+
+  if (m.blob){
+    if (!memoUrls.has(m.id)) memoUrls.set(m.id, URL.createObjectURL(m.blob));
+    const audio = document.createElement("audio");
+    audio.controls = true;               // play / pause / seek, native + large
+    audio.preload = "metadata";
+    audio.src = memoUrls.get(m.id);
+    item.appendChild(audio);
+  }
+
+  const noteLabel = document.createElement("label");
+  noteLabel.className = "memo-label"; noteLabel.textContent = t("memoNote");
+  const note = document.createElement("textarea");
+  note.value = m.note || "";
+  note.placeholder = t("memoNotePh");
+  note.addEventListener("change", async () => {
+    m.note = note.value;
+    await dbPutMemo(m).catch(() => {});
+  });
+
+  const trLabel = document.createElement("label");
+  trLabel.className = "memo-label";
+  trLabel.textContent = t("memoTranscript") +
+    (m.transcript ? "" : " — " + t("memoNotTranscribed"));
+  const transcript = document.createElement("textarea");
+  transcript.value = m.transcript || "";
+  transcript.placeholder = t("memoNotTranscribed");
+  transcript.addEventListener("change", async () => {
+    m.transcript = transcript.value;
+    await dbPutMemo(m).catch(() => {});
+    renderMemos();
+  });
+  item.append(noteLabel, note, trLabel, transcript);
+
+  const actions = document.createElement("div");
+  actions.className = "memo-actions";
+  const mkBtn = (label, fn) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn ghost small"; b.textContent = label;
+    b.addEventListener("click", fn);
+    actions.appendChild(b);
+    return b;
+  };
+  if (m.blob){
+    mkBtn(t("memoExportWav"), async () => {
+      try {
+        const buf = await decodeBlob(m.blob);
+        download(bufferToWavBlob(buf), safeName(m.title) + ".wav");
+      } catch (e) { showMicWarn(t("decodeFail")); }
+    });
+    if ((m.mime || "").includes("mpeg") || (m.mime || "").includes("mp3")){
+      mkBtn(t("memoExportMp3"), () => download(m.blob, safeName(m.title) + ".mp3"));
+    }
+    mkBtn(t("memoShare"), async () => {
+      const file = new File([m.blob], safeName(m.title) + "." + extForMime(m.mime),
+                            { type: m.mime || "audio/webm" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })){
+        try { await navigator.share({ files: [file], title: m.title }); }
+        catch (e) { /* user cancelled */ }
+      } else {
+        download(m.blob, file.name);
+      }
+    });
+  }
+  mkBtn(t("del"), async () => {
+    if (!confirm(t("memoConfirmDelete"))) return;
+    await dbDelMemo(m.id).catch(() => {});
+    if (memoUrls.has(m.id)){ URL.revokeObjectURL(memoUrls.get(m.id)); memoUrls.delete(m.id); }
+    memos = memos.filter(x => x.id !== m.id);
+    renderMemos(); updateMemoStorage();
+  });
+  item.appendChild(actions);
+  return item;
+}
+function updateMemoUi(){
+  const btn = $("memoBtn");
+  if (!btn) return;
+  const recording = !!memoRecorder;
+  btn.classList.toggle("recording", recording);
+  btn.textContent = recording ? t("memoStop") : t("memoRec");
+  $("markerBtn").disabled = recState === "idle";
+}
+function setMemoStatus(text, isRec){
+  const el = $("memoStatus");
+  el.textContent = text || "";
+  el.classList.toggle("rec", !!isRec);
+}
+async function updateMemoStorage(){
+  const el = $("memoStorage");
+  if (!el || !navigator.storage || !navigator.storage.estimate) return;
+  try {
+    const est = await navigator.storage.estimate();
+    if (!est.quota) return;
+    const pct = Math.round((est.usage || 0) / est.quota * 100);
+    const mb = (n) => (n / 1048576).toFixed(1) + " MB";
+    el.textContent = t("memoStorage") + ": " + mb(est.usage || 0) + " / " + mb(est.quota) +
+                     " (" + pct + " %)" + (pct >= 80 ? " — " + t("memoStorageWarn") : "");
+    el.classList.toggle("warn", pct >= 80);
+  } catch (e) { /* estimate unsupported */ }
+}
+
+/* Transcription is opt-in per session because browser speech recognition is
+   not guaranteed local. Default: honest "ej transkriberad". */
+function memoAskTranscribe(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return false;
+  if (memoTranscribeOptIn) return true;
+  const ok = confirm(t("memoTranscribeAsk"));
+  memoTranscribeOptIn = ok;
+  return ok;
+}
+function memoStartRecognition(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  memoTranscriptParts = [];
+  if (!SR || !memoTranscribeOptIn) return;
+  try {
+    memoRecognition = new SR();
+    memoRecognition.lang = lang === "sv" ? "sv-SE" : "en-US";
+    memoRecognition.continuous = true;
+    memoRecognition.interimResults = false;
+    memoRecognition.onresult = (ev) => {
+      for (let i = ev.resultIndex; i < ev.results.length; i++){
+        if (ev.results[i].isFinal) memoTranscriptParts.push(ev.results[i][0].transcript.trim());
+      }
+    };
+    memoRecognition.onerror = () => { memoRecognition = null; };
+    memoRecognition.start();
+  } catch (e) { memoRecognition = null; }
+}
+function memoStopRecognition(){
+  if (memoRecognition){ try { memoRecognition.stop(); } catch (e) {} memoRecognition = null; }
+  return memoTranscriptParts.join(" ").trim();
+}
+
+async function toggleMemoRecording(){
+  if (memoRecorder){ memoRecorder.stop(); return; }
+  if (!window.MediaRecorder){ showMicWarn(t("micUnsupported")); return; }
+  memoAskTranscribe();
+  memoEpisodeAt = recState !== "idle" ? elapsedSec() : null;
+  memoOwnStream = false;
+  if (recState !== "idle" && micStream){
+    memoStream = micStream;               // same stream: main track untouched
+  } else {
+    try {
+      memoStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation:false, noiseSuppression:false, autoGainControl:false }
+      });
+      memoOwnStream = true;
+    } catch (e) { showMicWarn(t("micDenied")); return; }
+  }
+  memoMime = pickMime();
+  memoChunks = [];
+  memoRecorder = memoMime
+    ? new MediaRecorder(memoStream, { mimeType: memoMime, audioBitsPerSecond: 128000 })
+    : new MediaRecorder(memoStream);
+  memoMime = memoRecorder.mimeType || memoMime || "audio/webm";
+  memoRecorder.ondataavailable = (ev) => {
+    if (ev.data && ev.data.size > 0) memoChunks.push(ev.data);
+  };
+  memoRecorder.onstop = finishMemoRecording;
+  memoStartedAt = Date.now();
+  memoRecorder.start(500);
+  memoStartRecognition();
+  setMemoStatus(t("memoRecording") +
+    (memoEpisodeAt != null ? " @ " + fmtTime(memoEpisodeAt) : ""), true);
+  updateMemoUi();
+}
+async function finishMemoRecording(){
+  const duration = (Date.now() - memoStartedAt) / 1000;
+  const transcript = memoStopRecognition();
+  const blob = new Blob(memoChunks, { type: memoMime });
+  memoChunks = [];
+  memoRecorder = null;
+  if (memoOwnStream && memoStream) memoStream.getTracks().forEach(tr => tr.stop());
+  memoStream = null; memoOwnStream = false;
+  setMemoStatus("");
+  const now = new Date();
+  const memo = {
+    id: "m" + now.getTime(),
+    title: t("memoDefaultTitle") + " " +
+      now.toLocaleDateString(lang === "sv" ? "sv-SE" : "en-GB") + " " +
+      now.toLocaleTimeString(lang === "sv" ? "sv-SE" : "en-GB",
+        { hour:"2-digit", minute:"2-digit", second:"2-digit" }),
+    created: now.getTime(), duration, mime: memoMime, blob,
+    episodeId: current && memoEpisodeAt == null ? current.id : null,
+    episodeAt: memoEpisodeAt,
+    note: "", transcript
+  };
+  memoEpisodeAt = null;
+  try {
+    await dbPutMemo(memo);
+  } catch (e) {
+    showMicWarn(t("memoStorageFull"));
+    updateMemoUi();
+    return;
+  }
+  if (recState !== "idle") memoSessionIds.push(memo.id);
+  memos.unshift(memo);
+  renderMemos(); updateMemoStorage();
+}
+/* Called from finishRecording: memos made during the take belong to it. */
+async function linkSessionMemos(episodeId){
+  if (!memoSessionIds.length) return;
+  const ids = memoSessionIds;
+  memoSessionIds = [];
+  for (const id of ids){
+    const m = memos.find(x => x.id === id);
+    if (m && !m.episodeId){
+      m.episodeId = episodeId;
+      await dbPutMemo(m).catch(() => {});
+    }
+  }
+  renderMemos();
+}
+async function addMarker(){
+  if (recState === "idle") return;
+  const now = new Date();
+  const at = elapsedSec();
+  const memo = {
+    id: "m" + now.getTime(),
+    title: t("memoMarker") + " @ " + fmtTime(at),
+    created: now.getTime(), duration: 0, mime: "", blob: null,
+    episodeId: null, episodeAt: at, note: "", transcript: ""
+  };
+  try { await dbPutMemo(memo); }
+  catch (e) { showMicWarn(t("memoStorageFull")); return; }
+  memoSessionIds.push(memo.id);
+  memos.unshift(memo);
+  setMemoStatus(t("memoMarkerSaved") + " @ " + fmtTime(at));
+  renderMemos();
+}
+$("memoBtn").addEventListener("click", toggleMemoRecording);
+$("markerBtn").addEventListener("click", addMarker);
+$("memoSearch").addEventListener("input", renderMemos);
+$("memoEpisodeFilter").addEventListener("change", renderMemos);
+$("memoExportTxt").addEventListener("click", () => {
+  download(new Blob([memoTextExport(memos, memoEpisodeName)],
+                    { type: "text/plain;charset=utf-8" }), "memos.txt");
+});
+$("memoExportZip").addEventListener("click", async () => {
+  const files = [{
+    name: "memos.txt",
+    data: new TextEncoder().encode(memoTextExport(memos, memoEpisodeName))
+  }];
+  const used = new Set(["memos.txt"]);
+  for (const m of memos){
+    if (!m.blob) continue;
+    let name = safeName(m.title) + "." + extForMime(m.mime);
+    let i = 2;
+    while (used.has(name)) name = safeName(m.title) + "-" + (i++) + "." + extForMime(m.mime);
+    used.add(name);
+    files.push({ name, data: new Uint8Array(await m.blob.arrayBuffer()) });
+  }
+  download(memoZipBlob(files), "memos.zip");
+});
+loadMemos();
 
 /* ---------- Init ---------- */
 applyLang();
