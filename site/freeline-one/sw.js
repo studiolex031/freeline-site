@@ -1,6 +1,6 @@
 // FreeLine One MVP service worker: app-shell-cache för offline-start.
 // Waku-trafiken går via WebSocket/libp2p och cachas aldrig här.
-const CACHE = "freeline-one-v2";
+const CACHE = "freeline-one-v3";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
