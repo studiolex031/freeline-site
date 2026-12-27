@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://freeline.se/forpackningskollen/">
+<meta property="og:title" content="Förpackningskollen — PPWR-dokumentation för ditt varumärke">
+<meta property="og:description" content="Du är tillverkare i lagens mening — även om förpackningen köps in. Rollbedömning, gap-lista och dokumentpaket enligt PPWR (EU) 2025/40.">
+<meta property="og:url" content="https://freeline.se/forpackningskollen/">
+<meta property="og:type" content="website">
+<title>Förpackningskollen — PPWR-dokumentation för ditt varumärke</title>
+<meta name="description" content="Du är tillverkare i lagens mening — även om förpackningen köps in. Förpackningskollen ger dig rollbedömning, gap-lista och dokumentpaket enligt PPWR (EU) 2025/40.">
+<style>
+:root{--navy:#07182b;--navy2:#0c2742;--gold:#c9a45c;--gold2:#e8cf9a;--emerald:#0e7a5f;--mint:#7fd8bd;--ink:#13202e;--muted:#5b6b7a;--paper:#f7f4ec;--line:#ddd3bd}
+*{box-sizing:border-box}body{margin:0;font-family:Helvetica,Arial,sans-serif;color:var(--ink);background:var(--navy)}
+.hero{background:radial-gradient(1100px 520px at 82% -10%,rgba(14,122,95,.55),transparent 60%),radial-gradient(800px 420px at 8% 0%,rgba(201,164,92,.28),transparent 55%),linear-gradient(155deg,var(--navy),var(--navy2) 62%,#0a3a32);color:#f3ecd9;padding:26px 20px 84px}
+.nav{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 0 46px}
+.logo{font-family:Georgia,serif;font-size:22px;letter-spacing:.06em}.logo span{color:var(--gold)}
+.nav a{color:var(--gold2);text-decoration:none;border:1px solid rgba(201,164,92,.6);padding:9px 18px;border-radius:999px;font-size:14px}
+.hero-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--gold2)}
+h1{font-family:Georgia,serif;font-weight:600;font-size:54px;line-height:1.07;margin:18px 0}
+h1 em{color:var(--gold2);font-style:italic}
+.lede{font-size:19px;line-height:1.65;color:#d9e2e8;max-width:600px}
+.cta{display:inline-block;background:linear-gradient(135deg,var(--gold),#a9853f);color:#1a1405;font-weight:700;text-decoration:none;padding:16px 30px;border-radius:999px;margin-top:26px;box-shadow:0 14px 34px rgba(201,164,92,.35)}
+.cta2{display:inline-block;color:#f3ecd9;text-decoration:none;padding:16px 24px;border:1px solid rgba(255,255,255,.35);border-radius:999px;margin-left:10px}
+.stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+.stats div b{display:block;font-family:Georgia,serif;font-size:30px;color:var(--gold2)}
+.stats div span{font-size:13px;color:#b9c6d2;letter-spacing:.04em}
+.art{background:rgba(255,255,255,.05);border:1px solid rgba(201,164,92,.4);border-radius:22px;padding:22px}
+main{background:var(--paper);border-radius:34px 34px 0 0;margin-top:-34px;position:relative;padding:64px 20px 80px}
+.inner{max-width:1120px;margin:0 auto}
+h2{font-family:Georgia,serif;font-size:36px;color:var(--navy);margin:0 0 10px}
+.sub{color:var(--muted);font-size:17px;line-height:1.65;max-width:720px}
+.rule{height:3px;width:74px;background:linear-gradient(90deg,var(--gold),var(--emerald));border-radius:2px;margin:14px 0 26px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:30px 0 64px}
+.step{background:#fffdf7;border:1px solid var(--line);border-radius:18px;padding:26px}
+.step b.num{display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold2);align-items:center;justify-content:center;font-family:Georgia,serif;font-size:18px;margin-bottom:14px}
+.step h3{margin:0 0 8px;color:var(--navy);font-size:18px}.step p{color:var(--muted);line-height:1.6;margin:0;font-size:15px}
+.test{background:linear-gradient(150deg,var(--navy),#0a3a32);color:#eef3ee;border-radius:24px;padding:42px;margin-bottom:64px}
+.test h2{color:#fff}.test .sub{color:#c4d4ce}
+.q{margin:22px 0}.q p{font-weight:700;margin:0 0 10px}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opts button{background:rgba(255,255,255,.07);color:#eef3ee;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:11px 20px;font-size:15px;cursor:pointer}
+.opts button.sel{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+#resultat{display:none;background:rgba(255,255,255,.08);border:1px solid rgba(201,164,92,.55);border-radius:16px;padding:24px;margin-top:26px;line-height:1.65}
+#resultat h3{margin:0 0 8px;color:var(--gold2);font-family:Georgia,serif;font-size:23px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:30px 0 64px}
+.card{background:#fffdf7;border:1px solid var(--line);border-radius:20px;padding:30px;position:relative}
+.card.hot{border:2px solid var(--gold);box-shadow:0 18px 44px rgba(201,164,92,.28)}
+.tag{position:absolute;top:-13px;left:24px;background:var(--emerald);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:999px}
+.card h3{font-family:Georgia,serif;color:var(--navy);font-size:22px;margin:6px 0}
+.price{font-family:Georgia,serif;font-size:38px;color:var(--navy)}.price span{font-size:15px;color:var(--muted);font-family:Helvetica,Arial,sans-serif}
+.card ul{padding-left:19px;color:var(--muted);line-height:1.75;font-size:15px}
+.faq details{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:700;color:var(--navy);cursor:pointer}
+.faq p{color:var(--muted);line-height:1.65}
+.legal{font-size:13.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:22px;margin-top:44px}
+footer{background:var(--navy);color:#9fb2c2;text-align:center;padding:34px 20px;font-size:13.5px;line-height:1.8}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}h1{font-size:38px}.test{padding:28px 20px}.cta2{margin:12px 0 0}}
+
+/*mobilfix 2026-12-27*/
+html,body{overflow-x:hidden}img,svg{max-width:100%;height:auto}
+@media(max-width:640px){
+.hero{padding:18px 16px 64px}.nav{padding:4px 0 30px;gap:12px}.logo{font-size:19px}.nav a{padding:8px 13px;font-size:13px;white-space:nowrap}
+.hero-grid{gap:26px}.eyebrow{letter-spacing:.18em;font-size:11px;line-height:1.6}
+h1{font-size:32px;line-height:1.12;margin:14px 0}.lede{font-size:16.5px;line-height:1.6}
+.cta,.cta2{display:block;text-align:center;margin:14px 0 0;padding:15px 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}.stats div b{font-size:19px;white-space:nowrap}.stats div span{font-size:11.5px;line-height:1.45;display:block}
+.art{padding:14px;border-radius:18px}
+main{padding:42px 16px 56px;border-radius:26px 26px 0 0}h2{font-size:27px;line-height:1.18}.sub{font-size:15.5px}
+.steps,.cards{grid-template-columns:1fr;gap:14px;margin:24px 0 44px}.step,.card{padding:22px}
+.test{padding:26px 18px;border-radius:20px;margin-bottom:44px}.opts button{flex:1 1 42%;padding:12px 10px;font-size:14.5px}
+.price{font-size:33px}.faq details{padding:16px}.legal{font-size:13px}footer{padding:28px 16px}
+}
+@media(max-width:380px){h1{font-size:29px}.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stats div b{font-size:19px}.logo{font-size:17px}}
+
+/*mobilfix v2 2026-12-27*/
+@media(max-width:640px){
+.hero-grid{grid-template-columns:minmax(0,1fr)}
+.hero-grid>div{min-width:0}
+.nav{flex-wrap:wrap;row-gap:12px}.logo{font-size:18px}
+.eyebrow{font-size:10.5px;letter-spacing:.14em}
+h1{font-size:28px;line-height:1.16}
+.lede{font-size:15.5px;line-height:1.58}
+.stats{gap:10px}.stats div{min-width:0}.stats div b{font-size:17px;white-space:normal;line-height:1.2}.stats div span{font-size:10.5px;overflow-wrap:break-word}
+.art{padding:10px}.art svg{display:block;width:100%}
+main{margin-top:-26px}h2{font-size:25px}
+.steps,.cards{grid-template-columns:minmax(0,1fr)}
+.step,.card{min-width:0}.price{font-size:30px}
+.q p{font-size:15.5px;line-height:1.5}
+}
+.buy{display:block;text-align:center;background:linear-gradient(135deg,var(--gold),#a9853f);color:#1a1405;font-weight:700;text-decoration:none;padding:15px 18px;border-radius:999px;margin-top:20px;box-shadow:0 10px 26px rgba(201,164,92,.32)}
+.buy.alt{background:var(--navy);color:var(--gold2);box-shadow:none}
+.incl{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="nav"><div class="logo">Förpacknings<span>kollen</span></div><a href="#sjalvtest">Gör självtestet</a></div>
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">PPWR (EU) 2025/40 · Gäller sedan 12 augusti 2026</div>
+      <h1>Du är tillverkare i lagens mening — <em>även om förpackningen köps in.</em></h1>
+      <p class="lede">Sätter du ditt varumärke på burken, påsen eller kartongen är det du — inte förpackningsfabriken — som ska ha teknisk dokumentation och EU-försäkran för varje förpackningstyp. Vi tar fram underlaget. Du granskar och signerar.</p>
+      <a class="cta" href="#sjalvtest">Kolla din roll på 2 minuter</a>
+      <a class="cta2" href="#priser">Se priser</a>
+      <div class="stats">
+        <div><b>10 dagar</b><span>att lämna dokumentation<br>vid myndighetsbegäran</span></div>
+        <div><b>5 år</b><span>ska underlaget bevaras<br>(engångsförpackningar)</span></div>
+        <div><b>48 timmar</b><span>leveranstid för<br>Omfattningskollen</span></div>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 420 340" width="100%" role="img" aria-label="Illustration av förpackningar med dokumentation">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8cf9a"/><stop offset="1" stop-color="#a9853f"/></linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#128a6b"/><stop offset="1" stop-color="#0a3a32"/></linearGradient>
+          <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16406b"/><stop offset="1" stop-color="#0c2742"/></linearGradient>
+        </defs>
+        <ellipse cx="210" cy="312" rx="180" ry="16" fill="rgba(0,0,0,.35)"/>
+        <rect x="52" y="150" width="104" height="152" rx="14" fill="url(#g3)" stroke="#c9a45c"/>
+        <rect x="52" y="150" width="104" height="30" rx="14" fill="url(#g1)"/>
+        <circle cx="104" cy="228" r="30" fill="none" stroke="#e8cf9a" stroke-width="2"/>
+        <path d="M104 208 q14 16 0 34 q-14-18 0-34" fill="#7fd8bd"/>
+        <rect x="72" y="272" width="64" height="6" rx="3" fill="#c9a45c"/><rect x="82" y="286" width="44" height="5" rx="2.5" fill="#5b7a94"/>
+        <path d="M196 302 L206 168 q2-22 24-22 h44 q22 0 24 22 L308 302 Z" fill="url(#g2)" stroke="#7fd8bd"/>
+        <rect x="204" y="146" width="96" height="16" rx="6" fill="url(#g1)"/>
+        <circle cx="252" cy="222" r="27" fill="none" stroke="#e8cf9a" stroke-width="2"/>
+        <path d="M252 204 q12 14 0 30 q-12-16 0-30" fill="#e8cf9a"/>
+        <rect x="224" y="262" width="56" height="6" rx="3" fill="#e8cf9a"/><rect x="234" y="276" width="36" height="5" rx="2.5" fill="#7fd8bd"/>
+        <rect x="318" y="196" width="72" height="106" rx="10" fill="#f3ecd9"/>
+        <rect x="330" y="212" width="48" height="7" rx="3.5" fill="#0c2742"/>
+        <rect x="330" y="228" width="48" height="5" rx="2.5" fill="#b9c6d2"/><rect x="330" y="240" width="40" height="5" rx="2.5" fill="#b9c6d2"/><rect x="330" y="252" width="44" height="5" rx="2.5" fill="#b9c6d2"/>
+        <circle cx="362" cy="280" r="13" fill="none" stroke="#0e7a5f" stroke-width="3"/>
+        <path d="M355 280 l5 5 l9-10" fill="none" stroke="#0e7a5f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M330 96 l10 20 l22 3 l-16 15 l4 22 l-20-11 l-20 11 l4-22 l-16-15 l22-3 Z" fill="url(#g1)"/>
+        <text x="210" y="52" text-anchor="middle" fill="#e8cf9a" font-family="Georgia,serif" font-size="19" letter-spacing="3">DOKUMENTERAT · SIGNERAT · KLART</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="inner">
+
+  <h2>Så fungerar det</h2><div class="rule"></div>
+  <p class="sub">Tre steg från osäkerhet till ett underlag du kan lämna över inom myndighetens 10-dagarsfrist.</p>
+  <div class="steps">
+    <div class="step"><b class="num">1</b><h3>Roll &amp; inventering</h3><p>Vi fastställer din roll per förpackning — tillverkare, importör, distributör, producent — och inventerar varje förpackningstyp.</p></div>
+    <div class="step"><b class="num">2</b><h3>Gap-lista &amp; leverantörsdata</h3><p>Du får en exakt lista på vad som saknas mot artikel 5–12 och färdiga brev till leverantörerna för material-, PFAS- och tungmetalldata.</p></div>
+    <div class="step"><b class="num">3</b><h3>Dokumentpaket</h3><p>Teknisk dokumentation per typ enligt bilaga VII och ifyllda EU-försäkran enligt bilaga VIII — redo för din signatur.</p></div>
+  </div>
+
+  <section class="test" id="sjalvtest">
+    <h2>Självtest: vilken roll har du?</h2>
+    <p class="sub">Fyra frågor. Preliminär bedömning direkt — den skarpa rollbedömningen görs per förpackning i Omfattningskollen.</p>
+
+    <div class="q" data-q="varumarke"><p>1. Säljer ni produkter i förpackning med ert eget namn eller varumärke?</p>
+      <div class="opts"><button data-v="ja">Ja</button><button data-v="nej">Nej</button></div></div>
+
+    <div class="q" data-q="typer"><p>2. Hur många förpackningstyper har ni ungefär? (burk, påse, kartong, etikett, transport…)</p>
+      <div class="opts"><button data-v="1-3">1–3</button><button data-v="4-10">4–10</button><button data-v="11+">Fler än 10</button></div></div>
+
+    <div class="q" data-q="import"><p>3. Importerar ni förpackningar eller förpackade produkter från land utanför EU?</p>
+      <div class="opts"><button data-v="ja">Ja</button><button data-v="nej">Nej</button></div></div>
+
+    <div class="q" data-q="mikro"><p>4. Är ni ett mikroföretag (färre än 10 anställda och omsättning/balansomslutning högst 2 miljoner euro) med förpackningsleverantör i Sverige?</p>
+      <div class="opts"><button data-v="ja">Ja</button><button data-v="nej">Nej / vet inte</button></div></div>
+
+    <div id="resultat" role="status"></div>
+  </section>
+
+  <h2 id="priser">Priser</h2><div class="rule"></div>
+  <p class="sub">Fasta priser exklusive moms — momsen läggs till i checkout så totalen syns innan du betalar. Inga timdebiteringar, inga överraskningar. Efter beställning svarar du på kvittomejlet med ditt underlag, så startar vi skriftligt.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Omfattningskoll</h3>
+      <div class="price">2 900 kr <span>exkl. moms</span></div>
+      <ul>
+        <li>Rollbedömning per förpackning</li>
+        <li>Förpackningsinventering per typ</li>
+        <li>Gap-lista mot artikel 5–12</li>
+        <li>Exakt lista på leverantörsdata som saknas</li>
+        <li>Leverans inom 48 timmar</li>
+      </ul>
+      <a class="buy alt" href="https://buy.stripe.com/aFa5kCeIodb58f30U0g7e1e">Beställ Omfattningskollen — 2 900 kr exkl. moms</a>
+      <p class="incl">3 625 kr inkl. moms i checkout · säker betalning via Stripe</p>
+    </div>
+    <div class="card hot">
+      <span class="tag">Mest värde</span>
+      <h3>Dokumentpaket</h3>
+      <div class="price">9 900 kr <span>exkl. moms</span></div>
+      <ul>
+        <li>Allt i Omfattningskollen</li>
+        <li>Teknisk dokumentation per typ (bilaga VII)</li>
+        <li>Ifyllda EU-försäkran per typ (bilaga VIII)</li>
+        <li>Märkningskontroll (artikel 15.5–15.6)</li>
+        <li>Leverantörsbrev på svenska &amp; engelska</li>
+        <li>Upp till 10 förpackningstyper</li>
+      </ul>
+      <a class="buy" href="https://buy.stripe.com/28E28q1VCfjdfHv0U0g7e1f">Beställ Dokumentpaketet — 9 900 kr exkl. moms</a>
+      <p class="incl">12 375 kr inkl. moms i checkout · säker betalning via Stripe</p>
+    </div>
+    <div class="card">
+      <h3>Bevakning</h3>
+      <div class="price">690 kr <span>/mån exkl. moms</span></div>
+      <ul>
+        <li>Nya kravsteg 2028–2030 bevakade</li>
+        <li>Årlig dokumentationsgenomgång</li>
+        <li>Påminnelse vid förpackningsändring</li>
+        <li>Uppdaterade mallar när akter antas</li>
+      </ul>
+      <a class="buy alt" href="https://buy.stripe.com/8x23cu6bSdb5anbbyEg7e1g">Starta Bevakning — 690 kr/mån exkl. moms</a>
+      <p class="incl">862,50 kr/mån inkl. moms i checkout · sägs upp skriftligt</p>
+    </div>
+  </div>
+
+  <h2>Vanliga frågor</h2><div class="rule"></div>
+  <div class="faq">
+    <details><summary>Vi köper färdiga förpackningar — har inte leverantören papperen?</summary>
+      <p>Leverantören ska ge dig den information du behöver, men om förpackningen bär ditt varumärke är det du som är tillverkare enligt artikel 3.1.13 och du som ska ha den tekniska dokumentationen och signera EU-försäkran. Det är den vanligaste missuppfattningen vi möter.</p></details>
+    <details><summary>Gäller det verkligen redan nu?</summary>
+      <p>Ja. PPWR tillämpas sedan 12 augusti 2026. Dokumentations- och märkningskraven samt gränsvärdena för tungmetaller och PFAS i livsmedelsförpackningar gäller redan; återvinningsbarhet, återvunnet innehåll och minimering trappas in mot 2030.</p></details>
+    <details><summary>Vi är ett litet företag — slipper vi?</summary>
+      <p>Inte generellt. Mikroföretag har vissa lättnader: låter ett mikroföretag tillverka förpackningen i eget varumärke och leverantören finns i samma land, är leverantören tillverkare. Men producentansvaret och märkningskraven kan fortfarande gälla er. Självtestet ovan ger en första fingervisning.</p></details>
+    <details><summary>Vad behöver ni från oss?</summary>
+      <p>Ert artikelregister eller produktlista, vilka förpackningar varje produkt använder och kontaktuppgifter till era förpackningsleverantörer. Resten strukturerar vi — inklusive breven som begär in saknade data.</p></details>
+    <details><summary>Är detta juridisk rådgivning?</summary>
+      <p>Nej. Vi levererar förberedelse- och beslutsunderlag: rollbedömning, inventering, gap-lista och dokumentutkast. Du som tillverkare granskar, signerar försäkran och ansvarar för uppgifternas riktighet. Laboratorietester för PFAS/tungmetaller görs vid behov av ackrediterat labb som du anlitar, eller verifieras via leverantörsdeklarationer.</p></details>
+  </div>
+
+  <p class="legal"><strong>Juridisk avgränsning:</strong> Förpackningskollen levererar förberedelse- och beslutsunderlag enligt förordning (EU) 2025/40 (PPWR), baserat på Naturvårdsverkets vägledning. Det är inte juridisk rådgivning och inte laboratorietester. Kunden är tillverkare, signerar EU-försäkran om överensstämmelse och ansvarar för uppgifternas riktighet. PFAS och tungmetaller verifieras via leverantörsdeklarationer eller ackrediterat laboratorium som kunden anlitar. Priser anges exklusive moms; checkoutbeloppet inkluderar 25 % moms. Självtestet ger en preliminär bedömning och ersätter inte en rollbedömning per förpackning.</p>
+
+</div>
+</main>
+<footer>Förpackningskollen · PPWR-dokumentation för svenska varumärken<br>Frågor? Mejla <a href="mailto:hej@freeline.se" style="color:var(--gold2)">hej@freeline.se</a> — vi svarar skriftligt.</footer>
+
+<script>
+function bedom(s){
+  var typer = s.typer;
+  var paket = (typer === '11+') ? 'Dokumentpaket (fler än 10 typer prissätts per styck utöver grundpaketet)' : 'Dokumentpaket 9 900 kr exkl. moms';
+  if(s.varumarke === 'ja' && s.mikro === 'ja' && s.import === 'nej'){
+    return {rubrik:'Preliminärt: leverantören kan vara tillverkare — men ni har fortfarande ansvar',
+      text:'Som mikroföretag med svensk förpackningsleverantör kan leverantören vara tillverkare för förpackningen, trots ert varumärke. Men producentansvar och märkning kan fortfarande gälla er, och ni bör ha leverantörens försäkran arkiverad. En Omfattningskoll reder ut exakt var gränsen går per förpackning.',
+      rekommendation:'Omfattningskoll 2 900 kr exkl. moms'};
+  }
+  if(s.varumarke === 'ja'){
+    var imp = s.import === 'ja' ? ' Eftersom ni importerar från land utanför EU tillkommer importörsuppgifter: kontroll av tillverkarunderlag, era kontaktuppgifter på förpackningen och kopia av försäkran.' : '';
+    return {rubrik:'Preliminärt: ni är tillverkare i PPWR:s mening',
+      text:'Ert varumärke på förpackningen gör er till tillverkare enligt artikel 3.1.13 — även om förpackningen köps in. Ni ska ha teknisk dokumentation och EU-försäkran per förpackningstyp och kunna lämna dem till myndighet inom 10 dagar.' + imp,
+      rekommendation: paket};
+  }
+  if(s.import === 'ja'){
+    return {rubrik:'Preliminärt: ni är importör',
+      text:'Ni släpper ut förpackningar från land utanför EU på marknaden. Då ska ni kontrollera att tillverkaren gjort bedömningen och har teknisk dokumentation, hålla kopia av EU-försäkran och märka förpackningen med era uppgifter. Säljer ni under eget varumärke blir ni dessutom tillverkare.',
+      rekommendation:'Omfattningskoll 2 900 kr exkl. moms'};
+  }
+  return {rubrik:'Preliminärt: ni är troligen distributör',
+    text:'Utan eget varumärke och utan import är ni sannolikt distributör. Då ska ni bland annat kontrollera märkning och att producenten är registrerad — men ni behöver normalt inte egen teknisk dokumentation. En Omfattningskoll bekräftar rollen per förpackning så ni inte missar ett undantag.',
+    rekommendation:'Omfattningskoll 2 900 kr exkl. moms'};
+}
+var svar = {};
+document.querySelectorAll('.q').forEach(function(q){
+  q.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){
+      q.querySelectorAll('button').forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel');
+      svar[q.dataset.q] = b.dataset.v;
+      if(svar.varumarke && svar.typer && svar.import && svar.mikro){
+        var r = bedom(svar);
+        var el = document.getElementById('resultat');
+        el.innerHTML = '<h3>' + r.rubrik + '</h3><p>' + r.text + '</p><p><strong>Rekommenderat nästa steg:</strong> ' + r.rekommendation + '. Svara på vårt mejl så återkommer vi skriftligt med exakt upplägg.</p>';
+        el.style.display = 'block';
+        el.scrollIntoView({behavior:'smooth', block:'nearest'});
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
