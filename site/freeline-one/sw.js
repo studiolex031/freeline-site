@@ -1,6 +1,6 @@
 // FreeLine One MVP service worker: app-shell-cache för offline-start.
 // Waku-trafiken går via WebSocket/libp2p och cachas aldrig här.
-const CACHE = "freeline-one-v3";
+const CACHE = "freeline-one-v4";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -48,6 +48,31 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(() => cached);
       return cached || network;
+    })
+  );
+});
+
+self.addEventListener("push", (event) => {
+  // Innehållslös wakeup: ingen avsändare, text eller mailbox i payloaden.
+  event.waitUntil(
+    self.registration.showNotification("FreeLine One", {
+      body: "Nytt privat meddelande",
+      icon: "./icons/icon-192.png",
+      badge: "./icons/icon-192.png",
+      tag: "freeline-one-private",
+      data: { url: "./" },
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if ("focus" in client) return client.focus();
+      }
+      return self.clients.openWindow(event.notification.data?.url || "./");
     })
   );
 });
