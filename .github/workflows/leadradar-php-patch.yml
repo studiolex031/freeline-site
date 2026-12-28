@@ -1,0 +1,275 @@
+# LeadRadar PHP pause patch (Alexander exact-approved 2026-12-28).
+# Downloads ONLY leadradar/index.php via FTPS, locks anchors A-D with
+# scripts/leadradar-php-patch.py, backs the original up OUTSIDE the webroot,
+# deploys pause-config.php + patched index.php, verifies live, and rolls
+# back automatically if live verification fails.
+# This repo is public: logs must never contain source code or secrets --
+# only booleans, counts, status codes and SHA256 checksums.
+name: LeadRadar PHP pause patch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/leadradar-php-patch.yml'
+      - 'scripts/leadradar-php-patch.py'
+  workflow_dispatch:
+
+concurrency:
+  group: leadradar-php-patch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare work dir and lftp
+        run: |
+          set -euo pipefail
+          echo "WORK=$RUNNER_TEMP/lrpatch" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/lrpatch"
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          php -v | head -1
+          test -n "$FTP_SERVER" && echo "ftp_server_configured=true"
+
+      - name: Download only leadradar/index.php (read-only)
+        run: |
+          set -euo pipefail
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "ftp://$FTP_SERVER" <<EOF
+          set cmd:fail-exit yes
+          set ssl:verify-certificate no
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ftp:passive-mode true
+          set net:max-retries 2
+          set net:timeout 30
+          cd "$FTP_SERVER_DIR"
+          get leadradar/index.php -o "$WORK/original.php"
+          bye
+          EOF
+          echo "original_bytes=$(stat -c%s "$WORK/original.php")"
+          echo "original_sha256=$(sha256sum "$WORK/original.php" | cut -d' ' -f1)"
+
+      - name: Lock anchors A-D and build patched copy
+        run: |
+          set -euo pipefail
+          set +e
+          python3 scripts/leadradar-php-patch.py \
+            "$WORK/original.php" "$WORK/patched.php" "$WORK/report.json"
+          rc=$?
+          set -e
+          echo "anchor_report:"
+          cat "$WORK/report.json"
+          if [ "$rc" -ne 0 ]; then
+            echo "MATERIAL_ANCHOR_DEVIATION=true deploy_stopped=true"
+            exit 1
+          fi
+          echo "patched_sha256=$(sha256sum "$WORK/patched.php" | cut -d' ' -f1)"
+
+      - name: Create pause-config and syntax-check
+        run: |
+          set -euo pipefail
+          cat > "$WORK/pause-config.php" <<'PHP'
+          <?php
+          // LeadRadar paus 2026-12-28. Sätt false vid återöppning.
+          const LEADRADAR_REGISTRATION_PAUSED = true;
+          PHP
+          php -l "$WORK/patched.php"
+          php -l "$WORK/pause-config.php"
+          echo "secret_pattern_hits=$(grep -E -c 'sk_live|rk_live|whsec_|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC )?PRIVATE KEY' "$WORK/patched.php" || true)"
+
+      - name: Local test with stubbed includes (no real accounts/data)
+        run: |
+          set -euo pipefail
+          mkdir -p "$WORK/test"
+          cp "$WORK/patched.php" "$WORK/test/index.php"
+          cp "$WORK/pause-config.php" "$WORK/test/pause-config.php"
+          python3 - "$WORK/report.json" "$WORK/test" <<'PY'
+          import json, os, sys
+          report = json.load(open(sys.argv[1]))
+          testdir = os.path.abspath(sys.argv[2])
+          for inc in report.get('includes', []):
+              target = os.path.normpath(os.path.join(testdir, inc.lstrip('/')))
+              if target.startswith('/tmp/') and not os.path.exists(target):
+                  os.makedirs(os.path.dirname(target), exist_ok=True)
+                  open(target, 'w').write('<?php // stub\n')
+                  print('stubbed_include=true')
+          PY
+          php -S 127.0.0.1:8765 -t "$WORK/test" >"$WORK/php-server.log" 2>&1 &
+          echo $! > "$WORK/php-server.pid"
+          sleep 2
+          code=$(curl -s -o "$WORK/reg.body" -w '%{http_code}' \
+            -d 'action=register&email=test@example.invalid&password=Test1234!' \
+            http://127.0.0.1:8765/index.php)
+          echo "local_register_post_status=$code"
+          test "$code" = "410"
+          grep -q 'Nyregistrering är stängd' "$WORK/reg.body" \
+            && echo "local_register_pause_text=true"
+          curl -s -D "$WORK/get.headers" -o "$WORK/get.body" \
+            http://127.0.0.1:8765/index.php || true
+          if grep -qi '^set-cookie: lr_vid' "$WORK/get.headers"; then
+            echo "local_get_lr_vid_cookie=true"; exit 1
+          fi
+          echo "local_get_lr_vid_cookie=false"
+          curl -s -D "$WORK/del.headers" -o /dev/null \
+            -H 'Cookie: lr_vid=oldvalue' http://127.0.0.1:8765/index.php || true
+          grep -qiE '^set-cookie: lr_vid=(deleted|;)' "$WORK/del.headers" \
+            && echo "local_lr_vid_deletion_cookie=true"
+          curl -s -D "$WORK/consent.headers" -o /dev/null \
+            -H 'Cookie: lr_vid=oldvalue; fl_cookie_consent=v=1.stats=1.ts=1' \
+            http://127.0.0.1:8765/index.php || true
+          if grep -qiE '^set-cookie: lr_vid=(deleted|;)' "$WORK/consent.headers"; then
+            echo "local_consent_keeps_lr_vid=false"; exit 1
+          fi
+          echo "local_consent_keeps_lr_vid=true"
+          code=$(curl -s -o /dev/null -w '%{http_code}' \
+            -d 'action=login&email=test@example.invalid&password=Test1234!' \
+            http://127.0.0.1:8765/index.php || true)
+          echo "local_login_post_status=$code"
+          test "$code" != "410"
+          kill "$(cat "$WORK/php-server.pid")" || true
+
+      - name: Backup original outside webroot (stop if impossible)
+        run: |
+          set -euo pipefail
+          # Confirm ../ is the account root (contains the webroot dir), not a
+          # chrooted webroot. Only a boolean is logged, never the listing.
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "ftp://$FTP_SERVER" <<EOF > "$WORK/parent-listing.txt"
+          set cmd:fail-exit yes
+          set ssl:verify-certificate no
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ftp:passive-mode true
+          set net:max-retries 2
+          set net:timeout 30
+          cd "$FTP_SERVER_DIR"
+          cd ..
+          cls -1
+          bye
+          EOF
+          webroot_name=$(echo "$FTP_SERVER_DIR" | sed 's:/*$::' | sed 's:.*/::')
+          if grep -qx "$webroot_name" "$WORK/parent-listing.txt"; then
+            echo "backup_outside_webroot_possible=true"
+          else
+            echo "backup_outside_webroot_possible=false deploy_stopped=true"
+            exit 1
+          fi
+          TS=$(date -u +%Y%m%d-%H%M%S)
+          echo "BACKUP_NAME=index.php.orig-$TS" >> "$GITHUB_ENV"
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "ftp://$FTP_SERVER" <<EOF
+          set cmd:fail-exit yes
+          set ssl:verify-certificate no
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ftp:passive-mode true
+          set net:max-retries 2
+          set net:timeout 30
+          cd "$FTP_SERVER_DIR"
+          mkdir -p ../leadradar-backup-2026-12-28
+          put "$WORK/original.php" -o "../leadradar-backup-2026-12-28/index.php.orig-$TS"
+          get "../leadradar-backup-2026-12-28/index.php.orig-$TS" -o "$WORK/backup-verify.php"
+          bye
+          EOF
+          cmp "$WORK/original.php" "$WORK/backup-verify.php" \
+            && echo "backup_verified=true backup_path=../leadradar-backup-2026-12-28/index.php.orig-$TS"
+
+      - name: Deploy pause-config.php then patched index.php
+        run: |
+          set -euo pipefail
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "ftp://$FTP_SERVER" <<EOF
+          set cmd:fail-exit yes
+          set ssl:verify-certificate no
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ftp:passive-mode true
+          set net:max-retries 2
+          set net:timeout 30
+          cd "$FTP_SERVER_DIR"
+          put "$WORK/pause-config.php" -o leadradar/pause-config.php
+          put "$WORK/patched.php" -o leadradar/index.php
+          get leadradar/index.php -o "$WORK/deployed-verify.php"
+          bye
+          EOF
+          cmp "$WORK/patched.php" "$WORK/deployed-verify.php" \
+            && echo "deploy_verified_sha256=$(sha256sum "$WORK/deployed-verify.php" | cut -d' ' -f1)"
+
+      - name: Live verification (no test account, no register POST)
+        id: live
+        run: |
+          set -uo pipefail
+          sleep 5
+          fail=0
+          code=$(curl -s -D "$WORK/pause.headers" -o /dev/null -w '%{http_code}' https://freeline.se/leadradar/)
+          echo "live_pause_status=$code"; [ "$code" = "200" ] || fail=1
+          grep -qi '^x-robots-tag: noindex' "$WORK/pause.headers" \
+            && echo "live_pause_noindex=true" || { echo "live_pause_noindex=false"; fail=1; }
+          if grep -qi '^set-cookie:' "$WORK/pause.headers"; then
+            echo "live_pause_cookies=true"; fail=1
+          else echo "live_pause_cookies=false"; fi
+          code=$(curl -s -D "$WORK/index.headers" -o "$WORK/index.body" -w '%{http_code}' https://freeline.se/leadradar/index.php)
+          echo "live_index_status=$code"; [ "$code" = "200" ] || fail=1
+          if grep -qi '^set-cookie: lr_vid' "$WORK/index.headers"; then
+            echo "live_index_lr_vid_cookie=true"; fail=1
+          else echo "live_index_lr_vid_cookie=false"; fi
+          grep -qi '^set-cookie: PHPSESSID' "$WORK/index.headers" \
+            && echo "live_index_phpsessid_cookie=true" \
+            || echo "live_index_phpsessid_cookie=false"
+          grep -q 'value="login"' "$WORK/index.body" \
+            && echo "live_login_form=true" || { echo "live_login_form=false"; fail=1; }
+          if grep -q 'value="register"' "$WORK/index.body" \
+             && ! grep -q 'lr-hide-register' "$WORK/index.body"; then
+            echo "live_register_form_visible=true"; fail=1
+          else echo "live_register_form_visible=false"; fi
+          grep -q 'cookie-consent.js' "$WORK/index.body" \
+            && echo "live_consent_script=true" || { echo "live_consent_script=false"; fail=1; }
+          grep -q 'Cookieinställningar' "$WORK/index.body" \
+            && echo "live_cookie_footer=true" || { echo "live_cookie_footer=false"; fail=1; }
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://freeline.se/leadradar/checkout.php)
+          echo "live_checkout_status=$code"; [ "$code" = "410" ] || fail=1
+          for url in https://freeline.se/ https://freeline.se/energybridge/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+            echo "live_spot_status=$code url=$url"; [ "$code" = "200" ] || fail=1
+          done
+          echo "live_verify_fail=$fail"
+          exit "$fail"
+
+      - name: Auto-rollback if live verification failed
+        if: failure() && steps.live.outcome == 'failure'
+        run: |
+          set -euo pipefail
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "ftp://$FTP_SERVER" <<EOF
+          set cmd:fail-exit yes
+          set ssl:verify-certificate no
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ftp:passive-mode true
+          set net:max-retries 2
+          set net:timeout 30
+          cd "$FTP_SERVER_DIR"
+          put "$WORK/original.php" -o leadradar/index.php
+          bye
+          EOF
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "ftp://$FTP_SERVER" <<EOF || true
+          set ssl:verify-certificate no
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ftp:passive-mode true
+          set net:max-retries 2
+          set net:timeout 30
+          cd "$FTP_SERVER_DIR"
+          rm leadradar/pause-config.php
+          bye
+          EOF
+          echo "ROLLED_BACK=true"
