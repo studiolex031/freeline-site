@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5fbff">
+  <meta name="description" content="FreeLine eSIM – förbered din uppkoppling på resan.">
+  <meta name="esim-api-base" content="">
+  <title>FreeLine eSIM – håll dig uppkopplad</title>
+  <link rel="stylesheet" href="./esim.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="FreeLine startsida"><span class="brand-mark">F</span><span>FREE<span class="brand-accent">LINE</span></span></a>
+    <span class="top-note"><span class="status-dot"></span> eSIM · Förhandsvisning</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">UPPKOPPLAD, VAR DU ÄN ÄR</p>
+        <h1>Res längre.<br><span>Roama mindre.</span></h1>
+        <p class="intro">Hitta datapaket för resan och slipp leta efter ett lokalt SIM-kort. Välj destination och jämför paket på ett ställe.</p>
+        <div class="trust-row"><span>✓ Digital leverans</span><span>✓ Ingen fysisk SIM-leverans</span><span>✓ Installera när det passar</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="phone"><div class="phone-camera"></div><div class="phone-screen"><div class="signal">▮▮▮</div><div class="esim-chip">eSIM</div><div class="signal-bars"><i></i><i></i><i></i><i></i></div><b>You're<br>connected.</b><small>FREEline travel data</small></div></div>
+        <span class="float-card float-top">✦ Digitalt SIM</span><span class="float-card float-bottom">◎ Utan roamingstress</span>
+      </div>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-title"><div><p class="eyebrow">UTFORSKA DATAPAKET</p><h2 id="catalog-title">Vart ska du?</h2></div><span class="catalog-count" id="catalog-count">Laddar paket …</span></div>
+      <div class="filters">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Sök land eller region" autocomplete="off"></label>
+        <select id="country-filter" aria-label="Filtrera destination"><option value="">Alla destinationer</option></select>
+      </div>
+      <div class="demo-banner" id="mode-banner"><strong>Förhandsvisning – inte till salu</strong><span>Det här är en teknisk demo. Paket och priser är exempeldata tills leverantörskatalogen har anslutits.</span></div>
+      <div class="plan-grid" id="plans" aria-live="polite">
+        <div class="loading">Hämtar datapaket …</div>
+      </div>
+      <p class="empty" id="empty" hidden>Inga paket matchar din sökning.</p>
+    </section>
+
+    <section class="how">
+      <p class="eyebrow">ENKELT ATT KOMMA IGÅNG</p><h2>Tre steg till uppkoppling.</h2>
+      <div class="steps">
+        <article><span>01</span><h3>Välj destination</h3><p>Jämför datamängd och giltighet för landet du ska besöka.</p></article>
+        <article><span>02</span><h3>Beställ digitalt</h3><p>När butiken öppnar betalar du säkert och får ditt eSIM digitalt.</p></article>
+        <article><span>03</span><h3>Installera och res</h3><p>Skanna QR-koden och följ installationsguiden i mobilen.</p></article>
+      </div>
+    </section>
+
+    <section class="compat">
+      <div><p class="eyebrow">INNAN DU BESTÄLLER</p><h2>Kontrollera att mobilen stöder eSIM.</h2><p>Din telefon behöver ha eSIM-stöd och vara operatörsupplåst. Kontrollera även paketets täckning och aktiveringsvillkor innan köp.</p></div>
+      <a href="https://support.apple.com/sv-se/118669" target="_blank" rel="noopener">iPhone-guide ↗</a>
+      <a href="https://support.google.com/pixelphone/answer/9449293?hl=sv" target="_blank" rel="noopener">Pixel-guide ↗</a>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="/"><span class="brand-mark">F</span><span>FREE<span class="brand-accent">LINE</span></span></a><span>© <span id="year"></span> FreeLine</span><a href="/">Till FreeLine.se ↗</a></footer>
+
+  <dialog id="plan-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Stäng">×</button></form>
+    <div class="dialog-content">
+      <p class="eyebrow">TEKNISK FÖRHANDSVISNING</p><h2 id="dialog-title">Datapaket</h2><p id="dialog-description"></p>
+      <div class="demo-warning">Endast teknisk simulering. Ingen betalning, riktig eSIM-beställning eller aktivering sker.</div>
+      <button class="primary-button" id="demo-order" type="button">Simulera testflöde</button>
+      <p class="order-result" id="order-result" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+  <script src="./esim.js" defer></script>
+</body>
+</html>
