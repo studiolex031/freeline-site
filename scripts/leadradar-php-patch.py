@@ -40,7 +40,23 @@ if (LEADRADAR_REGISTRATION_PAUSED
        . '</body></html>';
     exit;
 }
-// 2) lr_vid raderas vid avslag/återkallelse (sättning gateas vid ankare B).
+// 2) lr_vid raderas vid avslag/återkallelse. Live 2026-12-28: lr_vid
+// sätts i en include efter toppblocket, så output buffering + shutdown
+// tar bort lr_vid Set-Cookie (bevarar övriga cookies) utan stats-samtycke.
+if (!leadradar_stats_consent()) {
+    if (!headers_sent()) { ob_start(); }
+    register_shutdown_function(static function (): void {
+        if (headers_sent()) { return; }
+        $keep = [];
+        foreach (headers_list() as $h) {
+            if (stripos($h, 'Set-Cookie:') === 0) {
+                if (stripos($h, 'Set-Cookie: lr_vid=') !== 0) { $keep[] = $h; }
+            }
+        }
+        header_remove('Set-Cookie');
+        foreach ($keep as $h) { header($h, false); }
+    });
+}
 if (!leadradar_stats_consent() && !empty($_COOKIE['lr_vid'])) {
     setcookie('lr_vid', '', [
         'expires' => time() - 3600, 'path' => '/',
