@@ -181,8 +181,12 @@ def main():
     sessions = list(re.finditer(r'\bsession_start\s*\(', src))
     report['session_start_count'] = len(sessions)
     session_stmt = None
-    if len(sessions) != 1:
+    if len(sessions) > 1:
         dev.append('SESSION_START_COUNT')
+    elif len(sessions) == 0:
+        # Live 2026-12-28: session_start lives in an include, not index.php.
+        # Anchor C is then a no-op; top block still gates registration.
+        notes.append('session_start_in_include_anchor_c_noop')
     else:
         s = sessions[0]
         open_pos = src.find('(', s.start())
@@ -213,8 +217,12 @@ def main():
                 lr_stmts.append((m.start(), semi + 1))
     report['lr_vid_setcookie_count'] = len(lr_stmts)
     report['lr_vid_occurrences'] = len(re.findall(r'lr_vid', src))
-    if len(lr_stmts) != 1:
+    if len(lr_stmts) > 1:
         dev.append('LR_VID_SETCOOKIE_COUNT')
+    elif len(lr_stmts) == 0:
+        # Live 2026-12-28: lr_vid is never set in index.php. Anchor B is a
+        # no-op; top block still deletes lr_vid without stats consent.
+        notes.append('lr_vid_absent_anchor_b_noop')
     else:
         report['anchor_b_line'] = line_of(src, lr_stmts[0][0])
 
@@ -265,44 +273,46 @@ def main():
     else:
         notes.append('footer_shutdown_fallback')
 
-    # Anchor B: gate original lr_vid setcookie on stats consent.
-    b_start, b_end = lr_stmts[0]
-    edits.append((b_start, b_end,
-                  'if (leadradar_stats_consent()) { '
-                  + src[b_start:b_end] + ' }'))
+    # Anchor B: gate original lr_vid setcookie on stats consent (if present).
+    if lr_stmts:
+        b_start, b_end = lr_stmts[0]
+        edits.append((b_start, b_end,
+                      'if (leadradar_stats_consent()) { '
+                      + src[b_start:b_end] + ' }'))
 
-    # Anchor C: session handling.
-    c_start, c_end, c_args = session_stmt
-    orig_call = src[c_start:c_end]
-    if report['csrf_present']:
-        # CSRF token needs a session on the login form: keep unconditional
-        # start (necessary functional cookie), only harden cookie params.
-        if report['session_args_nonempty']:
-            replacement = orig_call
-            notes.append('session_unconditional_csrf_args_kept')
-        else:
-            replacement = (
-                "session_set_cookie_params(['lifetime' => 0, 'path' => '/', "
-                "'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);\n"
-                + orig_call)
-            notes.append('session_unconditional_csrf')
-        report['session_mode'] = 'unconditional_csrf'
-    else:
-        params = ('' if report['session_args_nonempty'] else
+    # Anchor C: session handling (only when session_start is in this file).
+    if session_stmt is not None:
+      c_start, c_end, c_args = session_stmt
+      orig_call = src[c_start:c_end]
+      if report['csrf_present']:
+          # CSRF token needs a session on the login form: keep unconditional
+          # start (necessary functional cookie), only harden cookie params.
+          if report['session_args_nonempty']:
+              replacement = orig_call
+              notes.append('session_unconditional_csrf_args_kept')
+          else:
+              replacement = (
                   "session_set_cookie_params(['lifetime' => 0, 'path' => '/', "
-                  "'secure' => true, 'httponly' => true, "
-                  "'samesite' => 'Lax']);\n    ")
-        replacement = (
-            "$__lr_needs_session = (($_POST['action'] ?? '') === 'login')\n"
-            "    || (($_GET['action'] ?? '') === 'logout')\n"
-            "    || !empty($_COOKIE[session_name()]);\n"
-            "if ($__lr_needs_session && session_status() === PHP_SESSION_NONE) {\n"
-            "    " + params + orig_call + "\n"
-            "}\n"
-            "if (!isset($_SESSION) || !is_array($_SESSION)) { $_SESSION = []; }")
-        report['session_mode'] = 'needs_based'
-        notes.append('session_needs_based')
-    edits.append((c_start, c_end, replacement))
+                  "'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);\n"
+                  + orig_call)
+              notes.append('session_unconditional_csrf')
+          report['session_mode'] = 'unconditional_csrf'
+      else:
+          params = ('' if report['session_args_nonempty'] else
+                    "session_set_cookie_params(['lifetime' => 0, 'path' => '/', "
+                    "'secure' => true, 'httponly' => true, "
+                    "'samesite' => 'Lax']);\n    ")
+          replacement = (
+              "$__lr_needs_session = (($_POST['action'] ?? '') === 'login')\n"
+              "    || (($_GET['action'] ?? '') === 'logout')\n"
+              "    || !empty($_COOKIE[session_name()]);\n"
+              "if ($__lr_needs_session && session_status() === PHP_SESSION_NONE) {\n"
+              "    " + params + orig_call + "\n"
+              "}\n"
+              "if (!isset($_SESSION) || !is_array($_SESSION)) { $_SESSION = []; }")
+          report['session_mode'] = 'needs_based'
+          notes.append('session_needs_based')
+      edits.append((c_start, c_end, replacement))
 
     # Anchor A: top block.
     top = TOP_BLOCK.replace(
