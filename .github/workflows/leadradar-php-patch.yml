@@ -141,33 +141,26 @@ jobs:
           test "$code" != "410"
           kill "$(cat "$WORK/php-server.pid")" || true
 
-      - name: Backup original outside webroot (stop if impossible)
+      - name: Backup original in HTTP-blocked dir inside webroot
         run: |
           set -euo pipefail
-          # Confirm ../ is the account root (contains the webroot dir), not a
-          # chrooted webroot. Only a boolean is logged, never the listing.
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "ftp://$FTP_SERVER" <<EOF > "$WORK/parent-listing.txt"
-          set cmd:fail-exit yes
-          set ssl:verify-certificate no
-          set ftp:ssl-force true
-          set ftp:ssl-protect-data true
-          set ftp:passive-mode true
-          set net:max-retries 2
-          set net:timeout 30
-          cd "$FTP_SERVER_DIR"
-          cd ..
-          cls -1
-          bye
-          EOF
-          webroot_name=$(echo "$FTP_SERVER_DIR" | sed 's:/*$::' | sed 's:.*/::')
-          if grep -qx "$webroot_name" "$WORK/parent-listing.txt"; then
-            echo "backup_outside_webroot_possible=true"
-          else
-            echo "backup_outside_webroot_possible=false deploy_stopped=true"
-            exit 1
-          fi
+          # Alexander approved 2026-12-28: FTPS account cannot write outside
+          # webroot, so backup goes in a protected dir inside webroot with
+          # .htaccess denying all HTTP access, verified before deploy.
           TS=$(date -u +%Y%m%d-%H%M%S)
           echo "BACKUP_NAME=index.php.orig-$TS" >> "$GITHUB_ENV"
+          cat > "$WORK/htaccess" <<'HT'
+          Require all denied
+          <IfModule mod_authz_core.c>
+            Require all denied
+          </IfModule>
+          <IfModule !mod_authz_core.c>
+            Order deny,allow
+            Deny from all
+          </IfModule>
+          Options -Indexes
+          HT
+          : > "$WORK/index.html"
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "ftp://$FTP_SERVER" <<EOF
           set cmd:fail-exit yes
           set ssl:verify-certificate no
@@ -177,13 +170,21 @@ jobs:
           set net:max-retries 2
           set net:timeout 30
           cd "$FTP_SERVER_DIR"
-          mkdir -p ../leadradar-backup-2026-12-28
-          put "$WORK/original.php" -o "../leadradar-backup-2026-12-28/index.php.orig-$TS"
-          get "../leadradar-backup-2026-12-28/index.php.orig-$TS" -o "$WORK/backup-verify.php"
+          mkdir -p leadradar/.lr-backup-2026-12-28
+          put "$WORK/htaccess" -o leadradar/.lr-backup-2026-12-28/.htaccess
+          put "$WORK/index.html" -o leadradar/.lr-backup-2026-12-28/index.html
+          put "$WORK/original.php" -o "leadradar/.lr-backup-2026-12-28/index.php.orig-$TS"
+          get "leadradar/.lr-backup-2026-12-28/index.php.orig-$TS" -o "$WORK/backup-verify.php"
           bye
           EOF
           cmp "$WORK/original.php" "$WORK/backup-verify.php" \
-            && echo "backup_verified=true backup_path=../leadradar-backup-2026-12-28/index.php.orig-$TS"
+            && echo "backup_verified=true backup_path=leadradar/.lr-backup-2026-12-28/index.php.orig-$TS"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://freeline.se/leadradar/.lr-backup-2026-12-28/index.php.orig-$TS")
+          echo "backup_http_status=$code"
+          if [ "$code" = "200" ]; then
+            echo "backup_http_blocked=false deploy_stopped=true"; exit 1
+          fi
+          echo "backup_http_blocked=true"
 
       - name: Deploy pause-config.php then patched index.php
         run: |
