@@ -142,6 +142,13 @@ section{padding:130px 0}
 .pilot{margin-top:70px;background:linear-gradient(120deg,var(--warm-ivory),#fff);border:1px solid var(--line);border-radius:24px;padding:52px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
 .pilot h3{font-size:36px;margin:10px 0 8px}
 .pilot p{color:var(--muted);max-width:560px}
+.price-plate{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0 8px;max-width:640px}
+.price-card{background:var(--deep);color:var(--fjord-white);border-radius:18px;padding:26px 28px}
+.price-card .amount{font-family:var(--serif);font-size:52px;line-height:1;font-weight:600}
+.price-card .per{font-size:12px;letter-spacing:.28em;text-transform:uppercase;opacity:.75;margin-top:8px}
+.price-card a{display:inline-block;margin-top:18px;color:var(--fjord-white);border:1px solid rgba(248,245,239,.6);border-radius:999px;padding:10px 22px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none}
+.price-card a:hover{background:var(--fjord-white);color:var(--deep)}
+@media(max-width:640px){.price-plate{grid-template-columns:1fr}.price-card .amount{font-size:44px}}
 .offer-list{list-style:none;margin:24px 0 18px;display:grid;gap:10px}
 .offer-list li{padding-left:30px;position:relative;color:var(--ink);font-size:15.5px}
 .offer-list li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:1px;background:var(--champagne-deep)}
@@ -339,19 +346,23 @@ footer nav a:hover{color:var(--champagne)}
       <div class="pilot reveal" id="offer">
         <div>
           <p class="eyebrow">The offer · Start small</p>
-          <h3>The pilot episode</h3>
-          <p>Send one episode or one recording — up to 60 minutes — and hear exactly what FjordTone does to your sound before you commit to anything more.</p>
+          <h3>Your first full episode is free</h3>
+          <p>For podcasters who receive this offer, we edit your first full episode free — up to 45 minutes, personally by hand. Hear exactly what FjordTone does to your sound before you commit to anything more. No commitment, no card.</p>
           <ul class="offer-list">
             <li>Full treatment: restoration, dialogue edit, mix &amp; master</li>
             <li>Measured loudness for your platforms, verified on the final file</li>
-            <li>Two revision rounds included</li>
-            <li>Fixed quote confirmed before work begins — no surprises after</li>
-            <li>Delivery within five business days of receiving your files</li>
+            <li>One revision round included</li>
+            <li>Confirmed slot before we start — no surprises after</li>
+            <li>Delivery within 48 hours after a confirmed slot and complete material</li>
             <li>Your originals preserved untouched; confidential handling, NDA on request</li>
           </ul>
-          <p class="offer-note">If the pilot does not sound clearly better than what you sent, you simply do not continue. No subscription, no lock-in, no obligation beyond the pilot itself.</p>
+          <p class="offer-note">If the free episode does not sound clearly better than what you sent, you simply do not continue. After that, premium editing is:</p>
+          <div class="price-plate">
+            <div class="price-card"><div class="amount">$149</div><div class="per">Total per episode · No VAT added</div><a href="https://buy.stripe.com/7sYbJ02ZG1sn66V46cg7e1n">Buy one episode</a></div>
+            <div class="price-card"><div class="amount">$449</div><div class="per">Total per month · No VAT added</div><a href="https://buy.stripe.com/3cIeVc6bS6MH52R0U0g7e1o">Start monthly</a></div>
+          </div>
         </div>
-        <a class="btn btn-solid" href="#contact" data-service="Pilot episode / pilot recording">Request your pilot</a>
+        <a class="btn btn-solid" href="#contact" data-service="Free first episode">Claim your free episode</a>
       </div>
     </div>
   </section>
@@ -373,11 +384,11 @@ footer nav a:hover{color:var(--champagne)}
         <div><p class="eyebrow">Questions</p><h2>Before you ask.</h2></div>
       </div>
       <div class="faq reveal">
-        <details><summary>What do you need from me to start?</summary><p>Your audio files — WAV if you have them, MP3 works too — and a few lines about the project: where it will be published and how it should feel. We listen first, then confirm scope, fixed quote and delivery date before any work begins.</p></details>
-        <details><summary>How fast is delivery?</summary><p>A pilot episode is delivered within five business days. Recurring podcast production is scheduled around your publishing rhythm, so episodes land before you need them.</p></details>
+        <details><summary>What do you need from me to start?</summary><p>Your audio files — WAV if you have them, MP3 works too — and a few lines about the project: where it will be published and how it should feel. We listen first, then confirm your slot and delivery time before any work begins.</p></details>
+        <details><summary>How fast is delivery?</summary><p>Your free first episode is delivered within 48 hours after a confirmed slot and complete material. Recurring podcast production is scheduled around your publishing rhythm, so episodes land before you need them.</p></details>
         <details><summary>Is my material confidential?</summary><p>Yes. Originals are preserved untouched, work happens on copies, and nothing is shared or published. An NDA can be signed before you send anything sensitive.</p></details>
         <details><summary>English or Swedish?</summary><p>Both. We produce in English and Swedish and reply in the language you write to us. <span lang="sv">Skriv gärna på svenska — vi svarar på svenska.</span></p></details>
-        <details><summary>What does it cost?</summary><p>Every recording is different, so we quote a fixed price after listening to your material — before work starts, never after. The pilot exists so you can judge the result before committing to a season or a larger project.</p></details>
+        <details><summary>What does it cost?</summary><p>Your first full episode is free (up to 45 minutes) if you receive this offer. After that, premium editing is $149 total per episode or $449 total per month — no VAT added. <a href="https://buy.stripe.com/7sYbJ02ZG1sn66V46cg7e1n">Buy one episode</a> or <a href="https://buy.stripe.com/3cIeVc6bS6MH52R0U0g7e1o">start monthly</a>.</p></details>
       </div>
     </div>
   </section>
@@ -400,7 +411,7 @@ footer nav a:hover{color:var(--champagne)}
             <option>Podcast Production</option><option>Audio Restoration</option>
             <option>Mixing &amp; Mastering</option><option>Sound Design</option>
             <option>Dialogue Editing</option><option>Corporate Audio Production</option>
-            <option>Pilot episode / pilot recording</option><option>Something else</option>
+            <option>Free first episode</option><option>Something else</option>
           </select></div>
         <div class="field full"><label for="f-desc">About your project *</label><textarea id="f-desc" name="description" required placeholder="What are you making, how much audio is it, and what should it sound like?"></textarea></div>
         <div class="field full"><label for="f-when">Desired delivery</label><input id="f-when" name="when" placeholder="e.g. first episode in three weeks, then weekly"></div>
