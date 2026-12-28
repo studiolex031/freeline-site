@@ -22,12 +22,12 @@
 href="static/fonts/archivo.woff2">
 <link rel="preload" as="image" href="static/hero-bridge.webp">
 <title>Billigare el — mer kvar till livet – EnergyBridge</title><style>
-@font-face{font-family:"Archivo";src:url("static/fonts/archivo.woff2") format("woff2");
+@font-face{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;src:url("static/fonts/archivo.woff2") format("woff2");
 font-weight:400 800;font-style:normal;font-display:swap}
-@font-face{font-family:"Instrument Serif";
+@font-face{font-family:Georgia,"Times New Roman",serif;
 src:url("static/fonts/instrument-serif-400-italic.woff2") format("woff2");
 font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"JetBrains Mono";
+@font-face{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 src:url("static/fonts/jetbrains-mono.woff2") format("woff2");
 font-weight:500 700;font-style:normal;font-display:swap}
 :root{
@@ -39,9 +39,9 @@ font-weight:500 700;font-style:normal;font-display:swap}
 --red:#ff7a6b;--red2:#ffb3a7;
 --r-lg:28px;--r-md:20px;--r-sm:14px;
 --spring:cubic-bezier(.16,1,.3,1);
---font:"Archivo","Helvetica Neue",system-ui,-apple-system,"Segoe UI",sans-serif;
---serif:"Instrument Serif",Georgia,"Times New Roman",serif;
---mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,"Helvetica Neue",system-ui,-apple-system,"Segoe UI",sans-serif;
+--serif:Georgia,"Times New Roman",serif,Georgia,"Times New Roman",serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 --shadow:0 24px 60px rgba(0,0,0,.45)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:dark}
@@ -516,7 +516,8 @@ a{color:#111}
 *,*:before,*:after{animation:none!important;transition:none!important}
 html{scroll-behavior:auto}
 }
-</style></head><body>
+</style><script src="/assets/cookie-consent.js?v=1"></script>
+</head><body>
 <div class="aurora" aria-hidden="true"></div>
 <header><a class="brand" href="./"><span class="bolt" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5z"/></svg></span>
 <span>EnergyBridge<small>Billigare el · SE1–SE4</small></span></a>
@@ -593,5 +594,5 @@ företag och partners i hela Sverige, SE1–SE4.</p></div>
 <p class="foot-legal">EnergyBridge rankar alltid kundens lägsta totalkostnad
 först — provision påverkar aldrig rankningen. Inga automatiska avtalsbyten.
 Priser anges med källa, datum och elområde. Testdata är tydligt märkt.</p>
-<p class="muted" style="margin-top:18px">Elpriser tillhandahålls av <a href="https://www.elprisetjustnu.se" rel="noopener">Elpriset just nu.se</a>. Spotpriser exkl. moms, påslag och skatter.</p></footer>
+<p class="muted" style="margin-top:18px">Elpriser tillhandahålls av <a href="https://www.elprisetjustnu.se" rel="noopener">Elpriset just nu.se</a>. Spotpriser exkl. moms, påslag och skatter.</p><span class="cc-footer-links"><button type="button" data-cc-settings>Cookieinställningar</button><a href="/integritet/">Integritet och cookies</a></span></footer>
 <script src="static/eb-prices.js" defer></script></body></html>

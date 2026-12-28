@@ -13,9 +13,6 @@
 <meta property="og:image" content="https://freeline.se/fjordtone/assets/img/fjord-hero.webp">
 <link rel="canonical" href="https://freeline.se/fjordtone/">
 <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"FjordTone Audio","slogan":"Where Sound Meets Emotion","description":"Nordic premium audio production: podcast production, audio restoration, dialogue editing, mixing and mastering, sound design.","areaServed":"Worldwide","knowsLanguage":["en","sv"]}
 </script>
@@ -24,7 +21,7 @@
   --fjord-white:#F8F5EF; --warm-ivory:#F1EBDD; --champagne:#DCC9A5; --champagne-deep:#B89B62;
   --glacier:#A9C9C7; --nordic:#7399AD; --peach:#E9B99D; --deep:#243F50; --deep-soft:#33566B;
   --ink:#2B3A44; --muted:#6B7A83; --line:rgba(36,63,80,.14);
-  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif,Georgia,serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,Helvetica,Arial,sans-serif;
   --ease:cubic-bezier(.22,.61,.21,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -199,6 +196,7 @@ footer nav a:hover{color:var(--champagne)}
   .reveal{opacity:1;transform:none}
 }
 </style>
+<script src="/assets/cookie-consent.js?v=1"></script>
 </head>
 <body>
 <header id="header">
@@ -429,7 +427,7 @@ footer nav a:hover{color:var(--champagne)}
       <span>Demonstration audio on this page is produced material, not client work.</span>
     </div>
   </div>
-</footer>
+<span class="cc-footer-links"><button type="button" data-cc-settings>Cookie settings</button><a href="/integritet/en/">Privacy and cookies</a></span></footer>
 
 <script>
 // ---- Configuration: enquiries route to the monitored FreeLine inbox until

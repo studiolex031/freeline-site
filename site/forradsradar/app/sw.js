@@ -1,5 +1,5 @@
 /* Förrådsradar — offline efter första laddningen (app-skalet cachas). */
-var CACHE = 'forradsradar-v1';
+var CACHE = 'forradsradar-v2';
 var ASSETS = [
   './',
   './index.html',
