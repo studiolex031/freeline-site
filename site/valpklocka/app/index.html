@@ -13,14 +13,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Valpklocka">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
 --ink:#191932;--cream:#fff6e5;--paper:#fffdf7;--yellow:#ffd23f;--orange:#ff8a3d;
 --pink:#ff6fa5;--turq:#2ec4b6;--lime:#8fe388;--sky:#7ed6ff;--purple:#9b7bff;--muted:#4c4c68;
---font:'Baloo 2','Nunito',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,system-ui,sans-serif;
 --shadow:6px 6px 0 var(--ink);--shadow-sm:4px 4px 0 var(--ink);
 }
 *{box-sizing:border-box}html{overflow-x:clip}
@@ -217,19 +214,7 @@ footer{color:var(--muted);font-weight:900;display:flex;justify-content:space-bet
 *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
-<!-- Google Analytics (FreeLine) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VQTP8RP0QZ');
-  gtag('event', 'app_open', {product: 'Valpklocka'});
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
-    if (a) gtag('event', 'stripe_click', {product: 'Valpklocka', link_url: a.href});
-  });
-</script>
+
 <style>
 /* Valpklocka multimiljon jul lekfullt skal 2026-12-16 (godkant) - design ovanpa, funktioner/lagring ororda */
 :root{--ink:#f5f1e8;--cream:#0b1220;--paper:#12202e;--yellow:#f2b263;--orange:#e07f2e;--turq:#2fb3a6;--muted:#a9b8c4;--shadow:0 24px 70px rgba(0,0,0,.55);--shadow-sm:0 10px 34px rgba(224,127,46,.25)}
@@ -274,6 +259,7 @@ footer{color:#a9b8c4}footer a{color:#2fb3a6}
 @keyframes pawline-bounce{0%,100%{translate:0 0}50%{translate:0 -6px}}
 @media(prefers-reduced-motion:reduce){.paws i,.logo svg,.lights i,.pawline span{animation:none}.paws i{opacity:.14}}
 </style>
+<script src="/assets/cookie-consent.js?v=1" data-ga-id="G-VQTP8RP0QZ"></script>
 </head>
 <body>
 <div class="dots" aria-hidden="true"></div>
@@ -421,7 +407,7 @@ footer{color:#a9b8c4}footer a{color:#2fb3a6}
   <footer>
     <span>Valpklocka är en del av <a href="https://freeline.se/">FreeLine</a>.</span>
     <span><a href="../">Om Valpklocka</a> · <a href="mailto:hej@freeline.se">hej@freeline.se</a></span>
-  </footer>
+  <span class="cc-footer-links"><button type="button" data-cc-settings>Cookieinställningar</button><a href="/integritet/">Integritet och cookies</a></span></footer>
 </div>
 <script src="core.js"></script>
 <script>
@@ -964,14 +950,14 @@ document.addEventListener("visibilitychange", function () {
     a.addEventListener('click',function(){
       if(window.gtag)gtag('event','begin_checkout',{link_url:a.href});
       try{var u=new URL(a.href);var c=new URLSearchParams(location.search).get('utm_content');
-        if(c){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
-      try{var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
+        if(c&&window.CookieConsent&&CookieConsent.getChoice()===true){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
+      try{if(!(window.CookieConsent&&CookieConsent.getChoice()===true))throw 0;var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
     });
   });
   /* D: provperiod startad (Stripe redirect ?tack=1) — trial är aldrig pengar */
   try{
     var q=new URLSearchParams(location.search);
-    if(q.get('tack')==='1'&&!sessionStorage.getItem('cpa_tack_done')){
+    if(q.get('tack')==='1'&&window.CookieConsent&&CookieConsent.getChoice()===true&&!sessionStorage.getItem('cpa_tack_done')){
       sessionStorage.setItem('cpa_tack_done','1');
       if(window.gtag)gtag('event','trial_start',{product:'valpklocka'});
       q.delete('tack');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);

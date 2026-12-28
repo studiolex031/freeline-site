@@ -1,5 +1,5 @@
 /* StjärnKnuff — offline efter första laddningen (app-skalet cachas). */
-var CACHE = 'stjarnknuff-v1';
+var CACHE = 'stjarnknuff-v2';
 var ASSETS = [
   './',
   './index.html',
