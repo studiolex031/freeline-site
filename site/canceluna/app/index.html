@@ -23,7 +23,8 @@ button.ghost{background:transparent;border:1px solid #3a4759;color:#eef1f5}
 .empty{color:#93a2b5;text-align:center;padding:28px}
 a{color:#ff8a75}
 @media(max-width:560px){.row{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
+</style><script src="/assets/cookie-consent.js?v=1"></script>
+</head><body><div class="wrap">
 <div class="logo" style="font-weight:900;font-size:20px">🌙 Cancel<span>una</span></div>
 <h1>Before it charges.</h1>
 <p class="sub">Your trials and subscriptions, stored only in this browser. No bank login, no card. 14 days free, then $2.99/€2.99 per month total.</p>
@@ -85,4 +86,5 @@ $('add').addEventListener('submit',e=>{e.preventDefault();
  state.items.push({id:Date.now()+'',name:$('fName').value.trim(),price:parseFloat($('fPrice').value),cur:$('fCur').value,date:$('fDate').value,cycle:$('fCycle').value});
  e.target.reset();save();});
 render();
-</script></body></html>
+</script><footer><span class="cc-footer-links"><button type="button" data-cc-settings>Cookie settings</button><a href="/integritet/en/">Privacy and cookies</a></span></footer>
+</body></html>

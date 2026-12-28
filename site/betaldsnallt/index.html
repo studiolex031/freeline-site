@@ -7,9 +7,6 @@
 <link rel="icon" href="app/icon.svg" type="image/svg+xml" />
 <title>BetaldSnällt — Få betalt i tid, utan att förstöra kundrelationen</title>
 <meta name="description" content="BetaldSnällt hjälper enmansfirmor påminna om sena fakturor med rätt tonläge: snällt, bestämt eller fast. 49 kr/mån inkl. moms, 14 dagar gratis utan kort." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#0a0f1a; --bg2:#0d1424; --panel:#111a2e; --panel2:#16223c; --panel3:#1b2a4a;
@@ -20,9 +17,9 @@
     --amber:#e8b45a; --rose:#e88a7a;
     --r-lg:22px; --r-md:16px; --r-sm:11px;
     --spring:cubic-bezier(.16,1,.3,1);
-    --font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-    --serif:"Newsreader",Georgia,serif;
-    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --serif:Georgia,"Times New Roman",serif,Georgia,serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace,ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -334,7 +331,8 @@
     .reveal{opacity:1; transform:none}
   }
 </style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VQTP8RP0QZ');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');if(a)gtag('event','stripe_click',{product:'BetaldSnällt',link_url:a.href})});</script></head>
+<script src="/assets/cookie-consent.js?v=1" data-ga-id="G-VQTP8RP0QZ"></script>
+</head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 
@@ -664,7 +662,7 @@
 <footer class="wrap">
   <span><b style="color:var(--ink2)">BetaldSnällt</b> — få betalt i tid, utan att förstöra kundrelationen.</span>
   <span class="mono">49 kr/mån inkl. moms · 14 dagar gratis utan kort · <a href="app/">Öppna appen</a> · <a href="mailto:hej@freeline.se">hej@freeline.se</a></span>
-</footer>
+<span class="cc-footer-links"><button type="button" data-cc-settings>Cookieinställningar</button><a href="/integritet/">Integritet och cookies</a></span></footer>
 
 <script>
 (function(){
@@ -905,14 +903,14 @@
     a.addEventListener('click',function(){
       if(window.gtag)gtag('event','begin_checkout',{link_url:a.href});
       try{var u=new URL(a.href);var c=new URLSearchParams(location.search).get('utm_content');
-        if(c){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
-      try{var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
+        if(c&&window.CookieConsent&&CookieConsent.getChoice()===true){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
+      try{if(!(window.CookieConsent&&CookieConsent.getChoice()===true))throw 0;var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
     });
   });
   /* D: provperiod startad (Stripe redirect ?tack=1) — trial är aldrig pengar */
   try{
     var q=new URLSearchParams(location.search);
-    if(q.get('tack')==='1'&&!sessionStorage.getItem('cpa_tack_done')){
+    if(q.get('tack')==='1'&&window.CookieConsent&&CookieConsent.getChoice()===true&&!sessionStorage.getItem('cpa_tack_done')){
       sessionStorage.setItem('cpa_tack_done','1');
       if(window.gtag)gtag('event','trial_start',{product:'betaldsnallt'});
       q.delete('tack');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);

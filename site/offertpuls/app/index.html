@@ -8,13 +8,10 @@
 <meta name="theme-color" content="#05070d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#05070d;--bg2:#0a0f1c;--panel:rgba(13,20,36,.72);--line:rgba(148,178,230,.12);--line2:rgba(148,178,230,.24);
 --text:#eaf1fb;--muted:#8e9cb6;--cyan:#4fe3ff;--violet:#9b7bff;--lime:#b6f35a;--pink:#ff6f8f;--amber:#ffc35a;
---radius:20px;--font:'Inter Tight',Inter,system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+--radius:20px;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,system-ui,-apple-system,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace,ui-monospace,monospace}
 *{box-sizing:border-box}html{overflow-x:clip}
 body{margin:0;background:radial-gradient(800px 520px at 90% -10%,rgba(155,123,255,.20),transparent 60%),radial-gradient(700px 500px at -10% 25%,rgba(79,227,255,.12),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));background-attachment:fixed;color:var(--text);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
 a{color:var(--cyan)}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
@@ -93,7 +90,8 @@ body{background:radial-gradient(800px 520px at 90% -10%,rgba(255,138,30,.16),tra
 @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.girlang i{animation:none}}
 .julhalsning{margin:14px 0 0;color:#ffb347;font-weight:800}
-</style></head>
+</style><script src="/assets/cookie-consent.js?v=1"></script>
+</head>
 <body>
 <div class="girlang" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wrap">
   <header class="top">
@@ -183,7 +181,7 @@ body{background:radial-gradient(800px 520px at 90% -10%,rgba(255,138,30,.16),tra
     och webbläsare, och tänk på att data försvinner om du rensar webbläsardata.</p>
     <p>49 kr/mån inkl. moms, 14 dagar gratis utan kort. OffertPuls är en del av <a href="https://freeline.se/">FreeLine</a> ·
     <a href="../">Produktsidan</a> · Kontakt <a href="mailto:hej@freeline.se">hej@freeline.se</a></p>
-  </footer>
+  <span class="cc-footer-links"><button type="button" data-cc-settings>Cookieinställningar</button><a href="/integritet/">Integritet och cookies</a></span></footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
 

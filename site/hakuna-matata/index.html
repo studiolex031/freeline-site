@@ -23,7 +23,8 @@
 .jul-badge{position:relative;z-index:62;display:block;width:fit-content;text-align:center;margin:34px auto 4px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,217,138,.6);background:rgba(60,30,10,.55);color:#ffe9bb;font:600 15px system-ui}
 .jul-halsning{position:relative;z-index:62;text-align:center;color:#ffe9bb;font:15px system-ui;margin:10px auto 0;max-width:640px;width:fit-content;padding:7px 16px;border-radius:999px;background:rgba(60,30,10,.62)}
 @media(prefers-reduced-motion:reduce){.jul-slinga i{animation:none}}
-</style></head>
+</style><script src="/assets/cookie-consent.js?v=1"></script>
+</head>
 <body data-theme="sunset">
 <main class="sky">
 <div class="sun" aria-hidden="true"></div>
@@ -130,5 +131,6 @@ var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(t){x.clearRect(0,0,W,H);fl.forEach(function(f){f.y+=f.s;f.x+=Math.sin(t/900+f.p)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
 x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.28);x.fillStyle='rgba(255,246,224,'+(.45+.4*Math.sin(t/500+f.p))+')';x.shadowColor='rgba(255,220,150,.9)';x.shadowBlur=6;x.fill()});
 if(!red&&!document.hidden)requestAnimationFrame(draw)}requestAnimationFrame(draw);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(draw)})})();</script></body>
+document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(draw)})})();</script><footer><span class="cc-footer-links"><button type="button" data-cc-settings>Cookieinställningar</button><a href="/integritet/">Integritet och cookies</a></span></footer>
+</body>
 </html>

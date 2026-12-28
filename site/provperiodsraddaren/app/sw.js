@@ -2,7 +2,7 @@
    All data är lokal (localStorage), så appen fungerar helt offline
    efter första laddningen. Ikonen är SVG (PNG följer inte med vid
    snapshot-deploy, så inget här pekar på PNG). */
-var SHELL = "provperiodsraddaren-shell-v1";
+var SHELL = "provperiodsraddaren-shell-v2";
 var SHELL_FILES = ["./", "./index.html", "./core.js", "./manifest.webmanifest",
   "./icon.svg"];
 self.addEventListener("install", function (e) {

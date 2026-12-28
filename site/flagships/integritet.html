@@ -11,7 +11,7 @@
 <style>
 :root{--bg:#070d18;--line:rgba(216,183,106,.25);--gold:#d8b76a;--gold2:#f0d99a;--text:#f4f1e8;--muted:#b9c0cf}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.7}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.7}
 .wrap{width:min(820px,100% - 40px);margin-inline:auto;padding:36px 0 72px}
 a{color:var(--gold2)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.14em;margin-bottom:36px}
@@ -26,6 +26,7 @@ ul{padding-left:22px;display:grid;gap:6px;margin:8px 0}
 .meta{color:#8b95a9;font-size:.92rem}
 footer{border-top:1px solid rgba(255,255,255,.09);margin-top:48px;padding-top:24px;color:#8b95a9;font-size:.92rem}
 </style>
+<script src="/assets/cookie-consent.js?v=1"></script>
 </head>
 <body>
 <div class="wrap">
@@ -73,7 +74,7 @@ footer{border-top:1px solid rgba(255,255,255,.09);margin-top:48px;padding-top:24
   <footer>
     <p><a href="./">← Tillbaka till FlagShips</a> · <a href="villkor.html">Villkor</a> · <a href="mailto:hej@freeline.se">hej@freeline.se</a></p>
     <p style="margin-top:10px">© 2026 Alexander Pålsson / FreeLine.</p>
-  </footer>
+  <span class="cc-footer-links"><button type="button" data-cc-settings>Cookieinställningar</button><a href="/integritet/">Integritet och cookies</a></span></footer>
 </div>
 </body>
 </html>

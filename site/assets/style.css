@@ -12,8 +12,8 @@
   --pink: #ff6f8f;
   --radius: 22px;
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --font: 'Inter Tight', Inter, system-ui, -apple-system, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif, system-ui,-apple-system,"Segoe UI",Roboto,sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace, ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: clip; }

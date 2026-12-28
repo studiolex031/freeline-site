@@ -1,5 +1,5 @@
 /* Hakuna Matata service worker — app-skal cache-first, offline efter första besöket. */
-var CACHE = 'hakuna-matata-v5';
+var CACHE = 'hakuna-matata-v6';
 var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg',
   '../assets/style.css', '../assets/core.js', '../assets/solle.js', '../assets/lion.js', '../assets/sprite.js', '../assets/solle-atlas.php',
   '../assets/audio.js', '../assets/commands.js', '../assets/app.js'];

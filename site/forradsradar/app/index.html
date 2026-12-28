@@ -154,19 +154,7 @@ footer{margin-top:26px;font-size:.92rem;opacity:.85}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
 }
 </style>
-<!-- Google Analytics (FreeLine) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VQTP8RP0QZ');
-  gtag('event', 'app_open', {product: 'Förrådsradar'});
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
-    if (a) gtag('event', 'stripe_click', {product: 'Förrådsradar', link_url: a.href});
-  });
-</script>
+
 <style id="mm-jul-2026">
 /* Förrådsradar multimiljon seriös + jul 2026 — designskal, funktioner orörda */
 :root{--kraft:#070b12;--paper:#0d1420;--ink:#f4f1ea;--forest:#d99a3d;--forest2:#b97e28;
@@ -221,6 +209,7 @@ padding:.65rem 1rem;text-align:center;font-weight:700;color:#ffe9bb;font-size:.9
 @media print{.mm-garland,.mm-julrad,#mm-sno{display:none!important}body{background:#fff;color:#14201a}}
 @media(prefers-reduced-motion:reduce){.mm-garland i{animation:none}}
 </style>
+<script src="/assets/cookie-consent.js?v=1" data-ga-id="G-VQTP8RP0QZ"></script>
 </head>
 <body>
 <div class="mm-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -343,7 +332,7 @@ padding:.65rem 1rem;text-align:center;font-weight:700;color:#ffe9bb;font-size:.9
     <p><strong>Ärligt om MVP:n:</strong> lådor och foton sparas lokalt i den här webbläsaren (localStorage) — ingen molnsynk ännu, så datan följer inte med till andra enheter. Appen fungerar offline efter första laddningen.
     <button class="btn ghost small" id="installBtn" type="button" style="display:none">📲 Installera appen</button></p>
     <p>Frågor? <a href="mailto:hej@freeline.se">hej@freeline.se</a> · <a href="../">Om Förrådsradar</a></p>
-  </footer>
+  <span class="cc-footer-links"><button type="button" data-cc-settings>Cookieinställningar</button><a href="/integritet/">Integritet och cookies</a></span></footer>
 </div>
 
 <div class="detail-backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailNum">
@@ -849,14 +838,14 @@ x.globalAlpha=1;requestAnimationFrame(loop)})();})();
     a.addEventListener('click',function(){
       if(window.gtag)gtag('event','begin_checkout',{link_url:a.href});
       try{var u=new URL(a.href);var c=new URLSearchParams(location.search).get('utm_content');
-        if(c){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
-      try{var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
+        if(c&&window.CookieConsent&&CookieConsent.getChoice()===true){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
+      try{if(!(window.CookieConsent&&CookieConsent.getChoice()===true))throw 0;var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
     });
   });
   /* D: provperiod startad (Stripe redirect ?tack=1) — trial är aldrig pengar */
   try{
     var q=new URLSearchParams(location.search);
-    if(q.get('tack')==='1'&&!sessionStorage.getItem('cpa_tack_done')){
+    if(q.get('tack')==='1'&&window.CookieConsent&&CookieConsent.getChoice()===true&&!sessionStorage.getItem('cpa_tack_done')){
       sessionStorage.setItem('cpa_tack_done','1');
       if(window.gtag)gtag('event','trial_start',{product:'forradsradar'});
       q.delete('tack');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);

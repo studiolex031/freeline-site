@@ -1,5 +1,5 @@
 /* BetaldSnällt service worker — offline efter första laddning */
-var CACHE = 'betaldsnallt-v1';
+var CACHE = 'betaldsnallt-v2';
 var ASSETS = ['./', 'index.html', 'core.js', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); })

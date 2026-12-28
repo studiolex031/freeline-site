@@ -1,6 +1,6 @@
 /* OffertPuls service worker: app-skal cache-first. All data är lokal (localStorage),
    så appen fungerar helt offline efter första laddningen. */
-var SHELL = "offertpuls-shell-v1";
+var SHELL = "offertpuls-shell-v2";
 var SHELL_FILES = ["./", "./index.html", "./core.js", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(SHELL).then(function (c) {

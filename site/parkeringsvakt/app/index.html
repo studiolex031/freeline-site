@@ -101,19 +101,8 @@ h1,h2{letter-spacing:-.02em}
  input[type=search]{min-height:56px;font-size:17px}
 }
 </style>
-<!-- Google Analytics (FreeLine) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VQTP8RP0QZ');
-  gtag('event', 'app_open', {product: 'ParkeringsVakt'});
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
-    if (a) gtag('event', 'stripe_click', {product: 'ParkeringsVakt', link_url: a.href});
-  });
-</script>
+
+<script src="/assets/cookie-consent.js?v=1" data-ga-id="G-VQTP8RP0QZ"></script>
 </head>
 <body><div class="pv-julrad">God jul från ParkeringsVakt — vi vaktar parkeringstiden, med varningar i god tid och bevisfoto som underlag.</div>
 <div class="roadline" aria-hidden="true"></div>
@@ -228,7 +217,7 @@ h1,h2{letter-spacing:-.02em}
 
 <p class="note" style="text-align:center">Appen garanterar inte att böter uteblir — du som förare ansvarar alltid för skyltarna på platsen. Betalar appen parkeringen? Nej, den vaktar tiden.</p>
 </div>
-<footer>ParkeringsVakt · 29 kr/mån inkl. moms · Frågor? <a href="mailto:hej@freeline.se">hej@freeline.se</a> · <a href="../">Till startsidan</a></footer>
+<footer>ParkeringsVakt · 29 kr/mån inkl. moms · Frågor? <a href="mailto:hej@freeline.se">hej@freeline.se</a> · <a href="../">Till startsidan</a><span class="cc-footer-links"><button type="button" data-cc-settings>Cookieinställningar</button><a href="/integritet/">Integritet och cookies</a></span></footer>
 
 <script src="core.js"></script>
 <script>
@@ -471,14 +460,14 @@ if('serviceWorker' in navigator){
     a.addEventListener('click',function(){
       if(window.gtag)gtag('event','begin_checkout',{link_url:a.href});
       try{var u=new URL(a.href);var c=new URLSearchParams(location.search).get('utm_content');
-        if(c){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
-      try{var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
+        if(c&&window.CookieConsent&&CookieConsent.getChoice()===true){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
+      try{if(!(window.CookieConsent&&CookieConsent.getChoice()===true))throw 0;var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
     });
   });
   /* D: provperiod startad (Stripe redirect ?tack=1) — trial är aldrig pengar */
   try{
     var q=new URLSearchParams(location.search);
-    if(q.get('tack')==='1'&&!sessionStorage.getItem('cpa_tack_done')){
+    if(q.get('tack')==='1'&&window.CookieConsent&&CookieConsent.getChoice()===true&&!sessionStorage.getItem('cpa_tack_done')){
       sessionStorage.setItem('cpa_tack_done','1');
       if(window.gtag)gtag('event','trial_start',{product:'parkeringsvakt'});
       q.delete('tack');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);

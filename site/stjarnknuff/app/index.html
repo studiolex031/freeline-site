@@ -8,19 +8,7 @@
 <meta name="theme-color" content="#070b24">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<!-- Google Analytics (FreeLine) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQTP8RP0QZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-VQTP8RP0QZ');
-  gtag('event', 'app_open', {product: 'StjärnKnuff'});
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
-    if (a) gtag('event', 'stripe_click', {product: 'StjärnKnuff', link_url: a.href});
-  });
-</script>
+
 <style>
   :root{--bg:#070b24;--bg2:#0d1338;--ink:#f4f1e6;--muted:#b9bce0;--gold:#ffc94d;--gold2:#ff9d2e;
     --card:rgba(255,255,255,.06);--line:rgba(255,201,77,.3);--radius:18px;--ok:#5eead4;--bad:#fda4af}
@@ -134,6 +122,7 @@ body{background:radial-gradient(900px 520px at 85% -10%,#3a2f06 0%,transparent 5
 @keyframes mm-pop{from{transform:scale(.85) rotate(-6deg)}to{transform:scale(1.18) rotate(6deg)}}
 @media(prefers-reduced-motion:reduce){.mm-garland i,.mm-stars i,.mm-priceplate,.mm-popstars span{animation:none!important}}
 </style>
+<script src="/assets/cookie-consent.js?v=1" data-ga-id="G-VQTP8RP0QZ"></script>
 </head>
 <body><div class="mm-stars" id="mmStars"></div><div class="mm-garland" id="mmGarland"></div><div class="mm-julrow">God jul från StjärnKnuff! ✦ Fler ärliga omdömen under julruschen.</div><div class="mm-center"><div class="mm-popstars"><span>★</span><span style="animation-delay:.15s">★</span><span style="animation-delay:.3s">★</span><span style="animation-delay:.45s">★</span><span style="animation-delay:.6s">★</span></div><div class="mm-priceplate"><span class="big">49 kr/mån</span><span class="sub">inkl. moms<br>14 dagar gratis utan kort</span></div></div>
 <div class="wrap">
@@ -292,7 +281,7 @@ body{background:radial-gradient(900px 520px at 85% -10%,#3a2f06 0%,transparent 5
   <footer>
     ★ StjärnKnuff — en FreeLine-app. Data sparas lokalt på enheten, ingen molnsynk ännu.
     Appen skickar aldrig SMS/mejl själv och garanterar inga omdömen eller betyg.
-  </footer>
+  <span class="cc-footer-links"><button type="button" data-cc-settings>Cookieinställningar</button><a href="/integritet/">Integritet och cookies</a></span></footer>
 </div>
 
 <div id="undoBar" role="status">
@@ -635,14 +624,14 @@ body{background:radial-gradient(900px 520px at 85% -10%,#3a2f06 0%,transparent 5
     a.addEventListener('click',function(){
       if(window.gtag)gtag('event','begin_checkout',{link_url:a.href});
       try{var u=new URL(a.href);var c=new URLSearchParams(location.search).get('utm_content');
-        if(c){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
-      try{var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
+        if(c&&window.CookieConsent&&CookieConsent.getChoice()===true){u.searchParams.set('client_reference_id',c);a.href=u.toString();}}catch(e){}
+      try{if(!(window.CookieConsent&&CookieConsent.getChoice()===true))throw 0;var m=(a.textContent||'').match(/(\d[\d\s]*)\s*kr/);sessionStorage.setItem('cpa_checkout',JSON.stringify({link_url:a.href,value:m?parseInt(m[1].replace(/\s/g,''),10):null,ts:Date.now()}));}catch(e){}
     });
   });
   /* D: provperiod startad (Stripe redirect ?tack=1) — trial är aldrig pengar */
   try{
     var q=new URLSearchParams(location.search);
-    if(q.get('tack')==='1'&&!sessionStorage.getItem('cpa_tack_done')){
+    if(q.get('tack')==='1'&&window.CookieConsent&&CookieConsent.getChoice()===true&&!sessionStorage.getItem('cpa_tack_done')){
       sessionStorage.setItem('cpa_tack_done','1');
       if(window.gtag)gtag('event','trial_start',{product:'stjarnknuff'});
       q.delete('tack');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);
