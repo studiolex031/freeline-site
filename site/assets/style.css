@@ -147,6 +147,7 @@ h2 { font-size: clamp(38px, 5.4vw, 72px); letter-spacing: -.04em; line-height: 1
 .badge.live { color: var(--lime); border-color: rgba(182, 243, 90, .35); }
 .badge.demo { color: var(--cyan); border-color: rgba(79, 227, 255, .35); }
 .badge.prototype { color: #ffc35a; border-color: rgba(255, 195, 90, .35); }
+.badge.paused { color: #f0a35e; border-color: rgba(240, 163, 94, .4); }
 .arrow { position: absolute; right: 18px; top: 18px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(5, 7, 13, .7); border: 1px solid var(--line2); opacity: 0; transform: translate(-6px, 6px); transition: all .35s var(--ease); backdrop-filter: blur(8px); }
 .card:hover .arrow, .card:focus-within .arrow { opacity: 1; transform: none; }
 .cardlink { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
