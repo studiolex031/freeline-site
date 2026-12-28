@@ -1,5 +1,5 @@
 /* ÄtFörst service worker – offline efter första laddningen. */
-var CACHE = 'atforst-v1';
+var CACHE = 'atforst-v2';
 var ASSETS = ['./', './index.html', './core.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', function (event) {

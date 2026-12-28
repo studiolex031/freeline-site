@@ -30,16 +30,25 @@
   var ready = false;
 
   function flush() {
-    if (!ready || !window.posthog || typeof window.posthog.capture !== "function") return;
+    if (!ready || !consented() || !window.posthog || typeof window.posthog.capture !== "function") return;
     while (queue.length) {
       var item = queue.shift();
       try { window.posthog.capture(item[0], item[1]); } catch (e) { /* mätning får aldrig bryta sidan */ }
     }
   }
 
+  /* Paket A: PostHog laddas/skickar bara efter statistik-samtycke.
+     Före val, vid avslag och efter återkallelse kastas events tyst —
+     de köas eller lagras aldrig. */
+  function consented() {
+    return /(?:^|; )fl_cookie_consent=v%3D1\.stats%3D1\./.test(document.cookie) ||
+      /(?:^|; )fl_cookie_consent=v=1\.stats=1\./.test(document.cookie);
+  }
+
   window.freelineTrackQueue = queue; /* synlig för test/felsökning */
   window.freelineTrack = function (event, props) {
     if (!event || typeof event !== "string") return;
+    if (!consented()) return;
     queue.push([event, props || {}]);
     flush();
   };
@@ -62,6 +71,10 @@
   var dnt = navigator.doNotTrack === "1" || window.doNotTrack === "1";
   if (!POSTHOG_PROJECT_KEY || isLocal || dnt) return; /* köade events kastas tyst vid sidbyte */
 
+  var sdkLoading = false;
+  function loadSdk() {
+  if (sdkLoading || !consented()) return;
+  sdkLoading = true;
   var script = document.createElement("script");
   script.async = true;
   script.src = "https://eu-assets.i.posthog.com/static/array.js";
@@ -91,4 +104,22 @@
   };
   script.onerror = function () { /* blockerad/offline: tyst, sidan opåverkad */ };
   document.head.appendChild(script);
+  }
+  window.addEventListener("fl-consent-change", function (e) {
+    if (e.detail && e.detail.stats) {
+      if (window.posthog && window.posthog.opt_in_capturing) {
+        try { window.posthog.opt_in_capturing(); } catch (err) {}
+        ready = true;
+        flush();
+      }
+      loadSdk();
+    } else {
+      ready = false;
+      queue.length = 0;
+      if (window.posthog && window.posthog.opt_out_capturing) {
+        try { window.posthog.opt_out_capturing(); } catch (err) {}
+      }
+    }
+  });
+  loadSdk();
 })();
