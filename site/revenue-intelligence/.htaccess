@@ -1,6 +1,7 @@
 Header set X-Robots-Tag "noindex, nofollow"
 RewriteEngine On
 RewriteRule ^api/(analyze|create-checkout)/?$ - [G,L]
+RewriteRule ^api/([a-z-]+)/?$ api.php?route=$1 [QSA,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.html [L]
