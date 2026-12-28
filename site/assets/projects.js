@@ -121,7 +121,7 @@ window.FREELINE_PROJECTS = [
     "name": "LeadRadar",
     "tagline": "Sluta jaga kalla listor. Fånga köpsignaler innan konkurrenterna.",
     "category": "ai",
-    "status": "live",
+    "status": "paused",
     "year": 2026,
     "accent": "#22d3ee",
     "description": "LeadRadar Dual-AI bevakar nyheter och hittar köpsignaler för B2B-företag. Två AI-modeller (en strateg och en kritiker) sorterar fram varma leads och skriver färdiga B2B-mejl och LinkedIn-meddelanden. Kund-dashboard, Stripe-betalning och 24/7 bakgrundsmotor för kundleads.",
@@ -139,15 +139,14 @@ window.FREELINE_PROJECTS = [
       "Stripe",
       "SMTP"
     ],
-    "live": "https://freeline.se/leadradar/",
-    "livePayments": true
+    "live": "https://freeline.se/leadradar/"
   },
   {
     "id": "snapchat-revenue",
     "name": "Revenue Intelligence",
     "tagline": "Gör din data till klarare insikter.",
     "category": "data",
-    "status": "live",
+    "status": "paused",
     "year": 2026,
     "accent": "#d9f99d",
     "description": "Creators laddar upp sin egen Snapchat-export och får en månad-för-månad-rekonstruktion av intäkterna med tydlig spårbarhet. Varje belopp klassas som betalning, överenskommet, potentiell order eller oklart — belopp som inte kan verifieras markeras, inget gissas fram. Gratis förhandsvisning och engångsköp via Stripe.",
@@ -164,7 +163,7 @@ window.FREELINE_PROJECTS = [
       "PHP",
       "SQLite"
     ],
-    "live": "/revenue-intelligence/",
+    "live": "",
     "livePayments": false
   },
   {
@@ -172,17 +171,17 @@ window.FREELINE_PROJECTS = [
     "name": "BostadsRadar",
     "tagline": "Sök bostad. Skapa utkast. Skicka själv.",
     "category": "data",
-    "status": "live",
+    "status": "demo",
     "year": 2026,
     "accent": "#7c5cff",
-    "description": "Hypermodern bostadsradar som söker på ett nytt sätt + skapar färdiga utkast till hyresvärden. Skickar aldrig själv. Självhostad, Capacitor-app (Android/web), 99 kr/30 dagar full access.",
+    "description": "Hypermodern bostadsradar som söker på ett nytt sätt + skapar färdiga utkast till hyresvärden. Skickar aldrig själv. Självhostad, Capacitor-app (Android/web). Demo — ingen betalning ännu.",
     "features": [
       "Nytt sätt att söka bostad",
       "AI-matchning",
       "Färdiga utkast till hyresvärden",
       "Skickar aldrig själv",
       "Självhostad",
-      "99 kr/30 dagar full access"
+      "Demo — ingen betalning ännu"
     ],
     "stack": [
       "TypeScript",
@@ -665,5 +664,6 @@ window.FREELINE_STATUS = {
   live: 'I drift',
   demo: 'Demo',
   prototype: 'Prototyp',
-  pilot: 'Pilot'
+  pilot: 'Pilot',
+  paused: 'Pausad'
 };

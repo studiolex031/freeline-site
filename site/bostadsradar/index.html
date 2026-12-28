@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="sv" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BostadsRadar — sök bostad. Skapa utkast. Skicka själv.</title>
+<link rel="canonical" href="https://freeline.se/bostadsradar/">
+<meta name="description" content="Hyper-modern bostadsradar som söker på ett nytt sätt + skapar färdiga utkast till hyresvärden. Skickar aldrig själv. Demo — betalning ej aktiv ännu.">
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --bg:#07080c; --bg2:#0c0f17; --card:rgba(255,255,255,.04); --card-b:rgba(255,255,255,.08);
+    --fg:#eef1f7; --muted:#9aa3b2; --line:rgba(255,255,255,.10);
+    --accent:#7c5cff; --accent2:#22d3ee; --accent3:#a3e635; --ok:#34d399; --warn:#fbbf24;
+    --radius:18px; --shadow:0 10px 40px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;color:var(--fg);background:
+    radial-gradient(1200px 600px at 80% -10%,rgba(124,92,255,.18),transparent 60%),
+    radial-gradient(1000px 500px at -10% 10%,rgba(34,211,238,.12),transparent 55%),
+    var(--bg);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(7,8,12,.6);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+  .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#0b0b12;font-weight:900;box-shadow:0 0 24px rgba(124,92,255,.5)}
+  .pill{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  /* hero */
+  .hero{padding:72px 0 36px;text-align:center}
+  .badge{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:var(--card);margin-bottom:18px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent3);box-shadow:0 0 12px var(--accent3)}
+  h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:.2em 0;letter-spacing:-.02em}
+  .grad{background:linear-gradient(120deg,var(--accent),var(--accent2) 60%,var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:clamp(15px,2.2vw,20px);max-width:720px;margin:14px auto 26px}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+  .btn{border:none;cursor:pointer;border-radius:14px;padding:14px 22px;font-weight:800;font-size:15px;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .btn-primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#0b0b12;box-shadow:0 10px 30px rgba(124,92,255,.35)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 40px rgba(124,92,255,.45)}
+  .btn-ghost{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .trust{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:13px}
+  /* grid */
+  section{padding:44px 0}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);backdrop-filter:blur(8px);transition:.15s}
+  .card:hover{border-color:rgba(124,92,255,.5);transform:translateY(-2px)}
+  .ic{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(34,211,238,.18));display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+  h3{margin:.3em 0;font-size:18px}
+  .muted{color:var(--muted);font-size:14px}
+  /* app */
+  .app{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);max-width:760px;margin:0 auto}
+  label{display:block;font-size:12px;color:var(--muted);margin:.4rem 0 .25rem;text-transform:uppercase;letter-spacing:.06em}
+  input,textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:12px 14px;margin:.2rem 0 .8rem;font-size:15px}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .app-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  /* result */
+  .result{margin-top:14px}
+  .score{font-size:42px;font-weight:900;background:linear-gradient(120deg,var(--accent3),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .chip{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin:2px 4px 2px 0}
+  .draft{white-space:pre-wrap;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;font-size:13px}
+  /* pricing */
+  .pricing{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;max-width:760px;margin:0 auto}
+  @media(max-width:640px){.pricing{grid-template-columns:1fr}}
+  .price{font-size:44px;font-weight:900}
+  .price small{font-size:15px;color:var(--muted);font-weight:500}
+  .list{list-style:none;padding:0;margin:14px 0}
+  .list li{padding:6px 0;color:var(--muted);font-size:14px}
+  .list li::before{content:"✓";color:var(--ok);margin-right:8px;font-weight:900}
+  .pro{border:1px solid rgba(124,92,255,.5);box-shadow:0 0 40px rgba(124,92,255,.18)}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:30px 0;text-align:center}
+  .honest{font-size:12px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="brand"><div class="logo">B</div>BostadsRadar<span class="pill">v0.1</span></div>
+  <div class="pill">Skickar aldrig själv · ingen betalning i lokal-läge</div>
+</div></nav>
+
+<header class="hero wrap">
+  <div class="badge"><span class="dot"></span>Nytt söksätt · AI-match · färdiga utkast · självhostad</div>
+  <h1>Hitta bostaden.<br><span class="grad">Vi skriver utkastet.</span></h1>
+  <p class="sub">Hyper-snabb bostadsradar som söker på ett nytt och alternativt sätt över flera källor, matchar mot dina kriterier (regler + AI) och skapar <b>färdiga utkast</b> till hyresvärden. <b>Du granskar. Du skickar. Vi skickar aldrig själv.</b></p>
+  <div class="cta">
+    <a class="btn btn-primary" href="#app">Prova appen nu →</a>
+    <a class="btn btn-ghost" href="#pris">Demo — betalning ej aktiv ännu</a>
+  </div>
+  <div class="trust"><span>✓ Inget auto-skick</span><span>✓ Inga källe-credentials</span><span>✓ Självhostad (Docker/Umbrel)</span><span>✓ Stripe-klar</span></div>
+</header>
+
+<section class="wrap">
+  <div class="features">
+    <div class="card"><div class="ic">⚡</div><h3>Snabbast först</h3><p class="muted">Bevakar källor + matchar direkt. Nya bostäder först, inga dolda luckor.</p></div>
+    <div class="card"><div class="ic">🧠</div><h3>AI-match mot dig</h3><p class="muted">Hårda regler + transparent motivering. Inga påhittade fakta. Ärlig osäkerhet.</p></div>
+    <div class="card"><div class="ic">✉️</div><h3>Färdiga utkast</h3><p class="muted">Ämne + brödtext + `mailto` / Gmail / Microsoft-utkast. Du trycker skicka.</p></div>
+    <div class="card"><div class="ic">🌐</div><h3>Flera källor</h3><p class="muted">En sökyta. Källa-adapters bakom gränssnitt. Rättsligt tillåtna källor.</p></div>
+    <div class="card"><div class="ic">🏠</div><h3>Självhostad</h3><p class="muted">Docker/Umbrel. Dina data lämnar inte din server. Inga källe-credentials.</p></div>
+    <div class="card"><div class="ic">🔐</div><h3>Säkert</h3><p class="muted">Session-auth, krypterade tokens, kors-tenant-isolering, verifierad webhook.</p></div>
+  </div>
+</section>
+
+<section id="app" class="wrap">
+  <h2 style="text-align:center;margin-bottom:6px">Prova direkt</h2>
+  <p class="muted" style="text-align:center;margin-top:0">Fungerar utan backend. Match + utkast lokalt.</p>
+  <div class="app">
+    <div class="app-h"><b>1. Sökprofil</b><span class="chip">live</span></div>
+    <div class="row">
+      <div><label>Ort</label><input id="p_city" value="Stockholm"></div>
+      <div><label>Max hyra kr/mån</label><input id="p_maxRent" type="number" value="10000"></div>
+      <div><label>Min yta m²</label><input id="p_minSize" type="number" value="40"></div>
+      <div><label>Fria kriterier</label><input id="p_criteria" value="ljus balkong"></div>
+    </div>
+    <div class="app-h" style="margin-top:10px"><b>2. Bostad</b></div>
+    <div class="row">
+      <div><label>Titel</label><input id="l_title" value="Ljus 2:a Södermalm med balkong"></div>
+      <div><label>Ort</label><input id="l_city" value="Stockholm"></div>
+      <div><label>Hyra kr/mån</label><input id="l_rent" type="number" value="9000"></div>
+      <div><label>Yta m²</label><input id="l_size" type="number" value="55"></div>
+      <div><label>Länk</label><input id="l_url" value="https://example.com/bostad"></div>
+      <div><label>Hyresvärdens e-post</label><input id="l_email" value="uthyrning@example.com"></div>
+    </div>
+    <label>Beskrivning</label><textarea id="l_desc" rows="3">Ljust, tyst, nära tunnelbana, balkong.</textarea>
+    <button class="btn btn-primary" style="width:100%" onclick="matchAndDraft()">Matcha + skapa utkast →</button>
+    <div id="result" class="result"></div>
+    <p class="honest">Automatisk källsökning + Gmail/Microsoft-API-utkast kräver självhostad backend + rättsligt godkänd källa + OAuth + nätverk. Skickar aldrig själv.</p>
+  </div>
+</section>
+
+<section id="pris" class="wrap">
+  <h2 style="text-align:center;margin-bottom:18px">Enkelt pris</h2>
+  <div class="pricing">
+    <div class="card">
+      <h3>Gratis</h3>
+      <div class="price">0 kr</div>
+      <ul class="list"><li>Manuell bostad</li><li>Lokal matchning</li><li>mailto-utkast</li><li>Inget skickas automatiskt</li></ul>
+      <a class="btn btn-ghost" style="width:100%;justify-content:center" href="#app">Prova gratis</a>
+    </div>
+    <div class="card pro">
+      <span class="chip" style="border-color:var(--accent);color:var(--accent)">FULL ACCESS</span>
+      <h3>Pro</h3>
+      <div class="price">99 kr<small> / 30 dagar</small></div>
+      <ul class="list"><li>Allt i Gratis</li><li>Självhostad backend-koppling</li><li>Flera källor + AI-match</li><li>Gmail/Microsoft-utkast</li><li>Session + kryptering</li><li>Prenumeration via Stripe</li></ul>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" disabled>Demo — betalning ej aktiv ännu</button>
+      <p class="honest">Stripe test/live kräver självhostad backend + session + kopplad Stripe Price. Ingen live utan verifierat test + ditt godkännande. Ingen verifierad intäkt visas.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">© BostadsRadar · självhostad · skickar aldrig själv · ingen auto-betalning · inga källe-credentials · <span class="cc-footer-links"><button type="button" data-cc-settings>Cookieinställningar</button><a href="/integritet/">Integritet och cookies</a></span></footer>
+
+<script src="config.js"></script>
+<script>
+function esc(s){return (''+s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function matchAndDraft(){
+  const city=(document.getElementById('p_city').value||'').toLowerCase();
+  const maxRent=Number(document.getElementById('p_maxRent').value)||Infinity;
+  const minSize=Number(document.getElementById('p_minSize').value)||0;
+  const criteria=((document.getElementById('p_criteria').value||'')+'').toLowerCase().split(/[^a-zåäö0-9]+/i).filter(w=>w.length>=3);
+  const l={title:document.getElementById('l_title').value||'',city:document.getElementById('l_city').value||'',rent:Number(document.getElementById('l_rent').value)||null,
+    size:Number(document.getElementById('l_size').value)||null,url:document.getElementById('l_url').value||'',email:document.getElementById('l_email').value||'',desc:document.getElementById('l_desc').value||''};
+  const hard=(!city||(l.city||'').toLowerCase().includes(city))&&(l.rent==null||l.rent<=maxRent)&&(l.size==null||l.size>=minSize);
+  const hay=(l.title+' '+l.desc+' '+l.city).toLowerCase();
+  const hits=criteria.filter(w=>hay.includes(w));
+  const score=criteria.length?Math.round(hits.length/criteria.length*100):50;
+  const matched=hard&&score>=50;
+  const subject='Intresse för bostaden'+(l.city?(' i '+l.city):'')+(l.title?(': '+l.title):'');
+  const body='Hej,\n\nJag skriver angående följande bostad och vill fråga om den fortfarande är ledig samt om jag kan boka en visning.\n\n'+
+    (l.title?('- Bostad: '+l.title+'\n'):'')+(l.city?('- Ort: '+l.city+'\n'):'')+(l.rent?('- Hyra kr/mån: '+l.rent+'\n'):'')+(l.size?('- Storlek m²: '+l.size+'\n'):'')+(l.url?('- Länk: '+l.url+'\n'):'')+
+    '\nJag söker en bostad'+(document.getElementById('p_city').value?(' i '+document.getElementById('p_city').value):'')+'. Kan ni ge mer information och uppge tillgängliga visningstider?\n\nMed vänliga hälsningar';
+  const mailto='mailto:'+encodeURIComponent(l.email)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  document.getElementById('result').innerHTML=
+    '<div class="card"><div class="app-h"><span class="'+(matched?'grad':'muted')+'" style="font-weight:900">'+(matched?'Matchar':'Matchar inte')+'</span><span class="score">'+score+'</span></div>'+
+    '<span class="chip">hårda regler: '+(hard?'ok':'ej uppfyllda')+'</span>'+(hits.length?('<span class="chip">'+esc(hits.slice(0,5).join(', '))+'</span>'):'<span class="chip">inga kriterienyckelord</span>')+'<span class="chip">inget påhittat</span>'+
+    '<h3 style="margin-top:14px">Utkast (skickas ej)</h3><p class="muted"><b>Till:</b> '+esc(l.email||'(saknas)')+'</p><p class="muted"><b>Ämne:</b> '+esc(subject)+'</p>'+
+    '<div class="draft">'+esc(body)+'</div><p style="margin-top:12px"><a class="btn btn-primary" href="'+mailto+'">Öppna utkast i e-postklient →</a></p></div>';
+}
+</script>
+<script src="/assets/cookie-consent.js?v=1"></script></body></html>

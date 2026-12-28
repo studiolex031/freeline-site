@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifieringsfliken — FreeLine</title>
+<meta name="description" content="Verifieringsfliken — ett format där varje belopp i ett kalkylblad får källa, datum, evidensklass och kontrollstatus.">
+<link rel="canonical" href="https://freeline.se/verifieringsfliken/">
+<style>
+  :root{color-scheme:dark;--bg:#05070d;--bg2:#0a0f1c;--panel:rgba(13,20,36,.66);--line:rgba(148,178,230,.12);--text:#eaf1fb;--muted:#8e9cb6;--cyan:#4fe3ff;--violet:#9b7bff;--lime:#b6f35a;--pink:#ff6f8f;--radius:22px;--mono:ui-monospace,"JetBrains Mono",SFMono-Regular,Consolas,monospace}
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;color:var(--text);font:16px/1.65 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1100px 620px at 12% -8%,rgba(79,227,255,.13),transparent 60%),radial-gradient(900px 560px at 88% 4%,rgba(155,123,255,.14),transparent 62%),linear-gradient(180deg,var(--bg2),var(--bg) 42%)}
+  .wrap{width:min(1120px,100%);margin:0 auto;padding:0 1.25rem}
+  .nav{position:sticky;top:0;z-index:20;background:rgba(5,7,13,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+  .brand{display:inline-flex;align-items:center;gap:.55rem;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.04em;font-size:1rem}
+  .brand strong{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand svg{flex:none}
+  .nav-back{color:var(--muted);text-decoration:none;font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;background:var(--panel)}
+  .nav-back:hover{color:var(--text);border-color:rgba(79,227,255,.4)}
+  .hero{position:relative;overflow:hidden;padding:clamp(3rem,9vw,6rem) 0 2.5rem}
+  .hero::after{content:"";position:absolute;right:-6rem;top:2rem;width:34rem;height:34rem;border-radius:50%;background:radial-gradient(circle,rgba(155,123,255,.12),transparent 66%);pointer-events:none}
+  .hero>*{position:relative;z-index:1}
+  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;margin:0;padding:.55rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--cyan);font:600 .72rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+  .dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--lime);box-shadow:0 0 12px rgba(182,243,90,.7);animation:pulse 2.2s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(182,243,90,.55)}70%{box-shadow:0 0 0 12px rgba(182,243,90,0)}100%{box-shadow:0 0 0 0 rgba(182,243,90,0)}}
+  h1.grad{margin:1.5rem 0 1.1rem;max-width:23ch;font-size:clamp(2.2rem,6.4vw,4.5rem);line-height:1.06;letter-spacing:-.045em;background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{margin:0 0 1.25rem;max-width:68ch;font-size:clamp(1rem,2vw,1.2rem);color:var(--muted)}
+  .badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 2rem}
+  .badge{padding:.4rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);font:600 .72rem var(--mono)}
+  .badge.live{color:var(--lime);border-color:rgba(182,243,90,.3)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.2rem;border-radius:14px;font-weight:700;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(100deg,var(--lime),#d9ff9d);color:#0b1407;box-shadow:0 12px 34px rgba(182,243,90,.16)}
+  .btn.ghost{border:1px solid var(--line);background:var(--panel);color:var(--text)}
+  section{padding:3rem 0;border-top:1px solid var(--line)}
+  .section-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+  .kicker{font:600 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+  h2{margin:0;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15;letter-spacing:-.025em}
+  .pgrid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .pcard{padding:1.4rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .pcard .tag{font:600 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+  .pcard h3{margin:.7rem 0 .45rem;font-size:1.08rem;line-height:1.3}
+  .pcard p{margin:0;color:var(--muted);font-size:.95rem}
+  .pcard p strong{color:var(--text)}
+  .pcard.warn{border-color:rgba(255,111,143,.28)}
+  .pcard.warn .tag{color:var(--pink)}
+  .faq{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+  details{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:.9rem 1.1rem}
+  summary{cursor:pointer;font-weight:650;color:var(--text)}
+  details p{margin:.7rem 0 0;color:var(--muted);font-size:.94rem}
+  .price-panel{position:relative;overflow:hidden;padding:clamp(1.5rem,4vw,2.4rem);border:1px solid rgba(182,243,90,.24);border-radius:var(--radius);background:linear-gradient(140deg,rgba(18,30,28,.82),rgba(13,20,36,.72))}
+  .price-panel::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(100deg,var(--lime),var(--cyan),transparent)}
+  .amount{margin:.3rem 0 .8rem;font-size:clamp(2.4rem,6vw,3.6rem);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--lime)}
+  .fine{margin:0;color:var(--muted);font-size:.95rem;max-width:74ch}
+  footer{border-top:1px solid var(--line);padding:1.6rem 0 3rem;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--cyan)}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+  .reveal{animation:rise .7s ease both}
+  .d1{animation-delay:.07s}.d2{animation-delay:.14s}.d3{animation-delay:.21s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Huvudmeny">
+  <div class="wrap nav-in">
+    <a class="brand" href="https://freeline.se/" aria-label="FreeLine – tillbaka till portfolion">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4fe3ff"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#ff6f8f"/></linearGradient></defs><path d="M3 2h5v5H3zm7 9h5v5h-5zM3 11h7v2H3zm8-4h4v2h-4z" fill="url(#fl)"/></svg>
+      FREE<strong>LINE</strong>
+    </a>
+    <a class="nav-back" href="https://freeline.se/">Tillbaka till portfolion</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Källbar kalkyl · Mönster A · Lokal källfil</p>
+    <h1 class="grad">Verifieringsfliken — en flik där varje siffra har en källa</h1>
+    <p class="lede">När siffror lämnas till advokat, revisor eller domstol behöver varje belopp gå att förklara. En beslutsfattare beskriver ett arbetssätt där varje kalkylblad har en extra flik som heter Verification, och där siffrorna ska kunna försvaras inför domstol.</p>
+    <div class="badges" aria-label="Egenskaper">
+      <span class="badge live">Källa</span><span class="badge">Datum</span><span class="badge">Belopp</span><span class="badge">Evidensklass</span><span class="badge">Kontrollstatus</span>
+    </div>
+    <a class="btn primary" href="#sa-fungerar-det">Läs hur verifieringstabellen är uppbyggd →</a>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="sa-fungerar-det">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="kicker">01 / Formatet</span><h2 id="sa-fungerar-det">Så fungerar det</h2></div>
+      <div class="pgrid">
+        <article class="pcard reveal"><span class="tag">Flik per källa</span><h3>En rad per källa</h3><p>Verifieringsfliken är ett format för den fliken. En CSV- eller JSON-export blir en tabell med en rad per källa. Varje rad visar källa (filväg eller länk), datum, belopp, evidensklass och kontrollstatus — stämmer eller avviker.</p></article>
+        <article class="pcard reveal d1"><span class="tag">Överst i tabellen</span><h3>Sammanställningskontroll</h3><p>Överst ligger sammanställningskontrollen. Delbeloppen räknas om och jämförs med totalsumman i exporten. Avvikelser markeras, men förklaras inte automatiskt. Inloggning, extern datainsamling och betalflöde ingår inte i denna version.</p></article>
+        <article class="pcard warn reveal d2"><span class="tag">Viktig avgränsning</span><h3>Vad tabellen inte är</h3><p>Tabellen är inte bankverifiering och inte ett betalningsbevis. Den sammanställer uppgifter från det material du själv lämnar in. Kontrollstatusen är inte en oberoende granskning.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="vanliga-fragor">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">02 / Frågor</span><h2 id="vanliga-fragor">Vanliga frågor</h2></div>
+      <div class="faq">
+        <details><summary>Vad är en evidensklass?</summary><p>En markering av vilket underlag beloppet kommer från: till exempel egen export, underlag från tredje part eller manuell anteckning. Klassen beskriver källan, inte om uppgiften är riktig.</p></details>
+        <details><summary>Vad visar kontrollstatusen?</summary><p>Om beloppet stämmer med angiven källa i den sammanställning som gjorts. Statusen är antingen "stämmer" eller "avviker". En avvikelse förklaras inte automatiskt.</p></details>
+        <details><summary>Vad gör sammanställningskontrollen?</summary><p>Den räknar om delbeloppen och jämför dem med totalsumman i exporten. Resultatet visas överst i tabellen.</p></details>
+        <details><summary>Är det här bankverifiering eller ett köpbevis?</summary><p>Nej. Verifieringsfliken sammanställer uppgifter som du lämnar in. Ingen bank, revisor eller domstol har granskat dem.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">Verifieringsfliken · En del av FreeLine Portfolio · Tillbaka till portfolion: <a href="https://freeline.se/">https://freeline.se/</a> · Ansvarig: Alexander Pålsson · Publicerad: 2026-11-30 · <span class="cc-footer-links"><button type="button" data-cc-settings>Cookieinställningar</button><a href="/integritet/">Integritet och cookies</a></span></div>
+</footer>
+<script src="/assets/cookie-consent.js?v=1"></script>
+</body>
+</html>

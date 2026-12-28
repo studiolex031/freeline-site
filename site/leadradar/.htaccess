@@ -1,0 +1,6 @@
+DirectoryIndex index.html index.php
+<FilesMatch "^(index|ai-duel)\.html$">
+  Header set X-Robots-Tag "noindex, nofollow"
+</FilesMatch>
+RewriteEngine On
+RewriteRule ^checkout\.php$ - [G,L]

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>eSIM och röst på riktigt — FreeLine</title>
+<meta name="description" content="Case: självhostad eSIM- och rösttjänst med kortbetalning, eSIM Access och samtal i webbläsaren. Verifierat i labb, med öppna steg kvar före drift.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="article">
+<meta property="og:title" content="eSIM och röst på riktigt — FreeLine">
+<meta property="og:description" content="Kortbetalning verifierad i sandbox, samtal verifierade i labbet och öppna steg kvar till drift.">
+<meta property="og:url" content="https://freeline.se/esim-roest/">
+<link rel="canonical" href="https://freeline.se/esim-roest/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234fe3ff'/%3E%3Cstop offset='1' stop-color='%239b7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2305070d'/%3E%3Cpath d='M18 46V18h28M18 32h20' stroke='url(%23g)' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="/" aria-label="FreeLine — till startsidan">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe3ff"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1120"/><path d="M18 46V18h28M18 32h20" stroke="url(#lg)" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+    <span>FREE<b>LINE</b></span>
+  </a>
+  <nav aria-label="Huvudmeny">
+    <a href="/#work">Projekt</a>
+    <a href="/esim-roest/" aria-current="page">eSIM &amp; röst</a>
+    <a href="/#principles">Principer</a>
+    <a href="/#contact">Kontakt</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow reveal in"><span class="pulse"></span> Case · <span data-year>2026</span></p>
+    <h1 class="headline in" aria-label="eSIM och röst — på riktigt.">
+      <span class="line"><span class="word">eSIM</span> <span class="word">och</span> <span class="word">röst</span></span>
+      <span class="line"><span class="word grad">— på riktigt.</span></span>
+    </h1>
+    <p class="lede reveal in">En självhostad tjänst byggd för kortbetalning, eSIM-beställning och samtal i webbläsaren. Byggd och kontrollerad steg för steg — med tydligt skilda verifierade delar och återstående steg.</p>
+    <div class="hero-cta reveal in">
+      <a class="btn primary" href="#byggt">Vad som är byggt <span aria-hidden="true">↓</span></a>
+      <a class="btn ghost" href="#kvar">Det som återstår</a>
+    </div>
+    <div class="hero-cta reveal in" style="margin-top:22px">
+      <span class="badge live">Kortbetalning verifierad i sandbox</span>
+      <span class="badge live">Samtal verifierade i portalen</span>
+      <span class="badge prototype">Publik drift återstår</span>
+    </div>
+  </section>
+
+  <section class="work" id="byggt">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Byggt och kontrollerat</p>
+        <h2>Fyra delar, inget påhittat</h2>
+      </div>
+    </div>
+    <div class="pgrid">
+      <article class="pcard reveal in">
+        <span class="mono">01 / Konto</span>
+        <h3>Behörigheter på servern</h3>
+        <p>Kundkonto, inloggning och adminvyer. Behörigheter kontrolleras på servern; saknas konfiguration stängs åtkomsten av i stället för att öppnas. KYC-flödet är borttaget.</p>
+      </article>
+      <article class="pcard reveal in">
+        <span class="mono">02 / Betalning</span>
+        <h3>Riktig checkout</h3>
+        <p>Stripe Checkout med signerad webhook. Saldo krediteras bara av en verifierad händelse, och samma händelse kan inte kreditera två gånger.</p>
+      </article>
+      <article class="pcard reveal in">
+        <span class="mono">03 / eSIM</span>
+        <h3>Riktig leverantär</h3>
+        <p>Adapter mot eSIM Access för beställning, QR-kod och status. Mockleverantören är endast för tester och kan inte startas i drift.</p>
+      </article>
+      <article class="pcard reveal in">
+        <span class="mono">04 / Röst</span>
+        <h3>Samtal i webbläsaren</h3>
+        <p>Självhostad FreeSWITCH med Verto/WebRTC och en egen TURN-server i Go. Varje ny kund får ett konto automatiskt; samtalskostnaden är 0 och varje samtal loggas.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="principles" id="verifierat">
+    <p class="eyebrow">Verifierat 2026-11-27</p>
+    <h2>Det här har faktiskt körts</h2>
+    <div class="pgrid">
+      <article class="pcard reveal in">
+        <span class="badge live">Stripe sandbox</span>
+        <h3>En kredit, aldrig två</h3>
+        <p>Registrering 201, insättning på 1 000 cent och betalning med Stripes testkort. Signerad webhook krediterade exakt en gång; åtta samtidiga omleveranser gav 200 utan dubbelkredit.</p>
+      </article>
+      <article class="pcard reveal in">
+        <span class="badge live">Riktiga samtal</span>
+        <h3>Två kunder, två samtalsrader</h3>
+        <p>Två nyligen registrerade kunder loggade in i kundportalen, ringde upp, svarade och lade på efter sju sekunder. Båda fick en samtalsrad med korrekt riktning, varaktighet och status <span class="mono">completed</span>.</p>
+      </article>
+      <article class="pcard reveal in">
+        <span class="badge live">Auto-provisionering</span>
+        <h3>Ingen manuell synk</h3>
+        <p>Nya konton skrevs in i FreeSWITCHs katalog och laddades via Event Socket. <span class="mono">user_exists</span> returnerade <span class="mono">true</span> direkt efter registrering.</p>
+      </article>
+      <article class="pcard reveal in">
+        <span class="badge demo">Lokalt nät</span>
+        <h3>Vad verifieringen inte visar</h3>
+        <p>Samtalen kördes på samma dator och nät, inte från två olika nät via TURN. Ingen riktig eSIM-profil har ännu installerats på en telefon.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="kvar">
+    <div class="contact-card reveal in">
+      <p class="eyebrow">Återstår innan lansering</p>
+      <h2>Öppna steg, inte dolda</h2>
+      <p>Två saker måste verifieras utanför labbet: publicering på riktig host med certifikat och öppna portar för signalering och TURN, samt ett köp hos eSIM Access där en riktig QR installeras på en riktig telefon. Först när båda är gjorda är tjänsten klar för drift.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="/#contact">Begär genomgång</a>
+        <a class="btn ghost" href="/#work">Tillbaka till portfolion</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© <span data-year>2026</span> FreeLine</span>
+  <span class="mono">Självhostat · Byggt i Sverige</span>
+  <span class="cc-footer-links"><button type="button" data-cc-settings>Cookieinställningar</button><a href="/integritet/">Integritet och cookies</a></span>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+</script>
+<script src="/assets/cookie-consent.js?v=1"></script>
+</body>
+</html>

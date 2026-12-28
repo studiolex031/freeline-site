@@ -36,5 +36,26 @@ for (const f of ['style.css', 'projects.js', 'app.js']) {
   const v = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(site, 'assets', f))).digest('hex').slice(0, 8);
   if (!html.includes(`assets/${f}?v=${v}`)) errors.push(`index.html: assets/${f} needs ?v=${v} (run: python3 scripts/bust.py)`);
 }
+
+// Hybridpaket 2026-12-28 guards: consent on imported/pause pages, /private/
+// noindex, no wrong product-price "exkl. moms" in v2/Förpackningskollen
+// (spot-price mentions elsewhere are legitimate and untouched).
+for (const f of ['bostadsradar/index.html','esim-roest/index.html','verifieringsfliken/index.html','leadradar/index.html','revenue-intelligence/index.html']) {
+  const c = fs.readFileSync(path.join(site, f), 'utf8');
+  if (!c.includes('/assets/cookie-consent.js')) errors.push(`${f}: missing cookie-consent`);
+  if (!c.includes('data-cc-settings')) errors.push(`${f}: missing cookie settings footer`);
+}
+for (const f of ['leadradar/index.html','revenue-intelligence/index.html']) {
+  const c = fs.readFileSync(path.join(site, f), 'utf8');
+  if (!c.includes('noindex,nofollow')) errors.push(`${f}: pause page missing noindex`);
+}
+const priv = fs.readFileSync(path.join(site, 'private/index.html'), 'utf8');
+if (!priv.includes('<meta name="robots" content="noindex,nofollow">')) errors.push('private: missing noindex meta');
+if (!fs.existsSync(path.join(site, 'private/.htaccess'))) errors.push('private: missing .htaccess');
+for (const f of ['forpackningskollen/index.html','energybridge/v2/index.html']) {
+  const c = fs.readFileSync(path.join(site, f), 'utf8');
+  if (/exkl\.? moms|exklusive moms/.test(c)) errors.push(`${f}: wrong product-price exkl. moms remains`);
+}
+
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`OK: ${projects.length} projects, all screenshots present.`);
