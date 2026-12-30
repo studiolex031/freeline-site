@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FjordTone Audio — Where Sound Meets Emotion | Podcast Production, Restoration &amp; Mastering</title>
+<meta name="description" content="FjordTone Audio is a Nordic premium audio production house: podcast production, audio restoration, dialogue editing, mixing &amp; mastering and sound design. Crafted with precision. Delivered with purpose.">
+<meta name="theme-color" content="#F8F5EF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FjordTone Audio — Where Sound Meets Emotion">
+<meta property="og:description" content="Professional audio production, restoration and sound design. Crafted with precision. Delivered with purpose.">
+<meta property="og:url" content="https://freeline.se/fjordtone/">
+<meta property="og:image" content="https://freeline.se/fjordtone/assets/img/fjord-hero.webp">
+<link rel="canonical" href="https://freeline.se/fjordtone/">
+<link rel="icon" href="../brand/logo/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"FjordTone Audio","slogan":"Where Sound Meets Emotion","description":"Nordic premium audio production: podcast production, audio restoration, dialogue editing, mixing and mastering, sound design.","areaServed":"Worldwide","knowsLanguage":["en","sv"]}
+</script>
+<style>
+:root{
+  --fjord-white:#F8F5EF; --warm-ivory:#F1EBDD; --champagne:#DCC9A5; --champagne-deep:#B89B62;
+  --glacier:#A9C9C7; --nordic:#7399AD; --peach:#E9B99D; --deep:#243F50; --deep-soft:#33566B;
+  --ink:#2B3A44; --muted:#6B7A83; --line:rgba(36,63,80,.14);
+  --serif:Georgia,"Times New Roman",serif,Georgia,serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fjord-white);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--deep);line-height:1.12}
+.eyebrow{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--champagne-deep);font-weight:600}
+.btn{display:inline-block;padding:16px 34px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;text-decoration:none;border-radius:999px;transition:all .45s var(--ease);cursor:pointer;border:1px solid transparent}
+.btn-solid{background:var(--deep);color:var(--fjord-white)}
+.btn-solid:hover{background:var(--deep-soft);transform:translateY(-2px);box-shadow:0 14px 34px rgba(36,63,80,.25)}
+.btn-ghost{background:rgba(248,245,239,.16);color:#fff;border-color:rgba(255,255,255,.65);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(248,245,239,.9);color:var(--deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:var(--fjord-white)}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:all .5s var(--ease);padding:22px 0}
+header.scrolled{background:rgba(248,245,239,.92);backdrop-filter:blur(14px);padding:12px 0;box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;transition:color .4s}
+header.scrolled .brand{color:var(--deep)}
+.brand svg{width:46px;height:46px;flex:none}
+.brand .name{font-family:var(--serif);font-size:23px;letter-spacing:.34em;line-height:1}
+.brand .sub{font-size:9px;letter-spacing:.62em;opacity:.8;margin-top:4px}
+nav.links{display:flex;gap:38px;align-items:center}
+nav.links a{text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#fff;font-weight:400;position:relative;padding:4px 0}
+header.scrolled nav.links a{color:var(--deep)}
+nav.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--champagne);transition:width .4s var(--ease)}
+nav.links a:hover::after{width:100%}
+nav.links a.cta{border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:10px 22px}
+header.scrolled nav.links a.cta{border-color:var(--deep)}
+nav.links a.cta::after{display:none}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:2px;background:#fff;margin:6px 0;transition:.3s}
+header.scrolled .burger span{background:var(--deep)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:-6% 0;background:url("../assets/img/fjord-hero.webp") center/cover no-repeat;will-change:transform}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,63,80,.28) 0%,rgba(36,63,80,0) 34%,rgba(36,63,80,0) 55%,rgba(24,44,58,.55) 100%)}
+.hero .inner{position:relative;width:min(1240px,92vw);margin:0 auto;padding:0 0 9vh}
+.hero .eyebrow{color:var(--champagne);text-shadow:0 2px 12px rgba(16,32,44,.65)}
+.hero h1{color:#fff;font-size:clamp(44px,7.2vw,96px);letter-spacing:.04em;max-width:12ch;margin:18px 0 22px;text-shadow:0 3px 18px rgba(16,32,44,.55),0 2px 44px rgba(24,44,58,.45)}
+.hero p.lede{max-width:560px;font-size:19px;font-weight:400;line-height:1.8;color:#fff;text-shadow:0 2px 14px rgba(16,32,44,.6)}
+.hero .actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:38px}
+.hero .scroll{position:absolute;right:4vw;bottom:9vh;writing-mode:vertical-rl;font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.hero .scroll::after{content:"";display:block;width:1px;height:64px;background:linear-gradient(180deg,var(--champagne),transparent);margin:14px auto 0}
+/* sections */
+section{padding:130px 0}
+.statement{text-align:center}
+.statement h2{font-size:clamp(34px,4.6vw,58px);max-width:22ch;margin:22px auto 26px}
+.statement p{max-width:680px;margin:0 auto;color:var(--muted);font-size:18px}
+.rule{width:72px;height:1px;background:var(--champagne);margin:44px auto 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(36px,4.4vw,56px);margin-top:16px;max-width:16ch}
+.sec-head p{max-width:420px;color:var(--muted)}
+/* services */
+.services{background:linear-gradient(180deg,var(--fjord-white),var(--warm-ivory))}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:20px;padding:42px 36px;transition:all .5s var(--ease);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--glacier),var(--champagne),var(--peach));opacity:0;transition:opacity .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(36,63,80,.12);background:#fff}
+.card:hover::before{opacity:1}
+.card .num{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--champagne-deep)}
+.card h3{font-size:29px;margin:14px 0 12px}
+.card p{color:var(--muted);font-size:15.5px}
+.card a.more{display:inline-block;margin-top:22px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--deep);font-weight:500;border-bottom:1px solid var(--champagne);padding-bottom:4px}
+.card a.more:hover{color:var(--champagne-deep)}
+/* sound */
+.sound{background:var(--deep);color:var(--fjord-white);position:relative;overflow:hidden}
+.sound::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 0%,rgba(169,201,199,.22),transparent 60%),radial-gradient(50% 45% at 8% 100%,rgba(233,185,157,.16),transparent 60%)}
+.sound .wrap{position:relative}
+.sound h2{color:var(--fjord-white)}
+.sound .sec-head p{color:rgba(248,245,239,.72)}
+.player{background:rgba(248,245,239,.06);border:1px solid rgba(248,245,239,.18);border-radius:24px;padding:44px;backdrop-filter:blur(8px)}
+.player .tag{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--champagne)}
+.player h3{color:#fff;font-size:34px;margin:12px 0 8px}
+.player p{color:rgba(248,245,239,.75);max-width:640px;font-size:15.5px}
+.toggle{display:inline-flex;background:rgba(0,0,0,.25);border:1px solid rgba(248,245,239,.25);border-radius:999px;padding:5px;margin:30px 0 8px}
+.toggle button{border:0;background:transparent;color:rgba(248,245,239,.75);font-family:var(--sans);font-size:12px;letter-spacing:.26em;text-transform:uppercase;padding:11px 28px;border-radius:999px;cursor:pointer;transition:all .35s}
+.toggle button.active{background:var(--champagne);color:var(--deep);font-weight:600}
+.wave{display:flex;align-items:center;gap:3px;height:76px;margin:22px 0 6px;cursor:pointer}
+.wave i{flex:1;background:rgba(169,201,199,.4);border-radius:2px;min-height:4px;transition:background .2s}
+.wave i.played{background:var(--champagne)}
+.transport{display:flex;align-items:center;gap:22px;margin-top:14px}
+.play{width:64px;height:64px;border-radius:50%;border:1px solid var(--champagne);background:transparent;color:var(--champagne);font-size:20px;cursor:pointer;transition:all .35s;flex:none}
+.play:hover{background:var(--champagne);color:var(--deep)}
+.time{font-size:13px;letter-spacing:.18em;color:rgba(248,245,239,.8);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:rgba(248,245,239,.55);margin-top:20px}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:26px}
+.mini{border:1px solid rgba(248,245,239,.16);border-radius:20px;padding:32px;background:rgba(248,245,239,.04)}
+.mini h4{font-family:var(--serif);font-size:24px;font-weight:500;color:#fff;margin-bottom:8px}
+.mini p{font-size:14.5px;color:rgba(248,245,239,.68)}
+.mini .soon{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--glacier)}
+/* difference / founder */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.split .photo{border-radius:24px;overflow:hidden;box-shadow:0 34px 70px rgba(36,63,80,.18)}
+.split .photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3.4;transition:transform 1.4s var(--ease)}
+.split .photo:hover img{transform:scale(1.04)}
+.split h2{font-size:clamp(34px,4vw,52px);margin:16px 0 20px}
+.split p{color:var(--muted);margin-bottom:18px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:8px 34px;margin-top:28px}
+.values div{padding:16px 0;border-top:1px solid var(--line)}
+.values b{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--deep);display:block}
+.values span{font-size:14px;color:var(--muted)}
+.founder{background:var(--warm-ivory)}
+.founder blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,36px);line-height:1.4;color:var(--deep);margin:22px 0}
+.sig{font-family:var(--serif);font-size:26px;color:var(--deep)}
+.sig small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.step{padding:38px 30px;border-top:1px solid var(--champagne);position:relative}
+.step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--champagne)}
+.step .n{font-size:11px;letter-spacing:.4em;color:var(--champagne-deep);text-transform:uppercase}
+.step h3{font-size:28px;margin:12px 0 10px;letter-spacing:.06em}
+.step p{font-size:15px;color:var(--muted)}
+.pilot{margin-top:70px;background:linear-gradient(120deg,var(--warm-ivory),#fff);border:1px solid var(--line);border-radius:24px;padding:52px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.pilot h3{font-size:36px;margin:10px 0 8px}
+.pilot p{color:var(--muted);max-width:560px}
+.price-plate{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0 8px;max-width:640px}
+.price-card{background:var(--deep);color:var(--fjord-white);border-radius:18px;padding:26px 28px}
+.price-card .amount{font-family:var(--serif);font-size:52px;line-height:1;font-weight:600}
+.price-card .per{font-size:12px;letter-spacing:.28em;text-transform:uppercase;opacity:.75;margin-top:8px}
+.price-card a{display:inline-block;margin-top:18px;color:var(--fjord-white);border:1px solid rgba(248,245,239,.6);border-radius:999px;padding:10px 22px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none}
+.price-card a:hover{background:var(--fjord-white);color:var(--deep)}
+@media(max-width:640px){.price-plate{grid-template-columns:1fr}.price-card .amount{font-size:44px}}
+.offer-list{list-style:none;margin:24px 0 18px;display:grid;gap:10px}
+.offer-list li{padding-left:30px;position:relative;color:var(--ink);font-size:15.5px}
+.offer-list li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:1px;background:var(--champagne-deep)}
+.offer-note{font-style:italic;font-family:var(--serif);font-size:19px;color:var(--deep)!important}
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line);padding:24px 4px}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font-family:var(--serif);font-size:25px;color:var(--deep);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--champagne-deep);font-size:28px;line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq p{color:var(--muted);margin-top:12px;max-width:680px}
+/* contact */
+.contact{background:linear-gradient(180deg,var(--fjord-white),var(--warm-ivory))}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--deep);font-weight:500}
+input,select,textarea{font-family:var(--sans);font-size:16px;font-weight:300;color:var(--ink);background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:12px;padding:15px 18px;outline:none;transition:border .3s,box-shadow .3s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--nordic);box-shadow:0 0 0 4px rgba(169,201,199,.35)}
+textarea{min-height:150px;resize:vertical}
+.form-msg{grid-column:1/-1;font-size:14.5px;color:var(--deep-soft);min-height:22px}
+footer{background:var(--deep);color:rgba(248,245,239,.8);padding:80px 0 44px}
+.foot{display:flex;justify-content:space-between;gap:50px;flex-wrap:wrap}
+footer .brand{color:#fff}
+footer nav{display:flex;gap:34px;flex-wrap:wrap}
+footer nav a{color:rgba(248,245,239,.85);text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+footer nav a:hover{color:var(--champagne)}
+.legal{margin-top:56px;padding-top:26px;border-top:1px solid rgba(248,245,239,.16);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(248,245,239,.55)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--nordic);outline-offset:3px}
+@media (max-width:980px){
+  .grid,.mini-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:44px}
+  .steps{grid-template-columns:1fr 1fr}
+  nav.links{position:fixed;inset:0;background:rgba(36,63,80,.97);flex-direction:column;justify-content:center;gap:34px;opacity:0;pointer-events:none;transition:opacity .4s}
+  nav.links.open{opacity:1;pointer-events:auto}
+  nav.links a{color:#fff!important;font-size:16px}
+  .burger{display:block;z-index:60;position:relative}
+  section{padding:90px 0}
+  .player,.pilot{padding:32px 24px}
+}
+@media (max-width:620px){
+  .grid,.mini-grid,.steps,form,.values{grid-template-columns:1fr}
+  .hero .scroll{display:none}
+  .brand .name{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script src="/assets/cookie-consent.js?v=1"></script>
+
+</head>
+<body>
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="FjordTone Audio — home">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 36 L23 15 L33 29 L41 20 L58 36"/><path d="M11 44 q5.5 -4 11 0 t11 0 t11 0" opacity=".75"/><path d="M17 52 q5.5 -4 11 0 t11 0" opacity=".5"/><circle cx="47" cy="12" r="3.4" fill="#DCC9A5" stroke="none"/></svg>
+      <span><span class="name">FJORDTONE</span><span class="sub" style="display:block">AUDIO</span></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#sound">Sound</a>
+      <a href="#difference">Difference</a>
+      <a href="#process">Process</a>
+      <a href="../breathe/">Breathe</a>
+      <a href="../../recorder/">Recorder</a>
+      <a class="cta" href="#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="bg" id="heroBg" role="img" aria-label="A Norwegian fjord at sunset, mirror-still water reflecting champagne light"></div>
+    <div class="shade"></div>
+    <div class="inner">
+      <p class="eyebrow">FjordTone Audio · Nordic Audio Production</p>
+      <h1>WHERE SOUND MEETS EMOTION.</h1>
+      <p class="lede">Professional audio production, restoration and sound design. Crafted with precision. Delivered with purpose.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#contact">Let&rsquo;s create something exceptional</a>
+        <a class="btn btn-ghost" href="#sound">Explore our sound</a>
+      </div>
+    </div>
+    <div class="scroll" aria-hidden="true">Scroll</div>
+  </div>
+
+  <section class="statement">
+    <div class="wrap reveal">
+      <p class="eyebrow">Our philosophy</p>
+      <h2>Calm on the surface.<br>Exact underneath.</h2>
+      <p>A fjord holds its power in stillness. We work the same way — removing everything that stands between your listener and the feeling you recorded. No noise. No distraction. Only the voice, the story, the emotion — exactly as it was meant to be heard.</p>
+      <div class="rule"></div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Services</p><h2>Everything your sound needs. Nothing it doesn&rsquo;t.</h2></div>
+        <p>Six disciplines, one standard: broadcast-ready audio that feels effortless to listen to — whether it is a weekly podcast or a single, critical recording.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal"><span class="num">01</span><h3>Podcast Production</h3><p>End-to-end post-production for shows that publish on schedule: editing, levelling, music, intros and delivery in every format your platforms require.</p><a class="more" href="#contact" data-service="Podcast Production">Start a podcast project</a></article>
+        <article class="card reveal"><span class="num">02</span><h3>Audio Restoration</h3><p>Rescue recordings others would discard. Noise, echo, hum, clipping and room problems are treated carefully — the voice stays human, the damage disappears.</p><a class="more" href="#contact" data-service="Audio Restoration">Rescue a recording</a></article>
+        <article class="card reveal"><span class="num">03</span><h3>Mixing &amp; Mastering</h3><p>Balanced, warm and translation-safe mixes, mastered to the loudness target of each destination — streaming, broadcast or cinema — never one setting for everything.</p><a class="more" href="#contact" data-service="Mixing &amp; Mastering">Mix &amp; master</a></article>
+        <article class="card reveal"><span class="num">04</span><h3>Sound Design</h3><p>Sonic identities, transitions and atmospheres that give a production its own recognisable world — designed, not downloaded.</p><a class="more" href="#contact" data-service="Sound Design">Design a sound</a></article>
+        <article class="card reveal"><span class="num">05</span><h3>Dialogue Editing</h3><p>Invisible edits. Breath control, pacing, de-essing and consistency across speakers and sessions, so conversation flows exactly as it should.</p><a class="more" href="#contact" data-service="Dialogue Editing">Edit dialogue</a></article>
+        <article class="card reveal"><span class="num">06</span><h3>Corporate Audio</h3><p>Dependable production support for companies and agencies: internal podcasts, film sound, voice-over finishing and recurring audio needs, handled quietly.</p><a class="more" href="#contact" data-service="Corporate Audio Production">Partner with us</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sound" id="sound">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Sound experience</p><h2>Don&rsquo;t take our word for it. Listen.</h2></div>
+        <p>Switch between before and after while it plays. The difference you hear is the work: room, noise and harshness removed — presence kept.</p>
+      </div>
+      <div class="player reveal">
+        <span class="tag">Demonstration · Dialogue restoration</span>
+        <h3>The same voice. Two different rooms.</h3>
+        <p>A short demonstration recording, treated with our dialogue restoration chain. This is demonstration material produced to show the process — not a client project.</p>
+        <div class="toggle" role="group" aria-label="Choose before or after">
+          <button type="button" id="btnBefore" class="active">Before</button>
+          <button type="button" id="btnAfter">After</button>
+        </div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <div class="transport">
+          <button class="play" id="playBtn" aria-label="Play demonstration">&#9654;</button>
+          <span class="time"><span id="cur">0:00</span> / <span id="dur">0:06</span></span>
+          <span class="time" id="modeLabel">Listening: original recording</span>
+        </div>
+        <audio id="audioBefore" src="../assets/audio/dialogue-before.mp3" preload="metadata"></audio>
+        <audio id="audioAfter" src="../assets/audio/dialogue-after.mp3" preload="metadata"></audio>
+        <p class="note">Headphones recommended. Loudness is matched so you judge clarity, not volume.</p>
+      </div>
+      <div class="mini-grid">
+        <div class="mini reveal"><span class="soon">In production</span><h4>Podcast episode</h4><p>A full episode example — intro, dialogue balance and mastering for streaming — is being prepared for this space.</p></div>
+        <div class="mini reveal"><span class="soon">In production</span><h4>Audio rescue</h4><p>A damaged field recording restored step by step, so you can hear each stage of the rescue.</p></div>
+        <div class="mini reveal"><span class="soon">In production</span><h4>Sound design</h4><p>An original sonic identity for a brand film, from first sketch to final mix.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="difference">
+    <div class="wrap split">
+      <div class="photo reveal"><img src="../assets/img/alexander-listening.webp" alt="Alexander listening closely on studio headphones while working on a recording" loading="lazy"></div>
+      <div class="reveal">
+        <p class="eyebrow">The FjordTone difference</p>
+        <h2>Precision you can hear. Care you can feel.</h2>
+        <p>Every project passes the same disciplined chain — analysis, restoration, editing, mix, master, measured quality control on the final file. What changes is never the standard. It is the sound we shape for you.</p>
+        <div class="values">
+          <div><b>Precision</b><span>Measured loudness and true-peak control for every destination.</span></div>
+          <div><b>Personal</b><span>You work directly with the person who mixes your audio.</span></div>
+          <div><b>Professional workflow</b><span>Originals preserved, versions tracked, nothing overwritten.</span></div>
+          <div><b>Reliable delivery</b><span>Agreed deadlines, broadcast-ready files, no surprises.</span></div>
+          <div><b>Technical quality</b><span>Transparent processing — subtle first, strong only when needed.</span></div>
+          <div><b>Flexible capacity</b><span>One episode or a full season; we scale with your schedule.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="founder" id="founder">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">The founder</p>
+        <h2>One pair of ears.<br>Full responsibility.</h2>
+        <blockquote>&ldquo;I started FjordTone because great recordings deserve better than &lsquo;good enough&rsquo;. When you send us your audio, I am the one who listens — first, last, and at every step between.&rdquo;</blockquote>
+        <p>FjordTone Audio is founded and run by Alexander, working from Sweden with clients wherever good sound is needed. The studio is deliberately personal: no hand-offs, no anonymous queues, no project too small to matter. If your recording matters to you, it is treated that way here.</p>
+        <p class="sig">Alexander<small>Founder, FjordTone Audio</small></p>
+      </div>
+      <div class="photo reveal"><img src="../assets/img/alexander-founder.webp" alt="Alexander, founder of FjordTone Audio, in his studio in Sweden" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Process</p><h2>Simple to start. Calm throughout.</h2></div>
+        <p>You always know where your project stands, what happens next, and when you will hear it.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="n">Step 01</span><h3>BRIEF</h3><p>Tell us about the project and send your files. We listen first, then confirm scope, price and delivery date — before any work begins.</p></div>
+        <div class="step reveal"><span class="n">Step 02</span><h3>PRODUCTION</h3><p>Restoration, editing, mix and master through our full quality-controlled chain. Your originals are preserved untouched.</p></div>
+        <div class="step reveal"><span class="n">Step 03</span><h3>REVIEW</h3><p>You listen and respond. Adjustments are made with the same care as the first pass, until it sounds right to you.</p></div>
+        <div class="step reveal"><span class="n">Step 04</span><h3>DELIVERY</h3><p>Final files in the formats and loudness targets your platforms require, verified after encoding — ready to publish.</p></div>
+      </div>
+      <div class="pilot reveal" id="offer">
+        <div>
+          <p class="eyebrow">The offer · Start small</p>
+          <h3>Your first full episode is free</h3>
+          <p>For podcasters who receive this offer, we edit your first full episode free — up to 45 minutes, personally by hand. Hear exactly what FjordTone does to your sound before you commit to anything more. No commitment, no card.</p>
+          <ul class="offer-list">
+            <li>Full treatment: restoration, dialogue edit, mix &amp; master</li>
+            <li>Measured loudness for your platforms, verified on the final file</li>
+            <li>One revision round included</li>
+            <li>Confirmed slot before we start — no surprises after</li>
+            <li>Delivery within 48 hours after a confirmed slot and complete material</li>
+            <li>Your originals preserved untouched; confidential handling, NDA on request</li>
+          </ul>
+          <p class="offer-note">If the free episode does not sound clearly better than what you sent, you simply do not continue. After that, premium editing is:</p>
+          <div class="price-plate">
+            <div class="price-card"><div class="amount">$149</div><div class="per">Total per episode · No VAT added</div><a href="https://buy.stripe.com/7sYbJ02ZG1sn66V46cg7e1n">Buy one episode</a></div>
+            <div class="price-card"><div class="amount">$449</div><div class="per">Total per month · No VAT added</div><a href="https://buy.stripe.com/3cIeVc6bS6MH52R0U0g7e1o">Start monthly</a></div>
+          </div>
+        </div>
+        <a class="btn btn-solid" href="#contact" data-service="Free first episode">Claim your free episode</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="statement" id="breathe" style="padding-top:0">
+    <div class="wrap reveal">
+      <p class="eyebrow">Wellbeing</p>
+      <h2>Breathe in. Hold. Let go.</h2>
+      <p>FjordTone Breathe is our free 4&middot;7&middot;8 breathing routine &mdash; a calm minute of guided stillness, made to be added to your home screen and used anywhere, even offline. <span lang="sv">En lugn andningsrutin, gratis och utan konto.</span></p>
+      <p style="margin-top:34px"><a class="btn btn-solid" href="../breathe/">Open FjordTone Breathe</a> <a class="btn" href="../../recorder/">Open Podcast Recorder</a></p>
+      <div class="rule"></div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Questions</p><h2>Before you ask.</h2></div>
+      </div>
+      <div class="faq reveal">
+        <details><summary>What do you need from me to start?</summary><p>Your audio files — WAV if you have them, MP3 works too — and a few lines about the project: where it will be published and how it should feel. We listen first, then confirm your slot and delivery time before any work begins.</p></details>
+        <details><summary>How fast is delivery?</summary><p>Your free first episode is delivered within 48 hours after a confirmed slot and complete material. Recurring podcast production is scheduled around your publishing rhythm, so episodes land before you need them.</p></details>
+        <details><summary>Is my material confidential?</summary><p>Yes. Originals are preserved untouched, work happens on copies, and nothing is shared or published. An NDA can be signed before you send anything sensitive.</p></details>
+        <details><summary>English or Swedish?</summary><p>Both. We produce in English and Swedish and reply in the language you write to us. <span lang="sv">Skriv gärna på svenska — vi svarar på svenska.</span></p></details>
+        <details><summary>What does it cost?</summary><p>Your first full episode is free (up to 45 minutes) if you receive this offer. After that, premium editing is $149 total per episode or $449 total per month — no VAT added. <a href="https://buy.stripe.com/7sYbJ02ZG1sn66V46cg7e1n">Buy one episode</a> or <a href="https://buy.stripe.com/3cIeVc6bS6MH52R0U0g7e1o">start monthly</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap split" style="align-items:start">
+      <div class="reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Tell us what you are making.</h2>
+        <p>A podcast season, a recording that needs rescuing, a film that needs its sound — describe it in a few lines. We reply personally, in English or Swedish.</p>
+        <p lang="sv">Svenska kunder är varmt välkomna att skriva på svenska — vi svarar på samma språk.</p>
+        <p>Prefer email? Write to <a href="mailto:freeline031@gmail.com"><strong>freeline031@gmail.com</strong></a></p>
+      </div>
+      <form id="contactForm" class="reveal" novalidate>
+        <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-type">Type of project</label>
+          <select id="f-type" name="type">
+            <option>Podcast Production</option><option>Audio Restoration</option>
+            <option>Mixing &amp; Mastering</option><option>Sound Design</option>
+            <option>Dialogue Editing</option><option>Corporate Audio Production</option>
+            <option>Free first episode</option><option>Something else</option>
+          </select></div>
+        <div class="field full"><label for="f-desc">About your project *</label><textarea id="f-desc" name="description" required placeholder="What are you making, how much audio is it, and what should it sound like?"></textarea></div>
+        <div class="field full"><label for="f-when">Desired delivery</label><input id="f-when" name="when" placeholder="e.g. first episode in three weeks, then weekly"></div>
+        <div class="field full"><button class="btn btn-solid" type="submit" style="align-self:flex-start">Send enquiry</button></div>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+
+
+<style>
+/* ===== Fjordvals albumsektion v2 ===== */
+.fj-album{position:relative;padding:120px 0 110px;background:linear-gradient(180deg,#1B3343 0%,var(--deep) 34%,#2A4A5E 78%,var(--deep) 100%);color:var(--fjord-white);overflow:hidden}
+.fj-album::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 42% at 85% 0%,rgba(220,201,165,.20),transparent 62%),radial-gradient(48% 40% at 6% 92%,rgba(169,201,199,.18),transparent 60%),radial-gradient(38% 30% at 50% 55%,rgba(233,185,157,.08),transparent 65%)}
+.fj-aurora{position:absolute;width:60vw;height:60vw;border-radius:50%;filter:blur(90px);opacity:.16;pointer-events:none;background:radial-gradient(circle,var(--glacier),transparent 65%);top:-22vw;right:-14vw;animation:fjDrift 16s ease-in-out infinite alternate}
+.fj-aurora.b{background:radial-gradient(circle,var(--champagne),transparent 65%);top:auto;right:auto;bottom:-26vw;left:-16vw;animation-duration:21s}
+@keyframes fjDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(-6vw,4vw) scale(1.12)}}
+.fj-album .wrap{position:relative}
+.fj-head{text-align:center;max-width:820px;margin:0 auto 54px}
+.fj-head .eyebrow{color:var(--champagne)}
+.fj-head h2{color:#fff;font-size:clamp(38px,5.2vw,64px);margin:18px 0 20px}
+.fj-head p{color:rgba(248,245,239,.82);font-size:18px}
+.fj-kpis{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.fj-kpi{border:1px solid rgba(220,201,165,.45);background:rgba(248,245,239,.06);backdrop-filter:blur(8px);border-radius:16px;padding:14px 26px;min-width:132px}
+.fj-kpi b{display:block;font-family:var(--serif);font-size:32px;line-height:1.05;color:var(--champagne)}
+.fj-kpi span{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(248,245,239,.75)}
+.fj-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:54px;align-items:start}
+.fj-cover{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 44px 90px rgba(0,0,0,.45),0 0 0 1px rgba(220,201,165,.35);transition:transform .8s var(--ease);aspect-ratio:1}
+.fj-cover:hover{transform:translateY(-6px) rotate(-.4deg)}
+.fj-cover img{width:100%;height:100%;aspect-ratio:1;object-fit:cover}
+.fj-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.20) 48%,transparent 62%);transform:translateX(-120%);animation:fjShine 7s ease-in-out infinite}
+@keyframes fjShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.fj-badge{position:absolute;top:18px;left:18px;z-index:2;background:var(--champagne);color:var(--deep);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:9px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.fj-player{margin-top:22px;background:rgba(248,245,239,.07);border:1px solid rgba(248,245,239,.2);border-radius:22px;padding:26px 28px;backdrop-filter:blur(10px)}
+.fj-player .tag{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--champagne)}
+.fj-player h3{color:#fff;font-size:28px;margin:10px 0 4px}
+.fj-player p{color:rgba(248,245,239,.78);font-size:15px}
+.fj-wave{display:flex;align-items:center;gap:3px;height:52px;margin:18px 0 14px}
+.fj-wave i{flex:1;background:rgba(169,201,199,.45);border-radius:2px;min-height:4px}
+.fj-player.playing .fj-wave i{background:var(--champagne);animation:fjPulse 1.15s ease-in-out infinite alternate}
+@keyframes fjPulse{from{transform:scaleY(.72)}to{transform:scaleY(1.08)}}
+.fj-player audio{width:100%;height:44px}
+.fj-card{background:rgba(248,245,239,.055);border:1px solid rgba(248,245,239,.18);border-radius:24px;padding:36px;backdrop-filter:blur(10px)}
+.fj-card h3{color:#fff;font-size:30px;margin-bottom:6px}
+.fj-card .sub{color:rgba(248,245,239,.72);font-size:15px;margin-bottom:20px}
+.fj-tracks{list-style:none}
+.fj-tracks li{display:flex;align-items:center;gap:18px;padding:15px 14px;border-top:1px solid rgba(248,245,239,.14);border-radius:12px;transition:background .35s,transform .35s}
+.fj-tracks li:hover{background:rgba(248,245,239,.07);transform:translateX(5px)}
+.fj-tracks .no{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--champagne);width:30px;flex:none}
+.fj-tracks .t{flex:1;font-size:17.5px;color:#fff}
+.fj-tracks .t small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--glacier)}
+.fj-tracks .d{font-variant-numeric:tabular-nums;color:rgba(248,245,239,.8);font-size:15px}
+.fj-tracks li.total{border-top:1px solid rgba(220,201,165,.5);font-weight:600}
+.fj-tracks li.total .t{font-family:var(--serif);font-size:20px}
+.fj-includes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.fj-inc{border:1px solid rgba(248,245,239,.16);background:rgba(248,245,239,.045);border-radius:18px;padding:22px;transition:transform .45s var(--ease),background .45s}
+.fj-inc:hover{transform:translateY(-4px);background:rgba(248,245,239,.09)}
+.fj-inc b{display:block;font-family:var(--serif);font-size:21px;color:#fff;margin-bottom:5px}
+.fj-inc span{font-size:14px;color:rgba(248,245,239,.72);line-height:1.6;display:block}
+.fj-inc .ic{font-size:22px;color:var(--champagne);display:block;margin-bottom:10px}
+.fj-price{margin-top:26px;background:linear-gradient(125deg,var(--champagne) 0%,#EBDCBC 55%,var(--champagne) 100%);color:var(--deep);border-radius:24px;padding:36px;box-shadow:0 34px 70px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.fj-price::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 90% at 100% 0%,rgba(255,255,255,.55),transparent 60%)}
+.fj-price>*{position:relative}
+.fj-price .row{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.fj-amount{font-family:var(--serif);font-size:clamp(64px,8vw,92px);line-height:.95;font-weight:700}
+.fj-amount small{font-size:.34em;letter-spacing:.08em}
+.fj-price .per{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:700;margin-top:10px}
+.fj-price p{font-size:15.5px;line-height:1.65;margin-top:16px;max-width:560px}
+.fj-buy{display:inline-block;background:var(--deep);color:var(--fjord-white);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:19px 36px;border-radius:999px;box-shadow:0 18px 38px rgba(36,63,80,.4);transition:transform .4s var(--ease),box-shadow .4s}
+.fj-buy:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 24px 48px rgba(36,63,80,.5)}
+.fj-trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid rgba(36,63,80,.22);font-size:13.5px;font-weight:600}
+.fj-trust span::before{content:"✓ ";color:#5C7A4E;font-weight:800}
+.fj-member{margin-top:16px;font-size:15px;font-style:italic;font-family:var(--serif);font-size:18px}
+.fj-sync{margin-top:64px}
+.fj-sync-head{text-align:center;max-width:760px;margin:0 auto 38px}
+.fj-sync-head h3{color:#fff;font-size:clamp(32px,4vw,46px);margin:14px 0 14px}
+.fj-sync-head p{color:rgba(248,245,239,.8)}
+.fj-sync-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.fj-sync-card{background:rgba(248,245,239,.06);border:1px solid rgba(248,245,239,.2);border-radius:24px;padding:36px;backdrop-filter:blur(10px);transition:transform .5s var(--ease),border-color .5s;position:relative}
+.fj-sync-card:hover{transform:translateY(-6px);border-color:rgba(220,201,165,.65)}
+.fj-sync-card.pop{border-color:var(--champagne);background:linear-gradient(160deg,rgba(220,201,165,.16),rgba(248,245,239,.05))}
+.fj-sync-card .pop-tag{position:absolute;top:-14px;right:26px;background:var(--champagne);color:var(--deep);font-size:10.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.fj-sync-card h4{font-family:var(--serif);color:#fff;font-size:27px;margin-bottom:8px}
+.fj-sync-card .amt{font-family:var(--serif);font-size:56px;line-height:1;color:var(--champagne);font-weight:700}
+.fj-sync-card .amt small{font-size:.36em}
+.fj-sync-card .per{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(248,245,239,.72);margin:9px 0 18px}
+.fj-sync-card ul{list-style:none;margin-bottom:26px}
+.fj-sync-card li{padding:8px 0 8px 28px;position:relative;color:rgba(248,245,239,.86);font-size:15px;border-top:1px solid rgba(248,245,239,.12)}
+.fj-sync-card li::before{content:"✓";position:absolute;left:2px;color:var(--champagne);font-weight:800}
+.fj-lic{display:inline-block;border:1px solid var(--champagne);color:var(--champagne);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:16px 30px;border-radius:999px;transition:all .4s var(--ease)}
+.fj-lic:hover{background:var(--champagne);color:var(--deep);transform:translateY(-2px)}
+.fj-terms{margin-top:30px;background:rgba(0,0,0,.18);border:1px solid rgba(248,245,239,.16);border-radius:20px;padding:8px 32px}
+.fj-terms summary{font-family:var(--serif);font-size:23px;color:#fff;cursor:pointer;list-style:none;padding:20px 0}
+.fj-terms summary::-webkit-details-marker{display:none}
+.fj-terms summary::after{content:"+";float:right;color:var(--champagne);font-size:27px}
+.fj-terms[open] summary::after{content:"–"}
+.fj-terms ol{margin:0 0 26px 20px;color:rgba(248,245,239,.8);font-size:14.5px;line-height:1.75}
+.fj-faq{margin-top:64px;max-width:860px;margin-left:auto;margin-right:auto}
+.fj-faq h3{color:#fff;text-align:center;font-size:clamp(30px,3.6vw,42px);margin-bottom:30px}
+.fj-faq details{border-top:1px solid rgba(248,245,239,.18);padding:22px 6px}
+.fj-faq details:last-child{border-bottom:1px solid rgba(248,245,239,.18)}
+.fj-faq summary{font-family:var(--serif);font-size:22px;color:#fff;cursor:pointer;list-style:none}
+.fj-faq summary::-webkit-details-marker{display:none}
+.fj-faq summary::after{content:"+";float:right;color:var(--champagne);font-size:25px}
+.fj-faq details[open] summary::after{content:"–"}
+.fj-faq p{color:rgba(248,245,239,.78);margin-top:11px;font-size:15.5px;max-width:700px}
+.fj-sticky{display:none}
+@media(max-width:900px){.fj-grid{grid-template-columns:1fr;gap:36px}.fj-album{padding:84px 0 96px}}
+@media(max-width:640px){
+ .fj-sync-grid,.fj-includes{grid-template-columns:1fr}
+ .fj-card,.fj-sync-card,.fj-price{padding:27px 23px}
+ .fj-head p{font-size:16.5px}.fj-kpi{min-width:104px;padding:12px 16px}.fj-kpi b{font-size:26px}
+ .fj-sticky{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;align-items:center;justify-content:space-between;gap:14px;background:rgba(27,51,67,.94);backdrop-filter:blur(14px);border:1px solid rgba(220,201,165,.55);border-radius:20px;padding:13px 16px;box-shadow:0 22px 48px rgba(0,0,0,.45);transform:translateY(130%);transition:transform .55s var(--ease)}
+ .fj-sticky.show{transform:none}
+ .fj-sticky .p{color:#fff;line-height:1.15}.fj-sticky .p b{font-family:var(--serif);font-size:27px;color:var(--champagne)}
+ .fj-sticky .p span{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(248,245,239,.75)}
+ .fj-sticky a{background:var(--champagne);color:var(--deep);font-weight:800;text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:15px 22px;border-radius:999px;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){.fj-album *, .fj-album *::before,.fj-album *::after{animation:none!important;transition:none!important}}
+</style>
+
+
+<style>
+/* ===== Fjordvals albumsektion v3 ljus (30/12 Alexander: "För mörk") — endast färger, text oförändrad ===== */
+.fj-album{background:linear-gradient(180deg,#FBF8F1 0%,var(--fjord-white) 30%,#F3EDE0 72%,var(--warm-ivory) 100%);color:var(--ink)}
+.fj-album::before{background:radial-gradient(55% 42% at 85% 0%,rgba(220,201,165,.38),transparent 62%),radial-gradient(48% 40% at 6% 92%,rgba(169,201,199,.34),transparent 60%),radial-gradient(38% 30% at 50% 55%,rgba(233,185,157,.16),transparent 65%)}
+.fj-aurora{opacity:.22}
+.fj-head .eyebrow{color:#7D6232}
+.fj-head h2{color:var(--deep)}
+.fj-head p{color:#43565F}
+.fj-kpi{border-color:rgba(125,98,50,.45);background:rgba(255,255,255,.72);box-shadow:0 14px 34px rgba(36,63,80,.08)}
+.fj-kpi b{color:var(--deep)}
+.fj-kpi span{color:#5A6B73}
+.fj-cover{box-shadow:0 36px 72px rgba(36,63,80,.28),0 0 0 1px rgba(125,98,50,.35)}
+.fj-badge{box-shadow:0 10px 26px rgba(36,63,80,.25)}
+.fj-player{background:rgba(255,255,255,.78);border-color:var(--line);box-shadow:0 20px 44px rgba(36,63,80,.10)}
+.fj-player .tag{color:#7D6232}
+.fj-player h3{color:var(--deep)}
+.fj-player p{color:#54666F}
+.fj-wave i{background:rgba(115,153,173,.5)}
+.fj-player.playing .fj-wave i{background:#B89B62}
+.fj-card{background:rgba(255,255,255,.78);border-color:var(--line);box-shadow:0 24px 54px rgba(36,63,80,.10)}
+.fj-card h3{color:var(--deep)}
+.fj-card .sub{color:#54666F}
+.fj-tracks li{border-top-color:rgba(36,63,80,.12)}
+.fj-tracks li:hover{background:rgba(241,235,221,.75)}
+.fj-tracks .no{color:#7D6232}
+.fj-tracks .t{color:var(--deep)}
+.fj-tracks .t small{color:#4E7285}
+.fj-tracks .d{color:#54666F}
+.fj-tracks li.total{border-top-color:rgba(125,98,50,.55)}
+.fj-inc{border-color:var(--line);background:rgba(248,245,239,.85)}
+.fj-inc:hover{background:#fff}
+.fj-inc b{color:var(--deep)}
+.fj-inc span{color:#54666F}
+.fj-inc .ic{color:#7D6232}
+.fj-price{box-shadow:0 28px 56px rgba(125,98,50,.28)}
+.fj-sync-head h3{color:var(--deep)}
+.fj-sync-head p{color:#43565F}
+.fj-sync-head .eyebrow{color:#7D6232}
+.fj-sync-card{background:rgba(255,255,255,.82);border-color:var(--line);box-shadow:0 22px 48px rgba(36,63,80,.09)}
+.fj-sync-card:hover{border-color:rgba(125,98,50,.6)}
+.fj-sync-card.pop{border-color:#B89B62;background:linear-gradient(160deg,rgba(220,201,165,.34),rgba(255,255,255,.9))}
+.fj-sync-card h4{color:var(--deep)}
+.fj-sync-card .amt{color:var(--deep)}
+.fj-sync-card .per{color:#5A6B73}
+.fj-sync-card li{color:#3E515B;border-top-color:rgba(36,63,80,.12)}
+.fj-sync-card li::before{color:#7D6232}
+.fj-lic{border-color:var(--deep);color:var(--deep)}
+.fj-lic:hover{background:var(--deep);color:var(--fjord-white)}
+.fj-terms{background:rgba(255,255,255,.72);border-color:var(--line)}
+.fj-terms summary{color:var(--deep)}
+.fj-terms summary::after{color:#7D6232}
+.fj-terms ol{color:#43565F}
+.fj-faq h3{color:var(--deep)}
+.fj-faq details{border-top-color:rgba(36,63,80,.16)}
+.fj-faq details:last-child{border-bottom-color:rgba(36,63,80,.16)}
+.fj-faq summary{color:var(--deep)}
+.fj-faq summary::after{color:#7D6232}
+.fj-faq p{color:#43565F}
+@media(max-width:640px){
+ .fj-sticky{background:rgba(255,255,255,.96);border-color:rgba(125,98,50,.55);box-shadow:0 20px 44px rgba(36,63,80,.28)}
+ .fj-sticky .p{color:var(--deep)}.fj-sticky .p b{color:var(--deep)}
+ .fj-sticky .p span{color:#5A6B73}
+ .fj-sticky a{background:var(--deep);color:var(--fjord-white)}
+}
+</style>
+<!-- Fjordvals albumsektion v2 30/12. Exakt pakettext ordagrant; övriga texter = TILLÄGG (se TILLAGG.md). -->
+<section class="fj-album" id="fjordvals">
+<div class="fj-aurora" aria-hidden="true"></div><div class="fj-aurora b" aria-hidden="true"></div>
+<div class="wrap">
+ <div class="fj-head reveal">
+  <p class="eyebrow">FjordTone Audio · Album</p>
+  <h2>Fjordvals — fem spår lugn nordisk musik</h2>
+  <p>Albumet bakom FjordTone. Fem spår, knappt tjugo minuter: Fjordvals, Morgondimma, Stillt vatten, Kvällsljus och Hemväg.</p>
+  <div class="fj-kpis"><div class="fj-kpi"><b>5</b><span>Spår</span></div><div class="fj-kpi"><b>19:42</b><span>Total speltid</span></div><div class="fj-kpi"><b>99 kr</b><span>Totalt · ingen moms</span></div></div>
+ </div>
+ <div class="fj-grid">
+  <div class="reveal">
+   <div class="fj-cover"><span class="fj-badge">Spår 1 gratis</span><img src="../assets/fjordvals.php?f=fjordvals-omslag-webb.jpg" alt="Fjordvals — FjordTone Audio" width="800" height="800"></div>
+   <div class="fj-player" id="fjPlayer">
+    <span class="tag">Gratis smakprov</span>
+    <h3>1. Fjordvals — 3:53</h3>
+    <p>Lyssna på första spåret gratis här ovanför.</p>
+    <div class="fj-wave" aria-hidden="true"><i style="height:18%;animation-delay:0.00s"></i><i style="height:49%;animation-delay:0.04s"></i><i style="height:72%;animation-delay:0.09s"></i><i style="height:79%;animation-delay:0.14s"></i><i style="height:68%;animation-delay:0.18s"></i><i style="height:42%;animation-delay:0.22s"></i><i style="height:28%;animation-delay:0.27s"></i><i style="height:57%;animation-delay:0.32s"></i><i style="height:73%;animation-delay:0.36s"></i><i style="height:72%;animation-delay:0.40s"></i><i style="height:56%;animation-delay:0.45s"></i><i style="height:30%;animation-delay:0.49s"></i><i style="height:33%;animation-delay:0.54s"></i><i style="height:51%;animation-delay:0.58s"></i><i style="height:56%;animation-delay:0.63s"></i><i style="height:50%;animation-delay:0.67s"></i><i style="height:36%;animation-delay:0.72s"></i><i style="height:20%;animation-delay:0.77s"></i><i style="height:34%;animation-delay:0.81s"></i><i style="height:51%;animation-delay:0.85s"></i><i style="height:61%;animation-delay:0.90s"></i><i style="height:58%;animation-delay:0.94s"></i><i style="height:41%;animation-delay:0.99s"></i><i style="height:22%;animation-delay:1.03s"></i><i style="height:51%;animation-delay:1.08s"></i><i style="height:72%;animation-delay:1.12s"></i><i style="height:77%;animation-delay:1.17s"></i><i style="height:64%;animation-delay:1.21s"></i><i style="height:37%;animation-delay:1.26s"></i><i style="height:33%;animation-delay:1.30s"></i><i style="height:62%;animation-delay:1.35s"></i><i style="height:77%;animation-delay:1.40s"></i><i style="height:74%;animation-delay:1.44s"></i><i style="height:54%;animation-delay:1.48s"></i><i style="height:26%;animation-delay:1.53s"></i><i style="height:38%;animation-delay:1.57s"></i><i style="height:56%;animation-delay:1.62s"></i><i style="height:61%;animation-delay:1.67s"></i><i style="height:53%;animation-delay:1.71s"></i><i style="height:36%;animation-delay:1.75s"></i><i style="height:18%;animation-delay:1.80s"></i><i style="height:34%;animation-delay:1.84s"></i><i style="height:48%;animation-delay:1.89s"></i><i style="height:56%;animation-delay:1.93s"></i><i style="height:52%;animation-delay:1.98s"></i><i style="height:35%;animation-delay:2.02s"></i><i style="height:26%;animation-delay:2.07s"></i><i style="height:53%;animation-delay:2.11s"></i><i style="height:71%;animation-delay:2.16s"></i><i style="height:74%;animation-delay:2.21s"></i><i style="height:60%;animation-delay:2.25s"></i><i style="height:32%;animation-delay:2.29s"></i><i style="height:38%;animation-delay:2.34s"></i><i style="height:66%;animation-delay:2.38s"></i><i style="height:79%;animation-delay:2.43s"></i><i style="height:74%;animation-delay:2.48s"></i></div>
+    <audio id="fjAudio" controls preload="metadata" src="../assets/fjordvals.php?f=01-fjordvals.mp3"></audio>
+   </div>
+  </div>
+  <div class="reveal">
+   <div class="fj-card">
+    <h3>Spårlista</h3>
+    <p class="sub">Fem spår, uppmätta tider. Första spåret är gratis att lyssna på här — resten ingår i albumet.</p>
+    <ol class="fj-tracks"><li><span class="no">01</span><span class="t">Fjordvals<small>Gratis smakprov</small></span><span class="d">3:53</span></li><li><span class="no">02</span><span class="t">Morgondimma<small>Ingår i albumet</small></span><span class="d">4:01</span></li><li><span class="no">03</span><span class="t">Stillt vatten<small>Ingår i albumet</small></span><span class="d">4:11</span></li><li><span class="no">04</span><span class="t">Kvällsljus<small>Ingår i albumet</small></span><span class="d">3:45</span></li><li><span class="no">05</span><span class="t">Hemväg<small>Ingår i albumet</small></span><span class="d">3:53</span></li>
+     <li class="total"><span class="no" aria-hidden="true">Σ</span><span class="t">Totalt</span><span class="d">19:42</span></li>
+    </ol>
+    <div class="fj-includes"><div class="fj-inc"><span class="ic" aria-hidden="true">♪</span><b>Fem spår som MP3</b><span>Hela albumet, redo att spela var du vill.</span></div><div class="fj-inc"><span class="ic" aria-hidden="true">▦</span><b>Omslag 3000 × 3000</b><span>Originalomslaget i hög upplösning ingår.</span></div><div class="fj-inc"><span class="ic" aria-hidden="true">↓</span><b>Zip direkt efter betalning</b><span>Allt i en fil — ingen väntan, inget konto.</span></div><div class="fj-inc"><span class="ic" aria-hidden="true">✦</span><b>Inkluderat för månadskunder</b><span>FjordTone-månadskunder får albumet utan extra kostnad.</span></div></div>
+   </div>
+   <div class="fj-price">
+    <div class="row">
+     <div><div class="fj-amount">99 <small>kr</small></div><div class="per">Totalt · ingen moms tillkommer</div></div>
+     <a class="fj-buy" href="https://buy.stripe.com/dRm4gy2ZGgnhanbcCIg7e1p">Köp albumet — 99 kr totalt</a>
+    </div>
+    <p>Hela albumet som nedladdning: <strong>99 kr totalt</strong>, ingen moms tillkommer. Du betalar med kort via Stripe och får nedladdningen direkt efter betalning — inget konto, inget krångel.</p>
+    <div class="fj-trust"><span>Kortbetalning via Stripe</span><span>Direkt nedladdning</span><span>Inget konto behövs</span><span>Totalpris — ingen moms</span></div>
+    <p class="fj-member">Är du månadskund hos FjordTone ingår albumet utan extra kostnad.</p>
+   </div>
+  </div>
+ </div>
+ <div class="fj-sync reveal">
+  <div class="fj-sync-head">
+   <p class="eyebrow" style="color:var(--champagne)">Synklicens</p>
+   <h3>Använd musiken i din podd eller dina videos</h3>
+   <p>Vill du använda musiken i din podd eller dina videos? Se synklicensen nedan — från 490 kr totalt.</p>
+  </div>
+  <div class="fj-sync-grid">
+   <div class="fj-sync-card">
+    <h4>Ett avsnitt / en video</h4><div class="amt">490 <small>kr</small></div><div class="per">Totalt · ingen moms tillkommer</div>
+    <ul><li>Ett (1) avsnitt eller en (1) video</li><li>Kommersiell användning tillåten</li><li>Icke-exklusiv licens</li><li>Kreditering i beskrivningen</li></ul>
+    <a class="fj-lic" href="https://buy.stripe.com/8x29AS1VC4Ez1QF8msg7e1q">Köp licens — 490 kr totalt</a>
+   </div>
+   <div class="fj-sync-card pop">
+    <span class="pop-tag">Mest värde</span>
+    <h4>Kanal / podd i ett år</h4><div class="amt">990 <small>kr</small></div><div class="per">Totalt · 12 månader · ingen moms</div>
+    <ul><li>En (1) kanal/podd i 12 månader</li><li>Obegränsade avsnitt/videos på kanalen</li><li>Kommersiell användning tillåten</li><li>Icke-exklusiv licens, kreditering</li></ul>
+    <a class="fj-lic" href="https://buy.stripe.com/5kQ14m9o42wr2UJ9qwg7e1r">Köp licens — 990 kr totalt</a>
+   </div>
+  </div>
+  <details class="fj-terms"><summary>Synklicens Fjordvals — villkor</summary><ol><li>Licensen är icke-exklusiv: samma musik kan licensieras till andra.</li><li>490 kr totalt gäller ett (1) avsnitt eller en (1) video. 990 kr totalt gäller en (1) kanal/podd under 12 månader från betalning.</li><li>Musiken får användas som bakgrund i det licensierade innehållet, även kommersiellt (annonser/sponsring i samma avsnitt/video är tillåtet).</li><li>Ingen vidareförsäljning, ingen underlicensiering, ingen uppladdning av spåren som fristående musik (t.ex. streamingtjänster eller musikbibliotek).</li><li>Kreditering: ”Musik: Fjordvals / FjordTone Audio — freeline.se/fjordtone” i avsnitts-/videobeskrivningen där det är praktiskt möjligt.</li><li>Betalning via Stripe. Ingen moms tillkommer (totalpris). Licensen gäller från betalning; vid utebliven betalning gäller ingen licens.</li></ol></details>
+ </div>
+ <div class="fj-faq reveal">
+  <h3>Vanliga frågor</h3>
+  <details><summary>Hur får jag albumet efter betalning?</summary><p>Du skickas direkt till en nedladdningssida efter betalning via Stripe. Där finns alla fem spår som MP3, omslaget och en zip med allt. Inget konto behövs — spara länken eller filerna direkt.</p></details><details><summary>Vad ingår i köpet?</summary><p>Fem spår (totalt 19:42), omslaget i 3000 × 3000 och en zip-fil med allt samlat. Priset är 99 kr totalt, ingen moms tillkommer.</p></details><details><summary>Får jag använda musiken i min podd eller video?</summary><p>Inte med albumköpet — det är för eget lyssnande. För podd/video finns synklicensen: 490 kr totalt för ett avsnitt eller 990 kr totalt för en kanal i 12 månader. Villkoren står ovan.</p></details><details><summary>Vad gäller vid återbetalning?</summary><p>Det här är en digital nedladdning. Fungerar något inte — filen, länken eller betalningen — hör av dig så löser vi det eller återbetalar. När nedladdningen väl är påbörjad kan ångerrätten vara begränsad, så lyssna gärna på det gratis smakprovet först.</p></details>
+ </div>
+</div>
+<div class="fj-sticky" id="fjSticky">
+ <div class="p"><b>99 kr</b><span>Totalt · ingen moms</span></div>
+ <a href="https://buy.stripe.com/dRm4gy2ZGgnhanbcCIg7e1p">Köp albumet</a>
+</div>
+<script>
+(function(){
+ var a=document.getElementById('fjAudio'),p=document.getElementById('fjPlayer');
+ if(a&&p){a.addEventListener('play',function(){p.classList.add('playing')});
+ ['pause','ended'].forEach(function(e){a.addEventListener(e,function(){p.classList.remove('playing')})});}
+ var rv=document.querySelectorAll('#fjordvals .reveal');
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+  rv.forEach(function(el){io.observe(el)});
+ } else { rv.forEach(function(el){el.classList.add('in')}); }
+ var st=document.getElementById('fjSticky'),sec=document.getElementById('fjordvals');
+ if(st&&sec&&'IntersectionObserver' in window){
+  new IntersectionObserver(function(es){es.forEach(function(e){st.classList.toggle('show',e.isIntersecting)})},{threshold:.04}).observe(sec);
+ }
+})();
+</script>
+</section></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top" aria-label="FjordTone Audio — back to top">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 36 L23 15 L33 29 L41 20 L58 36"/><path d="M11 44 q5.5 -4 11 0 t11 0 t11 0" opacity=".75"/><path d="M17 52 q5.5 -4 11 0 t11 0" opacity=".5"/><circle cx="47" cy="12" r="3.4" fill="#DCC9A5" stroke="none"/></svg>
+        <span><span class="name">FJORDTONE</span><span class="sub" style="display:block">AUDIO</span></span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="#services">Services</a><a href="#sound">Sound</a><a href="#difference">Difference</a>
+        <a href="#founder">Founder</a><a href="#process">Process</a><a href="../breathe/">Breathe</a><a href="../../recorder/">Recorder</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>&copy; <span id="year"></span> FjordTone Audio. Where sound meets emotion.</span>
+      <span>Demonstration audio on this page is produced material, not client work.</span>
+    </div>
+  </div>
+<span class="cc-footer-links"><button type="button" data-cc-settings>Cookie settings</button><a href="/integritet/en/">Privacy and cookies</a></span></footer>
+
+<script>
+// ---- Configuration: enquiries route to the monitored FreeLine inbox until
+// the fjordtone mailbox exists; change this one line then ----
+const CONTACT_EMAIL = "freeline031@gmail.com";
+
+const header = document.getElementById('header');
+const heroBg = document.getElementById('heroBg');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', scrollY > 40);
+  if (!reduced && scrollY < innerHeight) heroBg.style.transform = `translateY(${scrollY * 0.22}px)`;
+}, {passive:true});
+
+const burger = document.getElementById('burger'), links = document.getElementById('links');
+burger.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+links.addEventListener('click', e => { if (e.target.tagName === 'A') links.classList.remove('open'); });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Service links pre-select the project type in the form
+document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => {
+  const sel = document.getElementById('f-type');
+  [...sel.options].forEach(o => { if (o.text === a.dataset.service) sel.value = o.value || o.text; });
+}));
+
+// ---- Before / after player ----
+const audios = { before: document.getElementById('audioBefore'), after: document.getElementById('audioAfter') };
+let mode = 'before';
+const playBtn = document.getElementById('playBtn'), cur = document.getElementById('cur'),
+      dur = document.getElementById('dur'), modeLabel = document.getElementById('modeLabel'),
+      wave = document.getElementById('wave');
+const bars = [];
+for (let i = 0; i < 72; i++) {
+  const b = document.createElement('i');
+  const h = 18 + 62 * Math.abs(Math.sin(i * .55)) * (0.45 + 0.55 * Math.abs(Math.sin(i * .13 + 1)));
+  b.style.height = h + '%'; wave.appendChild(b); bars.push(b);
+}
+const fmt = s => isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}` : '0:00';
+function paint() {
+  const a = audios[mode], p = a.duration ? a.currentTime / a.duration : 0;
+  cur.textContent = fmt(a.currentTime); dur.textContent = fmt(a.duration);
+  bars.forEach((b, i) => b.classList.toggle('played', i / bars.length <= p));
+}
+function setMode(next) {
+  if (next === mode) return;
+  const from = audios[mode], to = audios[next], wasPlaying = !from.paused;
+  to.currentTime = from.currentTime; from.pause(); mode = next;
+  document.getElementById('btnBefore').classList.toggle('active', mode === 'before');
+  document.getElementById('btnAfter').classList.toggle('active', mode === 'after');
+  modeLabel.textContent = mode === 'before' ? 'Listening: original recording' : 'Listening: FjordTone restoration';
+  if (wasPlaying) to.play();
+  paint();
+}
+document.getElementById('btnBefore').addEventListener('click', () => setMode('before'));
+document.getElementById('btnAfter').addEventListener('click', () => setMode('after'));
+playBtn.addEventListener('click', () => {
+  const a = audios[mode];
+  if (a.paused) { a.play(); playBtn.innerHTML = '&#10073;&#10073;'; playBtn.setAttribute('aria-label','Pause demonstration'); }
+  else { a.pause(); playBtn.innerHTML = '&#9654;'; playBtn.setAttribute('aria-label','Play demonstration'); }
+});
+Object.values(audios).forEach(a => {
+  a.addEventListener('timeupdate', paint);
+  a.addEventListener('loadedmetadata', paint);
+  a.addEventListener('ended', () => { playBtn.innerHTML = '&#9654;'; paint(); });
+});
+wave.addEventListener('click', e => {
+  const r = wave.getBoundingClientRect(), a = audios[mode];
+  if (a.duration) { a.currentTime = ((e.clientX - r.left) / r.width) * a.duration; paint(); }
+});
+
+// ---- Contact form: composes a ready-to-send email in the visitor's mail app.
+// No message is silently "sent" by the page itself. ----
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target), msg = document.getElementById('formMsg');
+  const name = (f.get('name')||'').trim(), email = (f.get('email')||'').trim(), desc = (f.get('description')||'').trim();
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !desc) {
+    msg.textContent = 'Please add your name, a valid email and a few lines about the project.';
+    return;
+  }
+  const subject = `FjordTone enquiry — ${f.get('type')} — ${name}`;
+  const body = [
+    `Name: ${name}`,
+    f.get('company') ? `Company: ${f.get('company')}` : null,
+    `Email: ${email}`,
+    `Project type: ${f.get('type')}`,
+    f.get('when') ? `Desired delivery: ${f.get('when')}` : null,
+    '', desc
+  ].filter(Boolean).join('\n');
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  msg.textContent = 'Your mail app should now open with the enquiry ready to send. If it did not, write to ' + CONTACT_EMAIL + ' directly.';
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
