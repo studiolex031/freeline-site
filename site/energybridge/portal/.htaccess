@@ -1,0 +1,38 @@
+# EnergyBridge portal — Apache-regler (Simply.com delad hosting).
+# All trafik går via index.php; lib/, data/ och .config.php nås aldrig
+# direkt via webben.
+
+Options -Indexes
+DirectoryIndex index.php
+
+# Blockera server-only config och exempelconfig.
+<FilesMatch "^\.config(\.example)?\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bibliotek och datafiler (SQLite) ska aldrig serveras.
+    RewriteRule ^(lib|data)/ - [F,L]
+    RewriteRule ^\.config(\.example)?\.php$ - [F,L]
+
+    # Befintliga statiska filer serveras direkt, allt annat till index.php.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Basala säkerhetsheaders även för statiska svar (auth.php sätter
+# fullständiga headers, inkl. CSP/HSTS, för PHP-svar).
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
