@@ -1,0 +1,8 @@
+# Server-only config med hemligheter — aldrig i repo.
+.config.php
+
+# Lokal databas och SQLite-sidofiler (WAL/journal).
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.sqlite-journal
