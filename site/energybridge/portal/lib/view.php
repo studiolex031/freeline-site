@@ -420,6 +420,8 @@ function layout(string $title, string $content, array $opts = []): string
         . '<a href="maklare.php">För fastighetsmäklare</a>'
         . '<a href="foretag.php">Företag &amp; fastigheter</a></div>'
         . '<div><h4>Kontakt</h4>'
+        . '<a href="../">EnergyBridge startsida</a>'
+        . '<a href="../premium.html">Premium 29 kr/mån</a>'
         . '<a href="mailto:freeline031@gmail.com">freeline031@gmail.com</a>'
         . '<a href="/integritet/">Integritetspolicy</a></div>'
         . '</div>'
