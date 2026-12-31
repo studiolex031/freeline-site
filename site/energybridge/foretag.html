@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="sv"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0e1a">
+<meta name="theme-color" content="#04101f">
 <meta name="description" content="Billigare el. Mer kvar till livet. Jämför ditt elavtal gratis på 2 minuter — EnergyBridge räknar på din verkliga totalkostnad i SE1–SE4 och rankar billigast för dig först.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://freeline.se/energybridge/foretag.html">
@@ -9,13 +9,13 @@
 <meta property="og:site_name" content="EnergyBridge">
 <meta property="og:title" content="Företag – EnergyBridge">
 <meta property="og:description" content="Billigare el. Mer kvar till livet. Jämför ditt elavtal gratis på 2 minuter — EnergyBridge räknar på din verkliga totalkostnad i SE1–SE4 och rankar billigast för dig först.">
-<meta property="og:image" content="https://freeline.se/energybridge/static/hero-bridge.webp">
+<meta property="og:image" content="https://freeline.se/energybridge/v2/assets/hero-energybridge.jpg">
 <meta property="og:image:width" content="2048">
 <meta property="og:image:height" content="1152">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Företag – EnergyBridge">
 <meta name="twitter:description" content="Billigare el. Mer kvar till livet. Jämför ditt elavtal gratis på 2 minuter — EnergyBridge räknar på din verkliga totalkostnad i SE1–SE4 och rankar billigast för dig först.">
-<meta name="twitter:image" content="https://freeline.se/energybridge/static/hero-bridge.webp">
+<meta name="twitter:image" content="https://freeline.se/energybridge/v2/assets/hero-energybridge.jpg">
 <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
 <link rel="apple-touch-icon" href="static/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin
@@ -517,10 +517,84 @@ a{color:#111}
 html{scroll-behavior:auto}
 }
 </style><script src="/assets/cookie-consent.js?v=1"></script>
+
+<style>
+/* Varumärkeslyft 2026-12-31: samma uttryck som /energybridge/v2/ */
+:root{--bg:#04101f;--bg2:#051426;--surface:rgba(8,30,56,.88);--surface2:rgba(16,48,86,.85);--surface3:rgba(16,48,86,.95);
+--ink:#f2f6fb;--ink2:#dce8f4;--ink3:#b3c6da;
+--line:rgba(201,163,92,.35);--line2:rgba(201,163,92,.5);
+--gold:#c9a35c;--gold2:#f0d49a;--gold-dim:rgba(201,163,92,.16);
+--emerald:#22c58b;--emerald2:#5eeab0;--emerald-dim:rgba(34,197,139,.14);
+--shadow:0 30px 70px rgba(0,0,0,.45)}
+body{background:#04101f}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('v2/assets/hero-energybridge.jpg') center/cover no-repeat;transform:scale(1.02)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,16,31,.3) 0%,rgba(4,16,31,.74) 55%,rgba(4,16,31,.95) 100%),linear-gradient(90deg,rgba(4,16,31,.88) 0%,rgba(4,16,31,.35) 55%,rgba(4,16,31,.05) 100%)}
+.aurora{display:none}
+header{position:sticky;top:0;z-index:20;max-width:none;padding:16px clamp(20px,5vw,64px);backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(4,16,31,.78),rgba(4,16,31,.25));border-bottom:1px solid rgba(201,163,92,.25)}
+.brand,.logo{font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:27px;letter-spacing:.02em}
+.brand .bolt{background:linear-gradient(92deg,var(--gold),var(--gold2));box-shadow:0 10px 30px rgba(201,163,92,.4)}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:normal}
+.hero h1{font-size:clamp(46px,7vw,84px);line-height:1.04;text-shadow:0 6px 44px rgba(0,0,0,.55)}
+.hero h1 em,h1 em,h2 em{font-style:italic;background:linear-gradient(92deg,var(--gold2),#fff3d6 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.eyebrow,.dateline{color:var(--emerald2);letter-spacing:.28em}
+.badge,.pill{border:1px solid var(--gold);color:var(--gold2);background:rgba(5,20,38,.55);backdrop-filter:blur(8px);letter-spacing:.14em;text-transform:uppercase}
+.btn{border-radius:14px;background:linear-gradient(92deg,var(--gold),var(--gold2));color:#241a04;box-shadow:0 18px 44px rgba(201,163,92,.4);padding:16px 28px;font-size:16.5px}
+.btn:hover{color:#241a04;box-shadow:0 22px 54px rgba(201,163,92,.5)}
+.btn.secondary{background:linear-gradient(92deg,#159a6c,var(--emerald));color:#fff;box-shadow:0 16px 40px rgba(34,197,139,.32)}
+.btn.secondary:hover{color:#fff}
+.btn.ghost{border:1px solid rgba(255,255,255,.45);color:#fff;background:rgba(5,20,38,.45);backdrop-filter:blur(8px)}
+.card,.form-card,.glass,.duel,.stat-card,.qr-card{background:linear-gradient(180deg,rgba(16,48,86,.85),rgba(7,28,52,.94));border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(12px);box-shadow:0 30px 70px rgba(0,0,0,.42)}
+.card:hover{border-color:rgba(240,212,154,.75);box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.steps .card:before{font-family:Georgia,serif;background:none;border:1px solid var(--gold);color:var(--gold2);box-shadow:none;font-size:20px}
+.trust span{border-color:var(--line);background:rgba(5,20,38,.55);backdrop-filter:blur(8px)}
+.band{background:linear-gradient(180deg,rgba(7,28,52,.82),rgba(4,16,31,.92));border:1px solid rgba(201,163,92,.32);backdrop-filter:blur(16px)}
+input,select,textarea{background:rgba(3,14,28,.75)!important;border-color:rgba(179,198,218,.35)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)!important}
+footer{border-top:1px solid rgba(201,163,92,.25)}
+@media(max-width:700px){body::before{background-position:74% center}header{padding:14px 18px}.brand,.logo{font-size:23px}.hero h1{font-size:42px;line-height:1.08}.btn{padding:15px 20px}}
+nav{flex:1 1 100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;max-width:100%}nav::-webkit-scrollbar{display:none}nav a,nav .btn{white-space:nowrap;flex:none}
+@media(max-width:380px){.hero h1{font-size:37px}}
+@media(prefers-reduced-motion:reduce){body::before{transform:none}}
+</style>
+
+<style>
+/* Varumärkesdetaljer 2026-12-31: v2-finish i smått */
+.brand .wordmark b,.foot-brand b{color:var(--gold2);font-weight:normal}
+.brand .wordmark i,.foot-brand i{color:var(--emerald);font-style:normal}
+.brand .bolt{color:#241a04}
+.brand small{color:var(--ink3);letter-spacing:.28em}
+.foot-brand{font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:24px;letter-spacing:.02em;margin-bottom:10px}
+::selection{background:var(--gold2);color:#241a04}
+html{scrollbar-color:rgba(201,163,92,.55) #04101f;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#04101f}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),#7a5c28);border-radius:8px;border:2px solid #04101f}
+a{transition:color .15s}
+main a:not(.btn):hover,footer a:hover{color:var(--gold2)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.eyebrow,.dateline,.kicker{color:var(--emerald)}
+.badge .dot,.pill .dot{background:var(--emerald);box-shadow:0 0 0 4px rgba(34,197,139,.18)}
+footer h4{color:var(--gold2);letter-spacing:.22em;text-transform:uppercase;font-size:11.5px}
+.foot-grid{border-top:1px solid rgba(201,163,92,.25);padding-top:34px}
+.foot-bottom{border-top:1px solid rgba(201,163,92,.18)}
+th{color:var(--gold2);border-bottom:1px solid rgba(201,163,92,.45)}
+tbody tr{transition:background .15s}
+tbody tr:hover td{background:rgba(201,163,92,.07)}
+td{border-bottom:1px solid rgba(179,198,218,.16)}
+.price-big{font-family:Georgia,'Times New Roman',serif;font-weight:normal;color:var(--gold2)}
+.price-big small{color:var(--ink3)}
+label{letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:#d7e5f2}
+input,select,textarea{border-radius:12px;color:#fff}
+details summary{font-family:Georgia,'Times New Roman',serif}
+details{border-bottom:1px solid rgba(179,198,218,.2)}
+hr{border:0;border-top:1px solid rgba(201,163,92,.35)}
+.trust span{letter-spacing:.08em;text-transform:uppercase;font-size:11.5px}
+</style>
 </head><body>
 <div class="aurora" aria-hidden="true"></div>
 <header><a class="brand" href="./"><span class="bolt" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5z"/></svg></span>
-<span>EnergyBridge<small>Billigare el · SE1–SE4</small></span></a>
+<span class="wordmark"><b>Energy</b><i>Bridge</i><small>Billigare el · SE1–SE4</small></span></a>
 <span class="pill"><span class="dot"></span>Spotpriser SE1–SE4</span><nav>
 <a href="elpriser.html">Elpriser</a><a href="jamfor.html">Jämför avtal</a><a href="jamfor.html">Besparing</a><a href="premium.html">Premium</a><a href="partners.html">Partners</a><a href="foretag.html" class=active aria-current=page>Företag</a><a href="premium.html">Premium</a><a href="jamfor.html">Kom igång</a>
 </nav></header><main>
@@ -530,7 +604,7 @@ html{scroll-behavior:auto}
 jämförelser och besparingspotential för småföretag, fastighetsägare,
 bostadsrättsföreningar och förvaltare.</p><p><a class='btn' href='jamfor.html'>Kom igång</a></p></main>
 <footer><div class="foot-grid">
-<div><div class="foot-brand">Energy<span>Bridge</span></div>
+<div><div class="foot-brand"><b>Energy</b><i>Bridge</i></div>
 <p>Vänta smart. Betala mindre. Bron mellan dagens elpris och din
 verkliga kostnad — för hushåll,
 företag och partners i hela Sverige, SE1–SE4.</p></div>
