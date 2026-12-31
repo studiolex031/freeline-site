@@ -516,6 +516,13 @@ a{color:#111}
 *,*:before,*:after{animation:none!important;transition:none!important}
 html{scroll-behavior:auto}
 }
+
+/* Portal-ingångar (konto) */
+nav a.portal-nav-login{color:#f0d49a;border:1px solid rgba(201,163,92,.55);background:rgba(5,20,38,.45)}
+nav a.portal-nav-cta{color:#241a04;background:linear-gradient(92deg,#c9a35c,#f0d49a);font-weight:800;box-shadow:0 10px 28px rgba(201,163,92,.35)}
+.portal-card{margin:34px 0 6px}
+.portal-card .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:640px){.portal-card .actions .btn{flex:1 1 100%}}
 </style><script src="/assets/cookie-consent.js?v=1"></script>
 
 <style>
@@ -595,7 +602,7 @@ hr{border:0;border-top:1px solid rgba(201,163,92,.35)}
 <div class="aurora" aria-hidden="true"></div>
 <header><a class="brand" href="./"><span class="bolt" aria-hidden="true"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5z"/></svg></span>
 <span class="wordmark"><b>Energy</b><i>Bridge</i><small>Billigare el · SE1–SE4</small></span></a>
-<span class="pill"><span class="dot"></span>Spotpriser SE1–SE4</span><nav>
+<span class="pill"><span class="dot"></span>Spotpriser SE1–SE4</span><nav><a class="portal-nav-login" href="portal/login.php">Logga in</a><a class="portal-nav-cta" href="portal/register.php">Skapa gratis konto</a>
 <a href="elpriser.html" class=active aria-current=page>Elpriser</a><a href="jamfor.html">Jämför avtal</a><a href="jamfor.html">Besparing</a><a href="premium.html">Premium</a><a href="partners.html">Partners</a><a href="foretag.html">Företag</a><a href="premium.html">Premium</a><a href="jamfor.html">Kom igång</a>
 </nav></header><main><p class="eyebrow">Spotpriser · kvartspris</p><h1>Elpriser idag</h1><form class="form-card" onsubmit="return false"><label for="eb-area">Elområde</label><select id="eb-area"><option>SE1</option><option>SE2</option><option selected>SE3</option><option>SE4</option></select></form><div id="eb-prices"><p class="muted">Hämtar dagens kvartspriser …</p></div><p class="muted">Elpriser tillhandahålls av <a href="https://www.elprisetjustnu.se" rel="noopener">Elpriset just nu.se</a>.</p><h2>Elpris per område</h2><div class="linkgrid">
 <a href="elomrade-se1.html">SE1 — Luleå<small>Dagens kvartspriser</small></a>
