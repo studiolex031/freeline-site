@@ -501,6 +501,18 @@ linear-gradient(180deg,rgba(10,14,26,.86),rgba(10,14,26,.72) 48%,var(--bg) 100%)
 @media(max-width:640px){.hero{padding:52px 0 48px}
 .hero h1{font-size:clamp(42px,13vw,56px)}
 .hero .actions .btn{flex:1 1 100%}}
+/* Reklamkort: tydligt separerat från jämförelse och ranking */
+.ad-card{margin:34px 0 6px;padding:24px 22px;border:1px dashed rgba(245,196,81,.55);
+border-radius:var(--r-lg);background:rgba(245,196,81,.05);min-width:0}
+.ad-badge{display:inline-block;background:var(--gold-dim);color:var(--gold2);
+border:1px dashed rgba(245,196,81,.55);font-family:var(--mono);font-size:10.5px;
+letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:3px 10px;
+border-radius:999px;margin-bottom:12px}
+.ad-card h2{margin:.1em 0 .35em;font-size:clamp(22px,3.2vw,30px)}
+.ad-card p{margin:.35em 0;max-width:62ch}
+.ad-card .actions{margin:20px 0 4px}
+@media(max-width:640px){.ad-card{padding:20px 18px;border-radius:22px}
+.ad-card .actions .btn{flex:1 1 100%}}
 @media print{
 .aurora,header nav,.actions,.pill,.hero-media,.band-media{display:none!important}
 body{background:#fff;color:#111}main{padding:0}
@@ -632,9 +644,21 @@ och rankar billigast för dig först.</p>
 <label><input id="f-northern" type="checkbox"> Min kommun omfattas av energiskatteavdraget för vissa norra kommuner (−9,6 öre/kWh)</label>
 <p><button class="btn" type="submit">Räkna på min totalkostnad — gratis</button></p>
 <p class="muted">Gratis att jämföra · Inget kort · Inga automatiska byten · Resultatet är en uppskattning, inte ett löfte</p>
-</form><div id="eb-result" aria-live="polite"></div><section class="card"><h2>Så rankar vi — och så tjänar vi pengar</h2>
+</form><div id="eb-result" aria-live="polite"></div>
+<aside class="ad-card" aria-label="Reklam">
+<span class="ad-badge">Reklam</span>
+<h2>Cheap Energy</h2>
+<p>Den här länken är reklam och ingår inte i jämförelsen ovan.
+EnergyBridge rankar alltid lägst totalkostnad för dig först —
+provision påverkar aldrig rankningen eller beräkningen.
+Jämför alltid avtalets totalkostnad, inklusive påslag, månadsavgift,
+elnät, energiskatt och moms, innan du byter.</p>
+<p class="muted">Om du tecknar avtal via länken kan EnergyBridge få
+ersättning från Cheap Energy. Det kostar dig ingenting extra.</p>
+<div class="actions"><a class="btn ghost" href="https://addrevenue.io/t?a=985028&amp;c=3473991" rel="sponsored nofollow noopener" target="_blank">Se Cheap Energys avtal</a></div>
+</aside><section class="card"><h2>Så rankar vi — och så tjänar vi pengar</h2>
 <p><strong>Rankningskriterier:</strong> avtal sorteras efter din lägsta beräknade totalkostnad per år (elhandel inkl. påslag och fast avgift, elnät, energiskatt och moms), med antagandena redovisade vid resultatet. Provision påverkar aldrig ordningen.</p>
-<p><span class="reklam">Reklam</span> När partneravtal är på plats kan länkar till elhandelsbolag här vara annonslänkar. De märks alltid med ”reklam” direkt vid länken, och vi kan få ersättning om du tecknar avtal — utan extra kostnad för dig och utan att rankningen ändras. Just nu visas inga annonslänkar; jämförelsen ovan räknar på ditt eget avtal.</p>
+<p><span class="reklam">Reklam</span> När partneravtal är på plats kan länkar till elhandelsbolag här vara annonslänkar. De märks alltid med ”reklam” direkt vid länken, och vi kan få ersättning om du tecknar avtal — utan extra kostnad för dig och utan att rankningen ändras. Jämförelsen ovan räknar på ditt eget avtal.</p>
 <p class="actions"><a class="btn" href="premium.html?utm_source=energybridge&amp;utm_medium=jamfor&amp;utm_campaign=premium">Slipp bevaka själv — Premium 29 kr/mån</a>
 <a class="btn ghost" href="fragor.html">Vanliga frågor</a></p>
 <p class="microtrust">14 dagar gratis · Inget kort för jämförelsen · Inga automatiska byten</p></section><section class="card portal-card"><p class="eyebrow">EnergyBridge-portalen</p><h2>Spara din jämförelse</h2><p>Med ett gratis konto sparas din analys och dina avtal, så du slipper räkna om varje gång priserna rör sig.</p><p class="actions"><a class="btn" href="portal/register.php">Skapa gratis konto</a><a class="btn ghost" href="portal/login.php">Logga in</a></p></section></main>
