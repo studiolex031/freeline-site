@@ -1,6 +1,8 @@
-/* Jämför-sidan: kopplar formuläret till EBCalc. Spotantagande kan hämtas
-   som dagens dagsmedel för valt område (märkt som antagande) eller anges
-   manuellt. Inga produkter visas — bara användarens egna siffror. */
+/* Jämför-sidan: kopplar formuläret till EBCalc. Förenklad resultatvy
+   2027-01-01 — samma beräkning och samma siffror som förut, bara
+   tydligare presentation. Spotantagande hämtas som dagens dagsmedel
+   för valt område (märkt som antagande) eller anges manuellt.
+   Inga produkter visas — bara användarens egna siffror. */
 (function () {
   "use strict";
   function el(id) { return document.getElementById(id); }
@@ -22,14 +24,18 @@
         return sum / rows.length;
       });
   }
-  function breakdown(title, b) {
-    return '<div class="card reveal"><h3>' + title + '</h3><table><tbody>' +
-      "<tr><td>Elhandel</td><td>" + kr(b.elhandelKr) + "</td></tr>" +
+  function breakdownRows(b) {
+    return "<tr><td>Elhandel</td><td>" + kr(b.elhandelKr) + "</td></tr>" +
       "<tr><td>Elnät</td><td>" + kr(b.elnatKr) + "</td></tr>" +
       "<tr><td>Energiskatt (" + String(b.energyTaxOre).replace(".", ",") + " öre/kWh)</td><td>" + kr(b.energiskattKr) + "</td></tr>" +
       "<tr><td>Moms 25 %</td><td>" + kr(b.momsKr) + "</td></tr>" +
-      "<tr><td><strong>Totalt per år inkl. moms</strong></td><td><strong>" + kr(b.totalKr) + "</strong></td></tr>" +
-      "<tr><td>Per månad</td><td>" + kr(b.monthlyKr) + "</td></tr></tbody></table></div>";
+      "<tr><td><strong>Totalt per år inkl. moms</strong></td><td><strong>" + kr(b.totalKr) + "</strong></td></tr>";
+  }
+  function cell(who, b, best) {
+    return '<div class="result-cell' + (best ? " best" : "") + '">' +
+      '<div class="who">' + who + "</div>" +
+      '<div class="sum">' + kr(b.totalKr) + "</div>" +
+      '<div class="per">per år · ' + kr(b.monthlyKr) + " per månad</div></div>";
   }
   function run(spot, spotNote) {
     var customer = { annualKwh: num("f-kwh"), gridMonthlyKr: num("f-grid-monthly"),
@@ -45,22 +51,33 @@
       { taxDate: todayStockholm(), northernDeduction: northern });
     var tax = res.current.energyTaxOre;
     var saving = res.savingKr;
+    var headline = saving > 0
+      ? 'Du kan spara <span class="save">' + kr(saving) + " per år</span>"
+      : saving < 0
+        ? 'Ditt avtal i dag är <span class="save">' + kr(-saving) + " billigare per år</span>"
+        : "Avtalen kostar lika mycket";
     el("eb-result").innerHTML =
-      '<div class="card glass reveal"><h2>' +
-      (saving > 0 ? "Alternativet är " + kr(saving) + " billigare per år i den här beräkningen"
-        : saving < 0 ? "Ditt nuvarande avtal är " + kr(-saving) + " billigare per år i den här beräkningen"
-        : "Avtalen kostar lika mycket i den här beräkningen") + "</h2>" +
-      (current.breakFeeKr ? "<p>Första året, efter brytavgift " + kr(current.breakFeeKr) +
+      '<div class="card glass reveal"><p class="eyebrow">3 · Resultat</p>' +
+      '<p class="result-big">' + headline + "</p>" +
+      '<div class="result-rows">' +
+      cell("Ditt avtal i dag", res.current, saving < 0) +
+      cell("Alternativet", res.alternative, saving > 0) +
+      "</div>" +
+      (current.breakFeeKr ? "<p>Första året efter brytavgift " + kr(current.breakFeeKr) +
         ": " + (res.savingFirstYearKr >= 0 ? kr(res.savingFirstYearKr) + " billigare" :
         kr(-res.savingFirstYearKr) + " dyrare") + ".</p>" : "") +
-      '<p class="muted">Detta är en uppskattning utifrån siffrorna du angett — inte ett löfte. ' +
-      "Spotantagande: " + spot.toFixed(1).replace(".", ",") + " öre/kWh exkl. moms (" + spotNote + "). " +
+      '<p class="actions"><a class="btn" href="premium.html?utm_source=energybridge&amp;utm_medium=jamfor&amp;utm_campaign=premium">Bevaka åt mig — Premium 29 kr/mån</a>' +
+      '<a class="btn ghost" href="portal/register.php">Spara gratis</a></p>' +
+      '<details class="more"><summary>Så räknade vi</summary>' +
+      "<h3>Ditt avtal i dag</h3><table><tbody>" + breakdownRows(res.current) + "</tbody></table>" +
+      "<h3>Alternativet</h3><table><tbody>" + breakdownRows(res.alternative) + "</tbody></table>" +
+      '<p class="muted">Uppskattning utifrån dina siffror — inte ett löfte. ' +
+      "Spotpris: " + spot.toFixed(1).replace(".", ",") + " öre/kWh exkl. moms (" + spotNote + "). " +
       "Energiskatt " + String(tax).replace(".", ",") + " öre/kWh exkl. moms enligt Skatteverkets sats för i år" +
       (northern ? ", inklusive avdrag 9,6 öre för vissa norra kommuner på ditt eget val — kontrollera att din kommun omfattas" :
         "; avdrag 9,6 öre i vissa norra kommuner är inte inräknat") +
-      ". Avgifter antas exkl. moms; moms läggs en gång på totalsumman. Framtida spotpriser är okända.</p></div>" +
-      '<div class="grid">' + breakdown("Ditt nuvarande avtal", res.current) +
-      breakdown("Alternativ du anger", res.alternative) + "</div>";
+      ". Avgifter antas exkl. moms; moms läggs en gång på totalsumman. Framtida spotpriser är okända.</p>" +
+      "</details></div>";
     el("eb-result").scrollIntoView({ behavior: "smooth" });
   }
   document.addEventListener("DOMContentLoaded", function () {
@@ -79,7 +96,7 @@
         run(spot, "dagens dagsmedel " + area.value + " från elprisetjustnu.se — ett antagande, inte ett årspris");
       }).catch(function () {
         el("eb-result").innerHTML = '<p class="muted">Spotpriset kunde inte hämtas just nu. ' +
-          "Ange ett eget spotantagande i formuläret så räknar vi på det i stället — vi gissar inga priser.</p>";
+          "Öppna ”Fler val” och ange ett eget spotpris så räknar vi på det i stället — vi gissar inga priser.</p>";
       });
     });
   });
